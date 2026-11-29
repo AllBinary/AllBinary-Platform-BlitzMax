@@ -1,0 +1,78 @@
+' Generated Code Do Not Modify
+' package org.allbinary.game.input
+' juses PersistentInputMapping GamePersistanceStrings InputToGameKeyMapping PCKeyFactory GameKeyFactory
+
+Type LaptopDefaultGameInputMapping Extends PersistentInputMapping
+    
+
+    Method jinit_LaptopDefaultGameInputMapping:LaptopDefaultGameInputMapping()
+        Self.jinit_PersistentInputMapping(GamePersistanceStrings_S.getInstance().DEFAULT_INPUT_MAPPING_RECORD_ID)
+        Local inputToGameKeyMapping_l:InputToGameKeyMapping = Self.getInputMapping()
+        Local pcKeyFactory_l:PCKeyFactory = PCKeyFactory_S.getInstance()
+        Local gameKeyFactory_l:GameKeyFactory = GameKeyFactory_S.getInstance()
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.FIRE, pcKeyFactory_l.ENTER)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM1, pcKeyFactory_l.FOUR)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM1, pcKeyFactory_l._P)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM1, pcKeyFactory_l.p)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.UP, pcKeyFactory_l.DPAD_UP)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.DOWN, pcKeyFactory_l.DPAD_DOWN)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.LEFT, pcKeyFactory_l.DPAD_LEFT)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.RIGHT, pcKeyFactory_l.DPAD_RIGHT)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM1, pcKeyFactory_l.FIVE)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM7, pcKeyFactory_l._Y)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM9, pcKeyFactory_l._I)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.UP, pcKeyFactory_l._U)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.LEFT, pcKeyFactory_l._H)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.RIGHT, pcKeyFactory_l._J)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.DOWN, pcKeyFactory_l._N)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM5, pcKeyFactory_l._M)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM7, pcKeyFactory_l.y)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM9, pcKeyFactory_l.i)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.UP, pcKeyFactory_l.u)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.LEFT, pcKeyFactory_l.h)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.RIGHT, pcKeyFactory_l.j)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.DOWN, pcKeyFactory_l.n)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM5, pcKeyFactory_l.m)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM7, pcKeyFactory_l._Q)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM9, pcKeyFactory_l._E)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.UP, pcKeyFactory_l._W)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.LEFT, pcKeyFactory_l._A)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.RIGHT, pcKeyFactory_l._D)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.DOWN, pcKeyFactory_l._S)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM5, pcKeyFactory_l._X)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM7, pcKeyFactory_l.q)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM9, pcKeyFactory_l.e)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.UP, pcKeyFactory_l.w)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.LEFT, pcKeyFactory_l.a)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.RIGHT, pcKeyFactory_l.d)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.DOWN, pcKeyFactory_l.s)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM5, pcKeyFactory_l.x)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM3, pcKeyFactory_l.THREE)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM0, pcKeyFactory_l.ZERO)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM0, pcKeyFactory_l.ONE)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_NUM0, pcKeyFactory_l.SPACE)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_POUND, pcKeyFactory_l.DEL)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_POUND, pcKeyFactory_l.TWO)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_STAR, pcKeyFactory_l.ESCAPE)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.KEY_STAR, pcKeyFactory_l.STAR)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.LEVEL_DOWN, pcKeyFactory_l.COMMA)
+        inputToGameKeyMapping_l.add(gameKeyFactory_l.LEVEL_UP, pcKeyFactory_l.PERIOD)
+        Return Self
+    End Method
+End Type
+
+Type LaptopDefaultGameInputMapping_S
+    Global jinst:LaptopDefaultGameInputMapping_S
+
+    Function jc:LaptopDefaultGameInputMapping_S()
+        If jinst = Null Then
+            jinst = New LaptopDefaultGameInputMapping_S
+            jinst.jclinit()
+        End If
+        Return jinst
+    End Function
+
+    Method jclinit()
+    End Method
+End Type
+

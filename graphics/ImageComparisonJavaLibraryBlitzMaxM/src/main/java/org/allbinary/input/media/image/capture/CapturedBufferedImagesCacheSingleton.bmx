@@ -1,0 +1,53 @@
+' Generated Code Do Not Modify
+' package org.allbinary.input.media.image.capture
+' juses LogUtil AutomaticCacheInterface CacheInterface CommonStrings CacheInterfaceFactory CacheTypeFactory CachePolicyFactory Exception
+
+Type CapturedBufferedImagesCacheSingleton Extends JObject
+    Field logUtil_t:LogUtil
+
+    ' Java field initializers and instance blocks run after the super constructor
+    Method jfields_CapturedBufferedImagesCacheSingleton()
+        Self.logUtil_t = LogUtil_S.getInstance()
+    End Method
+    
+
+    Method jinit_CapturedBufferedImagesCacheSingleton:CapturedBufferedImagesCacheSingleton()
+        Self.jfields_CapturedBufferedImagesCacheSingleton()
+        Return Self
+    End Method
+End Type
+
+Type CapturedBufferedImagesCacheSingleton_S
+    Global jinst:CapturedBufferedImagesCacheSingleton_S
+    Field cacheInterface:AutomaticCacheInterface
+
+    Function jc:CapturedBufferedImagesCacheSingleton_S()
+        If jinst = Null Then
+            jinst = New CapturedBufferedImagesCacheSingleton_S
+            jinst.jclinit()
+        End If
+        Return jinst
+    End Function
+
+    Method jclinit()
+        Self.cacheInterface = Null
+        Local logUtil_l:LogUtil = LogUtil_S.getInstance()
+        Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
+        Local STATIC_BLOCK:String = "Static Block"
+        Local instance:String = "CapturedBufferedImagesCacheSingleton"
+        Try
+            logUtil_l.putF(commonStrings_l.START, instance, STATIC_BLOCK)
+            CapturedBufferedImagesCacheSingleton_S.jc().cacheInterface = AutomaticCacheInterface(CacheInterfaceFactory_S.getInstance((CacheTypeFactory_S.getInstance().SET), (CachePolicyFactory_S.getInstance().ONE_MINUTE_FIVE_MAX)))
+            logUtil_l.putF(commonStrings_l.END_, instance, STATIC_BLOCK)
+        Catch e:Exception
+            logUtil_l.put(commonStrings_l.EXCEPTION, instance, STATIC_BLOCK, e)
+        End Try
+    End Method
+    
+
+    Function getInstance:CacheInterface()
+        Return CapturedBufferedImagesCacheSingleton_S.jc().cacheInterface
+    End Function
+    
+End Type
+

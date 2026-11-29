@@ -1,0 +1,38 @@
+' Generated Code Do Not Modify
+' package org.allbinary.game.layer
+' juses Graphics GPoint ABLayer
+
+Type LinePathAnimation Extends JObject
+
+    Method jinit_LinePathAnimation:LinePathAnimation()
+        Return Self
+    End Method
+    
+
+    Method paint(graphics_l:Graphics, point:GPoint, nextPoint:GPoint, tiledLayer:ABLayer)
+        graphics_l.drawLine(nextPoint.getX(), nextPoint.getY(), point.getX(), point.getY())
+    End Method
+End Type
+
+Type LinePathAnimation_S
+    Global jinst:LinePathAnimation_S
+    Field instance:LinePathAnimation
+
+    Function jc:LinePathAnimation_S()
+        If jinst = Null Then
+            jinst = New LinePathAnimation_S
+            jinst.jclinit()
+        End If
+        Return jinst
+    End Function
+
+    Method jclinit()
+        Self.instance = New LinePathAnimation.jinit_LinePathAnimation()
+    End Method
+    
+
+    Function getInstance:LinePathAnimation()
+        Return LinePathAnimation_S.jc().instance
+    End Function
+End Type
+

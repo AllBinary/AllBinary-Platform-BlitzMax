@@ -1,0 +1,68 @@
+' Generated Code Do Not Modify
+' package views.admin.payment.gateway
+' juses HttpStoreComponentView ValidationComponentInterface TransformInfoInterface Exception JBoolean Document Node GatewayView
+
+Type GatewayValidationView Extends HttpStoreComponentView Implements ValidationComponentInterface
+    
+
+    Method jinit_GatewayValidationView:GatewayValidationView(transformInfoInterface_l:TransformInfoInterface)
+        Self.jinit_HttpStoreComponentView(transformInfoInterface_l)
+        Return Self
+    End Method
+    
+
+    Method isValid:JBoolean()
+        Return JBoolean_S.jc().TRUE_
+    End Method
+    
+
+    Method toValidationInfoDoc:Document()
+        Return Null
+    End Method
+    
+
+    Method toValidationInfoNode:Node(document_l:Document)
+        Return Null
+    End Method
+    
+
+    Method validationInfo:String()
+        Throw New Exception.jinit_Exception("validationInfo")
+    End Method
+    
+
+    Method toXmlDoc:Document()
+        Return Null
+    End Method
+    
+
+    Method toXmlNode:Node(document_l:Document)
+        Return Null
+    End Method
+    
+
+    Method view:String()
+        Return New GatewayView.jinit_GatewayView(Self.getTransformInfoInterface()).view()
+    End Method
+    
+
+    Method getTransformInfoInterface:TransformInfoInterface()
+        Return Super.getTransformInfoInterface()
+    End Method
+End Type
+
+Type GatewayValidationView_S
+    Global jinst:GatewayValidationView_S
+
+    Function jc:GatewayValidationView_S()
+        If jinst = Null Then
+            jinst = New GatewayValidationView_S
+            jinst.jclinit()
+        End If
+        Return jinst
+    End Function
+
+    Method jclinit()
+    End Method
+End Type
+

@@ -1,0 +1,39 @@
+' Generated Code Do Not Modify
+' package org.allbinary.logic.system.loader
+' juses NullUtil ClassLoader
+
+Type WebappClassLoaderInfo Extends JObject
+    
+
+    Method jinit_WebappClassLoaderInfo:WebappClassLoaderInfo()
+        Return Self
+    End Method
+End Type
+
+Type WebappClassLoaderInfo_S
+    Global jinst:WebappClassLoaderInfo_S
+    Field classLoader:Object
+
+    Function jc:WebappClassLoaderInfo_S()
+        If jinst = Null Then
+            jinst = New WebappClassLoaderInfo_S
+            jinst.jclinit()
+        End If
+        Return jinst
+    End Function
+
+    Method jclinit()
+        Self.classLoader = NullUtil_S.getInstance().NULL_OBJECT
+    End Method
+    
+
+    Function setLoader(classLoader_l:ClassLoader)
+        WebappClassLoaderInfo_S.jc().classLoader = classLoader_l
+    End Function
+    
+
+    Function getLoader:ClassLoader()
+        Return ClassLoader(WebappClassLoaderInfo_S.jc().classLoader)
+    End Function
+End Type
+
