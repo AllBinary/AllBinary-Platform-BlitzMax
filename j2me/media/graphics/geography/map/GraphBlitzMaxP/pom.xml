@@ -1,0 +1,85 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.game</groupId>
+    <artifactId>GraphPBlitzMax</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>GraphPBlitzMax</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        
+<!--        <module>../GeographicMapLibraryBlitzMaxM</module>-->
+
+        <!--
+        ../../
+        -->
+
+<!--        <module>../../../../../../../workblitzmax/j2me/media/graphics/geography/GeographicPathFinderJGraphTJavaLibraryBlitzMaxM</module>
+        <module>../../../../../../../workblitzmax/j2me/media/graphics/geography/GeographicPathFinderJGraphTJavaLibrary_1_4_2BlitzMaxM</module>-->
+        
+        <module>../../PathFindingNodeCostJavaLibraryBlitzMaxM</module>
+        
+<!--        <module>../../../../../../../workblitzmax/j2me/media/graphics/geography/GeographicPathFinderHack1JavaLibraryBlitzMaxM</module>
+        <module>../../../../../../../workblitzmax/j2me/media/graphics/geography/GeographicPathFinderHack2JavaLibraryBlitzMaxM</module>
+        <module>../../../../../../../workblitzmax/j2me/media/graphics/geography/GeographicPathFinderHack3JavaLibraryBlitzMaxM</module>-->
+        <module>../../GeographicPathFinderPriorityQueueJavaLibraryBlitzMaxM</module>
+
+<!--        <module>../../GeographicPathFindingLibraryBlitzMaxM</module>-->
+
+        <!--
+        ../../
+        -->
+
+        <module>../../PathFindingNodeCostPerformantJavaLibraryBlitzMaxM</module><!--
+        <module>../../../../../../../workblitzmax/j2me/media/graphics/geography/PathFindingNodeCostComplexJavaLibraryBlitzMaxM</module>-->
+        
+<!--        <module>../../../../../../physics/FrictionJavaLibraryBlitzMaxM</module>-->
+<!--    
+        <module>../StaticPathFindingRaceTrackJavaLibraryBlitzMaxM</module>
+        <module>../DynamicPathFindingRaceTrackJavaLibraryBlitzMaxM</module>
+-->
+
+<!--        <module>../RaceTrackGeographicMapLibraryBlitzMaxM</module>-->
+        
+
+<!--        <module>../../../../../../../workblitzmax/j2me/media/graphics/geography/map/DynamicPathFindingRaceTrackJavaLibrary_1_4_2BlitzMaxM</module>-->
+        <!--
+        -->        
+        
+        <module>../BasicPlatformGeographicMapJavaLibraryBlitzMaxM</module>
+    </modules>
+
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
+
+</project>
+

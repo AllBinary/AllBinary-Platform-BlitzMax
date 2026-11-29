@@ -1,0 +1,192 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>org.allbinary</groupId>
+  <artifactId>GameJ2MELibraryPOMBlitzMax</artifactId>
+  <packaging>pom</packaging>
+  <!-- AllBinary Platform Version Start -->
+  <version>1.0.0-SNAPSHOT</version>
+  <!-- AllBinary Platform Version End -->
+
+  <name>GameJ2MELibraryPOMBlitzMax</name>
+  <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+
+        <!--
+        NoGyroSensorLibrary
+
+        -->
+        <!--<module>../../android/AndroidUtilJavaLibraryBlitzMaxM</module>-->
+
+        <module>../../../allbinary_src/security/SimpleCryptLibraryBlitzMaxM</module>
+        <!--
+        <module>../../../../working_thirdpartyblitzmax/security/BouncyCastleDESJavaLibraryBlitzMaxM</module>
+        <module>../../../../working_thirdpartyblitzmax/communication/XmlRpc/XmlRpcJavaLibraryBlitzMaxM</module>
+        -->
+        <module>../../../allbinary_src/TokenizerJavaLibraryBlitzMaxM</module>
+        <module>../../../allbinary_src/security/BasicSecurityJavaLibraryBlitzMaxM</module>
+        <!--<module>../../../replace_these_stub_projects/security/YourCryptFileJavaLibraryBlitzMaxM</module>-->
+        <module>../../../replace_these_stub_projects/security/YourSecurityJavaLibraryBlitzMaxM</module>
+        <module>../../../replace_these_stub_projects/communication/YourXmlRpcJavaLibraryBlitzMaxM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEOnlyJavaLibraryBlitzMaxM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MECompatibilityJavaLibraryBlitzMaxM</module>
+        <module>../../../replace_these_stub_projects/allbinary_src/J2MEJsInteropCompatibilityJavaLibraryBlitzMaxM</module>
+
+        <module>../../DebugJavaLibraryBlitzMaxM</module>             
+        <module>../../ResourceLibraryBlitzMaxM</module>
+        <module>../../ResourceJ2MEJavaLibraryBlitzMaxM</module>
+        <!--<module>../../AndroidResourceLibraryBlitzMaxM</module>-->
+        <!--<module>../../../allbinary_src/hardware/AndroidSystemJavaLibraryBlitzMaxM</module>-->
+
+        <module>../../../game/behavior/ArtificialIntelligenceLibraryBlitzMaxM</module>
+
+        <module>../../media/graphics/PlatformNullImageJavaLibraryBlitzMaxM</module>
+        <module>../../media/graphics/ImageCacheBaseJ2MEJavaLibraryBlitzMaxM</module>
+        <module>../../media/graphics/ImageCacheJ2MEJavaLibraryBlitzMaxM</module>
+        <module>../../../graphics/opengl/OpenGLJ2MENoneJavaLibraryBlitzMaxM</module>
+        <module>../../../graphics/opengl/OpenGLNoneJavaLibraryBlitzMaxM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOtherJavaLibraryBlitzMaxM</module>
+        <module>../../../graphics/opengl/OpenGLNoneOther2JavaLibraryBlitzMaxM</module>
+        <module>../../../graphics/opengl/OpenGLESBaseJ2MEJavaLibraryBlitzMaxM</module>
+
+        <module>../../media/graphics/animation/AnimationLibraryBlitzMaxM</module>
+        <module>../../media/graphics/animation/RotationAnimationJavaLibraryBlitzMaxM</module>
+
+        <module>../../games/GameInputLibraryBlitzMaxM</module>
+
+        <module>../../games/GameScoresBaseJavaLibraryBlitzMaxM</module>
+        <module>../../games/GameScoresBaseJ2MELibraryBlitzMaxM</module>
+
+        <module>../../statistics/ApplicationStatisticsHTMLLibraryBlitzMaxM</module>
+        <!--
+        <module>../../games/GameConfigurationHTMLJavaLibraryBlitzMaxM</module>
+        -->
+        <module>../../games/GameConfigurationJ2MEJavaLibraryBlitzMaxM</module>   
+        <module>../../games/GameConfigurationJavaLibraryBlitzMaxM</module>
+
+        <module>../../games/GameIntermissionLibraryBlitzMaxM</module>
+
+        <module>../../GroupLibraryBlitzMaxM</module>
+
+        <module>../../input/NoSensorJavaLibraryBlitzMaxM</module>
+
+        <module>../../input/AllBinarySensorJavaLibraryBlitzMaxM</module>
+
+        <module>../../input/platform/me/GameInputMEJavaLibraryBlitzMaxM</module>
+        <module>../../input/platform/me/GameInputMEKeyOnlyJavaLibraryBlitzMaxM</module>
+        <module>../../input/platform/me/GameInputMEMotionJavaLibraryBlitzMaxM</module>
+        <module>../../input/platform/pc/GameInputPCBaseJavaLibraryBlitzMaxM</module>
+        <module>../../input/platform/pc/GameInputPCJavaLibraryBlitzMaxM</module>
+        <module>../../input/platform/pc/GameInputPCKeyOnlyJavaLibraryBlitzMaxM</module>
+        <module>../../input/platform/pc/GameInputPCMotionJavaLibraryBlitzMaxM</module>
+        <module>../../input/platform/pc/GameInputSwtJavaLibraryBlitzMaxM</module>
+
+        <module>../../input/AllBinaryGyroSensorJavaLibraryBlitzMaxM</module>
+        <module>../../input/MotionGestureJavaLibraryBlitzMaxM</module>
+        
+        <module>../../input/MotionGestureBaseJavaLibraryBlitzMaxM</module>
+
+        <module>../../games/GameInputPersistanceLibraryBlitzMaxM</module>
+        <module>../../games/GameInputNoPersistanceLibraryBlitzMaxM</module>
+        
+        <module>../../lib/VectorThreeDimensionalLibraryBlitzMaxM</module>
+        <module>../../input/AllBinaryAccelerometerSensorJavaLibraryBlitzMaxM</module>
+        <module>../../input/NoGyroSensorJavaLibraryBlitzMaxM</module>
+        <module>../../input/JSEGyroSensorJavaLibraryBlitzMaxM</module>
+        <!--
+        <module>../../input/android/</module>
+        <module>../../input/platform/android/GameInputAndroidBaseJavaLibraryBlitzMaxM</module>
+        -->
+
+        <module>../../media/sound/BasicPlayerJavaLibraryBlitzMaxM</module>
+        <module>../../media/sound/BasicPlayerMIDP2JavaLibraryBlitzMaxM</module>
+        <module>../../media/sound/NoPlayerJavaLibraryBlitzMaxM</module>
+        <module>../../media/sound/SoundJ2MELibraryBlitzMaxM</module>
+
+        <module>../../media/motion/AllBinaryVibrationJavaLibraryBlitzMaxM</module>
+        <module>../../media/motion/NoVibrateJavaLibraryBlitzMaxM</module>
+        <!--<module>../../media/motion/VibrateAndroidJavaLibraryBlitzMaxM</module>-->
+
+        <module>../../media/graphics/NullCustomUIJavaLibraryBlitzMaxM</module>
+        <module>../../media/graphics/NullCustomUIBaseJavaLibraryBlitzMaxM</module>
+
+        <module>../../media/graphics/FormValidationJavaLibraryBlitzMaxM</module>
+        
+        <module>../../media/graphics/FormJavaLibraryBlitzMaxM</module>
+        <module>../../media/graphics/FormBaseJavaLibraryBlitzMaxM</module>
+        <!--
+        <module>../../media/graphics/FormJMEJavaLibraryBlitzMaxM</module>
+        -->
+        <module>../../../j2me/media/graphics/FormJMEJavaLibraryBlitzMaxM</module>
+
+        <module>../../media/graphics/animation/AnimationResourceJavaLibraryBlitzMaxM</module>
+        <module>../../media/graphics/animation/TransitionAnimationJavaLibraryBlitzMaxM</module>
+        <module>../../media/graphics/animation/NoTransitionAnimationJavaLibraryBlitzMaxM</module>
+        <!--
+        AndroidTransitionAnimationJavaLibraryM
+        -->
+        <module>../../media/graphics/animation/GameAnimationJavaLibraryBlitzMaxM</module>
+        <module>../../games/GameResourceJavaLibraryBlitzMaxM</module>
+        <module>../../games/GameSoundsJavaLibraryBlitzMaxM</module>
+
+        <module>../../input/TouchInputLibraryBlitzMaxP</module>
+
+        <module>../../media/MediaDataBlitzMaxM</module>
+        <module>../../media/sound/NotDeviceSpecificNoMediaMIDP1LibraryBlitzMaxM</module>
+
+        <module>../../../allbinary_src/content/ContentNoneJavaLibraryBlitzMaxM</module>
+        <!--<module>../../../allbinary_src/content/ContentAndroidJavaLibraryBlitzMaxM</module>-->
+
+        <module>../../games/GameConfigurationFormJavaLibraryBlitzMaxM</module>
+
+        <module>../../FullScreenNoneJavaLibraryBlitzMaxM</module>
+        <!--
+        <module>../../FullScreenJavaLibraryBlitzMaxM</module>
+        -->
+
+        <module>../../../physics/VelocityLibraryBlitzMaxM</module>
+
+        <module>../../games/weapon/SoundsBasicWeaponsJavaLibraryBlitzMaxM</module>
+
+        <module>../../lib/TrigJ2MELibraryBlitzMaxM</module>
+
+        <module>../../media/graphics/geography/map/LayerPlacementLibraryBlitzMaxM</module>
+        <module>../../media/graphics/layer/AllBinaryLayerJavaLibraryBlitzMaxM</module>
+
+        <module>../../ScreenCaptureNoneJavaLibraryBlitzMaxM</module>
+        
+        <module>../licensing/GameLicensingNullJavaLibraryBlitzMaxM</module>
+        
+        <module>../../business/advertisement/AllBinaryAdvertisementClientJavaLibraryBlitzMaxM</module>
+        <module>../../business/advertisement/AdvertisementClientNoneJavaLibraryBlitzMaxM</module>
+
+        <module>../GameNotificationJavaLibraryBlitzMaxM</module>
+
+        <module>../../../graphics/opengl/NoSWTJavaLibraryBlitzMaxM</module>
+        <module>../../../graphics/opengl/SWTWithoutJOGLJavaLibraryBlitzMaxM</module>
+        <module>../SWTJavaLibraryBlitzMaxM</module>
+        <module>../GameJ2MELibraryBlitzMaxM</module>
+        
+        <!--
+        <module>../GameJ2MEOptionalLibraryPOBlitzMaxM</module>
+        -->
+    
+    </modules>
+
+</project>
+

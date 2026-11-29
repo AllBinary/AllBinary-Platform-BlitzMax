@@ -1,0 +1,87 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>OtherGraphicsMediaLibraryPBlitzMax</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>OtherGraphicsMediaLibraryPBlitzMax</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+
+        <!--
+        -->
+        <module>../../graphics/animation/vector/VectorAnimationBaseJavaLibraryBlitzMaxM</module>
+
+        <module>../../graphics/animation/vector/VectorAnimationJ2MEJavaLibraryBlitzMaxM</module>
+        <module>../../graphics/animation/vector/VectorAnimationJavaLibraryBlitzMaxM</module>
+
+        <module>../../graphics/VectorJavaLibraryBlitzMaxM</module>
+
+        <module>../../graphics/BoundsJavaLibraryBlitzMaxM</module>
+
+        <module>../../../../graphics/opengl/OpenGLESNullImageJavaLibraryBlitzMaxM</module>
+        <module>../../../../graphics/opengl/OpenGLESNullImageJ2MEJavaLibraryBlitzMaxM</module>
+
+        <module>../../graphics/animation/image/AllBinaryImageAnimationJavaLibraryBlitzMaxM</module>
+        <module>../../graphics/animation/sprite/AllBinarySpriteAnimationJavaLibraryBlitzMaxM</module>
+
+        <!--
+        ../../
+        <module>../../../../../workblitzmax/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimationJavaLibraryBlitzMaxM</module>
+        -->
+        <!--
+        ../../
+        <module>../../../../../workblitzmax/j2me/media/graphics/animation/sprite/AllBinaryQuarterSpriteAnimation2JavaLibraryBlitzMaxM</module>
+        -->
+
+        <module>../../graphics/animation/image/ImageJ2MEJavaLibraryBlitzMaxM</module>
+        <!--
+        <module>../../graphics/animation/image/ImageHTMLJavaLibraryBlitzMaxM</module>
+        -->
+        <!--<module>../../graphics/animation/image/ImageJ2SEJavaLibraryBlitzMaxM</module>-->
+        <!--
+        <module>../../graphics/animation/image/ImageAndroidJavaLibraryBlitzMaxM</module>
+        -->
+        <!--
+        <module>../../graphics/animation/image/ImageSwtJ2SEJavaLibraryBlitzMaxM</module>
+        -->
+        
+        <!--
+        ../../
+        <module>../../../../../workblitzmax/j2me/media/graphics/layer/AllBinaryTiledLayerJavaLibraryBlitzMaxM</module>
+        <module>../../graphics/layer/AllBinaryTiledLayerJavaLibraryBlitzMaxM</module>
+        -->
+
+        <!-- Not used in Platform Libraries -->
+        <module>../../graphics/GraphicsBasicImageJavaLibraryBlitzMaxM</module>
+        <!--
+        -->
+        <module>../../graphics/animation/image/AllBinaryImageAnimationRotationJavaLibraryBlitzMaxM</module>
+
+    </modules>
+
+</project>
+

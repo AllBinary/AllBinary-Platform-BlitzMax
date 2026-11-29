@@ -1,0 +1,76 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>GameJ2MEOptionalLibraryPOMBlitzMax</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>GameJ2MEOptionalLibraryPOMBlitzMax</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+
+
+
+    <modules>
+        
+        <!--<module>../../ProgressLazyJ2MEJavaLibraryBlitzMaxM</module>-->
+        <!--
+                <module>../../games/GameScoresBaseHTMLLibraryBlitzMaxM</module>
+                <module>../../games/GameScoresJ2MEJavaLibraryBlitzMaxM</module>
+                <module>../../../allbinary_src/licensing/RemoteXmlRpcJavaLibraryBlitzMaxM</module>
+                <module>../../games/GameScoresLocalLibraryBlitzMaxM</module>
+                <module>../../games/GameScoresRemoteAndLocalLibraryBlitzMaxM</module>
+        -->
+<!-- in GameJ2MELibraryPOM <module>../../media/graphics/ImageCacheJ2MEJavaLibraryBlitzMaxM</module>-->
+        <!--<module>../../media/graphics/ImageCacheLazyJ2MEJavaLibraryBlitzMaxM</module>-->
+        <!--        <module>../../media/graphics/ImageCacheOpenGLESJavaLibraryBlitzMaxM</module>-->
+        <module>../../media/graphics/LazyGameResourceNoneJavaLibraryBlitzMaxM</module>
+
+<!-- in GameJ2MELibraryPOM <module>../../../graphics/opengl/OpenGLNoneJavaLibraryBlitzMaxM</module>-->
+
+        <!--
+                <module>../../../graphics/opengl/OpenGLESJavaLibraryBlitzMaxM</module>
+        -->
+
+<!-- in GameJ2MELibraryPOM <module>../../input/JSEGyroSensorJavaLibraryBlitzMaxM</module>-->
+        <!--        
+                <module>../../ProgressJ2MEJavaLibraryBlitzMaxM</module>
+        -->
+        <!--        
+                //At some point the GameInput libraries were here
+        -->
+        
+        <!--
+        ../../
+        <module>../../../../workblitzmax/j2me/media/graphics/FormJMEJavaLibraryBlitzMaxM</module>
+        -->
+        <!--
+        ../../
+        <module>../../../../workblitzmax/j2me/media/graphics/FormJSEJavaLibraryBlitzMaxM</module>
+        -->
+
+        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryBlitzMaxM</module>-->
+<!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryBlitzMaxM</module>-->
+        <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryBlitzMaxM</module>-->
+
+        <!--
+                <module>../../../../workblitzmax/j2me/ScreenCaptureAndroidJavaLibraryBlitzMaxM</module>
+        -->
+    </modules>
+
+</project>
+

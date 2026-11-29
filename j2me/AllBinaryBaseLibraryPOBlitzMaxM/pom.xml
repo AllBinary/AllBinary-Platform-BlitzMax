@@ -1,0 +1,88 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary</groupId>
+    <artifactId>AllBinaryBaseLibraryPOMBlitzMax</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>AllBinaryBaseLibraryPOMBlitzMax</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <properties>
+        <buildLabel>${project.version}</buildLabel>
+        <assemblyPluginVersion>2.2-beta-1</assemblyPluginVersion>
+    </properties>
+
+    <modules>
+        <module>../CommonJavaLibraryBlitzMaxM</module>
+        <module>../TempBaseJavaLibraryBlitzMaxM</module>
+        
+        <module>../../allbinary_src/LogBlitzMaxM</module>
+        <module>../../allbinary_src/allbinary_src_designpatterns_srcBlitzMaxM</module>
+        <module>../../allbinary_src/data/BaseDataJavaLibraryBlitzMaxM</module>
+        <module>../../allbinary_src/cache/BaseCacheJavaLibraryBlitzMaxM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJavaLibraryBlitzMaxM</module>
+        <module>../../allbinary_src/logic/BasePreloaderJ2MEJavaLibraryBlitzMaxM</module>
+
+        <module>../ExceptionHTMLJavaLibraryBlitzMaxM</module>
+        <module>../J2MEExceptionLibraryBlitzMaxM</module>
+        <module>../../allbinary_src/J2SEExceptionLibraryBlitzMaxM</module>
+        <module>../J2MEUtilJavaLibraryBlitzMaxM</module>
+        <module>../J2MEColorJavaLibraryBlitzMaxM</module>
+        <module>../EventJ2MELibraryBlitzMaxM</module>
+
+        <module>../../allbinary_src/LogNoPlatformJavaLibraryBlitzMaxM</module>
+        <module>../../allbinary_src/LogJ2MEJavaLibraryBlitzMaxM</module>
+        <module>../../allbinary_src/LogJ2SEJavaLibraryBlitzMaxM</module>
+        <!--<module>../../allbinary_src/LogAndroidJavaLibraryBlitzMaxM</module>-->
+        <module>../logging/LoggingNoneBlitzMaxM</module>
+        <module>../logging/LoggingJ2MEAllBlitzMaxM</module>
+        <module>../logging/LoggingJ2MEExceptionBlitzMaxM</module>
+        <!--<module>../logging/LoggingAndroidAllBlitzMaxM</module>-->
+        <!--
+        //While it is a possible dependency option it really does not fit here
+        //as such it is actually build in the final POM builds instead
+        <module>../logging/LoggingRemoteExceptionBlitzMaxM</module>  
+        -->
+        
+        <module>../J2MEWindowingJavaLibraryBlitzMaxM</module>
+        
+        <module>../lib/BaseMathLibraryBlitzMaxM</module>
+        <module>../lib/BasicMathLibraryBlitzMaxM</module>
+        
+        <module>../../allbinary_src/ThreadLibraryBlitzMaxM</module>
+        <!--<module>../../allbinary_src/ThreadHTMLLibraryBlitzMaxM</module>-->
+        <module>../../replace_these_stub_projects/allbinary_src/NoneOnlyJavaLibraryBlitzMaxM</module>
+        <module>../../allbinary_src/ThreadJ2MELibraryBlitzMaxM</module>
+        <module>../time/TimeJavaLibraryBlitzMaxM</module>
+
+        <module>../statistics/ApplicationStatisticsJ2SELibraryBlitzMaxM</module>
+        <module>../statistics/ApplicationStatisticsJ2MELibraryBlitzMaxM</module>
+        <module>../statistics/ApplicationStatisticsJavaLibraryBlitzMaxM</module>
+
+        <module>../../allbinary_src/logging/BasicLogConfigTypeJavaLibraryBlitzMaxM</module>
+        <module>../../allbinary_src/logging/LogConfigTypeGameClientJavaLibraryBlitzMaxM</module>
+
+        <module>../../allbinary_src/hardware/HardwareLibraryPOBlitzMaxM</module>
+
+        <module>../lib/TrigBaseLibraryBlitzMaxM</module>
+
+    </modules>
+
+</project>
+

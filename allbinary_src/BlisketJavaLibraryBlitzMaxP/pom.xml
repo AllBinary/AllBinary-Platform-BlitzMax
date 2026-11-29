@@ -1,0 +1,147 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <groupId>org.allbinary.business</groupId>
+    <artifactId>BlisketJavaLibraryPBlitzMax</artifactId>
+    <packaging>pom</packaging>
+    <!-- AllBinary Platform Version Start -->
+    <version>1.0.0-SNAPSHOT</version>
+    <!-- AllBinary Platform Version End -->
+
+    <name>BlisketJavaLibraryPBlitzMax</name>
+    <url>http://www.allbinary.com/</url>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>nexus-snapshots</id>
+            <name>AllBinary Snapshots Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>nexus-releases</id>
+            <name>AllBinary Releases Nexus</name>
+            <url>https://nexus-allbinary.rhcloud.com/nexus/content/repositories/releases/</url>
+        </repository>
+    </distributionManagement>
+    
+    <dependencies>
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <version>3.8.1</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+    
+    <modules>
+
+        <!--
+        <module>../../j2me/AllBinaryJ2MELibraryBlitzMaxP</module>
+        -->
+        <!--
+        <module>../data/DataJavaLibraryBlitzMaxM</module>
+        -->
+
+        <module>../licensing/TestServiceClientInfoJavaLibraryBlitzMaxM</module>        
+
+        <module>../data/DataTableInterfacesBlitzMaxM</module>
+        
+        <module>../QueueJavaLibraryBlitzMaxM</module>
+        
+        <!--
+        <module>../TokenizerJavaLibraryBlitzMaxM</module>
+        -->
+
+        <module>../logging/LogConfigTypeFreeblisketJavaLibraryBlitzMaxM</module>
+
+        <module>../JavaUtilLibraryBlitzMaxM</module>
+        <module>../NullInitInfoJavaLibraryBlitzMaxM</module>        
+        <module>../InitInfoJavaLibraryBlitzMaxM</module>
+        <module>../PreLoaderHttpJavaLibraryBlitzMaxM</module>
+        
+        <module>../TagsBaseJavaLibraryBlitzMaxM</module>
+        <module>../CustomLoaderJavaLibraryBlitzMaxM</module>
+        
+        <!--
+        <module>../logic/data/file/FileJ2SEJavaLibraryBlitzMaxM</module>
+        <module>../logic/data/file/FileJavaLibraryBlitzMaxM</module>
+        -->
+
+        <module>../data/SQLAllBinaryJavaLibraryBlitzMaxM</module>
+
+        <!--
+        <module>../licensing/FileLicenseInitInfoJavaLibraryBlitzMaxM</module>
+        -->
+
+        <module>../DocumentObjectModelJavaLibraryBlitzMaxM</module>
+
+        <module>../VisualStyleJavaLibraryBlitzMaxM</module>
+
+        <module>../ConfigurationJavaLibraryBlitzMaxM</module>
+
+        <module>../VisualTransformBaseJavaLibraryBlitzMaxM</module>
+
+        <module>../CategoryBaseJavaLibraryBlitzMaxM</module>
+        <module>../CategoryJavaLibraryBlitzMaxM</module>
+
+        <module>../UserJavaLibraryBlitzMaxM</module>
+
+        <module>../PaymentGatewayBaseJavaLibraryBlitzMaxM</module>
+
+        <module>../data/vo/EntitiesBlisketVOJavaLibraryBlitzMaxM</module>
+        <module>../PaymentGatewayJavaLibraryBlitzMaxM</module>
+        <module>../data/vo/EntitiesOrderHistoryVOJavaLibraryBlitzMaxM</module>
+        <module>../data/vo/EntityPaymentGatewayVOJavaLibraryBlitzMaxM</module>
+        <module>../data/vo/EntityStoreFrontVOJavaLibraryBlitzMaxM</module>
+
+        <module>../data/EntitiesBlisketBaseInterfacesJavaLibraryBlitzMaxM</module>
+        <module>../data/EntitiesBlisketBaseJavaLibraryBlitzMaxM</module>
+        
+        <module>../data/EntitiesAdvertisementBaseJavaLibraryBlitzMaxM</module>
+        <module>../data/EntityOrderHistoryJavaLibraryBlitzMaxM</module>
+        <module>../data/EntityPaymentGatewayJavaLibraryBlitzMaxM</module>
+        <module>../data/EntityVisualTransformJavaLibraryBlitzMaxM</module>
+        <module>../data/EntityUserJavaLibraryBlitzMaxM</module>
+        <module>../data/EntityWorkflowJavaLibraryBlitzMaxM</module>
+
+        <module>../SMTPConfigurationJavaLibraryBlitzMaxM</module>
+        <module>../SMTPBaseJavaLibraryBlitzMaxM</module>
+
+        <module>../VisualTransformJavaLibraryBlitzMaxM</module>
+
+        <module>../../replace_these_stub_projects/allbinary_src/YourRuntimeEnvironmentJavaLibraryBlitzMaxM</module>
+        <module>../GatewayJavaLibraryBlitzMaxM</module>
+        
+        <module>../WorkflowBaseJavaLibraryBlitzMaxM</module>
+        <module>../WorkflowJavaLibraryBlitzMaxM</module>
+
+        <module>../IdGeneratorUsingFilesJavaLibraryBlitzMaxM</module>
+        <module>../BlisketPreVOJavaLibraryBlitzMaxM</module>
+
+        <!-- 
+        EntitiesOrderHistoryVOJavaLibrary
+        UserJavaLibrary
+        -->
+        
+        <module>../BlisketVOJavaLibraryBlitzMaxM</module>
+
+        <module>../UserCommerceJavaLibraryBlitzMaxM</module>
+
+        <module>../CustomizerValidatorsJavaLibraryBlitzMaxM</module>
+
+        <!-- 
+        AllBinaryCacheForShiftOneJavaLibrary
+        AllBinaryJSECacheJavaLibrary
+        ColorJavaLibrary
+        ImageJavaLibrary
+        -->
+        
+        <module>../logic/data/file/FileMediaJ2SEJavaLibraryBlitzMaxM</module>
+        <module>../BlisketBaseJavaLibraryBlitzMaxM</module>
+
+        <module>../logging/LoggingGAEAllBlitzMaxM</module>
+        <module>../BlisketJavaLibraryBlitzMaxM</module>
+        
+    </modules>
+
+</project>
+
