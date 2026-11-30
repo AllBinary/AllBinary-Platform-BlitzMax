@@ -107,16 +107,27 @@ trap 'rm -rf "$unit"' EXIT
     echo "Import BRL.StandardIO"
     echo "Import BRL.Math"
 } > "$unit/jcheck.bmx"
-index=0
 list="$(cd "$tree" && { ls allbinary_java.bmx 2>/dev/null; find . -name '*.bmx' ! -path './allbinary_java.bmx' | sed 's|^\./||' | sort; })"
-while IFS= read -r relative; do
-    [ -z "$relative" ] && continue
-    index=$((index + 1))
-    name="$(printf 'f%05d.bmx' "$index")"
-    cp "$tree/$relative" "$unit/$name"
-    echo "Include \"$name\"" >> "$unit/jcheck.bmx"
-    echo "$name $relative" >> "$unit/files.txt"
-done <<< "$list"
+# The copies and the two lists are written by one Cygwin perl (a cp per file was slow on Windows); prints the count
+index="$(printf '%s\n' "$list" | UNIT="$unit" TREE="$tree" /usr/bin/perl -e '
+    use File::Copy;
+    my $index = 0;
+    my ($check, $files);
+    while (my $relative = <STDIN>) {
+        chomp $relative;
+        next if $relative eq "";
+        if ($index == 0) {
+            open($check, ">>", "$ENV{UNIT}/jcheck.bmx") or die "jcheck.bmx: $!\n";
+            open($files, ">>", "$ENV{UNIT}/files.txt") or die "files.txt: $!\n";
+        }
+        $index++;
+        my $name = sprintf("f%05d.bmx", $index);
+        copy("$ENV{TREE}/$relative", "$ENV{UNIT}/$name") or warn "cp: $ENV{TREE}/$relative: $!\n";
+        print $check "Include \"$name\"\n";
+        print $files "$name $relative\n";
+    }
+    print $index;
+')"
 cp "$unit/files.txt" "$object_dir/files.txt"
 
 unit_windows="$(cygpath -w "$unit")"
