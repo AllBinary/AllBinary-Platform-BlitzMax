@@ -35,7 +35,7 @@ Type RaceTrackDropCellPositionGenerator Extends BaseDropCellPositionGenerator
 
     Method isDropAllowedAt:Int(geographicMapCellPosition_l:GeographicMapCellPosition)
         Local raceTrackGeographicMapCellType_l:RaceTrackGeographicMapCellType = RaceTrackGeographicMapCellType(Self.raceTrackGeographicMap.getCellTypeAt(geographicMapCellPosition_l))
-        Local raceTrackGeographicMapCellTypeFactory_l:RaceTrackGeographicMapCellTypeFactory = RaceTrackGeographicMapCellTypeFactory(Self.raceTrackGeographicMapCellTypeFactory)
+        Local raceTrackGeographicMapCellTypeFactory_l:RaceTrackGeographicMapCellTypeFactory = jcast_RaceTrackDropCellPositionGenerator_racetrackgeographicmapcelltypefactory(Self.raceTrackGeographicMapCellTypeFactory)
         If (raceTrackGeographicMapCellType_l = raceTrackGeographicMapCellTypeFactory_l.HORIZONTAL_STRAIGHT_ROAD_CELL_TYPE) Or (raceTrackGeographicMapCellType_l = raceTrackGeographicMapCellTypeFactory_l.VERTICAL_STRAIGHT_ROAD_CELL_TYPE) Then
             Return True
         End If
@@ -47,7 +47,7 @@ Type RaceTrackDropCellPositionGenerator Extends BaseDropCellPositionGenerator
         Self.init()
         Local baseRaceTrackGeographicMap_l:BaseRaceTrackGeographicMap = BaseRaceTrackGeographicMap(geographicMapInterface)
         Self.raceTrackGeographicMap = baseRaceTrackGeographicMap_l
-        Self.raceTrackGeographicMapCellTypeFactory = RaceTrackGeographicMapCellTypeFactory(baseRaceTrackGeographicMap_l.getGeographicMapCellTypeFactory())
+        Self.raceTrackGeographicMapCellTypeFactory = jcast_RaceTrackDropCellPositionGenerator_racetrackgeographicmapcelltypefactory(baseRaceTrackGeographicMap_l.getGeographicMapCellTypeFactory())
         Local roadGeographicMapCellHistory:GeographicMapCellHistory = RaceTrackRoadsGeographicMapCellHistoryFactory_S.getInstance()
         Local trackedList:BasicArrayList = roadGeographicMapCellHistory.getTracked()
         Local geographicMapCellPosition_l:GeographicMapCellPosition
@@ -115,4 +115,8 @@ Type RaceTrackDropCellPositionGenerator_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_RaceTrackDropCellPositionGenerator_racetrackgeographicmapcelltypefactory:RaceTrackGeographicMapCellTypeFactory(o:Object)
+    Return RaceTrackGeographicMapCellTypeFactory(o)
+End Function
 

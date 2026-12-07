@@ -20,7 +20,7 @@ Type StoreThemeCategoriesView Extends JObject Implements DomNodeInterface
             Local i:Int = 0
             #jl1
             While i < size
-            Local childCategoryInterface:CategoryInterface = CategoryInterface(childArray[i])
+            Local childCategoryInterface:CategoryInterface = jcast_StoreThemeCategoriesView_categoryinterface(childArray[i])
             Local childCategoryNode:Node = New StoreThemeCategoriesView.jinit_StoreThemeCategoriesView(StoreThemeCategoryInterface(childCategoryInterface)).toXmlNode(document_l)
             node_l.appendChild(childCategoryNode)
                 i :+ 1
@@ -44,4 +44,8 @@ Type StoreThemeCategoriesView_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_StoreThemeCategoriesView_categoryinterface:CategoryInterface(o:Object)
+    Return CategoryInterface(o)
+End Function
 

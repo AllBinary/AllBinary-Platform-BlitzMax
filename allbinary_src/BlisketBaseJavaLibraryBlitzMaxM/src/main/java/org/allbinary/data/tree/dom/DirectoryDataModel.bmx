@@ -16,7 +16,7 @@ Type DirectoryDataModel Extends JObject Implements DomNodeInterface, TransformIn
     Method jinit_DirectoryDataModel:DirectoryDataModel(file:AbFile)
         Self.jfields_DirectoryDataModel()
         Self.fileBasicArrayList_DirectoryDataModel = Directory_S.getInstance().search(file)
-        Self.transformDocumentInterface_DirectoryDataModel_t = TransformDocumentInterface(TransformDocumentFactory_S.getInstance())
+        Self.transformDocumentInterface_DirectoryDataModel_t = jcast_DirectoryDataModel_transformdocumentinterface(TransformDocumentFactory_S.getInstance())
         Return Self
     End Method
     
@@ -86,4 +86,8 @@ Type DirectoryDataModel_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_DirectoryDataModel_transformdocumentinterface:TransformDocumentInterface(o:Object)
+    Return TransformDocumentInterface(o)
+End Function
 

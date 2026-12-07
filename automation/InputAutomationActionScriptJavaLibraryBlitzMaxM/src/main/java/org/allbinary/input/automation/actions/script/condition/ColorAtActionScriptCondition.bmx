@@ -11,7 +11,7 @@ Type ColorAtActionScriptCondition Extends BasicProfileActionScriptCondition Impl
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_ColorAtActionScriptCondition()
         Self.logUtil_t = LogUtil_S.getInstance()
-        Self.colorRangeInterface_ColorAtActionScriptCondition_t = ColorRangeInterface(New ColorRange.jinit_ColorRange())
+        Self.colorRangeInterface_ColorAtActionScriptCondition_t = jcast_ColorAtActionScriptCondition_colorrangeinterface(New ColorRange.jinit_ColorRange())
     End Method
     
 
@@ -160,4 +160,8 @@ Type ColorAtActionScriptCondition_S
         Self.NAME = "If Color At"
     End Method
 End Type
+
+Function jcast_ColorAtActionScriptCondition_colorrangeinterface:ColorRangeInterface(o:Object)
+    Return ColorRangeInterface(o)
+End Function
 

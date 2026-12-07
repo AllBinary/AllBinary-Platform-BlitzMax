@@ -10,27 +10,27 @@ Type MIDPUtil Extends JObject
     
 
     Method createImageWH:Image(width:Int, height:Int)
-        Return Image_S.createImage(width, height)
+        Return Image_S.createImageWH(width, height)
     End Method
     
 
     Method createImageFromByteArray:Image(imageData:Int[], imageOffset:Int, imageLength:Int)
-        Return Image_S.createImage(imageData, imageOffset, imageLength)
+        Return Image_S.createImageFromByteArray(imageData, imageOffset, imageLength)
     End Method
     
 
     Method createImageFromInputStream:Image(inputStream_l:InputStream)
-        Return Image_S.createImage(inputStream_l)
+        Return Image_S.createImageFromInputStream(inputStream_l)
     End Method
     
 
     Method createPlayerFromInputStream:Player(inputStream_l:InputStream, type_:String)
-        Return Manager_S.createPlayer(inputStream_l, type_)
+        Return Manager_S.createPlayerFromInputStream(inputStream_l, type_)
     End Method
     
 
     Method appendItem:Int(form_l:Form, item_l:Item)
-        Return form_l.append(item_l)
+        Return form_l.appendItem(item_l)
     End Method
 End Type
 

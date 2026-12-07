@@ -29,7 +29,7 @@ Type Category Extends JObject Implements CategoryInterface
             Self.logUtil_t.putF(Self.commonStrings_t.CONSTRUCTOR, Self, "Category(CategoryPropertiesFactoryInterface)")
         End If
         Self.categoryPropertiesInterface_Category_t = categoryPropertiesFactoryInterface_l.getInstance()
-        Self.categoryHierarchyInterface_Category_t = CategoryHierarchyInterface(New CategoryHierarchy.jinit_CategoryHierarchy(Self, Self))
+        Self.categoryHierarchyInterface_Category_t = jcast_Category_categoryhierarchyinterface(New CategoryHierarchy.jinit_CategoryHierarchy(Self, Self))
         Self.log()
         Return Self
     End Method
@@ -38,7 +38,7 @@ Type Category Extends JObject Implements CategoryInterface
     Method jinit_Category:Category(categoryPropertiesFactoryInterface_l:CategoryPropertiesFactoryInterface, level:Int)
         Self.jfields_Category()
         Self.categoryPropertiesInterface_Category_t = categoryPropertiesFactoryInterface_l.getInstance()
-        Self.categoryHierarchyInterface_Category_t = CategoryHierarchyInterface(New CategoryHierarchy.jinit_CategoryHierarchy(Self, Self, level))
+        Self.categoryHierarchyInterface_Category_t = jcast_Category_categoryhierarchyinterface(New CategoryHierarchy.jinit_CategoryHierarchy(Self, Self, level))
         Self.log()
         Return Self
     End Method
@@ -46,8 +46,8 @@ Type Category Extends JObject Implements CategoryInterface
 
     Method jinit_Category:Category(rootCategoryInterface:CategoryInterface, parentCategoryInterface:CategoryInterface, categoryPropertiesFactoryInterface_l:CategoryPropertiesFactoryInterface)
         Self.jfields_Category()
-        Self.categoryPropertiesInterface_Category_t = CategoryPropertiesInterface(categoryPropertiesFactoryInterface_l.getInstance())
-        Self.categoryHierarchyInterface_Category_t = CategoryHierarchyInterface(New CategoryHierarchy.jinit_CategoryHierarchy(rootCategoryInterface, parentCategoryInterface))
+        Self.categoryPropertiesInterface_Category_t = jcast_Category_categorypropertiesinterface(categoryPropertiesFactoryInterface_l.getInstance())
+        Self.categoryHierarchyInterface_Category_t = jcast_Category_categoryhierarchyinterface(New CategoryHierarchy.jinit_CategoryHierarchy(rootCategoryInterface, parentCategoryInterface))
         Self.log()
         Return Self
     End Method
@@ -160,7 +160,7 @@ Type Category Extends JObject Implements CategoryInterface
             While index < size
             Local anyType:Object = Self.childCategoryVector_Category.get(index)
             If Self.PROPERTIES_Category = Self.typeVector_Category.get(index) Then
-                Local categoryPropertiesInterface_l:CategoryPropertiesInterface = CategoryPropertiesInterface(anyType)
+                Local categoryPropertiesInterface_l:CategoryPropertiesInterface = jcast_Category_categorypropertiesinterface(anyType)
                 If (categoryInterface_l.getProperties().getValue()).Compare(categoryPropertiesInterface_l.getValue()) = 0 Then
                     removalVector.add(categoryPropertiesInterface_l)
                     bool_return = True
@@ -227,7 +227,7 @@ Type Category Extends JObject Implements CategoryInterface
             While index < size
             Local anyType:Object = Self.childCategoryVector_Category.get(index)
             If Self.PROPERTIES_Category = Self.typeVector_Category.get(index) Then
-                Local categoryPropertiesInterface_l:CategoryPropertiesInterface = CategoryPropertiesInterface(anyType)
+                Local categoryPropertiesInterface_l:CategoryPropertiesInterface = jcast_Category_categorypropertiesinterface(anyType)
                 If (Not categoryPropertiesInterface_l.isValid().booleanValue()) Then
                     Return JBoolean_S.jc().FALSE_
                 End If
@@ -302,4 +302,12 @@ Type Category_S
         Self.NOT_ROOT = "This is not the root so it has no file path."
     End Method
 End Type
+
+Function jcast_Category_categoryhierarchyinterface:CategoryHierarchyInterface(o:Object)
+    Return CategoryHierarchyInterface(o)
+End Function
+
+Function jcast_Category_categorypropertiesinterface:CategoryPropertiesInterface(o:Object)
+    Return CategoryPropertiesInterface(o)
+End Function
 

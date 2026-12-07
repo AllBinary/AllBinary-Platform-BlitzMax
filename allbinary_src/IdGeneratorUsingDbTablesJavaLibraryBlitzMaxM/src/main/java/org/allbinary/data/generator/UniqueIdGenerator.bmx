@@ -15,7 +15,7 @@ Type UniqueIdGenerator Extends JObject Implements IdGeneratorInterface
 
     Method jinit_UniqueIdGenerator:UniqueIdGenerator()
         Self.jfields_UniqueIdGenerator()
-        Self.idGeneratorEntity_UniqueIdGenerator_t = IdGeneratorEntity(IdGeneratorEntityFactory_S.getInstance())
+        Self.idGeneratorEntity_UniqueIdGenerator_t = jcast_UniqueIdGenerator_idgeneratorentity(IdGeneratorEntityFactory_S.getInstance())
         Return Self
     End Method
     
@@ -73,4 +73,8 @@ Type UniqueIdGenerator_S
         Self.EXT = ".unq"
     End Method
 End Type
+
+Function jcast_UniqueIdGenerator_idgeneratorentity:IdGeneratorEntity(o:Object)
+    Return IdGeneratorEntity(o)
+End Function
 

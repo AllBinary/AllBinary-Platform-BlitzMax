@@ -130,7 +130,7 @@ Type PolygonRasterizer Extends JObject
     End Method
     
 
-    Method main_jmethod(args:String[])
+    Method main(args:String[])
         Local width:Int = 100
         Local height:Int = 100
         Local pathX:Int[] = New Int[200]

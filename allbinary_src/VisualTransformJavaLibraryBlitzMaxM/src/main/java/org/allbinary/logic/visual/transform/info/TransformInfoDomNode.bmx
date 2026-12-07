@@ -41,7 +41,7 @@ Type TransformInfoDomNode Extends JObject
             Local templateFileName:String = DomNodeHelper_S.getTextNodeValue(templateFileNameNode)
             Local dataFileNameNode:Node = DomSearchHelper_S.getNode(transformInfoData_l.DATAFILENAME, nodeList_l)
             Local dataFileName:String = DomNodeHelper_S.getTextNodeValue(dataFileNameNode)
-            Self.transformInfoInterface_TransformInfoDomNode_t = TransformInfoInterface(New TransformInfo.jinit_TransformInfo(name, objectFileName, objectConfigFileName, templateFileName, dataFileName))
+            Self.transformInfoInterface_TransformInfoDomNode_t = jcast_TransformInfoDomNode_transforminfointerface(New TransformInfo.jinit_TransformInfo(name, objectFileName, objectConfigFileName, templateFileName, dataFileName))
         Else
             If LogConfigTypes_S.jc().LOGGING.contains(LogConfigTypeFactory_S.getInstance().VIEW) Then
                 Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
@@ -52,7 +52,7 @@ Type TransformInfoDomNode Extends JObject
                 stringBuffer.append(" children")
                 Self.logUtil_t.putF(stringBuffer.toString(), Self, "TransformInfoObjectConfigComponent(Node node)")
             End If
-            Self.transformInfoInterface_TransformInfoDomNode_t = TransformInfoInterface(New TransformInfo.jinit_TransformInfo(name))
+            Self.transformInfoInterface_TransformInfoDomNode_t = jcast_TransformInfoDomNode_transforminfointerface(New TransformInfo.jinit_TransformInfo(name))
         End If
         Local templateAttrNode:Attr = Attr(attributes.getNamedItem(transformInfoData_l.MAPPED))
         If templateAttrNode <> Null Then
@@ -125,4 +125,8 @@ Type TransformInfoDomNode_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_TransformInfoDomNode_transforminfointerface:TransformInfoInterface(o:Object)
+    Return TransformInfoInterface(o)
+End Function
 

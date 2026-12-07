@@ -105,7 +105,7 @@ Type PlayerGameNotificationHud Extends GameNotificationHud Implements UpdateMyFo
     
 
     Method setAndRemove()
-        Self.string__PlayerGameNotificationHud_t = String(Self.gameNotification_PlayerGameNotificationHud_t.stringList.removeAt(0))
+        Self.string__PlayerGameNotificationHud_t = jcast_PlayerGameNotificationHud_string(Self.gameNotification_PlayerGameNotificationHud_t.stringList.removeAt(0))
         Self.processor_PlayerGameNotificationHud_t = Self.setAndRemoveProcessor_PlayerGameNotificationHud
     End Method
     
@@ -126,7 +126,7 @@ Type PlayerGameNotificationHud Extends GameNotificationHud Implements UpdateMyFo
 
     Method setNextUnremoveable()
         Local index:Int = Self.circularIndexUtil_PlayerGameNotificationHud_t.getIndex()
-        Self.string__PlayerGameNotificationHud_t = String(Self.permanentGameNotification_PlayerGameNotificationHud.stringList.objectArray[index])
+        Self.string__PlayerGameNotificationHud_t = jcast_PlayerGameNotificationHud_string(Self.permanentGameNotification_PlayerGameNotificationHud.stringList.objectArray[index])
         Self.processor_PlayerGameNotificationHud_t = Self.nextUnremoveableProcessor_PlayerGameNotificationHud
     End Method
     
@@ -169,4 +169,8 @@ Type PlayerGameNotificationHud_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_PlayerGameNotificationHud_string:String(o:Object)
+    Return String(o)
+End Function
 

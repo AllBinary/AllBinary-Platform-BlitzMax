@@ -41,11 +41,11 @@ Type DownloadItemsEntity Extends AbSqlBean Implements DownloadItemsEntityInterfa
         Try
             Super.deleteWhere(DownloadItemData_S.jc().ID, value)
             If LogConfigTypes_S.jc().LOGGING.contains(LogConfigTypeFactory_S.getInstance().SQLLOGGING) Then
-                Self.logUtil_t.putF(Self.commonStrings_t.SUCCESS, Self, Self.commonStrings_t.delete_)
+                Self.logUtil_t.putF(Self.commonStrings_t.SUCCESS, Self, Self.commonStrings_t.delete__u0)
             End If
         Catch e:Exception
             If LogConfigTypes_S.jc().LOGGING.contains(LogConfigTypeFactory_S.getInstance().SQLLOGGING) Then
-                Self.logUtil_t.put(Self.commonStrings_t.FAILURE, Self, Self.commonStrings_t.delete_, e)
+                Self.logUtil_t.put(Self.commonStrings_t.FAILURE, Self, Self.commonStrings_t.delete__u0, e)
             End If
         End Try
     End Method

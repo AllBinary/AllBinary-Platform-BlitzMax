@@ -9,7 +9,7 @@ Type UserConfiguration Extends JObject Implements UserConfigurationInterface
     
 
     Method jinit_UserConfiguration:UserConfiguration()
-        Self.userEmailConfigurationInterface_UserConfiguration_t = UserEmailConfigurationInterface(New UserEmailConfiguration.jinit_UserEmailConfiguration())
+        Self.userEmailConfigurationInterface_UserConfiguration_t = jcast_UserConfiguration_useremailconfigurationinterface(New UserEmailConfiguration.jinit_UserEmailConfiguration())
         Self.timeCreated_UserConfiguration_t = New TimeCreated.jinit_TimeCreated(0)
         Self.timeLastModified_UserConfiguration_t = New TimeLastModified.jinit_TimeLastModified(0)
         Return Self
@@ -17,7 +17,7 @@ Type UserConfiguration Extends JObject Implements UserConfigurationInterface
     
 
     Method jinit_UserConfiguration:UserConfiguration(hashMap_l:HashMap)
-        Self.userEmailConfigurationInterface_UserConfiguration_t = UserEmailConfigurationInterface(New UserEmailConfiguration.jinit_UserEmailConfiguration(hashMap_l))
+        Self.userEmailConfigurationInterface_UserConfiguration_t = jcast_UserConfiguration_useremailconfigurationinterface(New UserEmailConfiguration.jinit_UserEmailConfiguration(hashMap_l))
         Self.timeCreated_UserConfiguration_t = New TimeCreated.jinit_TimeCreated(String(hashMap_l.get(EntryData_S.getInstance().TIMECREATED)))
         Self.timeLastModified_UserConfiguration_t = New TimeLastModified.jinit_TimeLastModified(String(hashMap_l.get(EntryData_S.getInstance().LASTMODIFIED)))
         Return Self
@@ -68,4 +68,8 @@ Type UserConfiguration_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_UserConfiguration_useremailconfigurationinterface:UserEmailConfigurationInterface(o:Object)
+    Return UserEmailConfigurationInterface(o)
+End Function
 

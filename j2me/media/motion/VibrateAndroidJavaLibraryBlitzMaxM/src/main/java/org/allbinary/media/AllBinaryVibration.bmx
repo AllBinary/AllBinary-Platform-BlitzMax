@@ -7,7 +7,7 @@ Type AllBinaryVibration Extends AllBinaryVibrationME
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_AllBinaryVibration()
-        Self.vibrator_AllBinaryVibration_t = Vibrator(ResourceUtil_S.getInstance().getContext().getSystemService(Context_S.jc().VIBRATOR_SERVICE))
+        Self.vibrator_AllBinaryVibration_t = jcast_AllBinaryVibration_vibrator(ResourceUtil_S.getInstance().getContext().getSystemService(Context_S.jc().VIBRATOR_SERVICE))
     End Method
     
 
@@ -53,4 +53,8 @@ Type AllBinaryVibration_S
         End If
     End Function
 End Type
+
+Function jcast_AllBinaryVibration_vibrator:Vibrator(o:Object)
+    Return Vibrator(o)
+End Function
 

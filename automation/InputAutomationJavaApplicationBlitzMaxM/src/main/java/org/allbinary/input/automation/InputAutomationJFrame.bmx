@@ -387,7 +387,7 @@ Type InputAutomationJFrame_S
         Local appUrlGlobals_l:AppUrlGlobals = New AppUrlGlobals.jinit_AppUrlGlobals()
         appUrlGlobals_l.setWebappPath("G:/mnt/bc/mydev/work_automation/automation/run/")
         URLGLOBALS_S.init(appUrlGlobals_l)
-        WebappClassLoaderInfo_S.setLoader(JR.className(appUrlGlobals_l).getClassLoader())
+        WebappClassLoaderInfo_S.setLoader(ClassLoader_S.getSystemClassLoader())
         EventQueue_S.invokeLater(New InputAutomationJFrame_j13.jinit_InputAutomationJFrame_j13(Null, inputAutomationBundleActivatorListenerInterface_l))
     End Function
     

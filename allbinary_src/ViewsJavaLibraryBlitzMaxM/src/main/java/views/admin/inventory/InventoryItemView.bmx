@@ -62,7 +62,7 @@ Type InventoryItemView Extends HttpStoreComponentView Implements RequestMapInter
                 End If
             End If
         End If
-        Self.itemInterface_t = ItemInterface(New BasicItem.jinit_BasicItem(Self.getRequestHashMap()))
+        Self.itemInterface_t = jcast_InventoryItemView_iteminterface(New BasicItem.jinit_BasicItem(Self.getRequestHashMap()))
     End Method
     
 
@@ -149,4 +149,8 @@ Type InventoryItemView_S
         Self.TYPE_ID = 10
     End Method
 End Type
+
+Function jcast_InventoryItemView_iteminterface:ItemInterface(o:Object)
+    Return ItemInterface(o)
+End Function
 

@@ -95,7 +95,7 @@ Type MultipassWaypointPathRunnable Extends WaypointPathRunnableBase
                 Throw New Exception.jinit_Exception("Should never be running here")
             End If
             Self.pathFindingInfo_MultipassWaypointPathRunnable = Self.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathFindingInfo(geographicMapCellPosition_l)
-            Local localPathFindingInfo:PathFindingInfo = PathFindingInfo(Self.pathFindingInfo_MultipassWaypointPathRunnable)
+            Local localPathFindingInfo:PathFindingInfo = jcast_MultipassWaypointPathRunnable_pathfindinginfo(Self.pathFindingInfo_MultipassWaypointPathRunnable)
             Self.list_MultipassWaypointPathRunnable = Self.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition_l, localPathFindingInfo, Self.multipassState_MultipassWaypointPathRunnable_t)
             If Self.list_MultipassWaypointPathRunnable <> Self.basicArrayListUtil_MultipassWaypointPathRunnable_t.getImmutableInstance() Then
                 Self.END_RUNNABLE_MultipassWaypointPathRunnable.run()
@@ -114,7 +114,7 @@ Type MultipassWaypointPathRunnable Extends WaypointPathRunnableBase
     Method processSecondRunnable()
         Try
             Local geographicMapCellPosition_l:GeographicMapCellPosition = Self.pathFindingLayer.getCurrentGeographicMapCellPosition()
-            Local localPathFindingInfo:PathFindingInfo = PathFindingInfo(Self.pathFindingInfo_MultipassWaypointPathRunnable)
+            Local localPathFindingInfo:PathFindingInfo = jcast_MultipassWaypointPathRunnable_pathfindinginfo(Self.pathFindingInfo_MultipassWaypointPathRunnable)
             Self.list_MultipassWaypointPathRunnable = Self.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition_l, localPathFindingInfo, Self.multipassState_MultipassWaypointPathRunnable_t)
             If Self.list_MultipassWaypointPathRunnable <> Self.basicArrayListUtil_MultipassWaypointPathRunnable_t.getImmutableInstance() Then
                 Self.END_RUNNABLE_MultipassWaypointPathRunnable.run()
@@ -270,4 +270,8 @@ Type MultipassWaypointPathRunnable_EndRunnable_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_MultipassWaypointPathRunnable_pathfindinginfo:PathFindingInfo(o:Object)
+    Return PathFindingInfo(o)
+End Function
 

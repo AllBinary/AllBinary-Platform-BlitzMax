@@ -41,7 +41,7 @@ Type WeaponLayer Extends MultiPlayerGameLayer Implements TickableInterface
 
     Method setCollidableInferface(collidableInferface:CollidableBaseBehavior)
         Super.setCollidableInferface(collidableInferface)
-        Self.collidableWeaponBehavior_WeaponLayer_t = CollidableWeaponBehavior(Self.getCollidableInferface())
+        Self.collidableWeaponBehavior_WeaponLayer_t = jcast_WeaponLayer_collidableweaponbehavior(Self.getCollidableInferface())
     End Method
     
 
@@ -90,7 +90,7 @@ Type WeaponLayer Extends MultiPlayerGameLayer Implements TickableInterface
                     Self.setDestroyed(True)
                 End If
             Else
-                Local collidableWeaponBehavior_l:CollidableWeaponBehavior = CollidableWeaponBehavior(Self.getCollidableInferface())
+                Local collidableWeaponBehavior_l:CollidableWeaponBehavior = jcast_WeaponLayer_collidableweaponbehavior(Self.getCollidableInferface())
                 If collidableWeaponBehavior_l.isCollided() Then
                     Self.setAnimationInterface(Self.destroyedAnimationInterface_WeaponLayer)
                     Self.getMovement().stop()
@@ -260,4 +260,8 @@ Type WeaponLayer_S
         Return 0
     End Function
 End Type
+
+Function jcast_WeaponLayer_collidableweaponbehavior:CollidableWeaponBehavior(o:Object)
+    Return CollidableWeaponBehavior(o)
+End Function
 

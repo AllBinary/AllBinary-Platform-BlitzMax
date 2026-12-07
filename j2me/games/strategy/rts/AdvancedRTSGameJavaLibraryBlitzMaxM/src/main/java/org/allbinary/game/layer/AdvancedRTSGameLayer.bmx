@@ -74,7 +74,7 @@ Type AdvancedRTSGameLayer Extends RTSLayer Implements DestroyedEventListenerInte
     
 
     Method getWaypointBehavior:WaypointBehaviorBase()
-        Return WaypointBehaviorBase(Self.waypointBehaviorBase)
+        Return jcast_AdvancedRTSGameLayer_waypointbehaviorbase(Self.waypointBehaviorBase)
     End Method
     
 
@@ -249,4 +249,8 @@ Type AdvancedRTSGameLayer_S
         Return New AdvancedRTSGameLayer.jinit_AdvancedRTSGameLayer(RemoteInfo_S.jc().REMOTE_INFO, NullPathFindingLayer_S.jc().NULL_PATH_FINDING_LAYER, AdvancedRTSProperties_S.createPropertiesSimulated(), GroupFactory_S.getInstance().NULL_GROUP_ARRAY, StringUtil_S.getInstance().EMPTY_STRING, StringUtil_S.getInstance().EMPTY_STRING, Health_S.jc().NULL_HEALTH, NullRTSFormInputFactory_S.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory_S.getFactoryInstance(), RectangleFactory_S.jc().SINGLETON, 0, 0, New TileLayerPositionIntoViewPosition.jinit_TileLayerPositionIntoViewPosition())
     End Function
 End Type
+
+Function jcast_AdvancedRTSGameLayer_waypointbehaviorbase:WaypointBehaviorBase(o:Object)
+    Return WaypointBehaviorBase(o)
+End Function
 

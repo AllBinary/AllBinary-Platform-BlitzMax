@@ -48,7 +48,7 @@ Type ResourceUtil Extends JObject
         If inputStream_l <> Null Then
             Return inputStream_l
         End If
-        Local classLoader_l:ClassLoader = ClassLoader(ResourceUtil_S.jc().classLoader)
+        Local classLoader_l:ClassLoader = jcast_ResourceUtil_classloader(ResourceUtil_S.jc().classLoader)
         inputStream_l = classLoader_l.getResourceAsStream(resourcePath)
         If inputStream_l <> Null Then
             Return inputStream_l
@@ -88,4 +88,8 @@ Type ResourceUtil_S
         Return ResourceUtil_S.jc().instance
     End Function
 End Type
+
+Function jcast_ResourceUtil_classloader:ClassLoader(o:Object)
+    Return ClassLoader(o)
+End Function
 

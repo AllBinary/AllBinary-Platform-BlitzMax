@@ -36,7 +36,7 @@ Type UserTag Extends StoreValidationTransformTag
                 ElseIf (Self.getCommand().compareTo(Self.commonStrings_t.UPDATE) = 0) Or (Self.getCommand().compareTo(SqlStrings_S.getInstance().UPDATE) = 0) Then
                     Self.setName("Update Validation User View")
                     Self.setObjectFile("views.admin.user.UpdateValidationUserView")
-                ElseIf Self.getCommand().compareTo(Self.commonStrings_t.DELETE_) = 0 Then
+                ElseIf Self.getCommand().compareTo(Self.commonStrings_t.DELETE__u6) = 0 Then
                     Self.setName("Delete Validation User View")
                     Self.setObjectFile("views.admin.user.DeleteValidationUserView")
                 ElseIf Self.getCommand().compareTo(GLOBALS2_S.jc().BACKUP) = 0 Then

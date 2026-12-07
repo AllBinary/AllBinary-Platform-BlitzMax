@@ -40,7 +40,7 @@ Type AdminConfiguration Extends JObject Implements AdminConfigurationInterface
 
     Method getFormData(storeHashMap:HashMap)
         Self.logUtil_t.putF(Self.commonStrings_AdminConfiguration_t.START, Self, "getFormData")
-        Self.setContextConfigurationInterface(ContextConfigurationInterface(New ContextConfiguration.jinit_ContextConfiguration(storeHashMap)))
+        Self.setContextConfigurationInterface(jcast_AdminConfiguration_contextconfigurationinterface(New ContextConfiguration.jinit_ContextConfiguration(storeHashMap)))
     End Method
     
 
@@ -75,4 +75,8 @@ Type AdminConfiguration_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_AdminConfiguration_contextconfigurationinterface:ContextConfigurationInterface(o:Object)
+    Return ContextConfigurationInterface(o)
+End Function
 

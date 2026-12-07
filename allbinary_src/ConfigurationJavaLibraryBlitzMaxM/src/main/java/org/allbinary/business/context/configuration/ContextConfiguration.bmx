@@ -17,7 +17,7 @@ Type ContextConfiguration Extends JObject Implements ContextConfigurationInterfa
     Method jinit_ContextConfiguration:ContextConfiguration()
         Self.jfields_ContextConfiguration()
         Self.logUtil_t.putF(Self.commonStrings_ContextConfiguration_t.START, Self, "ContextConfiguration")
-        Self.setEmailServerConfigurationInterface(EmailServerConfigurationInterface(New EmailServerConfiguration.jinit_EmailServerConfiguration()))
+        Self.setEmailServerConfigurationInterface(jcast_ContextConfiguration_emailserverconfigurationinterface(New EmailServerConfiguration.jinit_EmailServerConfiguration()))
         Return Self
     End Method
     
@@ -25,7 +25,7 @@ Type ContextConfiguration Extends JObject Implements ContextConfigurationInterfa
     Method jinit_ContextConfiguration:ContextConfiguration(hashMap_l:HashMap)
         Self.jfields_ContextConfiguration()
         Self.logUtil_t.putF(Self.commonStrings_ContextConfiguration_t.START, Self, "ContextConfiguration(HashMap)")
-        Self.setEmailServerConfigurationInterface(EmailServerConfigurationInterface(New EmailServerConfiguration.jinit_EmailServerConfiguration(hashMap_l)))
+        Self.setEmailServerConfigurationInterface(jcast_ContextConfiguration_emailserverconfigurationinterface(New EmailServerConfiguration.jinit_EmailServerConfiguration(hashMap_l)))
         Return Self
     End Method
     
@@ -54,4 +54,8 @@ Type ContextConfiguration_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_ContextConfiguration_emailserverconfigurationinterface:EmailServerConfigurationInterface(o:Object)
+    Return EmailServerConfigurationInterface(o)
+End Function
 

@@ -198,13 +198,13 @@ Type TransformInfoObjectConfig Extends JObject Implements TransformInfoObjectCon
     End Method
     
 
-    Method getTransformsGroup:BasicArrayList(group:String)
+    Method getTransformsGroup:BasicArrayList(group_u:String)
         If LogConfigTypes_S.jc().LOGGING.contains(LogConfigTypeFactory_S.getInstance().VIEW) Then
-            Self.logUtil_t.putF("Started: " + group, Self, "getTransformsGroup()")
+            Self.logUtil_t.putF("Started: " + group_u, Self, "getTransformsGroup()")
         End If
         Local viewVector:BasicArrayList = New BasicArrayListD.jinit_BasicArrayListD()
-        Local GROUP:String = TransformInfosData_S.getInstance().GROUP
-        Local componentsNodeList:NodeList = Self.document_TransformInfoObjectConfig_t.getElementsByTagName(GROUP)
+        Local GROUP_uGROUP:String = TransformInfosData_S.getInstance().GROUP
+        Local componentsNodeList:NodeList = Self.document_TransformInfoObjectConfig_t.getElementsByTagName(GROUP_uGROUP)
         If (componentsNodeList <> Null) And (componentsNodeList.getLength() > 0) Then
             Local componentsNode:Node = componentsNodeList.item(0)
             Local length:Int = componentsNodeList.getLength()
@@ -214,9 +214,9 @@ Type TransformInfoObjectConfig Extends JObject Implements TransformInfoObjectCon
                 While index < length
                 Local node_l:Node = componentsNodeList.item(index)
                 Local attributes:NamedNodeMap = node_l.getAttributes()
-                Local attrNode:Attr = Attr(attributes.getNamedItem(GROUP))
+                Local attrNode:Attr = Attr(attributes.getNamedItem(GROUP_uGROUP))
                 Local value:String = attrNode.getValue()
-                If (value).Compare(group) = 0 Then
+                If (value).Compare(group_u) = 0 Then
                     componentsNode = node_l
                     Exit jl4
                 End If

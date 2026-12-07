@@ -11,7 +11,7 @@ Type EmailServerConfigurationView Extends JObject Implements DomNodeInterface
         Local server:String = DomNodeHelper_S.getTextNodeValue(EmailServerConfigurationData_S.jc().SERVER, childNodeList)
         Local accountName:String = DomNodeHelper_S.getTextNodeValue(EmailServerConfigurationData_S.jc().ACCOUNT, childNodeList)
         Local password:String = DomNodeHelper_S.getTextNodeValue(EmailServerConfigurationData_S.jc().PASSWORD, childNodeList)
-        Self.emailServerConfigurationInterface_EmailServerConfigurationView_t = EmailServerConfigurationInterface(New EmailServerConfiguration.jinit_EmailServerConfiguration(accountName, password, server))
+        Self.emailServerConfigurationInterface_EmailServerConfigurationView_t = jcast_EmailServerConfigurationView_emailserverconfigurationinterface(New EmailServerConfiguration.jinit_EmailServerConfiguration(accountName, password, server))
         Return Self
     End Method
     
@@ -49,4 +49,8 @@ Type EmailServerConfigurationView_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_EmailServerConfigurationView_emailserverconfigurationinterface:EmailServerConfigurationInterface(o:Object)
+    Return EmailServerConfigurationInterface(o)
+End Function
 

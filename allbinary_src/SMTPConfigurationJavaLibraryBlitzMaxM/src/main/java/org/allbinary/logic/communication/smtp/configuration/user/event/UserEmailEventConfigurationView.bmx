@@ -13,7 +13,7 @@ Type UserEmailEventConfigurationView Extends JObject Implements DomNodeInterface
         hashMap_l.put(UserEmailEventConfigurationData_S.jc().NAME, name)
         Local eventListenerClassPath:String = DomNodeHelper_S.getTextNodeValue(UserEmailEventConfigurationData_S.jc().LISTENER_CLASSPATH, childNodeList)
         hashMap_l.put(UserEmailEventConfigurationData_S.jc().LISTENER_CLASSPATH, eventListenerClassPath)
-        Self.setUserEmailEventConfigurationInterface(UserEmailEventConfigurationInterface(New UserEmailEventConfiguration.jinit_UserEmailEventConfiguration(hashMap_l)))
+        Self.setUserEmailEventConfigurationInterface(jcast_UserEmailEventConfigurationView_useremaileventconfigurationinterface(New UserEmailEventConfiguration.jinit_UserEmailEventConfiguration(hashMap_l)))
         Return Self
     End Method
     
@@ -56,4 +56,8 @@ Type UserEmailEventConfigurationView_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_UserEmailEventConfigurationView_useremaileventconfigurationinterface:UserEmailEventConfigurationInterface(o:Object)
+    Return UserEmailEventConfigurationInterface(o)
+End Function
 

@@ -20,7 +20,7 @@ Type CategoriesView Extends JObject Implements DomNodeInterface
             Local i:Int = 0
             #jl1
             While i < size
-            Local childCategoryInterface:CategoryInterface = CategoryInterface(childArray[i])
+            Local childCategoryInterface:CategoryInterface = jcast_CategoriesView_categoryinterface(childArray[i])
             Local childCategoryNode:Node = New CategoriesView.jinit_CategoriesView(childCategoryInterface).toXmlNode(document_l)
             node_l.appendChild(childCategoryNode)
                 i :+ 1
@@ -44,4 +44,8 @@ Type CategoriesView_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_CategoriesView_categoryinterface:CategoryInterface(o:Object)
+    Return CategoryInterface(o)
+End Function
 

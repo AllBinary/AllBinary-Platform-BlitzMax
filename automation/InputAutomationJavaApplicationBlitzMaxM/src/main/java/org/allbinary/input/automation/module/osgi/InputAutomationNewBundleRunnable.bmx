@@ -68,7 +68,7 @@ Type InputAutomationNewBundleRunnable Extends JObject Implements RunnableInterfa
             Local index:Int = 0
             #jl2
             While index < size
-            file_l = File(jarFileBasicArrayList.get(index))
+            file_l = jcast_InputAutomationNewBundleRunnable_file(jarFileBasicArrayList.get(index))
             If (Not file_l.isDirectory()) Then
                 Local fileInputStream_l:FileInputStream = New FileInputStream.jinit_FileInputStream(file_l)
                 Local jarInputStream_l:JarInputStream = New JarInputStream.jinit_JarInputStream(fileInputStream_l)
@@ -215,4 +215,8 @@ Type InputAutomationNewBundleRunnable_S
         Self.MODULES_START_LEVEL = 8
     End Method
 End Type
+
+Function jcast_InputAutomationNewBundleRunnable_file:File(o:Object)
+    Return File(o)
+End Function
 

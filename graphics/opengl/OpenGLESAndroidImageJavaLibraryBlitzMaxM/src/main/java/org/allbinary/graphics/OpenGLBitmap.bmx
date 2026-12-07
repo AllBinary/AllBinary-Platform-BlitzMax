@@ -8,7 +8,7 @@ Type OpenGLBitmap Extends PlatformBitmapBase
 
     Method jinit_OpenGLBitmap:OpenGLBitmap(bitmap_l:Object)
         Self.jinit_PlatformBitmapBase()
-        Self.bitmap_t = Bitmap(bitmap_l)
+        Self.bitmap_t = jcast_OpenGLBitmap_bitmap(bitmap_l)
         Return Self
     End Method
     
@@ -52,4 +52,8 @@ Type OpenGLBitmap_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_OpenGLBitmap_bitmap:Bitmap(o:Object)
+    Return Bitmap(o)
+End Function
 

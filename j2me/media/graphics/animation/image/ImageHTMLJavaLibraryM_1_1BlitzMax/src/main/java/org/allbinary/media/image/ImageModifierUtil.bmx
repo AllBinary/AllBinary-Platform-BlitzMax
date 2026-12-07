@@ -99,7 +99,7 @@ Type ImageModifierUtil Extends JObject
 
     Method copy(imageArray:Image[], index:Int, image_l:Image, image3:Image)
         Try
-            Local image2:Image = Image_S.createImage(image3.width(), image3.height())
+            Local image2:Image = Image_S.createImageWH(image3.width(), image3.height())
             Local graphics_l:Graphics = image2.getGraphics()
             graphics_l.drawImage(image_l, 0, 0, Anchor_S.jc().TOP_LEFT)
             imageArray[index] = image2

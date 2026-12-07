@@ -29,7 +29,7 @@ Type HighScoreRunnable Extends ARunnable
             Local systemWrapper:ABSystemWrapper = ABSystemWrapper_S.getInstance()
             Local currentTimeMillis:Long = systemWrapper.currentTimeMillis()
             logUtil_l.putF(stringMaker_l.append("HighScoresCanvas - Request repaint to be sure: ").appendlong(currentTimeMillis).toString(), Self, commonStrings_l.RUN)
-            highScoresCanvas_l.repaintBehavior.onChangeRepaint(highScoresCanvas_l)
+            highScoresCanvas_l.repaintBehavior_t.onChangeRepaint(highScoresCanvas_l)
             If (Not isHTML) Then
                 #jl2
                 While (Not highScoresCanvas_l.hasPainted)

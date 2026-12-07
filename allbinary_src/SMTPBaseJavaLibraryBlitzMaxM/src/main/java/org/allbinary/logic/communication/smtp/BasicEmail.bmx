@@ -14,7 +14,7 @@ Type BasicEmail Extends JObject Implements EmailInterface
     
 
     Method getEmail:Email()
-        Return Email(Self.email_BasicEmail.getEmail())
+        Return jcast_BasicEmail_email(Self.email_BasicEmail.getEmail())
     End Method
     
 
@@ -62,4 +62,8 @@ Type BasicEmail_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_BasicEmail_email:Email(o:Object)
+    Return Email(o)
+End Function
 

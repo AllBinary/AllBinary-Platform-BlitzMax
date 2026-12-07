@@ -26,7 +26,7 @@ Type BillingAddressTag Extends StoreValidationTransformTag
                 ElseIf Self.getCommand().compareTo(Self.commonStrings_t.INSERT) = 0 Then
                     Self.setName("Basic Billing Address View")
                     Self.setObjectFile("views.generic.address.billing.AddValidationView")
-                ElseIf Self.getCommand().compareTo(Self.commonStrings_t.DELETE_) = 0 Then
+                ElseIf Self.getCommand().compareTo(Self.commonStrings_t.DELETE__u6) = 0 Then
                     Self.setName("Basic Billing Address View")
                     Self.setObjectFile("views.generic.address.billing.DeleteValidationView")
                 ElseIf Self.getCommand().compareTo(BillingAddressData_S.jc().SELECT_) = 0 Then

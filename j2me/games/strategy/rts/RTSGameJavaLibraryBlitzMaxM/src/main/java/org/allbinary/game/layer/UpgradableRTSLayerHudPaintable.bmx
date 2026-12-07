@@ -55,7 +55,7 @@ Type UpgradableRTSLayerHudPaintable Extends SelectionHudPaintable
     
 
     Method updateSelectionInfo()
-        Local rtsLayer_l:RTSLayer = RTSLayer(Self.getRtsLayer())
+        Local rtsLayer_l:RTSLayer = jcast_UpgradableRTSLayerHudPaintable_rtslayer(Self.getRtsLayer())
         Self.rtsLayerCompositePaintableLateInit_UpgradableRTSLayerHudPaintable.update(rtsLayer_l)
         Self.setAnimationInterface(rtsLayer_l.getVerticleBuildAnimationInterface())
         Self.setName(rtsLayer_l.getName())
@@ -63,7 +63,7 @@ Type UpgradableRTSLayerHudPaintable Extends SelectionHudPaintable
     
 
     Method updateInfo()
-        Local rtsLayer_l:RTSLayer = RTSLayer(Self.getRtsLayer())
+        Local rtsLayer_l:RTSLayer = jcast_UpgradableRTSLayerHudPaintable_rtslayer(Self.getRtsLayer())
         Self.percentComplete_UpgradableRTSLayerHudPaintable = rtsLayer_l.getPercentComplete()
         If Self.percentComplete_UpgradableRTSLayerHudPaintable < 10 Then
             Self.percentCompleteX_UpgradableRTSLayerHudPaintable = 32
@@ -117,4 +117,8 @@ Type UpgradableRTSLayerHudPaintable_S
         Return UpgradableRTSLayerHudPaintable_S.jc().instance
     End Function
 End Type
+
+Function jcast_UpgradableRTSLayerHudPaintable_rtslayer:RTSLayer(o:Object)
+    Return RTSLayer(o)
+End Function
 

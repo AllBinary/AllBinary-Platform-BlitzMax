@@ -14,28 +14,28 @@ Type CategoryPropertiesFactory Extends JObject Implements CategoryPropertiesFact
 
     Method jinit_CategoryPropertiesFactory:CategoryPropertiesFactory(name:String)
         Self.jfields_CategoryPropertiesFactory()
-        Self.categoryPropertiesInterface_CategoryPropertiesFactory_t = CategoryPropertiesInterface(New CategoryProperties.jinit_CategoryProperties(name))
+        Self.categoryPropertiesInterface_CategoryPropertiesFactory_t = jcast_CategoryPropertiesFactory_categorypropertiesinterface(New CategoryProperties.jinit_CategoryProperties(name))
         Return Self
     End Method
     
 
     Method jinit_CategoryPropertiesFactory:CategoryPropertiesFactory(node_l:Node)
         Self.jfields_CategoryPropertiesFactory()
-        Self.categoryPropertiesInterface_CategoryPropertiesFactory_t = CategoryPropertiesInterface(New CategoryProperties.jinit_CategoryProperties(node_l))
+        Self.categoryPropertiesInterface_CategoryPropertiesFactory_t = jcast_CategoryPropertiesFactory_categorypropertiesinterface(New CategoryProperties.jinit_CategoryProperties(node_l))
         Return Self
     End Method
     
 
     Method jinit_CategoryPropertiesFactory:CategoryPropertiesFactory(categoryPropertiesHashMap:HashMap)
         Self.jfields_CategoryPropertiesFactory()
-        Self.categoryPropertiesInterface_CategoryPropertiesFactory_t = CategoryPropertiesInterface(New CategoryProperties.jinit_CategoryProperties(categoryPropertiesHashMap))
+        Self.categoryPropertiesInterface_CategoryPropertiesFactory_t = jcast_CategoryPropertiesFactory_categorypropertiesinterface(New CategoryProperties.jinit_CategoryProperties(categoryPropertiesHashMap))
         Return Self
     End Method
     
 
     Method getInstance:CategoryPropertiesInterface()
         Try
-            Return CategoryPropertiesInterface(Self.categoryPropertiesInterface_CategoryPropertiesFactory_t)
+            Return jcast_CategoryPropertiesFactory_categorypropertiesinterface(Self.categoryPropertiesInterface_CategoryPropertiesFactory_t)
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             If LogConfigTypes_S.jc().LOGGING.contains(LogConfigTypeFactory_S.getInstance().ENTITYFACTORYERROR) Then
@@ -61,4 +61,8 @@ Type CategoryPropertiesFactory_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_CategoryPropertiesFactory_categorypropertiesinterface:CategoryPropertiesInterface(o:Object)
+    Return CategoryPropertiesInterface(o)
+End Function
 

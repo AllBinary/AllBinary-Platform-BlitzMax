@@ -7,7 +7,7 @@ Type NotificationUtil Extends JObject
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_NotificationUtil()
-        Self.notificationManager_NotificationUtil_t = NotificationManager(ResourceUtil_S.getInstance().getContext().getSystemService(Context_S.jc().NOTIFICATION_SERVICE))
+        Self.notificationManager_NotificationUtil_t = jcast_NotificationUtil_notificationmanager(ResourceUtil_S.getInstance().getContext().getSystemService(Context_S.jc().NOTIFICATION_SERVICE))
     End Method
 
     Method jinit_NotificationUtil:NotificationUtil()
@@ -48,4 +48,8 @@ Type NotificationUtil_S
         Return NotificationUtil_S.jc().SINGLETON
     End Function
 End Type
+
+Function jcast_NotificationUtil_notificationmanager:NotificationManager(o:Object)
+    Return NotificationManager(o)
+End Function
 

@@ -42,7 +42,7 @@ Type AbEmail Extends JObject Implements EmailInterface
     
 
     Method getEmail:Email()
-        Return Email(Self.email_AbEmail_t)
+        Return jcast_AbEmail_email(Self.email_AbEmail_t)
     End Method
     
 
@@ -65,4 +65,8 @@ Type AbEmail_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_AbEmail_email:Email(o:Object)
+    Return Email(o)
+End Function
 

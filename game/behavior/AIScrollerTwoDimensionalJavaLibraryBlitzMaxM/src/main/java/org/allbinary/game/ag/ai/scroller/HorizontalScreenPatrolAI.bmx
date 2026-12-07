@@ -27,7 +27,7 @@ Type HorizontalScreenPatrolAI Extends BasicAI
     Method jinit_HorizontalScreenPatrolAI:HorizontalScreenPatrolAI(hashtable:ABHashtable, ownerLayerInterface:AllBinaryLayer, gameInput_l:GameInput)
         Self.jinit_BasicAI(ownerLayerInterface, gameInput_l)
         Self.jfields_HorizontalScreenPatrolAI()
-        Self.sound_HorizontalScreenPatrolAI_t = Sound(hashtable.get(HorizontalScreenPatrolAI_S.jc().SOUND))
+        Self.sound_HorizontalScreenPatrolAI_t = jcast_HorizontalScreenPatrolAI_sound(hashtable.get(HorizontalScreenPatrolAI_S.jc().SOUND))
         If Self.sound_HorizontalScreenPatrolAI_t = Null Then
             Throw New Exception.jinit_Exception("No Sound Provided!!")
         End If
@@ -84,4 +84,8 @@ Type HorizontalScreenPatrolAI_S
         Self.SOUND = SmallIntegerSingletonFactory_S.getInstance().getAt(433)
     End Method
 End Type
+
+Function jcast_HorizontalScreenPatrolAI_sound:Sound(o:Object)
+    Return Sound(o)
+End Function
 

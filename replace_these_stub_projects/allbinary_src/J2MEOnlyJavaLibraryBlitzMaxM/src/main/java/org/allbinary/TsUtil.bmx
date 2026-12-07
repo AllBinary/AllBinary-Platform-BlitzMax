@@ -27,7 +27,7 @@ Type TsUtil Extends JObject
             data = New Int[recordStore_l.getRecordSize(recordId)]
             recordStore_l.getRecord(recordId, data, 0)
         End If
-        Return JR.iifO(data.Length < 1, NullUtil_S.getInstance().NULL_BYTE_ARRAY, data)
+        Return Int[](JR.iifO(data.Length < 1, NullUtil_S.getInstance().NULL_BYTE_ARRAY, data))
     End Method
     
 

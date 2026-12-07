@@ -99,7 +99,7 @@ Type TrueTypeFontUtil Extends TrueTypeFontUtilBase
         Local cellsPerRow5:Int = Self.CELLS_PER_ROW * 5
         Local cellsPerRow6:Int = Self.CELLS_PER_ROW * 6
         Local cellsPerRow7:Int = Self.CELLS_PER_ROW * 7
-        Local image_l:Image = Image_S.createImage(Self.textureSize, Self.textureSize)
+        Local image_l:Image = Image_S.createImageWH(Self.textureSize, Self.textureSize)
         Local graphics_l:Graphics = image_l.getGraphics()
         graphics_l.setColor(basicColor_l.intValue())
         Local biggestHeight:Int = 0

@@ -9,7 +9,7 @@ Type ImageColorRangeResults Extends JObject
     
 
     Method jinit_ImageColorRangeResults:ImageColorRangeResults()
-        Self.setColorRangeInterface(ColorRangeInterface(New ColorRange.jinit_ColorRange()))
+        Self.setColorRangeInterface(jcast_ImageColorRangeResults_colorrangeinterface(New ColorRange.jinit_ColorRange()))
         Return Self
     End Method
     
@@ -73,4 +73,8 @@ Type ImageColorRangeResults_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_ImageColorRangeResults_colorrangeinterface:ColorRangeInterface(o:Object)
+    Return ColorRangeInterface(o)
+End Function
 

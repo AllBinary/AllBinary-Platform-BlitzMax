@@ -16,7 +16,7 @@ Type UserEmailEventsConfigurationView Extends JObject Implements DomNodeInterfac
 
     Method jinit_UserEmailEventsConfigurationView:UserEmailEventsConfigurationView(node_l:Node)
         Self.jfields_UserEmailEventsConfigurationView()
-        Self.userEmailEventsConfigurationInterface_UserEmailEventsConfigurationView_t = UserEmailEventsConfigurationInterface(New UserEmailEventsConfiguration.jinit_UserEmailEventsConfiguration())
+        Self.userEmailEventsConfigurationInterface_UserEmailEventsConfigurationView_t = jcast_UserEmailEventsConfigurationView_useremaileventsconfigurationinterface(New UserEmailEventsConfiguration.jinit_UserEmailEventsConfiguration())
         Local childNodeList:NodeList = node_l.getChildNodes()
         Local emailEventConfigurationNodeVector:BasicArrayList = DomSearchHelper_S.getAllNodesNoThrow(UserEmailEventConfigurationData_S.jc().NAME, childNodeList)
         Local size:Int = emailEventConfigurationNodeVector.size()
@@ -85,4 +85,8 @@ Type UserEmailEventsConfigurationView_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_UserEmailEventsConfigurationView_useremaileventsconfigurationinterface:UserEmailEventsConfigurationInterface(o:Object)
+    Return UserEmailEventsConfigurationInterface(o)
+End Function
 

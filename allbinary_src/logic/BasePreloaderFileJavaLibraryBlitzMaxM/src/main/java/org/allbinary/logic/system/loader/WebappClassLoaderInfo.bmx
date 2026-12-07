@@ -33,7 +33,11 @@ Type WebappClassLoaderInfo_S
     
 
     Function getLoader:ClassLoader()
-        Return ClassLoader(WebappClassLoaderInfo_S.jc().classLoader)
+        Return jcast_WebappClassLoaderInfo_classloader(WebappClassLoaderInfo_S.jc().classLoader)
     End Function
 End Type
+
+Function jcast_WebappClassLoaderInfo_classloader:ClassLoader(o:Object)
+    Return ClassLoader(o)
+End Function
 

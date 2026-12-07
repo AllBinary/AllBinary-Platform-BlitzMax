@@ -78,7 +78,7 @@ Type BaseResourceAnimationInterfaceFactoryInterfaceFactory Extends JObject Imple
     Method getRectangleArrayOfArrays:Rectangle[][](resource:String)
         Local valueCanBeNull:Object = Self.rectangleArrayOfArraysHashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory.get(resource)
         If valueCanBeNull <> Null Then
-            Local rectangleArrayOfArrays:Rectangle[][] = Rectangle[][](valueCanBeNull)
+            Local rectangleArrayOfArrays:Rectangle[][] = jcast_BaseResourceAnimationInterfaceFactoryInterfaceFactory_N72700(valueCanBeNull)
             Return rectangleArrayOfArrays
         Else
             Return RectangleFactory_S.jc().ARRAY_OF_ARRAYS
@@ -152,4 +152,8 @@ Type BaseResourceAnimationInterfaceFactoryInterfaceFactory_S
     Method jclinit()
     End Method
 End Type
+
+Extern "C"
+    Function jcast_BaseResourceAnimationInterfaceFactoryInterfaceFactory_N72700:Rectangle[][](o:Object) = "allbinary_jcast_array"
+End Extern
 

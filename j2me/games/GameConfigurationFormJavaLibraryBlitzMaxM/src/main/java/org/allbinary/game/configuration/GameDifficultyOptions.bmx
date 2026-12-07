@@ -66,10 +66,10 @@ Type GameDifficultyOptions Extends CommandForm
     End Method
     
 
-    Method getChoiceGroup:ChoiceGroup(list:BasicArrayList, name:String, option:Int)
+    Method getChoiceGroup:ChoiceGroup(list:BasicArrayList, name_u:String, option:Int)
         Local METHOD_NAME:String = "addChoiceGroup"
-        Local NAME:String = "Adding Choice: "
-        Local choiceGroup_l:ChoiceGroup = New ChoiceGroup.jinit_ChoiceGroup(name, option, StringUtil_S.getInstance().getArrayInstance(), NullImage_S.jc().NULL_IMAGE_ARRAY)
+        Local NAME_uNAME:String = "Adding Choice: "
+        Local choiceGroup_l:ChoiceGroup = New ChoiceGroup.jinit_ChoiceGroup(name_u, option, StringUtil_S.getInstance().getArrayInstance(), NullImage_S.jc().NULL_IMAGE_ARRAY)
         Local size:Int = list.size()
         Local anyType:Object
         If 1 Then
@@ -77,7 +77,7 @@ Type GameDifficultyOptions Extends CommandForm
             #jl1
             While index < size
             anyType = list.objectArray[index]
-            Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(NAME).append(anyType.toString()).toString(), Self, METHOD_NAME)
+            Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(NAME_uNAME).append(anyType.toString()).toString(), Self, METHOD_NAME)
             choiceGroup_l.append(anyType.toString(), NullImage_S.jc().NULL_IMAGE)
                 index :+ 1
             Wend

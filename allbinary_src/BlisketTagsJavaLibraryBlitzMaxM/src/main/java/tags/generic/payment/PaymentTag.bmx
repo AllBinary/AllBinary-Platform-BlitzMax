@@ -18,7 +18,7 @@ Type PaymentTag Extends StoreValidationTransformTag
             If Self.getCommand() <> Null Then
                 If ((Self.getCommand().compareTo(PaymentData_S.jc().VIEW) = 0) Or (Self.getCommand().compareTo(PaymentData_S.jc().CHANGE) = 0)) Or (Self.getCommand().compareTo(PaymentData_S.jc().ADDNEW) = 0) Then
                 ElseIf Self.getCommand().compareTo(Self.commonStrings_t.INSERT) = 0 Then
-                ElseIf Self.getCommand().compareTo(Self.commonStrings_t.DELETE_) = 0 Then
+                ElseIf Self.getCommand().compareTo(Self.commonStrings_t.DELETE__u6) = 0 Then
                     Return Self.EVAL_BODY_INCLUDE
                 ElseIf Self.getCommand().compareTo(PaymentData_S.jc().SELECT_) = 0 Then
                     Return Self.EVAL_BODY_INCLUDE

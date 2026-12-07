@@ -188,7 +188,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
             Local basicPopupMenuPaintable_l:BasicPopupMenuPaintable = (BasicPopupMenuPaintable(Self.getOpenMenuPaintable()))
             basicPopupMenuPaintable_l.init(popupMenuRectangle)
             If Self.getPopupMenuInputProcessor() <> NoMenuInputProcessor_S.getInstance() Then
-                Local popupMenuInputProcessor_l:PopupMenuInputProcessor = (PopupMenuInputProcessor(Self.getPopupMenuInputProcessor()))
+                Local popupMenuInputProcessor_l:PopupMenuInputProcessor = (jcast_AllBinaryGameCanvas_popupmenuinputprocessor(Self.getPopupMenuInputProcessor()))
                 popupMenuInputProcessor_l.init(popupMenuRectangle)
             End If
             Self.myFontProcessor_AllBinaryGameCanvas_t = MyFontProcessor_S.getInstance()
@@ -285,7 +285,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
         Local scrollSelectionForm_l:ScrollSelectionForm = Self.getMenuForm()
         Local features_l:Features = Features_S.getInstance()
         If features_l.isFeature(Self.touchFeatureFactory_t.TOUCH_ENABLED) Then
-            Self.mainMenuInputProcessor_AllBinaryGameCanvas = New PopupCommandFormInputProcessor.jinit_PopupCommandFormInputProcessor(New BasicArrayListD.jinit_BasicArrayListD(), -1, Self, scrollSelectionForm_l, PopupMenuInputProcessor(Self.getPopupMenuInputProcessor()))
+            Self.mainMenuInputProcessor_AllBinaryGameCanvas = New PopupCommandFormInputProcessor.jinit_PopupCommandFormInputProcessor(New BasicArrayListD.jinit_BasicArrayListD(), -1, Self, scrollSelectionForm_l, jcast_AllBinaryGameCanvas_popupmenuinputprocessor(Self.getPopupMenuInputProcessor()))
         Else
         End If
         Self.setMenuInputProcessor(Self.getPopupMenuInputProcessor())
@@ -1487,4 +1487,8 @@ Type AllBinaryGameCanvas_S
         Self.TYPE_ = 2
     End Method
 End Type
+
+Function jcast_AllBinaryGameCanvas_popupmenuinputprocessor:PopupMenuInputProcessor(o:Object)
+    Return PopupMenuInputProcessor(o)
+End Function
 

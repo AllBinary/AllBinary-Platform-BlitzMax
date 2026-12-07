@@ -54,7 +54,7 @@ Type PaymentGatewayEntity Extends AbSqlBean Implements PaymentGatewayEntityInter
             Local time:String = JR.newString(New JLong.jinit_JLong(calendar_l.getTimeInMillis()).toString())
             paymentGatewayInterface_l.setLastModified(time)
             Local whereKeyValuePairs:HashMap = StdUtil_S.getInstance().createHashMap()
-            whereKeyValuePairs.put(StoreFrontData_S.getInstance().NAME.toString(), paymentGatewayInterface_l.getStoreName())
+            whereKeyValuePairs.put(StoreFrontData_S.getInstance().NAME, paymentGatewayInterface_l.getStoreName())
             whereKeyValuePairs.put(PaymentGatewayData_S.jc().NAME.toString(), paymentGatewayInterface_l.getName())
             If whereKeyValuePairs.get(EntryData_S.getInstance().TIMECREATED) <> Null Then
                 Throw New Exception.jinit_Exception("Don't update TimeCreated for update")
@@ -76,7 +76,7 @@ Type PaymentGatewayEntity Extends AbSqlBean Implements PaymentGatewayEntityInter
         Try
             Local paymentGatewayHashMap:HashMap = StdUtil_S.getInstance().createHashMap()
             Local whereKeyAndValue:HashMap = StdUtil_S.getInstance().createHashMap()
-            whereKeyAndValue.put(StoreFrontData_S.getInstance().NAME.toString(), storeName)
+            whereKeyAndValue.put(StoreFrontData_S.getInstance().NAME, storeName)
             whereKeyAndValue.put(PaymentGatewayData_S.jc().NAME.toString(), paymentType.getName())
             paymentGatewayHashMap = Super.getRow(whereKeyAndValue)
             If paymentGatewayHashMap <> Null Then
@@ -124,7 +124,7 @@ Type PaymentGatewayEntity Extends AbSqlBean Implements PaymentGatewayEntityInter
     Method findPaymentTypeVectorByStore:BasicArrayList(storeName:String)
         Try
             Local paymentGatewayNameVector:BasicArrayList = New BasicArrayListD.jinit_BasicArrayListD()
-            paymentGatewayNameVector = Super.getColumnWhere(PaymentGatewayData_S.jc().NAME.toString(), StoreFrontData_S.getInstance().NAME.toString(), storeName)
+            paymentGatewayNameVector = Super.getColumnWhere(PaymentGatewayData_S.jc().NAME.toString(), StoreFrontData_S.getInstance().NAME, storeName)
             If paymentGatewayNameVector <> Null Then
                 Local paymentGatewayVector:BasicArrayList = New BasicArrayListD.jinit_BasicArrayListD()
                 Local size:Int = paymentGatewayNameVector.size()
@@ -158,7 +158,7 @@ Type PaymentGatewayEntity Extends AbSqlBean Implements PaymentGatewayEntityInter
     Method remove(storeName:String, paymentType:BasicPaymentType)
         Try
             Local whereHashMap:HashMap = StdUtil_S.getInstance().createHashMap()
-            whereHashMap.put(StoreFrontData_S.getInstance().NAME.toString(), storeName)
+            whereHashMap.put(StoreFrontData_S.getInstance().NAME, storeName)
             whereHashMap.put(PaymentGatewayData_S.jc().NAME.toString(), paymentType.getName())
             Super.deleteWhere(whereHashMap)
             If LogConfigTypes_S.jc().LOGGING.contains(LogConfigTypeFactory_S.getInstance().SQLLOGGING) Then

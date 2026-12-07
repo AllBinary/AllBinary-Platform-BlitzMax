@@ -14,35 +14,35 @@ Type RootStoreThemeCategoryPropertiesFactory Extends JObject Implements Category
 
     Method jinit_RootStoreThemeCategoryPropertiesFactory:RootStoreThemeCategoryPropertiesFactory(transformInfoInterface_l:TransformInfoInterface)
         Self.jfields_RootStoreThemeCategoryPropertiesFactory()
-        Self.categoryPropertiesInterface_RootStoreThemeCategoryPropertiesFactory_t = CategoryPropertiesInterface(New RootStoreThemeCategoryProperties.jinit_RootStoreThemeCategoryProperties(transformInfoInterface_l))
+        Self.categoryPropertiesInterface_RootStoreThemeCategoryPropertiesFactory_t = jcast_RootStoreThemeCategoryPropertiesFactory_categorypropertiesinterface(New RootStoreThemeCategoryProperties.jinit_RootStoreThemeCategoryProperties(transformInfoInterface_l))
         Return Self
     End Method
     
 
     Method jinit_RootStoreThemeCategoryPropertiesFactory:RootStoreThemeCategoryPropertiesFactory(transformInfoInterface_l:TransformInfoInterface, abPath_l:AbPath)
         Self.jfields_RootStoreThemeCategoryPropertiesFactory()
-        Self.categoryPropertiesInterface_RootStoreThemeCategoryPropertiesFactory_t = CategoryPropertiesInterface(New RootStoreThemeCategoryProperties.jinit_RootStoreThemeCategoryProperties(transformInfoInterface_l, abPath_l))
+        Self.categoryPropertiesInterface_RootStoreThemeCategoryPropertiesFactory_t = jcast_RootStoreThemeCategoryPropertiesFactory_categorypropertiesinterface(New RootStoreThemeCategoryProperties.jinit_RootStoreThemeCategoryProperties(transformInfoInterface_l, abPath_l))
         Return Self
     End Method
     
 
     Method jinit_RootStoreThemeCategoryPropertiesFactory:RootStoreThemeCategoryPropertiesFactory(transformInfoInterface_l:TransformInfoInterface, node_l:Node)
         Self.jfields_RootStoreThemeCategoryPropertiesFactory()
-        Self.categoryPropertiesInterface_RootStoreThemeCategoryPropertiesFactory_t = CategoryPropertiesInterface(New RootStoreThemeCategoryProperties.jinit_RootStoreThemeCategoryProperties(transformInfoInterface_l, node_l))
+        Self.categoryPropertiesInterface_RootStoreThemeCategoryPropertiesFactory_t = jcast_RootStoreThemeCategoryPropertiesFactory_categorypropertiesinterface(New RootStoreThemeCategoryProperties.jinit_RootStoreThemeCategoryProperties(transformInfoInterface_l, node_l))
         Return Self
     End Method
     
 
     Method jinit_RootStoreThemeCategoryPropertiesFactory:RootStoreThemeCategoryPropertiesFactory(transformInfoInterface_l:TransformInfoInterface, categoryPropertiesHashMap:HashMap)
         Self.jfields_RootStoreThemeCategoryPropertiesFactory()
-        Self.categoryPropertiesInterface_RootStoreThemeCategoryPropertiesFactory_t = CategoryPropertiesInterface(New RootStoreThemeCategoryProperties.jinit_RootStoreThemeCategoryProperties(transformInfoInterface_l, categoryPropertiesHashMap))
+        Self.categoryPropertiesInterface_RootStoreThemeCategoryPropertiesFactory_t = jcast_RootStoreThemeCategoryPropertiesFactory_categorypropertiesinterface(New RootStoreThemeCategoryProperties.jinit_RootStoreThemeCategoryProperties(transformInfoInterface_l, categoryPropertiesHashMap))
         Return Self
     End Method
     
 
     Method getInstance:CategoryPropertiesInterface()
         Try
-            Return CategoryPropertiesInterface(Self.categoryPropertiesInterface_RootStoreThemeCategoryPropertiesFactory_t)
+            Return jcast_RootStoreThemeCategoryPropertiesFactory_categorypropertiesinterface(Self.categoryPropertiesInterface_RootStoreThemeCategoryPropertiesFactory_t)
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             If LogConfigTypes_S.jc().LOGGING.contains(LogConfigTypeFactory_S.getInstance().ENTITYFACTORYERROR) Then
@@ -68,4 +68,8 @@ Type RootStoreThemeCategoryPropertiesFactory_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_RootStoreThemeCategoryPropertiesFactory_categorypropertiesinterface:CategoryPropertiesInterface(o:Object)
+    Return CategoryPropertiesInterface(o)
+End Function
 

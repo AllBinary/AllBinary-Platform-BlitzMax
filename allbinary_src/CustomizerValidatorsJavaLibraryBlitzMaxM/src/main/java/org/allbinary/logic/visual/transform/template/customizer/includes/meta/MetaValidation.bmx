@@ -87,7 +87,7 @@ Type MetaValidation Extends Validation Implements DomNodeInterface
     
 
     Method toXmlNode:Node(document_l:Document)
-        Local node_l:Node = ModDomHelper_S.createNameValueNodes(document_l, HtmlMetaData_S.getInstance().NAME.toString(), Self.toHashMap())
+        Local node_l:Node = ModDomHelper_S.createNameValueNodes(document_l, HtmlMetaData_S.getInstance().NAME, Self.toHashMap())
         Return node_l
     End Method
 End Type

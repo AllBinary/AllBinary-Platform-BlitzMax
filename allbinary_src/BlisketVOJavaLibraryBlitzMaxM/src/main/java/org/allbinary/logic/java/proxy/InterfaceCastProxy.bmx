@@ -38,7 +38,7 @@ Type InterfaceCastProxy_S
     
 
     Function newInstance:Object(anyType:Object)
-        Return Proxy_S.newProxyInstance(JR.className(anyType).getClassLoader(), JR.className(anyType).getInterfaces(), New InterfaceCastProxy.jinit_InterfaceCastProxy(anyType))
+        Return Proxy_S.newProxyInstance(ClassLoader_S.getSystemClassLoader(), JR.className(anyType).getInterfaces(), New InterfaceCastProxy.jinit_InterfaceCastProxy(anyType))
     End Function
 End Type
 

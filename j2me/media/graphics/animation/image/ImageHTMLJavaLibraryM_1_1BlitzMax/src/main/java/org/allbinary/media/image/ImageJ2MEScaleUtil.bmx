@@ -39,7 +39,7 @@ Type ImageJ2MEScaleUtil Extends JObject
             Local originalHTMLImage:MicroemuPlaynImmutableImage = MicroemuPlaynImmutableImage(image_l)
             originalPlayNImage = Image(originalHTMLImage.getImage())
         End If
-        Local scaledImage:Image = Image_S.createImage(width, height)
+        Local scaledImage:Image = Image_S.createImageWH(width, height)
         Local htmlImage:MicroemuPlaynMutableImage = MicroemuPlaynMutableImage(scaledImage)
         Local canvasImage_l:CanvasImage = CanvasImage(htmlImage.getImage())
         Local canvasSurface_l:CanvasSurface = htmlImage.getCanvasSurface(canvasImage_l)

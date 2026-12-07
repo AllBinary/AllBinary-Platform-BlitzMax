@@ -245,7 +245,7 @@ Type ProgressCanvas_j1 Extends Processor
 
 
         Method process()
-            Self.pathFindingThreadPool.runAPriorityTask()
+            Self.pathFindingThreadPool_l.runAPriorityTask()
         End Method
 End Type
 

@@ -19,7 +19,7 @@ Type UserEmailConfigurationView Extends JObject Implements DomNodeInterface
         If LogConfigTypes_S.jc().LOGGING.contains(LogConfigTypeFactory_S.getInstance().EMAILLOGGING) Then
             Self.logUtil_t.putF(Self.commonStrings_t.CONSTRUCTOR, Self, Self.commonStrings_t.CONSTRUCTOR)
         End If
-        Self.userEmailConfigurationInterface_UserEmailConfigurationView_t = UserEmailConfigurationInterface(New UserEmailConfiguration.jinit_UserEmailConfiguration())
+        Self.userEmailConfigurationInterface_UserEmailConfigurationView_t = jcast_UserEmailConfigurationView_useremailconfigurationinterface(New UserEmailConfiguration.jinit_UserEmailConfiguration())
         Local childNodeList:NodeList = node_l.getChildNodes()
         Local userEmailEventsConfigurationNode:Node = DomSearchHelper_S.getNodeNoThrow(UserEmailEventsConfigurationData_S.jc().NAME, childNodeList)
         Local userEmailEventsConfigurationView_l:UserEmailEventsConfigurationView = New UserEmailEventsConfigurationView.jinit_UserEmailEventsConfigurationView(userEmailEventsConfigurationNode)
@@ -66,4 +66,8 @@ Type UserEmailConfigurationView_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_UserEmailConfigurationView_useremailconfigurationinterface:UserEmailConfigurationInterface(o:Object)
+    Return UserEmailConfigurationInterface(o)
+End Function
 

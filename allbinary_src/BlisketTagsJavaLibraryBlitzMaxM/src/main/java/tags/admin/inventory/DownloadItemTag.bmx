@@ -19,7 +19,7 @@ Type DownloadItemTag Extends StoreValidationTransformTag
                 ElseIf Self.getCommand().compareTo(Self.commonStrings_t.INSERT) = 0 Then
                     Self.setName("Add Inventory Item Validation View")
                     Self.setObjectFile("views.admin.inventory.download.AddFileValidationView")
-                ElseIf Self.getCommand().compareTo(Self.commonStrings_t.DELETE_) = 0 Then
+                ElseIf Self.getCommand().compareTo(Self.commonStrings_t.DELETE__u6) = 0 Then
                     Self.setName("Delete Inventory Item Validation View")
                     Self.setObjectFile("views.admin.inventory.download.DeleteFileValidationView")
                 ElseIf Self.getCommand().compareTo(GLOBALS2_S.jc().EDIT) = 0 Then

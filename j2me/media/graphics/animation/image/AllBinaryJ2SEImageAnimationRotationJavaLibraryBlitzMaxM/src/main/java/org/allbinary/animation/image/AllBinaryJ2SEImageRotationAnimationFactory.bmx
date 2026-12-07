@@ -65,10 +65,10 @@ Type AllBinaryJ2SEImageRotationAnimationFactory_S
 
     Function createDXY:AllBinaryJ2SEImageRotationAnimationFactory(image_l:Image, width:Int, height:Int, dx:Int, dy:Int, angleIncrement:Int, animationBehaviorFactory_l:AnimationBehaviorFactory, resizeCanvasForRotation:Int)
         Local imageRotationAnimationFactory:AllBinaryJ2SEImageRotationAnimationFactory = New AllBinaryJ2SEImageRotationAnimationFactory.jinit_AllBinaryJ2SEImageRotationAnimationFactory(image_l, width, height, angleIncrement, animationBehaviorFactory_l, resizeCanvasForRotation)
-        imageRotationAnimationFactory.animationFactoryInitializationVisitor.dx = dx
-        imageRotationAnimationFactory.animationFactoryInitializationVisitor.dy = dy
-        imageRotationAnimationFactory.animationFactoryInitializationVisitor.originalDx = dx
-        imageRotationAnimationFactory.animationFactoryInitializationVisitor.originalDy = dy
+        imageRotationAnimationFactory.animationFactoryInitializationVisitor_t.dx = dx
+        imageRotationAnimationFactory.animationFactoryInitializationVisitor_t.dy = dy
+        imageRotationAnimationFactory.animationFactoryInitializationVisitor_t.originalDx = dx
+        imageRotationAnimationFactory.animationFactoryInitializationVisitor_t.originalDy = dy
         Return imageRotationAnimationFactory
     End Function
 End Type

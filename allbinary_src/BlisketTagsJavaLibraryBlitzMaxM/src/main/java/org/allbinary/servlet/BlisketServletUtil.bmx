@@ -13,7 +13,7 @@ Type BlisketServletUtil Extends JObject
         Local urlGlobals_l:AppUrlGlobals = New AppUrlGlobals.jinit_AppUrlGlobals()
         urlGlobals_l.setWebappPath(request.getServletContext().getRealPath(AbPathData_S.getInstance().SEPARATOR))
         URLGLOBALS_S.init(urlGlobals_l)
-        WebappClassLoaderInfo_S.setLoader(Self.getClass().getClassLoader())
+        WebappClassLoaderInfo_S.setLoader(ClassLoader_S.getSystemClassLoader())
     End Method
 End Type
 

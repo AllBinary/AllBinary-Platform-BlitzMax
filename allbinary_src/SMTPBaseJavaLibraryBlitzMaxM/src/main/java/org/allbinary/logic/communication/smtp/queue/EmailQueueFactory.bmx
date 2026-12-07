@@ -23,7 +23,7 @@ Type EmailQueueFactory_S
     End Function
 
     Method jclinit()
-        Self.emailQueueInterface_t = EmailQueueInterface(BasicEmailQueue_S.getInstance())
+        Self.emailQueueInterface_t = jcast_EmailQueueFactory_emailqueueinterface(BasicEmailQueue_S.getInstance())
     End Method
     
 
@@ -31,4 +31,8 @@ Type EmailQueueFactory_S
         Return EmailQueueFactory_S.jc().emailQueueInterface_t
     End Function
 End Type
+
+Function jcast_EmailQueueFactory_emailqueueinterface:EmailQueueInterface(o:Object)
+    Return EmailQueueInterface(o)
+End Function
 

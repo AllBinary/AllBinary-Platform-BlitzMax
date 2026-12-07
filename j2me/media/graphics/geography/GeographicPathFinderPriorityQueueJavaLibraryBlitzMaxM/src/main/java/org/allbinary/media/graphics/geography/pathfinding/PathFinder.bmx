@@ -153,11 +153,11 @@ Type PathFinder Extends GeographicPathFinderBase
             Local neighborInfo:PathFindingNodeCostInfo
             Local calculatedCost:Long = 0:Long
             If 1 Then
-                Local column:Int = current.geographicMapCellPosition.getColumn() - 1
+                Local column:Int = current.geographicMapCellPosition_t.getColumn() - 1
                 #jl6
-                While column < (current.geographicMapCellPosition.getColumn() + 2)
+                While column < (current.geographicMapCellPosition_t.getColumn() + 2)
                 If 1 Then
-                    Local row:Int = current.geographicMapCellPosition.getRow() - 1
+                    Local row:Int = current.geographicMapCellPosition_t.getRow() - 1
                     Local jfirst_jl7:Int = 1
                     #jl7
                     While jr_true
@@ -166,7 +166,7 @@ Type PathFinder Extends GeographicPathFinderBase
                         Else
                             row :+ 1
                         End If
-                        If Not (row < (current.geographicMapCellPosition.getRow() + 2)) Then Exit jl7
+                        If Not (row < (current.geographicMapCellPosition_t.getRow() + 2)) Then Exit jl7
                     If ((((column > 0) And (row > 0)) And (column < allBinaryTiledLayer_l.getColumns())) And (row < allBinaryTiledLayer_l.getRows())) And geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory_l.getAt(column, row)) Then
                         neighbor = Self.costArray_PathFinder[column][row]
                         If Self.closedSet_PathFinder.contains(neighbor) Then
@@ -178,7 +178,7 @@ Type PathFinder Extends GeographicPathFinderBase
                             neighborInfo.totalCostP = calculatedCost
                             neighbor.parent = current
                             If (Not Self.openPriorityQueue_PathFinder.contains(neighbor)) Then
-                                If geographicMapInterface.isOfFourDirections(current.geographicMapCellPosition, neighbor.geographicMapCellPosition) Then
+                                If geographicMapInterface.isOfFourDirections(current.geographicMapCellPosition_t, neighbor.geographicMapCellPosition_t) Then
                                     Self.openPriorityQueue_PathFinder.add(neighbor)
                                 End If
                             End If
@@ -245,11 +245,11 @@ Type PathFinder Extends GeographicPathFinderBase
             Local neighborInfo:PathFindingNodeCostInfo
             Local calculatedCost:Long = 0:Long
             If 1 Then
-                Local column:Int = current.geographicMapCellPosition.getColumn() - 1
+                Local column:Int = current.geographicMapCellPosition_t.getColumn() - 1
                 #jl11
-                While column < (current.geographicMapCellPosition.getColumn() + 2)
+                While column < (current.geographicMapCellPosition_t.getColumn() + 2)
                 If 1 Then
-                    Local row:Int = current.geographicMapCellPosition.getRow() - 1
+                    Local row:Int = current.geographicMapCellPosition_t.getRow() - 1
                     Local jfirst_jl12:Int = 1
                     #jl12
                     While jr_true
@@ -258,7 +258,7 @@ Type PathFinder Extends GeographicPathFinderBase
                         Else
                             row :+ 1
                         End If
-                        If Not (row < (current.geographicMapCellPosition.getRow() + 2)) Then Exit jl12
+                        If Not (row < (current.geographicMapCellPosition_t.getRow() + 2)) Then Exit jl12
                     If ((((column > 0) And (row > 0)) And (column < allBinaryTiledLayer_l.getColumns())) And (row < allBinaryTiledLayer_l.getRows())) And geographicMapInterface.isOnMap(basicGeographicMapCellPositionFactory_l.getAt(column, row)) Then
                         neighbor = Self.costArray_PathFinder[column][row]
                         If Self.closedSet_PathFinder.contains(neighbor) Then
@@ -270,7 +270,7 @@ Type PathFinder Extends GeographicPathFinderBase
                             neighborInfo.totalCostP = calculatedCost
                             neighbor.parent = current
                             If (Not Self.openPriorityQueue_PathFinder.contains(neighbor)) Then
-                                If geographicMapInterface.isOfFourDirections(current.geographicMapCellPosition, neighbor.geographicMapCellPosition) Then
+                                If geographicMapInterface.isOfFourDirections(current.geographicMapCellPosition_t, neighbor.geographicMapCellPosition_t) Then
                                     Self.openPriorityQueue_PathFinder.add(neighbor)
                                 End If
                             End If
@@ -294,7 +294,7 @@ Type PathFinder Extends GeographicPathFinderBase
         Local path:BasicArrayList = New BasicArrayListD.jinit_BasicArrayListD()
         #jl13
         While current.parent <> NullUtil_S.getInstance().NULL_OBJECT
-            path.add(current.geographicMapCellPosition)
+            path.add(current.geographicMapCellPosition_t)
             current = PathFindingNodeCost(current.parent)
         Wend
         path.add(start)

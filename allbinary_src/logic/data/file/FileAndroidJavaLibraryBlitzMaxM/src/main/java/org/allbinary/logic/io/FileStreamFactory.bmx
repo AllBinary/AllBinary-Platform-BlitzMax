@@ -30,7 +30,7 @@ Type FileStreamFactory Extends JObject
     
 
     Method getContext:Context()
-        Return Context(Self.context_FileStreamFactory)
+        Return jcast_FileStreamFactory_context(Self.context_FileStreamFactory)
     End Method
 End Type
 
@@ -58,4 +58,8 @@ Type FileStreamFactory_S
         Return FileStreamFactory(FileStreamFactory_S.jc().SINGLETON)
     End Function
 End Type
+
+Function jcast_FileStreamFactory_context:Context(o:Object)
+    Return Context(o)
+End Function
 

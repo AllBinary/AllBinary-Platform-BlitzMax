@@ -49,7 +49,7 @@ Type ViewPosition Extends ViewPositionBase
     
 
     Method setAllbinaryLayer(allbinaryLayer_l:Object)
-        Self.allbinaryLayer_ViewPosition_t = AllBinaryLayer(allbinaryLayer_l)
+        Self.allbinaryLayer_ViewPosition_t = jcast_ViewPosition_allbinarylayer(allbinaryLayer_l)
     End Method
 End Type
 
@@ -72,4 +72,8 @@ Type ViewPosition_S
         Return New ViewPosition.jinit_ViewPosition(0, 0, 0)
     End Function
 End Type
+
+Function jcast_ViewPosition_allbinarylayer:AllBinaryLayer(o:Object)
+    Return AllBinaryLayer(o)
+End Function
 

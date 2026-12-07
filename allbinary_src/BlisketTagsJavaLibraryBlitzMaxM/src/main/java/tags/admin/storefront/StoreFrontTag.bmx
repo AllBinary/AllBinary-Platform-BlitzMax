@@ -25,7 +25,7 @@ Type StoreFrontTag Extends StoreValidationTransformTag
                 ElseIf Self.getCommand().compareTo(Self.commonStrings_t.UPDATE) = 0 Then
                     Self.setName("Update Validation StoreFront View")
                     Self.setObjectFile("views.admin.storefront.UpdateValidationStoreFrontView")
-                ElseIf Self.getCommand().compareTo(Self.commonStrings_t.DELETE_) = 0 Then
+                ElseIf Self.getCommand().compareTo(Self.commonStrings_t.DELETE__u6) = 0 Then
                     Self.setName("Delete Validation StoreFront View")
                     Self.setObjectFile("views.admin.storefront.DeleteValidationStoreFrontView")
                 ElseIf Self.getCommand().compareTo(GLOBALS2_S.jc().BACKUP) = 0 Then

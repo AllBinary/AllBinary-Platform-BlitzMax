@@ -217,20 +217,20 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
     End Method
     
 
-    Method setSelectedRTSLayer(rtSLayer_l:CollidableDestroyableDamageableLayer, geographicMapCellPosition_l:GeographicMapCellPosition)
-        If (rtSLayer_l <> CollidableDestroyableDamageableLayer_S.getNullInstance()) And (Self.getRtsPlayerLayerInterface().getGroupInterface()[0] <> rtSLayer_l.getGroupInterface()[0]) Then
+    Method setSelectedRTSLayer(rtSLayer_l_uSL:CollidableDestroyableDamageableLayer, geographicMapCellPosition_l:GeographicMapCellPosition)
+        If (rtSLayer_l_uSL <> CollidableDestroyableDamageableLayer_S.getNullInstance()) And (Self.getRtsPlayerLayerInterface().getGroupInterface()[0] <> rtSLayer_l_uSL.getGroupInterface()[0]) Then
             Self.getRtsPlayerLayerInterface().add(ErrorSound_S.getInstance())
             GameNotificationEventHandler_S.getInstance().fireEvent(Self.notYoursGameNotificationEvent_HumanRTSPlayerGameInput)
             Return
         End If
         Local gameCanvas:AllBinaryGameCanvas = Self.getGameCanvas()
-        If rtSLayer_l <> CollidableDestroyableDamageableLayer_S.getNullInstance() Then
+        If rtSLayer_l_uSL <> CollidableDestroyableDamageableLayer_S.getNullInstance() Then
             Self.getRtsPlayerLayerInterface().add(SelectBuildingSound_S.getInstance())
-            Local rtsLayer_l:RTSLayer = RTSLayer(rtSLayer_l)
-            rtsLayer_l.select_()
-            Self.updateFormForLayer(rtsLayer_l)
+            Local rtsLayer_l_uL:RTSLayer = RTSLayer(rtSLayer_l_uSL)
+            rtsLayer_l_uL.select_()
+            Self.updateFormForLayer(rtsLayer_l_uL)
             If gameCanvas.getGameState() = Self.gameStateFactory_t.PLAYING_GAME_STATE Then
-                If rtsLayer_l.isSelfUpgradeable() Then
+                If rtsLayer_l_uL.isSelfUpgradeable() Then
                     gameCanvas.updateCurrentTouchInputFactory(New RTSTouchButtonsBuilder.jinit_RTSTouchButtonsBuilder())
                 Else
                     gameCanvas.updateCurrentTouchInputFactory(New NoBuildingSelectedTouchButtonsBuilder.jinit_NoBuildingSelectedTouchButtonsBuilder())
@@ -258,7 +258,7 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
             End If
         End If
         Self.getSelectedRtsFormInput().setSelectedGeographicCellPosition(geographicMapCellPosition_l)
-        Self.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(rtSLayer_l)
+        Self.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(rtSLayer_l_uSL)
         Self.updatePaintable()
     End Method
     

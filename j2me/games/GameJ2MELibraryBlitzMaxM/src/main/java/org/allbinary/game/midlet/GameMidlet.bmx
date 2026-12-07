@@ -213,13 +213,13 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
             Local gameCanvasRunnableInterface_l:Object = allbinaryGameCanvasRunnableInterface
             If command_l = gameCommandsFactory_l.SHOW_GAME_CANVAS Then
                 If (Self.getDisplay().getCurrent() <> gameCanvasRunnableInterface_l) And (allbinaryGameCanvasRunnableInterface.getType() <> NullGameCanvasRunnable_S.jc().NULL_GAME_CANVAS_RUNNABLE.getType()) Then
-                    Self.setDisplay(Displayable(gameCanvasRunnableInterface_l))
+                    Self.setDisplay(jcast_GameMidlet_displayable(gameCanvasRunnableInterface_l))
                 End If
                 Self.unPauseAppBackground(False)
             ElseIf command_l = gameCommandsFactory_l.CLOSE_AND_SHOW_GAME_CANVAS Then
                 Local menuListener_l:MenuListener = MenuListener(displayable_l)
                 menuListener_l.close()
-                Self.setDisplay(Displayable(gameCanvasRunnableInterface_l))
+                Self.setDisplay(jcast_GameMidlet_displayable(gameCanvasRunnableInterface_l))
                 Self.unPauseAppBackground(False)
             ElseIf command_l = gameCommandsFactory_l.EXIT_COMMAND Then
                 If GameMidletEventHandler_S.getInstance().getEventListenerInterfaceListP().size() = 0 Then
@@ -370,7 +370,7 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
                 End If
                 Self.commandAction(gameCommandsFactory_l.SET_MENU_DISPLAYABLE, Self.getLoadGameForm())
             ElseIf command_l = gameCommandsFactory_l.LOAD_FILE Then
-                Local loadGameForm_l:LoadGameForm = LoadGameForm(Self.getLoadGameForm())
+                Local loadGameForm_l:LoadGameForm = jcast_GameMidlet_loadgameform(Self.getLoadGameForm())
                 Local index:Int = loadGameForm_l.getSelectedId()
                 If index <> -1 Then
                     Local keyValuePersistance_l:KeyValuePersistance = GamePersistanceSingleton_S.getInstance()
@@ -382,7 +382,7 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
                     PreLogUtil_S.put(BasicMotionGesturesHandler_S.getInstance().toString(), Self, Self.COMMAND_ACTION_GameMidlet)
                 End If
             ElseIf command_l = gameCommandsFactory_l.DELETE_FILE Then
-                Local loadGameForm_l:LoadGameForm = LoadGameForm(Self.getLoadGameForm())
+                Local loadGameForm_l:LoadGameForm = jcast_GameMidlet_loadgameform(Self.getLoadGameForm())
                 Local index:Int = loadGameForm_l.getSelectedText()
                 If index <> -1 Then
                     Local keyValuePersistance_l:KeyValuePersistance = GamePersistanceSingleton_S.getInstance()
@@ -598,4 +598,12 @@ Type GameMidlet_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_GameMidlet_loadgameform:LoadGameForm(o:Object)
+    Return LoadGameForm(o)
+End Function
+
+Function jcast_GameMidlet_displayable:Displayable(o:Object)
+    Return Displayable(o)
+End Function
 

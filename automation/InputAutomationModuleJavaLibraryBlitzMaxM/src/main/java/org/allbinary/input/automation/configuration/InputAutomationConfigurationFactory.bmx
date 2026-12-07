@@ -29,7 +29,7 @@ Type InputAutomationConfigurationFactory Extends JObject
             Local jaxbContext_l:JAXBContext = JAXBContext_S.newInstance("InputAutomationConfiguration")
             Local unmarshaller_l:Unmarshaller = jaxbContext_l.createUnmarshaller()
             Local root:JAXBElement = unmarshaller_l.unmarshal(New StreamSource.jinit_StreamSource(New FileInputStream.jinit_FileInputStream(file_l)), "InputAutomationConfiguration")
-            Self.inputAutomationConfiguration_t = InputAutomationConfiguration(root.getValue())
+            Self.inputAutomationConfiguration_t = jcast_InputAutomationConfigurationFactory_inputautomationconfiguration(root.getValue())
             Local inputAutomationModuleConfigurationList:JList = Self.inputAutomationConfiguration_t.getInputAutomationModuleConfigurationList()
             logUtil_l.putF((("isInstalled: " + JR.bstr(Self.inputAutomationConfiguration_t.isInstalled())) + " inputAutomationModuleConfigurationList: ") + JR.str(inputAutomationModuleConfigurationList), INPUT_AUTOMATION_CONFIGURATION, commonStrings_l.INIT)
             If inputAutomationModuleConfigurationList <> Null Then
@@ -74,4 +74,8 @@ Type InputAutomationConfigurationFactory_S
         Return InputAutomationConfigurationFactory_S.jc().instance
     End Function
 End Type
+
+Function jcast_InputAutomationConfigurationFactory_inputautomationconfiguration:InputAutomationConfiguration(o:Object)
+    Return InputAutomationConfiguration(o)
+End Function
 

@@ -23,7 +23,7 @@ Type StoreFrontStatisticsComponent Extends HttpStoreComponentView
     
 
     Method addDomNodeInterfaces()
-        Self.addDomNodeInterface(DomNodeInterface(Self.domNodeInterface_StoreFrontStatisticsComponent_t))
+        Self.addDomNodeInterface(jcast_StoreFrontStatisticsComponent_domnodeinterface(Self.domNodeInterface_StoreFrontStatisticsComponent_t))
     End Method
     
 
@@ -55,4 +55,8 @@ Type StoreFrontStatisticsComponent_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_StoreFrontStatisticsComponent_domnodeinterface:DomNodeInterface(o:Object)
+    Return DomNodeInterface(o)
+End Function
 

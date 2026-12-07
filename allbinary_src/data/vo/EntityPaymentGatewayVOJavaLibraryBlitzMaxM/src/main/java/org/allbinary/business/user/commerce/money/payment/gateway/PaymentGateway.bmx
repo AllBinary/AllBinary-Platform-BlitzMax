@@ -48,7 +48,7 @@ Type PaymentGateway Extends JObject Implements PaymentGatewayInterface
     Method getFormData(hashMap_l:HashMap)
         Local stringUtil_l:StringUtil = StringUtil_S.getInstance()
         Local empty:String = stringUtil_l.EMPTY_STRING
-        Self.storeName_PaymentGateway = String(hashMap_l.get(StoreFrontData_S.getInstance().NAME.toString()))
+        Self.storeName_PaymentGateway = String(hashMap_l.get(StoreFrontData_S.getInstance().NAME))
         Self.name_PaymentGateway = String(hashMap_l.get(PaymentGatewayData_S.jc().NAME.toString()))
         Self.enable_PaymentGateway = stringUtil_l.getNonNull(String(hashMap_l.get(EntryData_S.getInstance().ENABLE)))
         Self.paymentMethod_PaymentGateway = stringUtil_l.getNonNull(String(hashMap_l.get(PaymentData_S.jc().METHOD_)))
@@ -511,7 +511,7 @@ Type PaymentGateway Extends JObject Implements PaymentGatewayInterface
     Method toHashMap:HashMap(isEncrypted:Int)
         Local paymentGatewayHashMap:HashMap = StdUtil_S.getInstance().createHashMap()
         paymentGatewayHashMap.put(EntryData_S.getInstance().ENABLE, Self.enable_PaymentGateway)
-        paymentGatewayHashMap.put(StoreFrontData_S.getInstance().NAME.toString(), Self.storeName_PaymentGateway)
+        paymentGatewayHashMap.put(StoreFrontData_S.getInstance().NAME, Self.storeName_PaymentGateway)
         paymentGatewayHashMap.put(PaymentGatewayData_S.jc().NAME.toString(), Self.getName())
         paymentGatewayHashMap.put(PaymentData_S.jc().METHOD_, Self.paymentMethod_PaymentGateway)
         paymentGatewayHashMap.put(PaymentGatewayData_S.jc().MODE.toString(), Self.mode_PaymentGateway)

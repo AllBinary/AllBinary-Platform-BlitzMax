@@ -29,7 +29,7 @@ Type WorkFlowsTag Extends StoreValidationTransformTag
                 ElseIf Self.getCommand().compareTo(Self.commonStrings_t.UPDATE) = 0 Then
                     Self.setName("Update Validation WorkFlow View")
                     Self.setObjectFile("views.admin.workflow.UpdateValidationView")
-                ElseIf Self.getCommand().compareTo(Self.commonStrings_t.DELETE_) = 0 Then
+                ElseIf Self.getCommand().compareTo(Self.commonStrings_t.DELETE__u6) = 0 Then
                     Self.setName("Delete Validation WorkFlow View")
                     Self.setObjectFile("views.admin.workflow.DeleteValidationView")
                 ElseIf Self.getCommand().compareTo(GLOBALS2_S.jc().BACKUP) = 0 Then

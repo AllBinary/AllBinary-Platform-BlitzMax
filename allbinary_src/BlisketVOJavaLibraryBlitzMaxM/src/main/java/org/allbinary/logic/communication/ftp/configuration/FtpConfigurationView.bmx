@@ -7,7 +7,7 @@ Type FtpConfigurationView Extends JObject Implements DomNodeInterface
     
 
     Method jinit_FtpConfigurationView:FtpConfigurationView(node_l:Node)
-        Self.setFtpConfigurationInterface(FtpConfigurationInterface(New FtpConfiguration.jinit_FtpConfiguration()))
+        Self.setFtpConfigurationInterface(jcast_FtpConfigurationView_ftpconfigurationinterface(New FtpConfiguration.jinit_FtpConfiguration()))
         Local chileNodeList:NodeList = node_l.getChildNodes()
         Local server:String = DomNodeHelper_S.getTextNodeValue(FtpConfigurationData_S.jc().SERVER, chileNodeList)
         Self.getFtpConfigurationInterface().setServer(server)
@@ -59,4 +59,8 @@ Type FtpConfigurationView_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_FtpConfigurationView_ftpconfigurationinterface:FtpConfigurationInterface(o:Object)
+    Return FtpConfigurationInterface(o)
+End Function
 

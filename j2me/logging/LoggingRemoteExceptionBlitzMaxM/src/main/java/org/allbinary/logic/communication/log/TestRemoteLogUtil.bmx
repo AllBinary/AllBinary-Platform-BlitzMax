@@ -6,7 +6,7 @@ Type TestRemoteLogUtil Extends JObject
     
 
     Method jinit_TestRemoteLogUtil:TestRemoteLogUtil()
-        Globals_S.getInstance().init(JR.className(Self).getClassLoader(), TestRemoteLogUtil_S.jc().PATH)
+        Globals_S.getInstance().init(ClassLoader_S.getSystemClassLoader(), TestRemoteLogUtil_S.jc().PATH)
         Local logUtil_l:LogUtil = LogUtil_S.getInstance()
         Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
         logUtil_l.put(commonStrings_l.EXCEPTION, "Test", "TestClass", New Exception.jinit_Exception("Pretend Exception"))

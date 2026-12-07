@@ -26,7 +26,7 @@ Type ClassLoaderUtil_S
     
 
     Function getName:String(anyType:Object)
-        Local classLoader_l:ClassLoader = JR.className(anyType).getClassLoader()
+        Local classLoader_l:ClassLoader = ClassLoader_S.getSystemClassLoader()
         If classLoader_l <> Null Then
             Return ("ClassLoader: " + JR.className(classLoader_l))
         End If

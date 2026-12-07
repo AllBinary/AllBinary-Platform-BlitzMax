@@ -2,9 +2,9 @@
 ' package org.allbinary.debug
 ' juses DebugInterface
 
-Type NoDebug Extends JObject Implements DebugInterface
+Type NoDebug_ Extends JObject Implements DebugInterface
 
-    Method jinit_NoDebug:NoDebug()
+    Method jinit_NoDebug_:NoDebug_()
         Return Self
     End Method
     
@@ -32,13 +32,13 @@ Type NoDebug Extends JObject Implements DebugInterface
     End Method
 End Type
 
-Type NoDebug_S
-    Global jinst:NoDebug_S
+Type NoDebug__S
+    Global jinst:NoDebug__S
     Field SINGLETON:DebugInterface
 
-    Function jc:NoDebug_S()
+    Function jc:NoDebug__S()
         If jinst = Null Then
-            jinst = New NoDebug_S
+            jinst = New NoDebug__S
             jinst.jclinit()
         End If
         Return jinst

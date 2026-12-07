@@ -30,7 +30,7 @@ Type GeographicMapCellPositionEvent Extends AllBinaryEventObject
     
 
     Method getGeographicMapCellPosition:GeographicMapCellPosition()
-        Return GeographicMapCellPosition(Self.geographicMapCellPosition_GeographicMapCellPositionEvent)
+        Return jcast_GeographicMapCellPositionEvent_geographicmapcellposition(Self.geographicMapCellPosition_GeographicMapCellPositionEvent)
     End Method
     
 
@@ -57,4 +57,8 @@ Type GeographicMapCellPositionEvent_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_GeographicMapCellPositionEvent_geographicmapcellposition:GeographicMapCellPosition(o:Object)
+    Return GeographicMapCellPosition(o)
+End Function
 

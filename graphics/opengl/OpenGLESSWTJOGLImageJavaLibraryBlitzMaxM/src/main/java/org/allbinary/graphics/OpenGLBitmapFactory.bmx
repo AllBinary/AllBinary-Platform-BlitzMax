@@ -18,7 +18,7 @@ Type OpenGLBitmapFactory Extends PlatformBitmapBaseFactory
     
 
     Method createBitmap:OpenGLBitmap(width:Int, height:Int, config:OpenGLBitmapConfig)
-        Return New OpenGLBitmap.jinit_OpenGLBitmap(Image_S.createImage(width, height))
+        Return New OpenGLBitmap.jinit_OpenGLBitmap(Image_S.createImageWH(width, height))
     End Method
     
 

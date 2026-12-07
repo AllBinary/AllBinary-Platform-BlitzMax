@@ -19,7 +19,7 @@ Type PaymentGatewayHelper Extends BasicTable
         Self.jfields_PaymentGatewayHelper()
         Try
             Self.weblisketSession_PaymentGatewayHelper_t = New WeblisketSession.jinit_WeblisketSession(hashMap_l, pageContext_l)
-            Self.httpServletRequest_PaymentGatewayHelper_t = HttpServletRequest(pageContext_l.getRequest())
+            Self.httpServletRequest_PaymentGatewayHelper_t = jcast_PaymentGatewayHelper_httpservletrequest(pageContext_l.getRequest())
             Self.portion_PaymentGatewayHelper_t = New Portion.jinit_Portion(hashMap_l)
         Catch e:Exception
             If LogConfigTypes_S.jc().LOGGING.contains(LogConfigTypeFactory_S.getInstance().PAYMENTERROR) Then
@@ -197,4 +197,8 @@ Type PaymentGatewayHelper_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_PaymentGatewayHelper_httpservletrequest:HttpServletRequest(o:Object)
+    Return HttpServletRequest(o)
+End Function
 

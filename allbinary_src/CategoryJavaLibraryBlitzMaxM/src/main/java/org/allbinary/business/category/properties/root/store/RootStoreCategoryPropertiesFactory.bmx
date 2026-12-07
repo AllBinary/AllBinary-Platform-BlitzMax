@@ -14,35 +14,35 @@ Type RootStoreCategoryPropertiesFactory Extends JObject Implements CategoryPrope
 
     Method jinit_RootStoreCategoryPropertiesFactory:RootStoreCategoryPropertiesFactory(transformInfoInterface_l:TransformInfoInterface)
         Self.jfields_RootStoreCategoryPropertiesFactory()
-        Self.categoryPropertiesInterface_RootStoreCategoryPropertiesFactory_t = CategoryPropertiesInterface(New RootStoreCategoryProperties.jinit_RootStoreCategoryProperties(transformInfoInterface_l))
+        Self.categoryPropertiesInterface_RootStoreCategoryPropertiesFactory_t = jcast_RootStoreCategoryPropertiesFactory_categorypropertiesinterface(New RootStoreCategoryProperties.jinit_RootStoreCategoryProperties(transformInfoInterface_l))
         Return Self
     End Method
     
 
     Method jinit_RootStoreCategoryPropertiesFactory:RootStoreCategoryPropertiesFactory(transformInfoInterface_l:TransformInfoInterface, abPath_l:AbPath)
         Self.jfields_RootStoreCategoryPropertiesFactory()
-        Self.categoryPropertiesInterface_RootStoreCategoryPropertiesFactory_t = CategoryPropertiesInterface(New RootStoreCategoryProperties.jinit_RootStoreCategoryProperties(transformInfoInterface_l, abPath_l))
+        Self.categoryPropertiesInterface_RootStoreCategoryPropertiesFactory_t = jcast_RootStoreCategoryPropertiesFactory_categorypropertiesinterface(New RootStoreCategoryProperties.jinit_RootStoreCategoryProperties(transformInfoInterface_l, abPath_l))
         Return Self
     End Method
     
 
     Method jinit_RootStoreCategoryPropertiesFactory:RootStoreCategoryPropertiesFactory(transformInfoInterface_l:TransformInfoInterface, node_l:Node)
         Self.jfields_RootStoreCategoryPropertiesFactory()
-        Self.categoryPropertiesInterface_RootStoreCategoryPropertiesFactory_t = CategoryPropertiesInterface(New RootStoreCategoryProperties.jinit_RootStoreCategoryProperties(transformInfoInterface_l, node_l))
+        Self.categoryPropertiesInterface_RootStoreCategoryPropertiesFactory_t = jcast_RootStoreCategoryPropertiesFactory_categorypropertiesinterface(New RootStoreCategoryProperties.jinit_RootStoreCategoryProperties(transformInfoInterface_l, node_l))
         Return Self
     End Method
     
 
     Method jinit_RootStoreCategoryPropertiesFactory:RootStoreCategoryPropertiesFactory(transformInfoInterface_l:TransformInfoInterface, categoryPropertiesHashMap:HashMap)
         Self.jfields_RootStoreCategoryPropertiesFactory()
-        Self.categoryPropertiesInterface_RootStoreCategoryPropertiesFactory_t = CategoryPropertiesInterface(New RootStoreCategoryProperties.jinit_RootStoreCategoryProperties(transformInfoInterface_l, categoryPropertiesHashMap))
+        Self.categoryPropertiesInterface_RootStoreCategoryPropertiesFactory_t = jcast_RootStoreCategoryPropertiesFactory_categorypropertiesinterface(New RootStoreCategoryProperties.jinit_RootStoreCategoryProperties(transformInfoInterface_l, categoryPropertiesHashMap))
         Return Self
     End Method
     
 
     Method getInstance:CategoryPropertiesInterface()
         Try
-            Return CategoryPropertiesInterface(Self.categoryPropertiesInterface_RootStoreCategoryPropertiesFactory_t)
+            Return jcast_RootStoreCategoryPropertiesFactory_categorypropertiesinterface(Self.categoryPropertiesInterface_RootStoreCategoryPropertiesFactory_t)
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             If LogConfigTypes_S.jc().LOGGING.contains(LogConfigTypeFactory_S.getInstance().ENTITYFACTORYERROR) Then
@@ -68,4 +68,8 @@ Type RootStoreCategoryPropertiesFactory_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_RootStoreCategoryPropertiesFactory_categorypropertiesinterface:CategoryPropertiesInterface(o:Object)
+    Return CategoryPropertiesInterface(o)
+End Function
 

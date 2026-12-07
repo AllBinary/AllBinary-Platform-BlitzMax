@@ -7,7 +7,7 @@ Type UserConfigurationView Extends JObject Implements DomNodeInterface
     
 
     Method jinit_UserConfigurationView:UserConfigurationView(node_l:Node)
-        Self.userConfigurationInterface_UserConfigurationView_t = UserConfigurationInterface(New UserConfiguration.jinit_UserConfiguration())
+        Self.userConfigurationInterface_UserConfigurationView_t = jcast_UserConfigurationView_userconfigurationinterface(New UserConfiguration.jinit_UserConfiguration())
         Local childNodeList:NodeList = node_l.getChildNodes()
         Local emailConfigurationNode:Node = DomSearchHelper_S.getNode(UserEmailConfigurationData_S.jc().NAME, childNodeList)
         Local userEmailConfigurationView_l:UserEmailConfigurationView = New UserEmailConfigurationView.jinit_UserEmailConfigurationView(emailConfigurationNode)
@@ -60,4 +60,8 @@ Type UserConfigurationView_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_UserConfigurationView_userconfigurationinterface:UserConfigurationInterface(o:Object)
+    Return UserConfigurationInterface(o)
+End Function
 

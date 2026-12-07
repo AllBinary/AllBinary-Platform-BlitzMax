@@ -16,15 +16,15 @@ Type MultitouchReleaseHelper Extends ReleaseHelper
         Local nextTouchButtonInput:TouchButtonInput
         Local gameKeyEvent_l:GameKeyEvent
         If 1 Then
-            Local index:Int = Self.touchButtonRecognizer_t.currentlyPressedTouchButtonSingleton.size() - 1
+            Local index:Int = Self.touchButtonRecognizer_t.currentlyPressedTouchButtonSingleton_t.size() - 1
             #jl1
             While index >= 0
-            nextTouchButtonInput = Self.touchButtonRecognizer_t.currentlyPressedTouchButtonSingleton.get(index)
+            nextTouchButtonInput = Self.touchButtonRecognizer_t.currentlyPressedTouchButtonSingleton_t.get(index)
             If cancelTouchButtonInput = nextTouchButtonInput Then
                 gameKeyEvent_l = nextTouchButtonInput.getGameKeyEvent()
-                Self.touchButtonRecognizer_t.upGameKeyEventHandler.fireEvent(gameKeyEvent_l)
-                Self.touchButtonRecognizer_t.upGameKeyEventHandler.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent_l)
-                Self.touchButtonRecognizer_t.currentlyPressedTouchButtonSingleton.removeAt(index)
+                Self.touchButtonRecognizer_t.upGameKeyEventHandler_t.fireEvent(gameKeyEvent_l)
+                Self.touchButtonRecognizer_t.upGameKeyEventHandler_t.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent_l)
+                Self.touchButtonRecognizer_t.currentlyPressedTouchButtonSingleton_t.removeAt(index)
             End If
                 index :- 1
             Wend

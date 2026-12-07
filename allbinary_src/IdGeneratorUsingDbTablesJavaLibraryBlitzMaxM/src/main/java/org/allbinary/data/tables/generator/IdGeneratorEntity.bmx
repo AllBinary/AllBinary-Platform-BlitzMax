@@ -52,9 +52,9 @@ Type IdGeneratorEntity Extends AbSqlBean Implements IdGeneratorEntityInterface
     Method delete_(value:String)
         Try
             Super.deleteWhere(Self.NAME, value)
-            Self.logUtil_t.putF(Self.commonStrings_t.SUCCESS, Self, Self.commonStrings_t.delete_)
+            Self.logUtil_t.putF(Self.commonStrings_t.SUCCESS, Self, Self.commonStrings_t.delete__u0)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.FAILURE, Self, Self.commonStrings_t.delete_, e)
+            Self.logUtil_t.put(Self.commonStrings_t.FAILURE, Self, Self.commonStrings_t.delete__u0, e)
         End Try
     End Method
     

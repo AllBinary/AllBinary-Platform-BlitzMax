@@ -19,7 +19,7 @@ Type NativeLibraryHelperWrapper Extends JObject
         params[0] = Self.getLibraryName()
         Local classes:String[] = New String[1]
         classes[0] = JR.className(Self.getLibraryName())
-        Self.loader_NativeLibraryHelperWrapper = New NativeLibraryClassLoader.jinit_NativeLibraryClassLoader(JR.className(Self).getClassLoader())
+        Self.loader_NativeLibraryHelperWrapper = New NativeLibraryClassLoader.jinit_NativeLibraryClassLoader(ClassLoader_S.getSystemClassLoader())
         Local myClass:String = Self.loader_NativeLibraryHelperWrapper.loadClass("dynamic.NativeLibraryHelper")
         Local constructor_l:Constructor = myClass.getConstructor(classes)
         Self.anyType_NativeLibraryHelperWrapper = constructor_l.newInstance(params)

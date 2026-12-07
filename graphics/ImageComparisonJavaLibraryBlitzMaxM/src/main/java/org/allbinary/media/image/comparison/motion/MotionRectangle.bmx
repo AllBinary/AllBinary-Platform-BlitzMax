@@ -35,7 +35,7 @@ Type MotionRectangle Extends JObject Implements Cloneable
     
 
     Method clone:Object()
-        Local motionRectangle_l:MotionRectangle = New MotionRectangle.jinit_MotionRectangle(Rectangle(Self.getRectangle().clone()))
+        Local motionRectangle_l:MotionRectangle = New MotionRectangle.jinit_MotionRectangle(jcast_MotionRectangle_rectangle(Self.getRectangle().clone()))
         motionRectangle_l.setPixelDeltaVector(BasicArrayList(Self.getPixelDeltaVector().clone()))
         Return motionRectangle_l
     End Method
@@ -55,4 +55,8 @@ Type MotionRectangle_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_MotionRectangle_rectangle:Rectangle(o:Object)
+    Return Rectangle(o)
+End Function
 

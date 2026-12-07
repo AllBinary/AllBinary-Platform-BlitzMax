@@ -63,7 +63,7 @@ Type CategoryRequestHelper Extends ModifyTable
                 Self.setCategoryLoader(requestNode)
                 Local parentCategoryNode:Node = DomSearchHelper_S.getNode(categoryData_l.PARENT, requestNode.getChildNodes())
                 Local categoryNode:Node = DomSearchHelper_S.getNode(categoryData_l.NAME, parentCategoryNode.getChildNodes())
-                Self.categoryInterface_CategoryRequestHelper_t = CategoryInterface(New StoreCategoryFactory.jinit_StoreCategoryFactory(Self.transformInfoInterface_CategoryRequestHelper_t).getRootInstanceFromNode(categoryNode))
+                Self.categoryInterface_CategoryRequestHelper_t = jcast_CategoryRequestHelper_categoryinterface(New StoreCategoryFactory.jinit_StoreCategoryFactory(Self.transformInfoInterface_CategoryRequestHelper_t).getRootInstanceFromNode(categoryNode))
                 Self.categoryInterface_CategoryRequestHelper_t = Self.categoryLoaderInterface_CategoryRequestHelper_t.get(Self.categoryInterface_CategoryRequestHelper_t)
                 If LogConfigTypes_S.jc().LOGGING.contains(LogConfigTypeFactory_S.getInstance().TAGHELPER) Then
                     Self.categoryInterface_CategoryRequestHelper_t.log()
@@ -74,7 +74,7 @@ Type CategoryRequestHelper Extends ModifyTable
                     If LogConfigTypes_S.jc().LOGGING.contains(LogConfigTypeFactory_S.getInstance().TAGHELPER) Then
                         Self.logUtil_t.putF("Loading Child Category", Self, "getXmlData()")
                     End If
-                    Self.childCategoryInterface_CategoryRequestHelper = CategoryInterface(New StoreCategoryFactory.jinit_StoreCategoryFactory(Self.transformInfoInterface_CategoryRequestHelper_t).getInstance(childCategoryNode))
+                    Self.childCategoryInterface_CategoryRequestHelper = jcast_CategoryRequestHelper_categoryinterface(New StoreCategoryFactory.jinit_StoreCategoryFactory(Self.transformInfoInterface_CategoryRequestHelper_t).getInstance(childCategoryNode))
                     If LogConfigTypes_S.jc().LOGGING.contains(LogConfigTypeFactory_S.getInstance().TAGHELPER) Then
                         Self.childCategoryInterface_CategoryRequestHelper.log()
                         Self.logUtil_t.putF("Loaded Child Category", Self, "getXmlData()")
@@ -97,7 +97,7 @@ Type CategoryRequestHelper Extends ModifyTable
             Local storeName:String = DomNodeHelper_S.getTextNodeValue(storeNameNode)
             If storeName <> Null Then
                 Local storeFrontInterface_l:StoreFrontInterface = StoreFrontFactory_S.getInstance(storeName)
-                Self.transformInfoInterface_CategoryRequestHelper_t = TransformInfoInterface(New TransformInfoBasic.jinit_TransformInfoBasic(storeFrontInterface_l, Self.hashMap_CategoryRequestHelper_t, Self.pageContext_CategoryRequestHelper_t))
+                Self.transformInfoInterface_CategoryRequestHelper_t = jcast_CategoryRequestHelper_transforminfointerface(New TransformInfoBasic.jinit_TransformInfoBasic(storeFrontInterface_l, Self.hashMap_CategoryRequestHelper_t, Self.pageContext_CategoryRequestHelper_t))
                 If Self.transformInfoInterface_CategoryRequestHelper_t = Null Then
                     Throw New Exception.jinit_Exception("TransformInfo null")
                 End If
@@ -233,4 +233,12 @@ Type CategoryRequestHelper_S
         Self.categoryRequest = New StringMaker.jinit_StringMaker().append("<").append(CategoryData_S.getInstance().REQUEST).append(">").toString()
     End Method
 End Type
+
+Function jcast_CategoryRequestHelper_categoryinterface:CategoryInterface(o:Object)
+    Return CategoryInterface(o)
+End Function
+
+Function jcast_CategoryRequestHelper_transforminfointerface:TransformInfoInterface(o:Object)
+    Return TransformInfoInterface(o)
+End Function
 

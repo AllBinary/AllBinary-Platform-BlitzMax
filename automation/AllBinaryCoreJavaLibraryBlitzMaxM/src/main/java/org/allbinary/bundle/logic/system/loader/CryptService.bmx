@@ -17,7 +17,7 @@ Type CryptService Extends JObject
 
     Method jinit_CryptService:CryptService()
         Self.jfields_CryptService()
-        Globals_S.getInstance().init(JR.className(Self).getClassLoader(), "./")
+        Globals_S.getInstance().init(ClassLoader_S.getSystemClassLoader(), "./")
         Self.logUtil_t.putF("Set Globals: " + URLGLOBALS_S.getWebappPath(), Self, Self.commonStrings_CryptService_t.CONSTRUCTOR)
         Return Self
     End Method

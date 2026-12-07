@@ -17,7 +17,7 @@ Type ReverseVelocityBoundsVisitor Extends JObject Implements BoundsVisitorInterf
         Self.jfields_ReverseVelocityBoundsVisitor()
         Self.layerInterface_ReverseVelocityBoundsVisitor_t = layerInterface_l
         Local velocityInterfaceCompositeInterface_l:VelocityInterfaceCompositeInterface = VelocityInterfaceCompositeInterface(layerInterface_l)
-        Self.velocityInterface_t = VelocityInterface(velocityInterfaceCompositeInterface_l.getVelocityProperties())
+        Self.velocityInterface_t = jcast_ReverseVelocityBoundsVisitor_velocityinterface(velocityInterfaceCompositeInterface_l.getVelocityProperties())
         Return Self
     End Method
     
@@ -74,4 +74,8 @@ Type ReverseVelocityBoundsVisitor_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_ReverseVelocityBoundsVisitor_velocityinterface:VelocityInterface(o:Object)
+    Return VelocityInterface(o)
+End Function
 

@@ -124,7 +124,7 @@
 
         <module>../../../allbinary_src/licensing/ApplicationConfigurationJavaLibraryBlitzMaxM</module>
         <module>../../../allbinary_src/licensing/ApplicationConfigurationNoFSJavaLibraryBlitzMaxM</module>
-        <module>../../input/AllBinaryMagneticFieldSensorJavaLibraryBlitzMaxM</module>
+        <!--<module>../../input/AllBinaryMagneticFieldSensorJavaLibraryBlitzMaxM</module>-->
         <!--<module>../../android/VirtualKeyboardJavaLibraryBlitzMaxM</module>-->
 
     </modules>

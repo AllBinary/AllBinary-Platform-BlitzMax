@@ -40,7 +40,7 @@ Type CategoryView Extends JObject Implements DomNodeInterface
             If InterfaceUtil_S.isImplemented("CategoryPropertiesInterface", anyType) Then
                 categoryPropertiesInterface_l = CategoryPropertiesInterface(anyType)
             ElseIf InterfaceUtil_S.isImplemented("CategoryInterface", anyType) Then
-                Local categoryInterface_l:CategoryInterface = CategoryInterface(anyType)
+                Local categoryInterface_l:CategoryInterface = jcast_CategoryView_categoryinterface(anyType)
                 categoryPropertiesInterface_l = categoryInterface_l.getProperties()
             Else
                 Local isImpl:String = InterfaceUtil_S.viewAll(JR.className(anyType), CommonSeps_S.getInstance().NEW_LINE)
@@ -69,4 +69,8 @@ Type CategoryView_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_CategoryView_categoryinterface:CategoryInterface(o:Object)
+    Return CategoryInterface(o)
+End Function
 

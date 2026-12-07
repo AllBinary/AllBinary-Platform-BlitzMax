@@ -29,7 +29,7 @@ Type ResourceUtil Extends JObject
     
 
     Method getContext:Context()
-        Return Context(Self.context_ResourceUtil)
+        Return jcast_ResourceUtil_context(Self.context_ResourceUtil)
     End Method
     
 
@@ -92,7 +92,7 @@ Type ResourceUtil Extends JObject
     Method getResourceAsStream:InputStream(resource:String)
         Local integer_l:JInteger = JInteger(Self.hashMap_ResourceUtil.get(resource))
         Local id:Int = integer_l.intValue()
-        Local resources_l:Resources = (Resources(Self.resources_ResourceUtil))
+        Local resources_l:Resources = (jcast_ResourceUtil_resources(Self.resources_ResourceUtil))
         Local inputStream_l:InputStream = resources_l.openRawResource(id)
         If inputStream_l <> Null Then
             Return inputStream_l
@@ -122,4 +122,12 @@ Type ResourceUtil_S
         Return ResourceUtil_S.jc().instance
     End Function
 End Type
+
+Function jcast_ResourceUtil_context:Context(o:Object)
+    Return Context(o)
+End Function
+
+Function jcast_ResourceUtil_resources:Resources(o:Object)
+    Return Resources(o)
+End Function
 
