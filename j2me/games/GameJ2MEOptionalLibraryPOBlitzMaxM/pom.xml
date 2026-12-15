@@ -63,7 +63,7 @@
         <module>../../../../workblitzmax/j2me/media/graphics/FormJSEJavaLibraryBlitzMaxM</module>
         -->
 
-        <!--<module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryBlitzMaxM</module>-->
+        <module>../../media/sound/J2SEMediaMIDPMinimalJavaLibraryBlitzMaxM</module>
 <!--        <module>../../media/sound/NotDeviceSpecificMIDP2JavaLibraryBlitzMaxM</module>-->
         <!--<module>../../media/sound/MediaMIDP2ForHTMLJavaLibraryBlitzMaxM</module>-->
 

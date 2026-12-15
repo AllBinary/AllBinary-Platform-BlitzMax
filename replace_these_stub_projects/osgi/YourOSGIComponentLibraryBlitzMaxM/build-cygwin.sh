@@ -8,13 +8,23 @@
 # into allbinary_blitzmax_clinits.exe and runs it: jrunclinits.bmx (Included last) runs every static initializer of the unit
 # (Foo_S.jc() of every Foo_S with a jclinit, class name order). A Java exception (Throwable, and the debug runtime's
 # TNullObjectException / TArrayBoundsException as NullPointerException / ArrayIndexOutOfBoundsException) is reported
-# "BlitzMax static initializer Foo left exception E (reset)" and the run continues; any other thrown object, a crash, a
-# timeout or a missing "BlitzMax static initializers run: N (K left an exception)" line fails the module.
+# "BlitzMax static initializer Foo left exception E (reset)" and the run continues.
+# The run check (BlitzMax integration s2, the Teal/C3/Kit/Factor/Blitz3D standard):
+# - the runner generator prints "BlitzMax static initializers to run: N" and a random per-generation key line
+#   "BlitzMax static initializers key: <32 hex>"; the program prints an empty line, the key line and
+#   "BlitzMax static initializers run: N (K left an exception)" as its LAST lines;
+# - the program is started by planned_language_build/blitzmax/blitzmax_run.ps1: no window (never takes focus), stdin NUL,
+#   stdout/stderr files, a job object, Windows error boxes off, any dialog ends the run (exit 3), output cap (exit 5),
+#   timeout BLITZMAX_RUN_TIMEOUT (exit 124);
+# - the module fails unless: bmk exit 0 without "Compile Error|Build Error" and a new exe, run exit 0, no "failed:" line,
+#   the last two non-empty stdout lines (CR stripped) are exactly the key line and the count line with N = to-run and
+#   K = the report lines printed. No retries.
 # This project's sources are written to <output>/src and again to <output>/modules/<artifactId>.
 # Arguments: source_dir output_dir object_dir dependency_dir runtime_dir compiler "flags" artifactId fail_on_error
 # compiler is the BlitzMax NG install (its MinGW32x64 is used read only). The modules are built in a BlitzMax root copy with
-# bin, mod/brl.mod and mod/pub.mod (BLITZMAX_ROOT, default allbinary_scratch/blitzmax/bmxroot), so nothing is written into
-# the install; its bin/custom.bmk must set -O0 and the gcc garbage collection parameters (checked below).
+# bin, mod/brl.mod and mod/pub.mod (BLITZMAX_ROOT, default C:/blitzmax/bmxroot: a tool root on C: like C:/vlang, never in
+# Temp/scratch), so nothing is written into the install; its bin/custom.bmk must set -O0 and the gcc garbage collection
+# parameters (checked below).
 
 set -uo pipefail
 
@@ -28,10 +38,18 @@ runtime_dir="$(cygpath -u "$5")"
 compiler="$(cygpath -u "$6")"
 artifact="$8"
 fail_on_error="${9:-true}"
-bmx_root="${BLITZMAX_ROOT:-G:/c/Users/User/AppData/Local/Temp/claude/allbinary_scratch/blitzmax/bmxroot}"
+bmx_root="${BLITZMAX_ROOT:-C:/blitzmax/bmxroot}"
 bmx_root_unix="$(cygpath -u "$bmx_root")"
 mingw="$(cygpath -w "$compiler/MinGW32x64")"
-gcc_exe="$compiler/MinGW32x64/bin/gcc.exe"
+runner="${BLITZMAX_RUNNER:-G:/mnt/bc/mydev/work/allbinary_src/JavaAsXmlToLanguageLibraryM/planned_language_build/blitzmax/blitzmax_run.ps1}"
+
+fail() {
+    echo "BlitzMax build failed: $artifact" >&2
+    if [ "$fail_on_error" = "true" ]; then
+        exit 1
+    fi
+    exit 0
+}
 
 if [ ! -d "$source_dir" ]; then
     echo "No BlitzMax sources: $source_dir"
@@ -123,25 +141,32 @@ fi
         echo "Import \"$(basename "$c_source")\""
     done
 } > "$unit/jcheck.bmx"
-list="$(cd "$tree" && { ls allbinary_java.bmx 2>/dev/null; find . -name '*.bmx' ! -path './allbinary_java.bmx' | sed 's|^\./||' | sort; })"
-# The copies and the two lists are written by one Cygwin perl (a cp per file was slow on Windows); prints the count
-index="$(printf '%s\n' "$list" | UNIT="$unit" TREE="$tree" /usr/bin/perl -e '
+# The copies and the two lists are written by one Cygwin perl (a cp per file was slow on Windows); prints the count.
+# Order: allbinary_java.bmx first, then the other files sorted by their tree path.
+index="$(TREE="$tree" UNIT="$unit" /usr/bin/perl -e '
+    use strict;
     use File::Copy;
+    use File::Find;
+    my @files;
+    find({ no_chdir => 1, wanted => sub {
+        return unless -f $_ && /\.bmx$/;
+        my $relative = substr($File::Find::name, length($ENV{TREE}) + 1);
+        push @files, $relative unless $relative eq "allbinary_java.bmx";
+    } }, $ENV{TREE});
+    @files = sort @files;
+    unshift @files, "allbinary_java.bmx" if -f "$ENV{TREE}/allbinary_java.bmx";
+    open(my $check, ">>", "$ENV{UNIT}/jcheck.bmx") or die "jcheck.bmx: $!\n";
+    open(my $list, ">", "$ENV{UNIT}/files.txt") or die "files.txt: $!\n";
     my $index = 0;
-    my ($check, $files);
-    while (my $relative = <STDIN>) {
-        chomp $relative;
-        next if $relative eq "";
-        if ($index == 0) {
-            open($check, ">>", "$ENV{UNIT}/jcheck.bmx") or die "jcheck.bmx: $!\n";
-            open($files, ">>", "$ENV{UNIT}/files.txt") or die "files.txt: $!\n";
-        }
+    for my $relative (@files) {
         $index++;
         my $name = sprintf("f%05d.bmx", $index);
         copy("$ENV{TREE}/$relative", "$ENV{UNIT}/$name") or warn "cp: $ENV{TREE}/$relative: $!\n";
         print $check "Include \"$name\"\n";
-        print $files "$name $relative\n";
+        print $list "$name $relative\n";
     }
+    close($check);
+    close($list);
     print $index;
 ')"
 cp "$unit/files.txt" "$object_dir/files.txt"
@@ -151,35 +176,39 @@ cd "$unit" || exit 1
 # Every class a converted file uses (its ' juses line) must be a type of the unit: a class no file defines (an optional
 # dependency of a dependency is not transitive, or a Java library class the runtime does not have) is named here for
 # BlitzMaxPomOptionalDependencyAdder, all at once, and the module fails (bcc would stop at the first one)
-grep -h -o -E '^(Type|Interface) [A-Za-z0-9_]+' f*.bmx | sed 's/^[A-Za-z]* //' | tr 'A-Z' 'a-z' | sort -u > defined.txt
-cp defined.txt "$object_dir/defined.txt"
-missing="$(grep -H "^' juses" f*.bmx | perl -e '
-    my %defined;
-    open(my $d, "<", "defined.txt"); while (<$d>) { chomp; $defined{$_} = 1; } close($d);
-    my %names;
-    open(my $in, "<", "files.txt"); while (<$in>) { chomp; my ($n, $r) = split / /, $_, 2; $names{$n} = $r; } close($in);
-    my %seen;
-    while (<STDIN>) {
-        chomp;
-        my ($file, $line) = split /:/, $_, 2;
-        $line =~ s/^. juses//;
-        for my $class (split " ", $line) {
-            next if $defined{lc $class} || $seen{$class}++;
-            print "BlitzMax missing class: $class (used by $names{$file})\n";
+missing="$(/usr/bin/perl -e '
+    use strict;
+    my (%defined, %names, %seen);
+    my @units = sort glob("f*.bmx");
+    for my $file (@units) {
+        open(my $in, "<", $file) or next;
+        while (my $line = <$in>) { $defined{lc $1} = 1 if $line =~ /^(?:Type|Interface) ([A-Za-z0-9_]+)/; }
+        close($in);
+    }
+    open(my $d, ">", "defined.txt"); print $d "$_\n" for sort keys %defined; close($d);
+    open(my $l, "<", "files.txt"); while (<$l>) { chomp; my ($n, $r) = split / /, $_, 2; $names{$n} = $r; } close($l);
+    for my $file (@units) {
+        open(my $in, "<", $file) or next;
+        while (my $line = <$in>) {
+            next unless $line =~ /^. juses(.*)$/;
+            for my $class (split " ", $1) {
+                next if $defined{lc $class} || $seen{$class}++;
+                print "BlitzMax missing class: $class (used by $names{$file})\n";
+            }
         }
+        close($in);
     }
 ')"
+cp defined.txt "$object_dir/defined.txt"
 if [ -n "$missing" ]; then
     echo "$missing" | head -100
-    echo "BlitzMax build failed: $artifact" >&2
-    if [ "$fail_on_error" = "true" ]; then
-        exit 1
-    fi
-    exit 0
+    fail
 fi
 # The static initializer runner: every type Foo_S that has a jclinit (a Java class with a static initializer or static
-# field initializers), class name order, each in its own Try
-perl -e '
+# field initializers), class name order, one jcl_run per class. Written with the to-run count and a random key; both are
+# printed here and the program must end with them.
+/usr/bin/perl -e '
+    use strict;
     my %clinit;
     for my $file (sort glob("f*.bmx")) {
         open(my $in, "<", $file) or next;
@@ -191,25 +220,47 @@ perl -e '
         }
         close($in);
     }
-    print "'"'"' Runs every static initializer of the unit (written by build-cygwin.sh)\n";
-    # One Try in jcl_run and one small function per initializer (a main function with a Try per initializer made cc1 fail)
-    print "Global jcl_count:Int = 0\nGlobal jcl_left:Int = 0\n";
-    print "Function jcl_run(jcl_class:String, jcl_initializer())\n    Try\n        jcl_initializer()\n";
-    print "    Catch jcl_e:Throwable\n        Print \"BlitzMax static initializer \" + jcl_class + \" left exception \" + jcl_e.toString() + \" (reset)\"\n        jcl_left :+ 1\n";
-    print "    Catch jcl_n:TNullObjectException\n        Print \"BlitzMax static initializer \" + jcl_class + \" left exception java.lang.NullPointerException (reset)\"\n        jcl_left :+ 1\n";
-    print "    Catch jcl_a:TArrayBoundsException\n        Print \"BlitzMax static initializer \" + jcl_class + \" left exception java.lang.ArrayIndexOutOfBoundsException (reset)\"\n        jcl_left :+ 1\n";
-    print "    Catch jcl_o:Object\n        Print \"BlitzMax static initializer \" + jcl_class + \" failed: \" + jcl_o.ToString()\n";
-    print "    End Try\n    jcl_count :+ 1\nEnd Function\n";
+    open(my $random, "<:raw", "/dev/urandom") or die "no /dev/urandom\n";
+    my $bytes = "";
+    read($random, $bytes, 16) == 16 or die "short /dev/urandom read\n";
+    close($random);
+    my $key = unpack("H*", $bytes);
     my @types = sort { lc($a) cmp lc($b) } keys %clinit;
+    open(my $out, ">", "jrunclinits.bmx") or die "jrunclinits.bmx: $!\n";
+    print $out "'"'"' Runs every static initializer of the unit (written by build-cygwin.sh)\n";
+    # One Try in jcl_run and one small function per initializer (a main function with a Try per initializer made cc1 fail).
+    # A report is one line: line ends of the exception text become spaces.
+    print $out "Global jcl_count:Int = 0\nGlobal jcl_left:Int = 0\n";
+    print $out "Function jcl_line:String(jcl_text:String)\n    Return jcl_text.Replace(\"~r\", \" \").Replace(\"~n\", \" \")\nEnd Function\n";
+    print $out "Function jcl_run(jcl_class:String, jcl_initializer())\n    Try\n        jcl_initializer()\n";
+    print $out "    Catch jcl_e:Throwable\n        Print \"BlitzMax static initializer \" + jcl_class + \" left exception \" + jcl_line(jcl_e.toString()) + \" (reset)\"\n        jcl_left :+ 1\n";
+    print $out "    Catch jcl_n:TNullObjectException\n        Print \"BlitzMax static initializer \" + jcl_class + \" left exception java.lang.NullPointerException (reset)\"\n        jcl_left :+ 1\n";
+    print $out "    Catch jcl_a:TArrayBoundsException\n        Print \"BlitzMax static initializer \" + jcl_class + \" left exception java.lang.ArrayIndexOutOfBoundsException (reset)\"\n        jcl_left :+ 1\n";
+    print $out "    Catch jcl_o:Object\n        Print \"BlitzMax static initializer \" + jcl_class + \" failed: \" + jcl_line(jcl_o.ToString())\n";
+    print $out "    End Try\n    jcl_count :+ 1\nEnd Function\n";
     for my $index (0 .. $#types) {
-        print "Function jcl_$index()\n    $types[$index].jc()\nEnd Function\n";
+        print $out "Function jcl_$index()\n    $types[$index].jc()\nEnd Function\n";
     }
     for my $index (0 .. $#types) {
         (my $class = $types[$index]) =~ s/_S$//;
-        print "jcl_run(\"$class\", jcl_$index)\n";
+        print $out "jcl_run(\"$class\", jcl_$index)\n";
     }
-    print "Print \"BlitzMax static initializers run: \" + jcl_count + \" (\" + jcl_left + \" left an exception)\"\n";
-' > jrunclinits.bmx
+    print $out "Print \"\"\nPrint \"BlitzMax static initializers key: $key\"\n";
+    print $out "Print \"BlitzMax static initializers run: \" + jcl_count + \" (\" + jcl_left + \" left an exception)\"\n";
+    close($out);
+    open(my $info, ">", "jrunclinits.info") or die "jrunclinits.info: $!\n";
+    print $info scalar(@types), "\n$key\n";
+    close($info);
+'
+generator_status=$?
+if [ "$generator_status" != "0" ] || [ ! -s jrunclinits.info ]; then
+    echo "BlitzMax static initializer runner not written (exit $generator_status)"
+    fail
+fi
+to_run="$(head -1 jrunclinits.info | tr -d '\r')"
+key_line="BlitzMax static initializers key: $(tail -1 jrunclinits.info | tr -d '\r')"
+echo "BlitzMax static initializers to run: $to_run"
+echo "$key_line"
 echo "Include \"jrunclinits.bmx\"" >> jcheck.bmx
 cp jrunclinits.bmx "$object_dir/jrunclinits.bmx"
 exe="allbinary_blitzmax_clinits.exe"
@@ -221,45 +272,51 @@ exe="allbinary_blitzmax_clinits.exe"
 if ! grep -q -E '^setccopt optimization -O0' "$bmx_root_unix/bin/custom.bmk" 2>/dev/null \
     || ! grep -q -E '^setccopt ggcexpand --param=ggc-min-expand=' "$bmx_root_unix/bin/custom.bmk" 2>/dev/null; then
     echo "BlitzMax root $bmx_root has no 'setccopt optimization -O0' / ggcexpand in bin/custom.bmk" >&2
-    echo "BlitzMax build failed: $artifact" >&2
-    exit 1
+    fail
 fi
 # bmk finds its BlitzMax root from its exe; -d: the debug build checks Null objects and array bounds at run time
-output="$(MINGW="$mingw" timeout "${BLITZMAX_BUILD_TIMEOUT:-1200}" "$bmx_root_unix/bin/bmk.exe" makeapp -d -t console -noprogress -o "$unit_windows\\$exe" "$unit_windows\\jcheck.bmx" < /dev/null 2>&1)"
+output="$(MINGW="$mingw" timeout -k 10 "${BLITZMAX_BUILD_TIMEOUT:-1200}" "$bmx_root_unix/bin/bmk.exe" makeapp -d -t console -noprogress -o "$unit_windows\\$exe" "$unit_windows\\jcheck.bmx" < /dev/null 2>&1)"
 status=$?
 # bcc names the file of an error by its unit path: show the source path
-report="$(echo "$output" | grep -v -E '^(Parsing|Semanting|Generating|Processing|\[ *[0-9]+%\])' | perl -e '
+report="$(echo "$output" | grep -v -E '^(Parsing|Semanting|Generating|Processing|\[ *[0-9]+%\])' | /usr/bin/perl -e '
     my %names;
     open(my $in, "<", "files.txt"); while (<$in>) { chomp; my ($n, $r) = split / /, $_, 2; $names{$n} = $r; } close($in);
     while (<STDIN>) { s/(f\d{5}\.bmx)/exists $names{$1} ? $names{$1} : $1/ge; print; }
 ')"
-if [ "$status" = "0" ] && ! echo "$output" | grep -q -E 'Compile Error|Build Error' && [ -f "$exe" ]; then
-    # An uncaught exception would start the debugger (it reads stdin and repeats its prompt): stdin is empty, the output
-    # is capped and the run has a time limit
-    run_output="$(timeout "${BLITZMAX_RUN_TIMEOUT:-300}" "./$exe" < /dev/null 2>&1 | head -c 200000)"
-    run_status=${PIPESTATUS[0]}
-    echo "$run_output" > "$object_dir/clinits.txt"
-    count_line="$(echo "$run_output" | grep -E '^BlitzMax static initializers run: [0-9]+ \([0-9]+ left an exception\)' | tail -1)"
-    echo "$run_output" | grep -E '^BlitzMax static initializer .* (\(reset\)|failed: )' | head -100
-    if [ "$run_status" != "0" ] || [ -z "$count_line" ] || echo "$run_output" | grep -q -E '^BlitzMax static initializer .* failed: |Unhandled Exception'; then
-        echo "$run_output" | grep -v -E '^BlitzMax static initializer .*\(reset\)' | head -20 | cut -c1-300
-        report="$report
-BlitzMax static initializer run failed (exit $run_status)"
-        status=1
-    else
-        echo "$count_line"
-    fi
-else
-    [ -n "$report" ] || report="$(echo "$output" | tail -20)"
-    status=1
+if [ "$status" != "0" ] || echo "$output" | grep -q -E 'Compile Error|Build Error' || [ ! -f "$exe" ] || [ ! "$exe" -nt jrunclinits.info ]; then
+    echo "$report" | grep -v '^$' | head -40
+    [ -n "$report" ] || echo "$output" | tail -20
+    echo "BlitzMax compile failed (bmk exit $status)"
+    fail
 fi
-echo "$report" | grep -v '^$' | head -40
-if [ "$status" = "0" ]; then
-    echo "BlitzMax checked: $artifact ($index files)"
-    exit 0
+echo "BlitzMax compiled: $artifact"
+"$(cygpath -u 'C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe')" -NoProfile -NonInteractive -ExecutionPolicy Bypass \
+    -File "$(cygpath -w "$runner")" "$unit_windows\\$exe" "$unit_windows" "${BLITZMAX_RUN_TIMEOUT:-300}" < /dev/null > jrunner.out 2>&1
+run_status=$?
+cat jrunner.out
+[ -f jrun.out ] || : > jrun.out
+[ -f jrun.err ] || : > jrun.err
+[ -f jrunerror.txt ] && echo "BlitzMax run error dialog/cap: $(head -c 2000 jrunerror.txt)"
+tr -d '\r' < jrun.out > jrun.lf
+tr -d '\r' < jrun.err > jrun.err.lf
+head -c 2000000 jrun.lf > "$object_dir/clinits.txt"
+head -c 200000 jrun.err.lf > "$object_dir/clinits.err.txt"
+echo "$run_status" > "$object_dir/clinits.exit"
+reports="$(grep -c -E '^BlitzMax static initializer .* left exception .* \(reset\)$' jrun.lf)"
+failed_lines="$(grep -c -E '^BlitzMax static initializer .* failed: ' jrun.lf)"
+grep -E '^BlitzMax static initializer .* (\(reset\)$|failed: )' jrun.lf | head -100
+last_two="$(grep -v -E '^[[:space:]]*$' jrun.lf | tail -2)"
+expected_two="$key_line
+BlitzMax static initializers run: $to_run ($reports left an exception)"
+if [ "$run_status" != "0" ] || [ "$failed_lines" != "0" ] || [ "$last_two" != "$expected_two" ]; then
+    echo "--- run output (last 20 lines):"
+    grep -v -E '^BlitzMax static initializer .*\(reset\)$' jrun.lf | tail -20 | head -c 6000
+    echo "--- run stderr (first 20 lines):"
+    head -20 jrun.err.lf | head -c 6000
+    echo "BlitzMax static initializer run failed (exit $run_status, failed lines $failed_lines, reports $reports, expected last lines: $expected_two)"
+    fail
 fi
-echo "BlitzMax build failed: $artifact" >&2
-if [ "$fail_on_error" = "true" ]; then
-    exit 1
-fi
+echo "BlitzMax static initializers run: $to_run ($reports left an exception)"
+echo "BlitzMax run checked: $artifact"
+echo "BlitzMax checked: $artifact ($index files)"
 exit 0
