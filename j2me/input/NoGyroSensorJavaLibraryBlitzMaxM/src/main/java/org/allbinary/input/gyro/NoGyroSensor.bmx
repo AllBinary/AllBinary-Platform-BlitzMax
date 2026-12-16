@@ -7,7 +7,7 @@ Type NoGyroSensor Extends AllBinaryOrientationSensor Implements AllBinarySensorL
 
     Method jinit_NoGyroSensor:NoGyroSensor()
         Self.jinit_AllBinaryOrientationSensor()
-        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR)
+        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR_t)
         Return Self
     End Method
     

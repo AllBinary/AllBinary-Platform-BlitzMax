@@ -23,7 +23,7 @@ Type ArcedMultiBeamWeaponPart Extends BasicWeaponPart
     
 
     Method processScore(allbinaryLayerManager_l:AllBinaryLayerManager, angle:Int, otherAngle:Int, weaponProperties_l:WeaponProperties, scoreableInterface_l:ScoreableInterface)
-        Local increment:Int = JR.toShort(Int(((Self.total_ArcedMultiBeamWeaponPart - 1) / Self.TOTAL_ANGLE_ArcedMultiBeamWeaponPart)))
+        Local increment:Int = JR.toShort(Int(((Self.total_ArcedMultiBeamWeaponPart - 1) / JR.nzI(Self.TOTAL_ANGLE_ArcedMultiBeamWeaponPart))))
         Local minAngle:Int = JR.toShort(Int((angle - ((increment * Self.total_ArcedMultiBeamWeaponPart) Sar 1))))
         Local next_:Int = 0
         Local weaponLayer_l:WeaponLayer

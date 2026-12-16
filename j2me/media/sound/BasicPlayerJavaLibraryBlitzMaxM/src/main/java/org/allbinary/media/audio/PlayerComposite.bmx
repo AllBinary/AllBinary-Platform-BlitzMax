@@ -65,7 +65,7 @@ Type PlayerComposite Extends JObject Implements Controllable, Player
         Try
             Self.player_PlayerComposite_t.prefetch()
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_PlayerComposite_t.EXCEPTION, Self, "prefetch", e)
+            Self.logUtil_t.put(Self.commonStrings_PlayerComposite_t.EXCEPTION_t, Self, "prefetch", e)
         End Try
     End Method
     
@@ -74,7 +74,7 @@ Type PlayerComposite Extends JObject Implements Controllable, Player
         Try
             Self.player_PlayerComposite_t.realize()
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_PlayerComposite_t.EXCEPTION, Self, "realize", e)
+            Self.logUtil_t.put(Self.commonStrings_PlayerComposite_t.EXCEPTION_t, Self, "realize", e)
         End Try
     End Method
     
@@ -93,7 +93,7 @@ Type PlayerComposite Extends JObject Implements Controllable, Player
         Try
             Return Self.player_PlayerComposite_t.setMediaTime(now)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_PlayerComposite_t.EXCEPTION, Self, "setMediaTime", e)
+            Self.logUtil_t.put(Self.commonStrings_PlayerComposite_t.EXCEPTION_t, Self, "setMediaTime", e)
             Return Long(-1)
         End Try
         Return 0:Long
@@ -106,7 +106,7 @@ Type PlayerComposite Extends JObject Implements Controllable, Player
                 Self.player_PlayerComposite_t.start()
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_PlayerComposite_t.EXCEPTION, Self, Self.commonStrings_PlayerComposite_t.START_METHOD_NAME, e)
+            Self.logUtil_t.put(Self.commonStrings_PlayerComposite_t.EXCEPTION_t, Self, Self.commonStrings_PlayerComposite_t.START_METHOD_NAME, e)
         End Try
     End Method
     
@@ -115,7 +115,7 @@ Type PlayerComposite Extends JObject Implements Controllable, Player
         Try
             Self.player_PlayerComposite_t.stop()
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_PlayerComposite_t.EXCEPTION, Self, "stop", e)
+            Self.logUtil_t.put(Self.commonStrings_PlayerComposite_t.EXCEPTION_t, Self, "stop", e)
         End Try
     End Method
     

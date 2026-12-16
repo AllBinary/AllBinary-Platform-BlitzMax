@@ -96,19 +96,19 @@ Type BasicDecimal Extends JObject
     
 
     Method divideint(value:Int)
-        Self.units_BasicDecimal = Self.units_BasicDecimal / Long(value)
+        Self.units_BasicDecimal = Self.units_BasicDecimal / JR.nzL(Long(value))
         Self.updateScaled()
     End Method
     
 
     Method dividelong(value:Long)
-        Self.units_BasicDecimal = Self.units_BasicDecimal / value
+        Self.units_BasicDecimal = Self.units_BasicDecimal / JR.nzL(value)
         Self.updateScaled()
     End Method
     
 
     Method divide(bigDecimal:BasicDecimal)
-        Self.units_BasicDecimal = Self.units_BasicDecimal / bigDecimal.getUnscaled()
+        Self.units_BasicDecimal = Self.units_BasicDecimal / JR.nzL(bigDecimal.getUnscaled())
         Self.updateScaled()
     End Method
     
@@ -119,7 +119,7 @@ Type BasicDecimal Extends JObject
     
 
     Method updateScaled()
-        Self.scaled_BasicDecimal = Int((Self.units_BasicDecimal / Long(Self.factorValue_BasicDecimal)))
+        Self.scaled_BasicDecimal = Int((Self.units_BasicDecimal / JR.nzL(Long(Self.factorValue_BasicDecimal))))
     End Method
     
 

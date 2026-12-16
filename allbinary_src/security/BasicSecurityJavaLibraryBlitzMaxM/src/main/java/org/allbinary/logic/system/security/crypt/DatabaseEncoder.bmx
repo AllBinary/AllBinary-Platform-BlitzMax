@@ -43,7 +43,7 @@ Type DatabaseEncoder_S
             Return stringBuffer.toString()
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            PreLogUtil_S.putOE(commonStrings_l.EXCEPTION, "DatabaseEncoder", "decode", e)
+            PreLogUtil_S.putOE(commonStrings_l.EXCEPTION_t, "DatabaseEncoder", "decode", e)
             Return StringUtil_S.getInstance().EMPTY_STRING
         End Try
         Return ""
@@ -69,7 +69,7 @@ Type DatabaseEncoder_S
             Return decode
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            PreLogUtil_S.putSE(commonStrings_l.EXCEPTION, "DatabaseEncoder", "decode", e)
+            PreLogUtil_S.putSE(commonStrings_l.EXCEPTION_t, "DatabaseEncoder", "decode", e)
             Return NullUtil_S.getInstance().NULL_BYTE_ARRAY
         End Try
         Return Null

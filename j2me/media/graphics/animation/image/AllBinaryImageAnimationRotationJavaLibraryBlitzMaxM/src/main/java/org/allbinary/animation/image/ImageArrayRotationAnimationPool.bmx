@@ -12,7 +12,7 @@ Type ImageArrayRotationAnimationPool Extends BasicArrayListResetablePool
     
 
     Method remove:CacheableInterface(key:Object)
-        Local cacheableInterface_l:CacheableInterface = Super.remove(key)
+        Local cacheableInterface_l:CacheableInterface = CacheableInterface(Super.remove(key))
         Local allBinaryImageRotationAnimationInfo:ImageArrayRotationAnimationInfo = ImageArrayRotationAnimationInfo(key)
         Local imageArrayRotationAnimationCacheable_l:ImageArrayRotationAnimationCacheable = (ImageArrayRotationAnimationCacheable(cacheableInterface_l))
         imageArrayRotationAnimationCacheable_l.setImageArray(allBinaryImageRotationAnimationInfo.getImageArray())

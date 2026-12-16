@@ -61,7 +61,7 @@ Type HealthHudWidget Extends BasicHud Implements PaintableInterface, HealthListe
     
 
     Method onHealthChange()
-        Self.max = (Self.healthInterface.getHealth() / Self.healthScale_HealthHudWidget)
+        Self.max = (Self.healthInterface.getHealth() / JR.nzI(Self.healthScale_HealthHudWidget))
         Self.timeDelayHelper_HealthHudWidget_t = NoTimeDelayHelper_S.jc().SINGLETON
         If (Self.max <= 1) And Self.healthInterface.isAlive() Then
             Self.max = 1

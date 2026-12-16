@@ -125,16 +125,16 @@ Type BasicGeographicMap Extends SimpleGeographicMap Implements GeographicMapInte
 
     Method getCellPositionAtXY:GeographicMapCellPosition(x:Int, y:Int)
         Local allBinaryTiledLayer_l:AllBinaryTiledLayer = Self.getAllBinaryTiledLayer()
-        Local i_column:Int = Self.mathUtil_BasicGeographicMap_t.abs(x / allBinaryTiledLayer_l.getCellHeight())
-        Local i_row:Int = Self.mathUtil_BasicGeographicMap_t.abs(y / allBinaryTiledLayer_l.getCellWidth())
+        Local i_column:Int = Self.mathUtil_BasicGeographicMap_t.abs(x / JR.nzI(allBinaryTiledLayer_l.getCellHeight()))
+        Local i_row:Int = Self.mathUtil_BasicGeographicMap_t.abs(y / JR.nzI(allBinaryTiledLayer_l.getCellWidth()))
         Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(i_column, i_row)
     End Method
     
 
     Method getCellPositionAtXYNoThrow:GeographicMapCellPosition(x:Int, y:Int)
         Local allBinaryTiledLayer_l:AllBinaryTiledLayer = Self.getAllBinaryTiledLayer()
-        Local i_column:Int = Self.mathUtil_BasicGeographicMap_t.abs(x / allBinaryTiledLayer_l.getCellHeight())
-        Local i_row:Int = Self.mathUtil_BasicGeographicMap_t.abs(y / allBinaryTiledLayer_l.getCellWidth())
+        Local i_column:Int = Self.mathUtil_BasicGeographicMap_t.abs(x / JR.nzI(allBinaryTiledLayer_l.getCellHeight()))
+        Local i_row:Int = Self.mathUtil_BasicGeographicMap_t.abs(y / JR.nzI(allBinaryTiledLayer_l.getCellWidth()))
         If (allBinaryTiledLayer_l.getColumns() > i_column) And (allBinaryTiledLayer_l.getRows() > i_row) Then
             Try
                 Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(i_column, i_row)
@@ -164,10 +164,10 @@ Type BasicGeographicMap Extends SimpleGeographicMap Implements GeographicMapInte
     Method getCellPositionAtNoThrow:BasicArrayList(x:Int, y:Int, x2:Int, y2:Int, geographicMapCellPositionList:BasicArrayList)
         geographicMapCellPositionList.clear()
         Local allBinaryTiledLayer_l:AllBinaryTiledLayer = Self.getAllBinaryTiledLayer()
-        Local i_columnMin:Int = Self.mathUtil_BasicGeographicMap_t.abs(x / allBinaryTiledLayer_l.getCellHeight())
-        Local i_rowMin:Int = Self.mathUtil_BasicGeographicMap_t.abs(y / allBinaryTiledLayer_l.getCellWidth())
-        Local i_columnMax:Int = Self.mathUtil_BasicGeographicMap_t.abs(x2 / allBinaryTiledLayer_l.getCellHeight()) + 1
-        Local i_rowMax:Int = Self.mathUtil_BasicGeographicMap_t.abs(y2 / allBinaryTiledLayer_l.getCellWidth()) + 1
+        Local i_columnMin:Int = Self.mathUtil_BasicGeographicMap_t.abs(x / JR.nzI(allBinaryTiledLayer_l.getCellHeight()))
+        Local i_rowMin:Int = Self.mathUtil_BasicGeographicMap_t.abs(y / JR.nzI(allBinaryTiledLayer_l.getCellWidth()))
+        Local i_columnMax:Int = Self.mathUtil_BasicGeographicMap_t.abs(x2 / JR.nzI(allBinaryTiledLayer_l.getCellHeight())) + 1
+        Local i_rowMax:Int = Self.mathUtil_BasicGeographicMap_t.abs(y2 / JR.nzI(allBinaryTiledLayer_l.getCellWidth())) + 1
         If 1 Then
             Local columnIndex:Int = i_columnMin
             #jl2
@@ -193,8 +193,8 @@ Type BasicGeographicMap Extends SimpleGeographicMap Implements GeographicMapInte
         Local hasChanged:Int = False
         Local size:Int = cellPositionArray.Length
         Local size2:Int = cellPositionArray[0].Length
-        Local xPortion:Int = layer_l.getXP() / (size - 1)
-        Local yPortion:Int = layer_l.getYP() / (size - 1)
+        Local xPortion:Int = layer_l.getXP() / JR.nzI((size - 1))
+        Local yPortion:Int = layer_l.getYP() / JR.nzI((size - 1))
         If 1 Then
             Local index:Int = 0
             #jl4

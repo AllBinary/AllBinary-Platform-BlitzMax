@@ -7,7 +7,7 @@ Type OpenGLImageCache Extends ImageCache
     Field preResourceImageUtil_OpenGLImageCache_t:PreResourceImageUtil
     Field gl_OpenGLImageCache:GL10
     Field lock_OpenGLImageCache:SynchObject
-    Field list_OpenGLImageCache:BasicArrayList
+    Field list_OpenGLImageCache_t:BasicArrayList
     Field renderer_OpenGLImageCache:AllBinaryRendererBase3
 
     ' Java field initializers and instance blocks run after the super constructor
@@ -16,7 +16,7 @@ Type OpenGLImageCache Extends ImageCache
         Self.preResourceImageUtil_OpenGLImageCache_t = PreResourceImageUtil_S.getInstance()
         Self.gl_OpenGLImageCache = NullGL10_S.jc().NULL_GL10
         Self.lock_OpenGLImageCache = New SynchObject.jinit_SynchObject()
-        Self.list_OpenGLImageCache = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_OpenGLImageCache_t = New BasicArrayListD.jinit_BasicArrayListD()
         Self.renderer_OpenGLImageCache = New AllBinaryRendererBase3.jinit_AllBinaryRendererBase3()
     End Method
     
@@ -37,10 +37,10 @@ Type OpenGLImageCache Extends ImageCache
         Self.gl_OpenGLImageCache = gl
         If 1 Then
             If 1 Then
-                Local index:Int = Self.list_OpenGLImageCache.size() - 1
+                Local index:Int = Self.list_OpenGLImageCache_t.size() - 1
                 #jl1
                 While index >= 0
-                Local openGLESImage_l:OpenGLESImage = (OpenGLESImage(Self.list_OpenGLImageCache.objectArray[index]))
+                Local openGLESImage_l:OpenGLESImage = (OpenGLESImage(Self.list_OpenGLImageCache_t.objectArray[index]))
                 If openGLESImage_l <> OpenGLESImage_S.jc().NULL_OPENGL_IMAGE Then
                     openGLESImage_l.set(gl)
                 End If
@@ -66,7 +66,7 @@ Type OpenGLImageCache Extends ImageCache
         Local image_l:Image = Self.preResourceImageUtil_OpenGLImageCache_t.encapsulate(image2)
         If 1 Then
             If image_l <> NullImage_S.jc().NULL_IMAGE Then
-                Self.list_OpenGLImageCache.add(image_l)
+                Self.list_OpenGLImageCache_t.add(image_l)
             End If
         End If
         Return image_l
@@ -78,7 +78,7 @@ Type OpenGLImageCache Extends ImageCache
         Local image_l:Image = Self.preResourceImageUtil_OpenGLImageCache_t.encapsulate(cachedImage)
         If 1 Then
             If image_l <> NullImage_S.jc().NULL_IMAGE Then
-                Self.list_OpenGLImageCache.add(image_l)
+                Self.list_OpenGLImageCache_t.add(image_l)
             End If
         End If
         Return image_l
@@ -93,14 +93,14 @@ Type OpenGLImageCache Extends ImageCache
     Method init(image_l:Image)
         Try
             If 1 Then
-                If Self.list_OpenGLImageCache.contains(image_l) Then
+                If Self.list_OpenGLImageCache_t.contains(image_l) Then
                     Throw New RuntimeException.jinit_RuntimeException()
                 End If
-                Self.list_OpenGLImageCache.add(image_l)
+                Self.list_OpenGLImageCache_t.add(image_l)
             End If
             Self.renderer_OpenGLImageCache.add(image_l)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.INIT, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.INIT, e)
         End Try
     End Method
 End Type

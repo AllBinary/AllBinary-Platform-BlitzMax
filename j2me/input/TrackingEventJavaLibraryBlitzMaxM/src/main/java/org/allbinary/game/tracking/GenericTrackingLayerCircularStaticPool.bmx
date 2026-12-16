@@ -28,7 +28,7 @@ Type GenericTrackingLayerCircularStaticPool_S
     End Method
     
 
-    Function getInstance:GenericTrackingLayerCircularStaticPool()
+    Function getInstance_a0:GenericTrackingLayerCircularStaticPool()
         Return GenericTrackingLayerCircularStaticPool_S.jc().SINGLETON
     End Function
 End Type

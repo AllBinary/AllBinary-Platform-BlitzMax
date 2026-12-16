@@ -10,12 +10,12 @@ Type CurrentDisplayableFactory Extends JObject
     Field SET_RUNNABLE_CurrentDisplayableFactory:String
     Field CLEAR_RUNNABLE_CurrentDisplayableFactory:String
     Field SET_USED_RUNNABLE_CurrentDisplayableFactory:String
-    Field RUNNABLE_CurrentDisplayableFactory_u8:String
+    Field RUNNABLE_CurrentDisplayableFactory_u8_t:String
     Field RUNNABLE_WAS_ALREADY_IN_USE_CurrentDisplayableFactory:String
     Field DEFAULT_CHILD_NAME_LIST:BasicArrayList
     Field displayable_CurrentDisplayableFactory_t:Displayable
     Field openGlReadydisplayable_CurrentDisplayableFactory:Displayable
-    Field runnable_CurrentDisplayableFactory_u0:GameRunnable
+    Field runnable_CurrentDisplayableFactory_u0_t:GameRunnable
     Field usedRunnable_CurrentDisplayableFactory:GameRunnable
 
     ' Java field initializers and instance blocks run after the super constructor
@@ -27,12 +27,12 @@ Type CurrentDisplayableFactory Extends JObject
         Self.SET_RUNNABLE_CurrentDisplayableFactory = "setRunnable"
         Self.CLEAR_RUNNABLE_CurrentDisplayableFactory = "clearRunnable"
         Self.SET_USED_RUNNABLE_CurrentDisplayableFactory = "setUsedRunnable"
-        Self.RUNNABLE_CurrentDisplayableFactory_u8 = "Runnable: "
+        Self.RUNNABLE_CurrentDisplayableFactory_u8_t = "Runnable: "
         Self.RUNNABLE_WAS_ALREADY_IN_USE_CurrentDisplayableFactory = "Runnable was already in use: "
         Self.DEFAULT_CHILD_NAME_LIST = New BasicArrayListD.jinit_BasicArrayListD()
         Self.displayable_CurrentDisplayableFactory_t = NullDisplayable_S.getInstance()
         Self.openGlReadydisplayable_CurrentDisplayableFactory = NullDisplayable_S.getInstance()
-        Self.runnable_CurrentDisplayableFactory_u0 = NullWaitGameRunnable_S.getInstance()
+        Self.runnable_CurrentDisplayableFactory_u0_t = NullWaitGameRunnable_S.getInstance()
         Self.usedRunnable_CurrentDisplayableFactory = NullWaitGameRunnable_S.getInstance()
     End Method
     
@@ -77,9 +77,9 @@ Type CurrentDisplayableFactory Extends JObject
     
 
     Method setRunnable(runnable:GameRunnable)
-        PreLogUtil_S.put(New StringMaker.jinit_StringMaker().append(Self.RUNNABLE_CurrentDisplayableFactory_u8).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(runnable)).toString(), Self, Self.SET_RUNNABLE_CurrentDisplayableFactory)
-        Self.runnable_CurrentDisplayableFactory_u0 = runnable
-        If Self.usedRunnable_CurrentDisplayableFactory <> Self.runnable_CurrentDisplayableFactory_u0 Then
+        PreLogUtil_S.put(New StringMaker.jinit_StringMaker().append(Self.RUNNABLE_CurrentDisplayableFactory_u8_t).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(runnable)).toString(), Self, Self.SET_RUNNABLE_CurrentDisplayableFactory)
+        Self.runnable_CurrentDisplayableFactory_u0_t = runnable
+        If Self.usedRunnable_CurrentDisplayableFactory <> Self.runnable_CurrentDisplayableFactory_u0_t Then
             Self.update()
         Else
             PreLogUtil_S.put(New StringMaker.jinit_StringMaker().append(Self.RUNNABLE_WAS_ALREADY_IN_USE_CurrentDisplayableFactory).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(runnable)).toString(), Self, Self.SET_RUNNABLE_CurrentDisplayableFactory)
@@ -88,7 +88,7 @@ Type CurrentDisplayableFactory Extends JObject
     
 
     Method clearRunnable()
-        PreLogUtil_S.put(New StringMaker.jinit_StringMaker().append(Self.RUNNABLE_CurrentDisplayableFactory_u8).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(NullRunnable_S.getInstance())).toString(), Self, Self.CLEAR_RUNNABLE_CurrentDisplayableFactory)
+        PreLogUtil_S.put(New StringMaker.jinit_StringMaker().append(Self.RUNNABLE_CurrentDisplayableFactory_u8_t).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(NullRunnable_S.getInstance())).toString(), Self, Self.CLEAR_RUNNABLE_CurrentDisplayableFactory)
         Self.setUsedRunnable(NullWaitGameRunnable_S.getInstance())
     End Method
     
@@ -100,16 +100,16 @@ Type CurrentDisplayableFactory Extends JObject
             Local stringMaker_l:StringMaker = New StringMaker.jinit_StringMaker()
             stringMaker_l.append(Self.stringUtil_CurrentDisplayableFactory_t.toString(Self.openGlReadydisplayable_CurrentDisplayableFactory))
             If SWTUtil_S.jc().isSWT And (Not features_l.isDefault(OpenGLFeatureFactory_S.getInstance().OPENGL)) Then
-                PreLogUtil_S.put(stringMaker_l.append(commonSeps_l.SPACE).append(SWTUtil_S.jc().SWT).append(commonSeps_l.SPACE).append(Self.RUNNABLE_CurrentDisplayableFactory_u8).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(NullRunnable_S.getInstance())).toString(), Self, Self.commonStrings_CurrentDisplayableFactory_t.UPDATE)
+                PreLogUtil_S.put(stringMaker_l.append(commonSeps_l.SPACE).append(SWTUtil_S.jc().SWT).append(commonSeps_l.SPACE).append(Self.RUNNABLE_CurrentDisplayableFactory_u8_t).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(NullRunnable_S.getInstance())).toString(), Self, Self.commonStrings_CurrentDisplayableFactory_t.UPDATE)
                 Self.setUsedRunnable(NullWaitGameRunnable_S.getInstance())
             ElseIf J2MEUtil_S.isHTML() Then
-                PreLogUtil_S.put(stringMaker_l.append(commonSeps_l.SPACE).append(GraphicsStrings_S.getInstance().HTML).append(commonSeps_l.SPACE).append(Self.RUNNABLE_CurrentDisplayableFactory_u8).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(Self.runnable_CurrentDisplayableFactory_u0)).toString(), Self, Self.commonStrings_CurrentDisplayableFactory_t.UPDATE)
-                Self.setUsedRunnable(Self.runnable_CurrentDisplayableFactory_u0)
+                PreLogUtil_S.put(stringMaker_l.append(commonSeps_l.SPACE).append(GraphicsStrings_S.getInstance().HTML).append(commonSeps_l.SPACE).append(Self.RUNNABLE_CurrentDisplayableFactory_u8_t).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(Self.runnable_CurrentDisplayableFactory_u0_t)).toString(), Self, Self.commonStrings_CurrentDisplayableFactory_t.UPDATE)
+                Self.setUsedRunnable(Self.runnable_CurrentDisplayableFactory_u0_t)
             ElseIf ((DemoCanvas(Self.openGlReadydisplayable_CurrentDisplayableFactory) <> Null) Or (AllBinaryGameCanvas(Self.openGlReadydisplayable_CurrentDisplayableFactory) <> Null)) Or features_l.isDefault(OpenGLFeatureFactory_S.getInstance().OPENGL) Then
-                PreLogUtil_S.put(stringMaker_l.append(commonSeps_l.SPACE).append(OpenGLFeatureFactory_S.getInstance().OPENGL.toString()).append(commonSeps_l.SPACE).append(Self.RUNNABLE_CurrentDisplayableFactory_u8).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(Self.runnable_CurrentDisplayableFactory_u0)).toString(), Self, Self.commonStrings_CurrentDisplayableFactory_t.UPDATE)
-                Self.setUsedRunnable(Self.runnable_CurrentDisplayableFactory_u0)
+                PreLogUtil_S.put(stringMaker_l.append(commonSeps_l.SPACE).append(OpenGLFeatureFactory_S.getInstance().OPENGL.toString()).append(commonSeps_l.SPACE).append(Self.RUNNABLE_CurrentDisplayableFactory_u8_t).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(Self.runnable_CurrentDisplayableFactory_u0_t)).toString(), Self, Self.commonStrings_CurrentDisplayableFactory_t.UPDATE)
+                Self.setUsedRunnable(Self.runnable_CurrentDisplayableFactory_u0_t)
             Else
-                PreLogUtil_S.put(stringMaker_l.append(Self.RUNNABLE_CurrentDisplayableFactory_u8).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(NullRunnable_S.getInstance())).toString(), Self, Self.commonStrings_CurrentDisplayableFactory_t.UPDATE)
+                PreLogUtil_S.put(stringMaker_l.append(Self.RUNNABLE_CurrentDisplayableFactory_u8_t).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(NullRunnable_S.getInstance())).toString(), Self, Self.commonStrings_CurrentDisplayableFactory_t.UPDATE)
                 Self.setUsedRunnable(NullWaitGameRunnable_S.getInstance())
             End If
         End If
@@ -127,7 +127,7 @@ Type CurrentDisplayableFactory Extends JObject
     
 
     Method setUsedRunnable(usedRunnable:GameRunnable)
-        PreLogUtil_S.put(New StringMaker.jinit_StringMaker().append(Self.RUNNABLE_CurrentDisplayableFactory_u8).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(Self.runnable_CurrentDisplayableFactory_u0)).append(CommonSeps_S.getInstance().COLON_SEP).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(usedRunnable)).toString(), Self, Self.SET_USED_RUNNABLE_CurrentDisplayableFactory)
+        PreLogUtil_S.put(New StringMaker.jinit_StringMaker().append(Self.RUNNABLE_CurrentDisplayableFactory_u8_t).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(Self.runnable_CurrentDisplayableFactory_u0_t)).append(CommonSeps_S.getInstance().COLON_SEP).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(usedRunnable)).toString(), Self, Self.SET_USED_RUNNABLE_CurrentDisplayableFactory)
         Self.usedRunnable_CurrentDisplayableFactory = usedRunnable
     End Method
 End Type

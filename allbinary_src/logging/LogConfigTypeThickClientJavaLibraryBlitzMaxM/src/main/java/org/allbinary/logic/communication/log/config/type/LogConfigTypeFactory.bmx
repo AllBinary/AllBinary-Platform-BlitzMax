@@ -6,7 +6,7 @@ Type LogConfigTypeFactory Extends JObject
     Field NO_DESCRIPTION_LogConfigTypeFactory:String
     Field OS:LogConfigType
     Field FACTORYERROR:LogConfigType
-    Field FILE:LogConfigType
+    Field FILE_t:LogConfigType
     Field FILEERROR:LogConfigType
     Field IDLOGGING:LogConfigType
     Field REPLACE:LogConfigType
@@ -18,7 +18,7 @@ Type LogConfigTypeFactory Extends JObject
         Self.NO_DESCRIPTION_LogConfigTypeFactory = "No Description"
         Self.OS = New LogConfigType.jinit_LogConfigType("Operating System", Self.NO_DESCRIPTION_LogConfigTypeFactory)
         Self.FACTORYERROR = New LogConfigType.jinit_LogConfigType("Factory Error", Self.NO_DESCRIPTION_LogConfigTypeFactory)
-        Self.FILE = New LogConfigType.jinit_LogConfigType("File", Self.NO_DESCRIPTION_LogConfigTypeFactory)
+        Self.FILE_t = New LogConfigType.jinit_LogConfigType("File", Self.NO_DESCRIPTION_LogConfigTypeFactory)
         Self.FILEERROR = New LogConfigType.jinit_LogConfigType("File Error", Self.NO_DESCRIPTION_LogConfigTypeFactory)
         Self.IDLOGGING = New LogConfigType.jinit_LogConfigType("ID Logging", Self.NO_DESCRIPTION_LogConfigTypeFactory)
         Self.REPLACE = New LogConfigType.jinit_LogConfigType("Replace", Self.NO_DESCRIPTION_LogConfigTypeFactory)

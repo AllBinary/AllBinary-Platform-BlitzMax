@@ -3,12 +3,12 @@
 ' juses BasicArrayListD BasicArrayList BasicArrayListUtil AllBinaryLayerFactoryInterface
 
 Type PlacedLayerFactory Extends JObject
-    Field list_PlacedLayerFactory:BasicArrayList
+    Field list_PlacedLayerFactory_t:BasicArrayList
     Field basicArrayListUtil_PlacedLayerFactory_t:BasicArrayListUtil
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_PlacedLayerFactory()
-        Self.list_PlacedLayerFactory = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_PlacedLayerFactory_t = New BasicArrayListD.jinit_BasicArrayListD()
         Self.basicArrayListUtil_PlacedLayerFactory_t = BasicArrayListUtil_S.getInstance()
     End Method
     
@@ -20,22 +20,22 @@ Type PlacedLayerFactory Extends JObject
     
 
     Method clear()
-        Self.list_PlacedLayerFactory.clear()
+        Self.list_PlacedLayerFactory_t.clear()
     End Method
     
 
     Method getSize:Int()
-        Return Self.list_PlacedLayerFactory.size()
+        Return Self.list_PlacedLayerFactory_t.size()
     End Method
     
 
     Method getRandomInstance:AllBinaryLayerFactoryInterface()
-        Return AllBinaryLayerFactoryInterface(Self.basicArrayListUtil_PlacedLayerFactory_t.getRandom(Self.list_PlacedLayerFactory))
+        Return AllBinaryLayerFactoryInterface(Self.basicArrayListUtil_PlacedLayerFactory_t.getRandom(Self.list_PlacedLayerFactory_t))
     End Method
     
 
     Method add(layerInterfaceFactoryInterface:AllBinaryLayerFactoryInterface)
-        Self.list_PlacedLayerFactory.add(layerInterfaceFactoryInterface)
+        Self.list_PlacedLayerFactory_t.add(layerInterfaceFactoryInterface)
     End Method
 End Type
 

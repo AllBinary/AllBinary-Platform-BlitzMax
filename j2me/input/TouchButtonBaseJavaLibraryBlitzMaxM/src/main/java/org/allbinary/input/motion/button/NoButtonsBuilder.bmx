@@ -19,11 +19,11 @@ Type NoButtonsBuilder Extends BaseTouchInput
 
     Method getList:BasicArrayList()
         Try
-            Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR)
+            Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR_t)
             Local list:BasicArrayList = BasicArrayListUtil_S.getInstance().getImmutableInstance()
             Return list
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.GET_LIST, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.GET_LIST, e)
             Return BasicArrayListUtil_S.getInstance().getImmutableInstance()
         End Try
         Return Null

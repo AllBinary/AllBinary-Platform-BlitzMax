@@ -3,11 +3,11 @@
 ' juses BasicEventHandler BasicArrayListD BasicArrayList PlayerGameInput EventListenerInterface GameKeyEvent EventStrings Exception AllBinaryEventObject DownGameKeyEventListenerInterface StringMaker
 
 Type DownGameKeyEventHandlerBase Extends BasicEventHandler
-    Field list_DownGameKeyEventHandlerBase:BasicArrayList
+    Field list_DownGameKeyEventHandlerBase_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_DownGameKeyEventHandlerBase()
-        Self.list_DownGameKeyEventHandlerBase = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_DownGameKeyEventHandlerBase_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
     
 
@@ -19,40 +19,40 @@ Type DownGameKeyEventHandlerBase Extends BasicEventHandler
     
 
     Method addListener(playerGameInput_l:PlayerGameInput)
-        If (Not Self.list_DownGameKeyEventHandlerBase.contains(playerGameInput_l)) Then
-            Self.list_DownGameKeyEventHandlerBase.add(playerGameInput_l)
+        If (Not Self.list_DownGameKeyEventHandlerBase_t.contains(playerGameInput_l)) Then
+            Self.list_DownGameKeyEventHandlerBase_t.add(playerGameInput_l)
         End If
     End Method
     
 
     Method removeAllListeners()
-        Self.list_DownGameKeyEventHandlerBase.clear()
+        Self.list_DownGameKeyEventHandlerBase_t.clear()
         Super.removeAllListeners()
     End Method
     
 
     Method removeListenerSingleThreaded(eventListenerInterface_l:EventListenerInterface)
-        Self.list_DownGameKeyEventHandlerBase.remove(eventListenerInterface_l)
+        Self.list_DownGameKeyEventHandlerBase_t.remove(eventListenerInterface_l)
         Super.removeListenerSingleThreaded(eventListenerInterface_l)
     End Method
     
 
     Method removeListener(eventListenerInterface_l:EventListenerInterface)
-        Self.list_DownGameKeyEventHandlerBase.remove(eventListenerInterface_l)
+        Self.list_DownGameKeyEventHandlerBase_t.remove(eventListenerInterface_l)
         Super.removeListener(eventListenerInterface_l)
     End Method
     
 
     Method fireEvent(eventObject:AllBinaryEventObject)
         If 1 Then
-            Local index:Int = Self.list_DownGameKeyEventHandlerBase.size()
+            Local index:Int = Self.list_DownGameKeyEventHandlerBase_t.size()
             #jl1
             While JR.preAddI(index, -1) >= 0
             Try
-                Local playerGameInput_l:PlayerGameInput = PlayerGameInput(Self.list_DownGameKeyEventHandlerBase.objectArray[index])
+                Local playerGameInput_l:PlayerGameInput = PlayerGameInput(Self.list_DownGameKeyEventHandlerBase_t.objectArray[index])
                 playerGameInput_l.onDownGameKeyEvent(GameKeyEvent(eventObject))
             Catch e:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
             End Try
             Wend
         End If
@@ -70,18 +70,18 @@ Type DownGameKeyEventHandlerBase Extends BasicEventHandler
         Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
         stringBuffer.append(Super.toString())
         stringBuffer.append(DownGameKeyEventHandlerBase_S.jc().TOTAL_LISTENERS)
-        stringBuffer.appendint(Self.list_DownGameKeyEventHandlerBase.size())
+        stringBuffer.appendint(Self.list_DownGameKeyEventHandlerBase_t.size())
         Local eventListenerInterface_l:EventListenerInterface
-        Local size:Int = Self.list_DownGameKeyEventHandlerBase.size()
+        Local size:Int = Self.list_DownGameKeyEventHandlerBase_t.size()
         Local index:Int = 0
         #jl2
         While index < size
             Try
-                eventListenerInterface_l = EventListenerInterface(Self.list_DownGameKeyEventHandlerBase.get(index))
+                eventListenerInterface_l = EventListenerInterface(Self.list_DownGameKeyEventHandlerBase_t.get(index))
                 stringBuffer.append(DownGameKeyEventHandlerBase_S.jc().LISTENER_LABEL)
                 stringBuffer.append(eventListenerInterface_l.toString())
             Catch e:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.TOSTRING, e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.TOSTRING, e)
             End Try
             index :+ 1
         Wend

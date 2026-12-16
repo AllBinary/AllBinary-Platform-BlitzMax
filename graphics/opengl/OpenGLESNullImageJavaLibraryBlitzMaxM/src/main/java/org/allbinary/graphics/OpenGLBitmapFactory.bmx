@@ -17,7 +17,7 @@ Type OpenGLBitmapFactory Extends PlatformBitmapBaseFactory
     End Method
     
 
-    Method createBitmap:OpenGLBitmap(width:Int, height:Int, config:OpenGLBitmapConfig)
+    Method createBitmap_a3:OpenGLBitmap(width:Int, height:Int, config:OpenGLBitmapConfig)
         Return New OpenGLBitmap.jinit_OpenGLBitmap(NullUtil_S.getInstance().NULL_OBJECT)
     End Method
     

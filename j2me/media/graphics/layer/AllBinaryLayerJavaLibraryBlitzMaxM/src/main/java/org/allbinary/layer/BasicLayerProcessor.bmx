@@ -4,12 +4,12 @@
 
 Type BasicLayerProcessor Extends JObject
     Field logUtil_t:LogUtil
-    Field list_BasicLayerProcessor:BasicArrayList
+    Field list_BasicLayerProcessor_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_BasicLayerProcessor()
         Self.logUtil_t = LogUtil_S.getInstance()
-        Self.list_BasicLayerProcessor = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_BasicLayerProcessor_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
     
 
@@ -20,8 +20,8 @@ Type BasicLayerProcessor Extends JObject
     
 
     Method add(layerInterface:AllBinaryLayer)
-        If (Not Self.list_BasicLayerProcessor.contains(layerInterface)) Then
-            Self.list_BasicLayerProcessor.add(layerInterface)
+        If (Not Self.list_BasicLayerProcessor_t.contains(layerInterface)) Then
+            Self.list_BasicLayerProcessor_t.add(layerInterface)
         End If
     End Method
     
@@ -32,7 +32,7 @@ Type BasicLayerProcessor Extends JObject
     
 
     Method getList:BasicArrayList()
-        Return Self.list_BasicLayerProcessor
+        Return Self.list_BasicLayerProcessor_t
     End Method
 End Type
 

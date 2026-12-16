@@ -4,12 +4,12 @@
 
 Type OpenGLStrings Extends JObject
     Field GL_ERROR_LABEL:String
-    Field SET:String
+    Field SET_t:String
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_OpenGLStrings()
         Self.GL_ERROR_LABEL = "GLError: "
-        Self.SET = "set(GL10)"
+        Self.SET_t = "set(GL10)"
     End Method
 
     Method jinit_OpenGLStrings:OpenGLStrings()

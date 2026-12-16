@@ -6,7 +6,7 @@ Type AllBinarySpriteRotationAnimation Extends HackRotationSpriteIndexedAnimation
     
 
     Method jinit_AllBinarySpriteRotationAnimation:AllBinarySpriteRotationAnimation(sprite_l:Sprite, image_l:Image, animationBehavior_l:AnimationBehavior)
-        Self.jinit_HackRotationSpriteIndexedAnimation(sprite_l, image_l, AngleInfo_S.getInstance(JR.toShort(Int((AngleFactory_S.getInstance().TOTAL_ANGLE / sprite_l.getRawFrameCount())))), animationBehavior_l)
+        Self.jinit_HackRotationSpriteIndexedAnimation(sprite_l, image_l, AngleInfo_S.getInstance(JR.toShort(Int((AngleFactory_S.getInstance().TOTAL_ANGLE / JR.nzI(sprite_l.getRawFrameCount()))))), animationBehavior_l)
         Self.angleInfo_t.adjustAngle(Self.sprite_t.getFrame())
         Return Self
     End Method

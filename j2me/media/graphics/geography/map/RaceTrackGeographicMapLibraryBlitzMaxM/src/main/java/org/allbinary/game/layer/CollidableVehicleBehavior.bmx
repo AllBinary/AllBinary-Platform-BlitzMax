@@ -21,8 +21,8 @@ Type CollidableVehicleBehavior Extends CollidableDestroyableDamageableBehavior
     
 
     Method collide(ownerLayer:CollidableCompositeLayer, collidableInterfaceCompositeInterface_l:CollidableCompositeLayer)
-        Local collisionTypeFactory_l:CollisionTypeFactory = CollisionTypeFactory_S.getInstance()
-        Local collisionType_l:CollisionType = collidableInterfaceCompositeInterface_l.getCollidableInferface().getCollisionTypeWith(ownerLayer)
+        Local collisionTypeFactory_l:CollisionTypeFactory = CollisionTypeFactory(CollisionTypeFactory_S.getInstance())
+        Local collisionType_l:CollisionType = CollisionType(collidableInterfaceCompositeInterface_l.getCollidableInferface().getCollisionTypeWith(ownerLayer))
         If collisionType_l = collisionTypeFactory_l.PICKUP Then
             Local collidableDestroyableDamageableLayer_l:CollidableDestroyableDamageableLayer = (CollidableDestroyableDamageableLayer(ownerLayer))
             collidableDestroyableDamageableLayer_l.getPickupBehavior().doPickupLayer(PickedUpLayerInterface(collidableInterfaceCompositeInterface_l))
@@ -64,7 +64,7 @@ Type CollidableVehicleBehavior Extends CollidableDestroyableDamageableBehavior
     
 
     Method collideFriction(vehiclePropertiesCompositeInterface_l:VehiclePropertiesCompositeInterface)
-        Local vehicleFrictionProperties_l:VehicleFrictionProperties = vehiclePropertiesCompositeInterface_l.getVehicleProperties().getVehicleFrictionProperties()
+        Local vehicleFrictionProperties_l:VehicleFrictionProperties = VehicleFrictionProperties(vehiclePropertiesCompositeInterface_l.getVehicleProperties().getVehicleFrictionProperties())
         vehiclePropertiesCompositeInterface_l.getVehicleProperties().getVehicleFrictionProperties().friction(vehiclePropertiesCompositeInterface_l.getVehicleProperties().getVelocityProperties(), vehicleFrictionProperties_l.getCrashFrictionNominator())
     End Method
 End Type

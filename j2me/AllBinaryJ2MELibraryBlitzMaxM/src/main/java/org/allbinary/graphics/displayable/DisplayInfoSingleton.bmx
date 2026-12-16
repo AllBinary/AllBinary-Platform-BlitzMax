@@ -36,7 +36,7 @@ Type DisplayInfoSingleton Extends JObject
     Field FIRE_METHOD_NAME_DisplayInfoSingleton:String
     Field REASON_DisplayInfoSingleton:String
     Field UPDATE_FROM_ORIENTATION_CHANGE_DisplayInfoSingleton:String
-    Field list_DisplayInfoSingleton:BasicArrayList
+    Field list_DisplayInfoSingleton_t:BasicArrayList
     Field DISPLAY_INFO_DisplayInfoSingleton:String
     Field FULL_DisplayInfoSingleton_u4:String
     Field LAST_DisplayInfoSingleton_u4:String
@@ -71,7 +71,7 @@ Type DisplayInfoSingleton Extends JObject
         Self.FIRE_METHOD_NAME_DisplayInfoSingleton = "fire"
         Self.REASON_DisplayInfoSingleton = "reason: "
         Self.UPDATE_FROM_ORIENTATION_CHANGE_DisplayInfoSingleton = "Updating from Orientation Change "
-        Self.list_DisplayInfoSingleton = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_DisplayInfoSingleton_t = New BasicArrayListD.jinit_BasicArrayListD()
         Self.DISPLAY_INFO_DisplayInfoSingleton = "Display Info: "
         Self.FULL_DisplayInfoSingleton_u4 = "full"
         Self.LAST_DisplayInfoSingleton_u4 = "last"
@@ -211,18 +211,18 @@ Type DisplayInfoSingleton Extends JObject
         Self.logUtil_t.putF(stringMaker_l.append(Self.REASON_DisplayInfoSingleton).append(reason).toString(), Self, Self.FIRE_METHOD_NAME_DisplayInfoSingleton)
         stringMaker_l.delete_(0, stringMaker_l.length())
         Self.logUtil_t.putF(Self.toStringAppend(stringMaker_l), Self, Self.FIRE_METHOD_NAME_DisplayInfoSingleton)
-        Self.list_DisplayInfoSingleton.add(reason)
+        Self.list_DisplayInfoSingleton_t.add(reason)
     End Method
     
 
     Method process()
         Try
-            If Self.list_DisplayInfoSingleton.size() > 0 Then
+            If Self.list_DisplayInfoSingleton_t.size() > 0 Then
                 Self.processForced()
             End If
-            Self.list_DisplayInfoSingleton.clear()
+            Self.list_DisplayInfoSingleton_t.clear()
         Catch e:Exception
-            PreLogUtil_S.putOE(Self.commonStrings_DisplayInfoSingleton_t.EXCEPTION, Self, Self.FIRE_METHOD_NAME_DisplayInfoSingleton, e)
+            PreLogUtil_S.putOE(Self.commonStrings_DisplayInfoSingleton_t.EXCEPTION_t, Self, Self.FIRE_METHOD_NAME_DisplayInfoSingleton, e)
         End Try
     End Method
     
@@ -235,7 +235,7 @@ Type DisplayInfoSingleton Extends JObject
             LastDisplayChangeEventHandler_S.getInstance().fireEvent(Self.displayChangeEvent_t)
             swtJOGLProcessor_l.onSurfaceChanged()
         Catch e:Exception
-            PreLogUtil_S.putOE(Self.commonStrings_DisplayInfoSingleton_t.EXCEPTION, Self, Self.FIRE_METHOD_NAME_DisplayInfoSingleton, e)
+            PreLogUtil_S.putOE(Self.commonStrings_DisplayInfoSingleton_t.EXCEPTION_t, Self, Self.FIRE_METHOD_NAME_DisplayInfoSingleton, e)
         End Try
     End Method
     

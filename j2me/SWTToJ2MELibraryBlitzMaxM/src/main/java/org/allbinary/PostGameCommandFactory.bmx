@@ -10,7 +10,7 @@ Type PostGameCommandFactory Extends JObject
     
 
     Method addCommands(canvas:MyCanvas)
-        MultiPlayerGameFeatureFactory_S.getInstance().addCommands(canvas)
+        MultiPlayerGameFeatureFactory_S.getInstance().addCommands(Canvas(canvas))
     End Method
 End Type
 

@@ -5,7 +5,7 @@
 Type GeographicMapCellHistory Extends JObject Implements UpdateMyFontInterface
     Field logUtil_t:LogUtil
     Field booleanFactory_GeographicMapCellHistory_t:BooleanFactory
-    Field list_GeographicMapCellHistory:BasicArrayList
+    Field list_GeographicMapCellHistory_t:BasicArrayList
     Field visitedList_GeographicMapCellHistory:BasicArrayList
     Field MISSED_INFO_GeographicMapCellHistory:String
     Field animation_GeographicMapCellHistory_t:Animation
@@ -30,7 +30,7 @@ Type GeographicMapCellHistory Extends JObject Implements UpdateMyFontInterface
 
     Method jinit_GeographicMapCellHistory:GeographicMapCellHistory()
         Self.jfields_GeographicMapCellHistory()
-        Self.list_GeographicMapCellHistory = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_GeographicMapCellHistory_t = New BasicArrayListD.jinit_BasicArrayListD()
         Self.visitedList_GeographicMapCellHistory = New BasicArrayListD.jinit_BasicArrayListD()
         Self.init()
         Return Self
@@ -40,7 +40,7 @@ Type GeographicMapCellHistory Extends JObject Implements UpdateMyFontInterface
     Method updateMeasurement(graphics_l:Graphics)
         Local font_l:Font = graphics_l.getFont()
         Self.fontHeight_GeographicMapCellHistory = font_l.getHeight()
-        Self.myFontProcessor_GeographicMapCellHistory_t = MyFontProcessor_S.getInstance()
+        Self.myFontProcessor_GeographicMapCellHistory_t = MyFontProcessor(MyFontProcessor_S.getInstance())
     End Method
     
 
@@ -55,13 +55,13 @@ Type GeographicMapCellHistory Extends JObject Implements UpdateMyFontInterface
     
 
     Method getSize:Int()
-        Return Self.list_GeographicMapCellHistory.size()
+        Return Self.list_GeographicMapCellHistory_t.size()
     End Method
     
 
     Method trackAll(list:BasicArrayList)
         Local size:Int = list.size()
-        Self.list_GeographicMapCellHistory.ensureCapacity(size)
+        Self.list_GeographicMapCellHistory_t.ensureCapacity(size)
         Self.visitedList_GeographicMapCellHistory.ensureCapacity(size)
         Local geographicMapCellPosition_l:GeographicMapCellPosition
         If 1 Then
@@ -77,15 +77,15 @@ Type GeographicMapCellHistory Extends JObject Implements UpdateMyFontInterface
     
 
     Method track(geographicMapCellPosition_l:GeographicMapCellPosition)
-        If (Not Self.list_GeographicMapCellHistory.contains(geographicMapCellPosition_l)) Then
-            Self.list_GeographicMapCellHistory.add(geographicMapCellPosition_l)
+        If (Not Self.list_GeographicMapCellHistory_t.contains(geographicMapCellPosition_l)) Then
+            Self.list_GeographicMapCellHistory_t.add(geographicMapCellPosition_l)
             Self.visitedList_GeographicMapCellHistory.add(Self.booleanFactory_GeographicMapCellHistory_t.FALSE_)
         End If
     End Method
     
 
     Method getTracked:BasicArrayList()
-        Return Self.list_GeographicMapCellHistory
+        Return Self.list_GeographicMapCellHistory_t
     End Method
     
 
@@ -95,7 +95,7 @@ Type GeographicMapCellHistory Extends JObject Implements UpdateMyFontInterface
     
 
     Method getAfterIfNotLast:GeographicMapCellPosition(geographicMapCellPosition_l:GeographicMapCellPosition)
-        Local localList:BasicArrayList = Self.list_GeographicMapCellHistory
+        Local localList:BasicArrayList = Self.list_GeographicMapCellHistory_t
         Local index:Int = localList.indexOf(geographicMapCellPosition_l)
         If localList.size() > (index + 1) Then
             Return GeographicMapCellPosition(localList.get(index + 1))
@@ -105,7 +105,7 @@ Type GeographicMapCellHistory Extends JObject Implements UpdateMyFontInterface
     
 
     Method getFirstUnvisited:GeographicMapCellPosition()
-        Local localList:BasicArrayList = Self.list_GeographicMapCellHistory
+        Local localList:BasicArrayList = Self.list_GeographicMapCellHistory_t
         Local localVisitedList:BasicArrayList = Self.visitedList_GeographicMapCellHistory
         Local size:Int = localVisitedList.size()
         Local value:JBoolean
@@ -145,7 +145,7 @@ Type GeographicMapCellHistory Extends JObject Implements UpdateMyFontInterface
 
     Method getInPathButNotTracked:BasicArrayList(pathList:BasicArrayList)
         Local inPathButNotTrackedList:BasicArrayList = New BasicArrayListD.jinit_BasicArrayListD()
-        Local localList:BasicArrayList = Self.list_GeographicMapCellHistory
+        Local localList:BasicArrayList = Self.list_GeographicMapCellHistory_t
         Local size:Int = pathList.size()
         Local geographicMapCellPosition_l:GeographicMapCellPosition
         If 1 Then
@@ -164,7 +164,7 @@ Type GeographicMapCellHistory Extends JObject Implements UpdateMyFontInterface
     
 
     Method isVisited:Int(geographicMapCellPosition_l:GeographicMapCellPosition)
-        Local index:Int = Self.list_GeographicMapCellHistory.indexOf(geographicMapCellPosition_l)
+        Local index:Int = Self.list_GeographicMapCellHistory_t.indexOf(geographicMapCellPosition_l)
         If index <> -1 Then
             Local value:JBoolean = JBoolean(Self.visitedList_GeographicMapCellHistory.get(index))
             If value = Self.booleanFactory_GeographicMapCellHistory_t.TRUE_ Then
@@ -177,7 +177,7 @@ Type GeographicMapCellHistory Extends JObject Implements UpdateMyFontInterface
     
 
     Method visit:Int(geographicMapCellPosition_l:GeographicMapCellPosition)
-        Local index:Int = Self.list_GeographicMapCellHistory.indexOf(geographicMapCellPosition_l)
+        Local index:Int = Self.list_GeographicMapCellHistory_t.indexOf(geographicMapCellPosition_l)
         Local value:JBoolean
         If index <> -1 Then
             value = JBoolean(Self.visitedList_GeographicMapCellHistory.get(index))
@@ -215,7 +215,7 @@ Type GeographicMapCellHistory Extends JObject Implements UpdateMyFontInterface
 
     Method isPortionVisited:Int(basicDecimal_l:BasicDecimal)
         Local size:Int = Self.getSize()
-        Local numberRequired:Int = (size Shl basicDecimal_l.getScaledFactor()) / Int(basicDecimal_l.getUnscaled())
+        Local numberRequired:Int = (size Shl basicDecimal_l.getScaledFactor()) / JR.nzI(Int(basicDecimal_l.getUnscaled()))
         Local numberNotVisited:Int = (Self.getSize() - 1) - Self.totalVisited_GeographicMapCellHistory
         If (size - numberNotVisited) > numberRequired Then
             Return True
@@ -265,7 +265,7 @@ Type GeographicMapCellHistory Extends JObject Implements UpdateMyFontInterface
                 Local index:Int = size
                 #jl6
                 While JR.preAddI(index, -1) >= 0
-                geographicMapCellPosition_l = GeographicMapCellPosition(Self.list_GeographicMapCellHistory.get(index))
+                geographicMapCellPosition_l = GeographicMapCellPosition(Self.list_GeographicMapCellHistory_t.get(index))
                 isCellVisitedBoolean = JBoolean(localVisitedList.get(index))
                 If (Not isCellVisitedBoolean.booleanValue()) Then
                     Self.paintNotVisitedRelativeToPoint(graphics_l, geographicMapInterface.getAllBinaryTiledLayer(), geographicMapCellPosition_l.getPoint())
@@ -273,14 +273,14 @@ Type GeographicMapCellHistory Extends JObject Implements UpdateMyFontInterface
                 Wend
             End If
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, "paintNotVisited", e)
+            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "paintNotVisited", e)
         End Try
     End Method
     
 
     Method init()
-        Self.list_GeographicMapCellHistory.clear()
+        Self.list_GeographicMapCellHistory_t.clear()
         Self.visitedList_GeographicMapCellHistory.clear()
         Self.totalVisited_GeographicMapCellHistory = 0
     End Method

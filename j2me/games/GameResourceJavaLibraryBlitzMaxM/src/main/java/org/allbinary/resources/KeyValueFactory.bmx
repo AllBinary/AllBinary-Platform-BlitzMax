@@ -3,11 +3,11 @@
 ' juses StdUtil ABHashtable
 
 Type KeyValueFactory Extends JObject
-    Field MAP:ABHashtable
+    Field MAP_t:ABHashtable
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_KeyValueFactory()
-        Self.MAP = StdUtil_S.getInstance().createHashtable()
+        Self.MAP_t = StdUtil_S.getInstance().createHashtable()
     End Method
 
     Method jinit_KeyValueFactory:KeyValueFactory()
@@ -17,10 +17,10 @@ Type KeyValueFactory Extends JObject
     
 
     Method get:String(key:String)
-        If (Not Self.MAP.containsKey(key)) Then
+        If (Not Self.MAP_t.containsKey(key)) Then
             Return key
         End If
-        Return String(Self.MAP.get(key))
+        Return String(Self.MAP_t.get(key))
     End Method
 End Type
 

@@ -36,7 +36,7 @@ Type ImageCopyUtil Extends JObject
 
     Method createImage:Image(originalImage:Image)
         If (Not Self.features_ImageCopyUtil_t.isFeature(Self.gameFeatureFactory_ImageCopyUtil_t.POST_IMAGE_LOADING_MODIFICATION)) Then
-            Self.logUtil_t.put(Self.NO_COPY_ImageCopyUtil, Self, Self.commonStrings_ImageCopyUtil_t.CONSTRUCTOR, New Exception.jinit_Exception())
+            Self.logUtil_t.put(Self.NO_COPY_ImageCopyUtil, Self, Self.commonStrings_ImageCopyUtil_t.CONSTRUCTOR_t, New Exception.jinit_Exception())
             Return originalImage
         End If
         Local image_l:Image = Self.imageCreationUtil_ImageCopyUtil_t.createImageWH(originalImage.getWidth(), originalImage.getHeight())
@@ -52,7 +52,7 @@ Type ImageCopyUtil Extends JObject
 
     Method createImageScale:Image(originalImage:Image, canvasScale:Float, resize:Int)
         If (Not Self.features_ImageCopyUtil_t.isFeature(Self.gameFeatureFactory_ImageCopyUtil_t.POST_IMAGE_LOADING_MODIFICATION)) Then
-            Self.logUtil_t.put(Self.NO_COPY_ImageCopyUtil, Self, Self.commonStrings_ImageCopyUtil_t.CONSTRUCTOR, New Exception.jinit_Exception())
+            Self.logUtil_t.put(Self.NO_COPY_ImageCopyUtil, Self, Self.commonStrings_ImageCopyUtil_t.CONSTRUCTOR_t, New Exception.jinit_Exception())
             Return originalImage
         End If
         Local newWidth:Int = JR.d2i((Float(originalImage.getWidth()) * canvasScale))

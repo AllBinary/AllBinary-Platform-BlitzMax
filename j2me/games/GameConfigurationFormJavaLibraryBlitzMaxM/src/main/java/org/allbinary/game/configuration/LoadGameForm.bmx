@@ -15,7 +15,7 @@ Type LoadGameForm Extends CommandForm
     Method jinit_LoadGameForm:LoadGameForm(commandListener_l:CommandListener, title:String, backgrounBasicColor:BasicColor, foregroundBasicColor:BasicColor)
         Self.jinit_CommandForm(commandListener_l, title, backgrounBasicColor, foregroundBasicColor)
         Self.jfields_LoadGameForm()
-        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR)
+        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR_t)
         Self.update()
         Self.initCommands(commandListener_l)
         Return Self

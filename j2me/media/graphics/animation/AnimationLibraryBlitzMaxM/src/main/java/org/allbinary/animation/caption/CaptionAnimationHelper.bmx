@@ -36,7 +36,7 @@ Type CaptionAnimationHelper Extends CaptionAnimationHelperBase
 
     Method tick()
         If Self.timeHelper_CaptionAnimationHelper.isTime(GameTickTimeDelayHelperFactory_S.getInstance().startTime) Then
-            Self.animation_CaptionAnimationHelper_t = NullAnimationFactory_S.getFactoryInstance().getInstance(0)
+            Self.animation_CaptionAnimationHelper_t = Animation(NullAnimationFactory_S.getFactoryInstance().getInstance(0))
         End If
     End Method
     

@@ -5,14 +5,14 @@
 Type InputMapping Extends JObject
     Field logUtil_t:LogUtil
     Field commonStrings_t:CommonStrings
-    Field hashtable_InputMapping:ABHashtable
+    Field hashtable_InputMapping_t:ABHashtable
     Field mappedList_InputMapping:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_InputMapping()
         Self.logUtil_t = LogUtil_S.getInstance()
         Self.commonStrings_t = CommonStrings_S.getInstance()
-        Self.hashtable_InputMapping = StdUtil_S.getInstance().createHashtable()
+        Self.hashtable_InputMapping_t = StdUtil_S.getInstance().createHashtable()
         Self.mappedList_InputMapping = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
     
@@ -24,7 +24,7 @@ Type InputMapping Extends JObject
     
 
     Method getTotalMapped:Int()
-        Return Self.hashtable_InputMapping.size()
+        Return Self.hashtable_InputMapping_t.size()
     End Method
     
 
@@ -39,7 +39,7 @@ Type InputMapping Extends JObject
     
 
     Method removeAll()
-        Self.hashtable_InputMapping.clear()
+        Self.hashtable_InputMapping_t.clear()
         Self.mappedList_InputMapping.clear()
     End Method
     
@@ -73,7 +73,8 @@ Type InputMapping Extends JObject
     End Method
     
 
-    Method addMapping(inputToGameKeyMapping_l:InputToGameKeyMapping)
+    Method addMapping(jerased_inputToGameKeyMapping_l:Object)
+        Local inputToGameKeyMapping_l:InputToGameKeyMapping = InputToGameKeyMapping(jerased_inputToGameKeyMapping_l)
         Throw New Exception.jinit_Exception(Self.commonStrings_t.NOT_IMPLEMENTED)
     End Method
     
@@ -93,10 +94,10 @@ Type InputMapping Extends JObject
     
 
     Method getMappedInput:BasicArrayList(id:Input)
-        Local mappingInputCanBeNullList:Object = Self.hashtable_InputMapping.get(id)
+        Local mappingInputCanBeNullList:Object = Self.hashtable_InputMapping_t.get(id)
         If mappingInputCanBeNullList = Null Then
             Local list:BasicArrayList = New BasicArrayListD.jinit_BasicArrayListD()
-            Self.hashtable_InputMapping.put(id, list)
+            Self.hashtable_InputMapping_t.put(id, list)
             Return list
         End If
         Return BasicArrayList(mappingInputCanBeNullList)
@@ -104,7 +105,7 @@ Type InputMapping Extends JObject
     
 
     Method getHashtable:ABHashtable()
-        Return Self.hashtable_InputMapping
+        Return Self.hashtable_InputMapping_t
     End Method
 End Type
 

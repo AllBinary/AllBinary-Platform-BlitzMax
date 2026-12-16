@@ -110,7 +110,7 @@ Type StartCanvas Extends RunnableCanvas Implements GameCanvasRunnableInterface, 
             End If
             Self.overlayPaintable_StartCanvas.init()
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.canvasStrings_t.ON_DISPLAY_CHANGE_EVENT, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.canvasStrings_t.ON_DISPLAY_CHANGE_EVENT, e)
         End Try
     End Method
     
@@ -458,7 +458,7 @@ Type StartCanvas Extends RunnableCanvas Implements GameCanvasRunnableInterface, 
                 Self.end_()
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.RUN, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.RUN, e)
         End Try
         Self.logUtil_t.putF(Self.commonStrings_t.END_RUNNABLE, Self, Self.commonStrings_t.RUN)
     End Method
@@ -473,7 +473,7 @@ Type StartCanvas Extends RunnableCanvas Implements GameCanvasRunnableInterface, 
                 Self.end_()
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.SET_RUNNING, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.SET_RUNNING, e)
         End Try
     End Method
     

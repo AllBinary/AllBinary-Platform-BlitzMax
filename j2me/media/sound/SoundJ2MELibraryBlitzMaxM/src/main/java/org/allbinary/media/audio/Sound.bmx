@@ -48,7 +48,7 @@ Type Sound Extends JObject Implements SoundInterface, Runnable
             Self.player_t.start()
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            PreLogUtil_S.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.RUN)
+            PreLogUtil_S.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.RUN)
         End Try
     End Method
 End Type

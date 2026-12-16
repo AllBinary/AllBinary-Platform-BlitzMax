@@ -3,16 +3,16 @@
 ' juses BasicArrayListUtil BasicArrayList Exception
 
 Type TouchButtonFactory Extends JObject
-    Field LIST_TouchButtonFactory_u4:BasicArrayList
-    Field list_TouchButtonFactory_u0:BasicArrayList
+    Field LIST_TouchButtonFactory_u4_t:BasicArrayList
+    Field list_TouchButtonFactory_u0_t:BasicArrayList
     Field savedList_TouchButtonFactory:BasicArrayList
     Field saved_TouchButtonFactory:Int
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_TouchButtonFactory()
-        Self.LIST_TouchButtonFactory_u4 = BasicArrayListUtil_S.getInstance().getImmutableInstance()
-        Self.list_TouchButtonFactory_u0 = Self.LIST_TouchButtonFactory_u4
-        Self.savedList_TouchButtonFactory = Self.LIST_TouchButtonFactory_u4
+        Self.LIST_TouchButtonFactory_u4_t = BasicArrayListUtil_S.getInstance().getImmutableInstance()
+        Self.list_TouchButtonFactory_u0_t = Self.LIST_TouchButtonFactory_u4_t
+        Self.savedList_TouchButtonFactory = Self.LIST_TouchButtonFactory_u4_t
         Self.saved_TouchButtonFactory = False
     End Method
     
@@ -24,8 +24,8 @@ Type TouchButtonFactory Extends JObject
     
 
     Method defaultList()
-        Self.list_TouchButtonFactory_u0 = Self.LIST_TouchButtonFactory_u4
-        Self.toggle(False, Self.LIST_TouchButtonFactory_u4)
+        Self.list_TouchButtonFactory_u0_t = Self.LIST_TouchButtonFactory_u4_t
+        Self.toggle(False, Self.LIST_TouchButtonFactory_u4_t)
     End Method
     
 
@@ -33,18 +33,18 @@ Type TouchButtonFactory Extends JObject
         If list <> BasicArrayListUtil_S.getInstance().getImmutableInstance() Then
             Self.savedList_TouchButtonFactory = list
             If (Not Self.saved_TouchButtonFactory) Then
-                Self.list_TouchButtonFactory_u0 = Self.savedList_TouchButtonFactory
+                Self.list_TouchButtonFactory_u0_t = Self.savedList_TouchButtonFactory
             End If
         Else
             If save Then
                 If (Not Self.saved_TouchButtonFactory) Then
                     Self.saved_TouchButtonFactory = True
-                    Self.savedList_TouchButtonFactory = Self.list_TouchButtonFactory_u0
-                    Self.list_TouchButtonFactory_u0 = Self.LIST_TouchButtonFactory_u4
+                    Self.savedList_TouchButtonFactory = Self.list_TouchButtonFactory_u0_t
+                    Self.list_TouchButtonFactory_u0_t = Self.LIST_TouchButtonFactory_u4_t
                 Else
                 End If
             Else
-                Self.list_TouchButtonFactory_u0 = Self.savedList_TouchButtonFactory
+                Self.list_TouchButtonFactory_u0_t = Self.savedList_TouchButtonFactory
                 Self.saved_TouchButtonFactory = False
             End If
         End If
@@ -55,12 +55,12 @@ Type TouchButtonFactory Extends JObject
         If list = Null Then
             Throw New Exception.jinit_Exception("Null List")
         End If
-        Self.list_TouchButtonFactory_u0 = list
+        Self.list_TouchButtonFactory_u0_t = list
     End Method
     
 
     Method getList:BasicArrayList()
-        Return Self.list_TouchButtonFactory_u0
+        Return Self.list_TouchButtonFactory_u0_t
     End Method
 End Type
 

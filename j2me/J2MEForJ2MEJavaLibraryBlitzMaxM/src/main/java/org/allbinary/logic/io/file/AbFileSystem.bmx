@@ -52,7 +52,7 @@ Type AbFileSystem Extends JObject
             End If
             Return True
         Catch e:Exception
-            Self.logUtil_AbFileSystem_t.put(Self.commonStrings_AbFileSystem_t.EXCEPTION, Self, Self.commonStrings_AbFileSystem_t.CLOSE, e)
+            Self.logUtil_AbFileSystem_t.put(Self.commonStrings_AbFileSystem_t.EXCEPTION_t, Self, Self.commonStrings_AbFileSystem_t.CLOSE, e)
             Return False
         End Try
         Return False

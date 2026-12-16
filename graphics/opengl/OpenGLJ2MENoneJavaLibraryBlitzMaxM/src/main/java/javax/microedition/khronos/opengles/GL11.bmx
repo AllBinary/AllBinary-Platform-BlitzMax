@@ -1,6 +1,6 @@
 ' Generated Code Do Not Modify
 ' package javax.microedition.khronos.opengles
-' juses
+' juses GL10
 
 Interface GL11 Extends GL10
 End Interface

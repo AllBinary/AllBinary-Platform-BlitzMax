@@ -8,7 +8,7 @@ Type HackRotationSpriteIndexedAnimation Extends RotationAnimation
     
 
     Method jinit_HackRotationSpriteIndexedAnimation:HackRotationSpriteIndexedAnimation(sprite_l:Sprite, image_l:Image, angleInfo_l:AngleInfo, animationBehavior_l:AnimationBehavior)
-        Self.jinit_RotationAnimation(angleInfo_l, CircularIndexUtil_S.createInstance(360 / angleInfo_l.getAngleIncrementInfo().getAngleIncrement()), animationBehavior_l)
+        Self.jinit_RotationAnimation(angleInfo_l, CircularIndexUtil_S.createInstance(360 / JR.nzI(angleInfo_l.getAngleIncrementInfo().getAngleIncrement())), animationBehavior_l)
         Self.sprite_t = sprite_l
         Self.image_HackRotationSpriteIndexedAnimation_t = image_l
         Return Self

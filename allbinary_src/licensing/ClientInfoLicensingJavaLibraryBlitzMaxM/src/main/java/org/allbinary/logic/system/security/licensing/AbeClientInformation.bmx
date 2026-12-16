@@ -30,11 +30,11 @@ Type AbeClientInformation Extends ClientInformation
                 Self.setLicenseId(NONE)
             End If
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            PreLogUtil_S.put(New StringMaker.jinit_StringMaker().append("Special Name: ").append(Self.getSpecialName()).toString(), Self, commonStrings_l.CONSTRUCTOR)
+            PreLogUtil_S.put(New StringMaker.jinit_StringMaker().append("Special Name: ").append(Self.getSpecialName()).toString(), Self, commonStrings_l.CONSTRUCTOR_t)
         Catch e:Exception
             Local logUtil_l:LogUtil = LogUtil_S.getInstance()
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            logUtil_l.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.CONSTRUCTOR, e)
+            logUtil_l.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.CONSTRUCTOR_t, e)
         End Try
     End Method
 End Type

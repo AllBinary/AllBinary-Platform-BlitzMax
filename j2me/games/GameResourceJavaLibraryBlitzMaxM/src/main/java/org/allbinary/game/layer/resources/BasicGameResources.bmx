@@ -31,7 +31,7 @@ Type BasicGameResources Extends JObject
             End If
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.INIT, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.INIT, e)
         End Try
     End Method
     
@@ -39,17 +39,17 @@ Type BasicGameResources Extends JObject
     Method append(ROOT:String, sizeString:String)
         Local DESTROY:String = "_destroy"
         Local string__l:String = Self.getString()
-        BasicGameResources_S.jc().stringBuffer.delete_(0, BasicGameResources_S.jc().stringBuffer.length())
-        BasicGameResources_S.jc().stringBuffer.append(ROOT)
-        BasicGameResources_S.jc().stringBuffer.append(string__l)
-        BasicGameResources_S.jc().stringBuffer.append(sizeString)
-        Self.RESOURCE = BasicGameResources_S.jc().stringBuffer.toString()
-        BasicGameResources_S.jc().stringBuffer.delete_(0, BasicGameResources_S.jc().stringBuffer.length())
-        BasicGameResources_S.jc().stringBuffer.append(ROOT)
-        BasicGameResources_S.jc().stringBuffer.append(DESTROY)
-        BasicGameResources_S.jc().stringBuffer.append(string__l)
-        BasicGameResources_S.jc().stringBuffer.append(sizeString)
-        Self.RESOURCE_DESTROY = BasicGameResources_S.jc().stringBuffer.toString()
+        BasicGameResources_S.jc().stringBuffer_t.delete_(0, BasicGameResources_S.jc().stringBuffer_t.length())
+        BasicGameResources_S.jc().stringBuffer_t.append(ROOT)
+        BasicGameResources_S.jc().stringBuffer_t.append(string__l)
+        BasicGameResources_S.jc().stringBuffer_t.append(sizeString)
+        Self.RESOURCE = BasicGameResources_S.jc().stringBuffer_t.toString()
+        BasicGameResources_S.jc().stringBuffer_t.delete_(0, BasicGameResources_S.jc().stringBuffer_t.length())
+        BasicGameResources_S.jc().stringBuffer_t.append(ROOT)
+        BasicGameResources_S.jc().stringBuffer_t.append(DESTROY)
+        BasicGameResources_S.jc().stringBuffer_t.append(string__l)
+        BasicGameResources_S.jc().stringBuffer_t.append(sizeString)
+        Self.RESOURCE_DESTROY = BasicGameResources_S.jc().stringBuffer_t.toString()
     End Method
     
 
@@ -60,7 +60,7 @@ End Type
 
 Type BasicGameResources_S
     Global jinst:BasicGameResources_S
-    Field stringBuffer:StringMaker
+    Field stringBuffer_t:StringMaker
 
     Function jc:BasicGameResources_S()
         If jinst = Null Then
@@ -71,7 +71,7 @@ Type BasicGameResources_S
     End Function
 
     Method jclinit()
-        Self.stringBuffer = New StringMaker.jinit_StringMaker()
+        Self.stringBuffer_t = New StringMaker.jinit_StringMaker()
     End Method
 End Type
 

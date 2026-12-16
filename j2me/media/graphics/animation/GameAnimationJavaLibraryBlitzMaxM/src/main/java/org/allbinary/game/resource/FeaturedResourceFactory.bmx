@@ -4,7 +4,7 @@
 
 Type FeaturedResourceFactory Extends JObject
     Field logUtil_t:LogUtil
-    Field list_FeaturedResourceFactory:BasicArrayList
+    Field list_FeaturedResourceFactory_t:BasicArrayList
     Field commonStrings_FeaturedResourceFactory_t:CommonStrings
     Field ANIMATION_FEATURES_FeaturedResourceFactory:String
     Field IMAGE_LABEL_FeaturedResourceFactory:String
@@ -19,7 +19,7 @@ Type FeaturedResourceFactory Extends JObject
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_FeaturedResourceFactory()
         Self.logUtil_t = LogUtil_S.getInstance()
-        Self.list_FeaturedResourceFactory = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_FeaturedResourceFactory_t = New BasicArrayListD.jinit_BasicArrayListD()
         Self.commonStrings_FeaturedResourceFactory_t = CommonStrings_S.getInstance()
         Self.ANIMATION_FEATURES_FeaturedResourceFactory = "Animation Features: Vector: "
         Self.IMAGE_LABEL_FeaturedResourceFactory = " Image: "
@@ -40,12 +40,12 @@ Type FeaturedResourceFactory Extends JObject
     
 
     Method init(level:Int)
-        Local size:Int = Self.list_FeaturedResourceFactory.size()
+        Local size:Int = Self.list_FeaturedResourceFactory_t.size()
         If 1 Then
             Local index:Int = 0
             #jl1
             While index < size
-            Local featureInterface:GameFeatureControlledInterface = GameFeatureControlledInterface(Self.list_FeaturedResourceFactory.objectArray[index])
+            Local featureInterface:GameFeatureControlledInterface = GameFeatureControlledInterface(Self.list_FeaturedResourceFactory_t.objectArray[index])
             Local isLoadingLevel:Int = featureInterface.isLoadingLevel(level)
             Local isFeature:Int = featureInterface.isFeature()
             Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(Self.GAME_FEATURE_CONTROLLED_FeaturedResourceFactory).append(featureInterface.toString()).append(Self.IS_LOADING_LEVEL_LABEL_FeaturedResourceFactory).append(ResourceLoadingLevelFactory_S.getInstance().getLevelString(level)).append(CommonSeps_S.getInstance().COLON_SEP).appendboolean(isLoadingLevel).append(Self.IS_FEATURE_FeaturedResourceFactory).appendboolean(isFeature).toString(), Self, Self.commonStrings_FeaturedResourceFactory_t.INIT)
@@ -79,18 +79,18 @@ Type FeaturedResourceFactory Extends JObject
     
 
     Method clear()
-        Self.list_FeaturedResourceFactory.clear()
+        Self.list_FeaturedResourceFactory_t.clear()
     End Method
     
 
     Method add(featureInterface:GameFeatureControlledInterface)
         Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(CommonLabels_S.getInstance().START_LABEL).append(StringUtil_S.getInstance().toString(featureInterface)).toString(), Self, Self.commonStrings_FeaturedResourceFactory_t.ADD)
-        Self.list_FeaturedResourceFactory.add(featureInterface)
+        Self.list_FeaturedResourceFactory_t.add(featureInterface)
     End Method
     
 
     Method getList:BasicArrayList()
-        Return Self.list_FeaturedResourceFactory
+        Return Self.list_FeaturedResourceFactory_t
     End Method
 End Type
 

@@ -110,7 +110,7 @@ Type HighScoreNamePersistanceSingleton Extends JObject
                     recordStore_l.closeRecordStore()
                 End If
             Catch e:RecordStoreException
-                Self.logUtil_t.put(Self.commonStrings_HighScoreNamePersistanceSingleton_t.EXCEPTION, Self, Self.commonStrings_HighScoreNamePersistanceSingleton_t.LOAD, e)
+                Self.logUtil_t.put(Self.commonStrings_HighScoreNamePersistanceSingleton_t.EXCEPTION_t, Self, Self.commonStrings_HighScoreNamePersistanceSingleton_t.LOAD, e)
             End Try
         End Try
         Return Self.name_HighScoreNamePersistanceSingleton
@@ -129,7 +129,7 @@ Type HighScoreNamePersistanceSingleton Extends JObject
             recordStore_l.addRecord(savedGameBytes, 0, savedGameBytes.Length)
             Self.name_HighScoreNamePersistanceSingleton = name
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_HighScoreNamePersistanceSingleton_t.EXCEPTION, Self, Self.commonStrings_HighScoreNamePersistanceSingleton_t.SAVE, e)
+            Self.logUtil_t.put(Self.commonStrings_HighScoreNamePersistanceSingleton_t.EXCEPTION_t, Self, Self.commonStrings_HighScoreNamePersistanceSingleton_t.SAVE, e)
         Finally
             Try
                 If recordStore_l <> Null Then
@@ -137,7 +137,7 @@ Type HighScoreNamePersistanceSingleton Extends JObject
                     recordStore_l.closeRecordStore()
                 End If
             Catch e:RecordStoreException
-                Self.logUtil_t.put(Self.commonStrings_HighScoreNamePersistanceSingleton_t.EXCEPTION, Self, Self.commonStrings_HighScoreNamePersistanceSingleton_t.SAVE, e)
+                Self.logUtil_t.put(Self.commonStrings_HighScoreNamePersistanceSingleton_t.EXCEPTION_t, Self, Self.commonStrings_HighScoreNamePersistanceSingleton_t.SAVE, e)
             End Try
         End Try
     End Method

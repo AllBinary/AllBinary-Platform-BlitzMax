@@ -29,7 +29,7 @@ Type PickupBehavior Extends JObject Implements PickupBehaviorInterface
             End If
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, "doPickup", e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "doPickup", e)
         End Try
     End Method
     
@@ -52,7 +52,7 @@ Type PickupBehavior Extends JObject Implements PickupBehaviorInterface
             pickupLayerInterface.setPickedUp()
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            PreLogUtil_S.putOE(commonStrings_l.EXCEPTION, Self, "doPickup", e)
+            PreLogUtil_S.putOE(commonStrings_l.EXCEPTION_t, Self, "doPickup", e)
         End Try
     End Method
     

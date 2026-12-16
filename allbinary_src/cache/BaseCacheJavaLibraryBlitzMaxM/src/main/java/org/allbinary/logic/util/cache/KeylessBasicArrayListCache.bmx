@@ -22,13 +22,13 @@ Type KeylessBasicArrayListCache Extends IndexedBasicArrayListCache
 
     Method get:BasicArrayList()
         Try
-            If Self.index >= Self.list.size() Then
+            If Self.index >= Self.list_t.size() Then
                 Self.addDefault()
             End If
             Local list:BasicArrayList = BasicArrayList(Self.getAt(JR.postAddI(Self.index, 1)))
             Return list
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.GET, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.GET, e)
             Return Self.basicArrayListUtil_t.getImmutableInstance()
         End Try
         Return Null
@@ -39,10 +39,10 @@ Type KeylessBasicArrayListCache Extends IndexedBasicArrayListCache
         Super.clear()
         Local basicArrayList_l:BasicArrayList
         If 1 Then
-            Local index:Int = Self.list.size() - 1
+            Local index:Int = Self.list_t.size() - 1
             #jl1
             While index >= 0
-            basicArrayList_l = (BasicArrayList(Self.list.objectArray[index]))
+            basicArrayList_l = (BasicArrayList(Self.list_t.objectArray[index]))
             basicArrayList_l.clear()
                 index :- 1
             Wend
@@ -53,15 +53,15 @@ Type KeylessBasicArrayListCache Extends IndexedBasicArrayListCache
     Method log:String()
         Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
         stringBuffer.append("S: ")
-        stringBuffer.appendint(Self.list.size())
+        stringBuffer.appendint(Self.list_t.size())
         Local S_LABEL:String = " s: "
         Local basicArrayList_l:BasicArrayList
         If 1 Then
-            Local index:Int = Self.list.size() - 1
+            Local index:Int = Self.list_t.size() - 1
             #jl2
             While index >= 0
             stringBuffer.append(S_LABEL)
-            basicArrayList_l = (BasicArrayList(Self.list.objectArray[index]))
+            basicArrayList_l = (BasicArrayList(Self.list_t.objectArray[index]))
             stringBuffer.appendint(basicArrayList_l.size())
                 index :- 1
             Wend

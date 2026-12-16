@@ -17,12 +17,12 @@ Type FullTouchButton Extends TouchButton
             Local x:Int = Self.rawRectangle.getWidth() * Self.cellPositionP.getColumn()
             Local y:Int = Self.rawRectangle.getHeight() * Self.cellPositionP.getRow()
             Self.rectangleP = New Rectangle.jinit_Rectangle(pointFactory_l.createXY(x, y), Self.rawRectangle.getWidth() + (2 * Self.xBorder), Self.rawRectangle.getHeight() + (2 * Self.yBorder))
-            Local point:GPoint = Self.rectangleP.getPoint()
+            Local point:GPoint = GPoint(Self.rectangleP.getPoint())
             Self.animationX = point.getX() + Self.xBorder
             Self.animationY = point.getY() + Self.yBorder
             Self.hintAnimationY = (Self.animationY - Self.rectangleP.getHeight()) Sar 1
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "updateRectangle", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "updateRectangle", e)
         End Try
     End Method
 End Type

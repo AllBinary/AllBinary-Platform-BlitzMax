@@ -38,7 +38,7 @@ Type GameConfigurationUtil Extends JObject
         Local gameConfigurationSingleton_l:GameConfigurationSingleton = GameConfigurationSingleton_S.getInstance()
         Local gameConfiguration_l:GameConfiguration = gameConfigurationSingleton_l.getInstanceByName(gauge.getLabel())
         Local smallIntegerSingletonFactory_l:SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_S.getInstance()
-        Local value:JInteger = smallIntegerSingletonFactory_l.getAt(gauge.getValue() + gameConfiguration_l.getMinValue().intValue())
+        Local value:JInteger = JR.boxInteger(smallIntegerSingletonFactory_l.getAt(gauge.getValue() + gameConfiguration_l.getMinValue().intValue()))
         Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
         stringBuffer.append(Self.GAUGE_UPDATE_GameConfigurationUtil)
         stringBuffer.append(gameConfiguration_l.getName())

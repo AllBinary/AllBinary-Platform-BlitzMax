@@ -19,7 +19,7 @@ Type NonPlayerTopViewCharacterBehavior Extends TopViewCharacterBehavior
     End Method
     
 
-    Method terrainEvent(layer:AllBinaryLayer, direction_l:Direction, x:Int, y:Int, geographicMapInterfaceArray:BasicGeographicMap[], geographicMapCellTypeArray:GeographicMapCellType[], geographicMapCellPosition_l:GeographicMapCellPosition)
+    Method terrainEvent_a7(layer:AllBinaryLayer, direction_l:Direction, x:Int, y:Int, geographicMapInterfaceArray:BasicGeographicMap[], geographicMapCellTypeArray:GeographicMapCellType[], geographicMapCellPosition_l:GeographicMapCellPosition)
         Local maxColumns:Int = geographicMapInterfaceArray[0].getAllBinaryTiledLayer().getColumns()
         If (geographicMapCellPosition_l.getColumn() > 0) And (geographicMapCellPosition_l.getColumn() < maxColumns) Then
             Local nextTerrainGeographicMapCellPosition:GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION

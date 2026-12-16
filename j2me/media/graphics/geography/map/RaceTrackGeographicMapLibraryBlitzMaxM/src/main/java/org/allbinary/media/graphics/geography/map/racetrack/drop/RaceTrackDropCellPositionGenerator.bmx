@@ -3,7 +3,7 @@
 ' juses BaseDropCellPositionGenerator BasicArrayListD BasicArrayList TimeDelayHelper NullRaceTrackGeographicMap RaceTrackGeographicMapInterface GeographicMapCellTypeFactory RaceTrackGeographicMapCellType RaceTrackGeographicMapCellTypeFactory GeographicMapCellPosition Exception BaseRaceTrackGeographicMap RaceTrackRoadsGeographicMapCellHistoryFactory GeographicMapCellHistory AllBinaryGameLayerManager BasicGeographicMap BasicArrayListUtil GameTickTimeDelayHelperFactory AllBinaryLayerManager CommonStrings
 
 Type RaceTrackDropCellPositionGenerator Extends BaseDropCellPositionGenerator
-    Field list:BasicArrayList
+    Field list_t:BasicArrayList
     Field timeDelayHelper_RaceTrackDropCellPositionGenerator_t:TimeDelayHelper
     Field STRAIGHTAWAY_RaceTrackDropCellPositionGenerator:Int
     Field raceTrackGeographicMap:RaceTrackGeographicMapInterface
@@ -12,7 +12,7 @@ Type RaceTrackDropCellPositionGenerator Extends BaseDropCellPositionGenerator
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_RaceTrackDropCellPositionGenerator()
-        Self.list = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_t = New BasicArrayListD.jinit_BasicArrayListD()
         Self.STRAIGHTAWAY_RaceTrackDropCellPositionGenerator = 4
         Self.raceTrackGeographicMap = NullRaceTrackGeographicMap_S.jc().NULL_RACE_TRACK_GEOGRAPHIC_MAP
         Self.raceTrackGeographicMapCellTypeFactory = GeographicMapCellTypeFactory_S.getInstance()
@@ -29,7 +29,7 @@ Type RaceTrackDropCellPositionGenerator Extends BaseDropCellPositionGenerator
     
 
     Method init()
-        Self.list.clear()
+        Self.list_t.clear()
     End Method
     
 
@@ -48,7 +48,7 @@ Type RaceTrackDropCellPositionGenerator Extends BaseDropCellPositionGenerator
         Local baseRaceTrackGeographicMap_l:BaseRaceTrackGeographicMap = BaseRaceTrackGeographicMap(geographicMapInterface)
         Self.raceTrackGeographicMap = baseRaceTrackGeographicMap_l
         Self.raceTrackGeographicMapCellTypeFactory = jcast_RaceTrackDropCellPositionGenerator_racetrackgeographicmapcelltypefactory(baseRaceTrackGeographicMap_l.getGeographicMapCellTypeFactory())
-        Local roadGeographicMapCellHistory:GeographicMapCellHistory = RaceTrackRoadsGeographicMapCellHistoryFactory_S.getInstance()
+        Local roadGeographicMapCellHistory:GeographicMapCellHistory = GeographicMapCellHistory(RaceTrackRoadsGeographicMapCellHistoryFactory_S.getInstance())
         Local trackedList:BasicArrayList = roadGeographicMapCellHistory.getTracked()
         Local geographicMapCellPosition_l:GeographicMapCellPosition
         Local lastIndex:Int = trackedList.size() - 1
@@ -65,7 +65,7 @@ Type RaceTrackDropCellPositionGenerator Extends BaseDropCellPositionGenerator
             While Self.isDropAllowedAt(GeographicMapCellPosition(trackedList.get(ahead)))
                 total :+ 1
                 If total > Self.STRAIGHTAWAY_RaceTrackDropCellPositionGenerator Then
-                    Self.list.add(geographicMapCellPosition_l)
+                    Self.list_t.add(geographicMapCellPosition_l)
                     Exit jl2
                 End If
                 ahead :+ 1
@@ -76,7 +76,7 @@ Type RaceTrackDropCellPositionGenerator Extends BaseDropCellPositionGenerator
                 index :- 1
             Wend
         End If
-        Local size:Int = Self.list.size()
+        Local size:Int = Self.list_t.size()
         If 1 Then
             Local index:Int = size - 1
             #jl3
@@ -90,7 +90,7 @@ Type RaceTrackDropCellPositionGenerator Extends BaseDropCellPositionGenerator
 
     Method processTick(allBinaryLayerManager_l:AllBinaryLayerManager)
         If Self.timeDelayHelper_RaceTrackDropCellPositionGenerator_t.isTime(GameTickTimeDelayHelperFactory_S.getInstance().startTime) Then
-            Local index:Int = Self.basicArrayListUtil_RaceTrackDropCellPositionGenerator_t.getRandomIndex(Self.list)
+            Local index:Int = Self.basicArrayListUtil_RaceTrackDropCellPositionGenerator_t.getRandomIndex(Self.list_t)
             Self.drop(allBinaryLayerManager_l, index)
         End If
     End Method

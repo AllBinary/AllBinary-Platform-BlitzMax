@@ -3,17 +3,17 @@
 ' juses BasicArrayList BasicArrayListD
 
 Type CountedPickedUpLayerInterfaceFactoryPool Extends JObject
-    Field list_CountedPickedUpLayerInterfaceFactoryPool:BasicArrayList
+    Field list_CountedPickedUpLayerInterfaceFactoryPool_t:BasicArrayList
     
 
     Method jinit_CountedPickedUpLayerInterfaceFactoryPool:CountedPickedUpLayerInterfaceFactoryPool()
-        Self.list_CountedPickedUpLayerInterfaceFactoryPool = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_CountedPickedUpLayerInterfaceFactoryPool_t = New BasicArrayListD.jinit_BasicArrayListD()
         Return Self
     End Method
     
 
     Method getList:BasicArrayList()
-        Return Self.list_CountedPickedUpLayerInterfaceFactoryPool
+        Return Self.list_CountedPickedUpLayerInterfaceFactoryPool_t
     End Method
 End Type
 

@@ -3,24 +3,24 @@
 ' juses BasicArrayList CompleteMotionGestureInputEvent
 
 Type MotionGestureToMotionGestureActionAssociation Extends JObject
-    Field list_MotionGestureToMotionGestureActionAssociation:BasicArrayList
+    Field list_MotionGestureToMotionGestureActionAssociation_t:BasicArrayList
     Field motionGestureAction_MotionGestureToMotionGestureActionAssociation:CompleteMotionGestureInputEvent
     
 
     Method jinit_MotionGestureToMotionGestureActionAssociation:MotionGestureToMotionGestureActionAssociation(list:BasicArrayList, commandAction:CompleteMotionGestureInputEvent)
-        Self.list_MotionGestureToMotionGestureActionAssociation = list
+        Self.list_MotionGestureToMotionGestureActionAssociation_t = list
         Self.motionGestureAction_MotionGestureToMotionGestureActionAssociation = commandAction
         Return Self
     End Method
     
 
     Method getMotionGesture:BasicArrayList()
-        Return Self.list_MotionGestureToMotionGestureActionAssociation
+        Return Self.list_MotionGestureToMotionGestureActionAssociation_t
     End Method
     
 
     Method setMotionGestures(list:BasicArrayList)
-        Self.list_MotionGestureToMotionGestureActionAssociation = list
+        Self.list_MotionGestureToMotionGestureActionAssociation_t = list
     End Method
     
 
@@ -36,14 +36,14 @@ Type MotionGestureToMotionGestureActionAssociation Extends JObject
 
     Method isMotionGestureArrayEquals:Int(aList:BasicArrayList)
         Local size:Int = aList.size()
-        If Self.list_MotionGestureToMotionGestureActionAssociation.size() <> size Then
+        If Self.list_MotionGestureToMotionGestureActionAssociation_t.size() <> size Then
             Return False
         End If
         If 1 Then
             Local i:Int = size - 1
             #jl1
             While i >= 0
-            If aList.objectArray[i] <> Self.list_MotionGestureToMotionGestureActionAssociation.objectArray[i] Then
+            If aList.objectArray[i] <> Self.list_MotionGestureToMotionGestureActionAssociation_t.objectArray[i] Then
                 Return False
             End If
                 i :- 1

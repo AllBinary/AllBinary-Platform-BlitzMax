@@ -49,7 +49,7 @@ Type StupidTimer Extends JObject
             End If
         Wend
         If tookTooLong Then
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.VISIT, New Exception.jinit_Exception(New StringMaker.jinit_StringMaker().append("Took Too Long: ").append(StringUtil_S.getInstance().toString(visitorInterface)).toString()))
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.VISIT, New Exception.jinit_Exception(New StringMaker.jinit_StringMaker().append("Took Too Long: ").append(StringUtil_S.getInstance().toString(visitorInterface)).toString()))
         Else
             PreLogUtil_S.put(timeDelayHelper_l.toString(), Self, Self.commonStrings_t.VISIT)
         End If

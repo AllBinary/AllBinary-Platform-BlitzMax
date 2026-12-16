@@ -3,11 +3,11 @@
 ' juses BasicEventHandler BasicArrayListD BasicArrayList AllBinaryLayer EventListenerInterface ViewPositionEvent EventStrings Exception AllBinaryEventObject ViewPositionEventListenerInterface
 
 Type ViewPositionEventHandler Extends BasicEventHandler
-    Field list_ViewPositionEventHandler:BasicArrayList
+    Field list_ViewPositionEventHandler_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_ViewPositionEventHandler()
-        Self.list_ViewPositionEventHandler = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_ViewPositionEventHandler_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
     
 
@@ -19,34 +19,34 @@ Type ViewPositionEventHandler Extends BasicEventHandler
     
 
     Method addListener(layerInterface:AllBinaryLayer)
-        If (Not Self.list_ViewPositionEventHandler.contains(layerInterface)) Then
-            Self.list_ViewPositionEventHandler.add(layerInterface)
+        If (Not Self.list_ViewPositionEventHandler_t.contains(layerInterface)) Then
+            Self.list_ViewPositionEventHandler_t.add(layerInterface)
         End If
     End Method
     
 
     Method removeAllListeners()
-        Self.list_ViewPositionEventHandler.clear()
+        Self.list_ViewPositionEventHandler_t.clear()
         Super.removeAllListeners()
     End Method
     
 
     Method removeListener(eventListenerInterface_l:EventListenerInterface)
-        Self.list_ViewPositionEventHandler.remove(eventListenerInterface_l)
+        Self.list_ViewPositionEventHandler_t.remove(eventListenerInterface_l)
         Super.removeListener(eventListenerInterface_l)
     End Method
     
 
     Method fireEvent(eventObject:AllBinaryEventObject)
         If 1 Then
-            Local index:Int = Self.list_ViewPositionEventHandler.size()
+            Local index:Int = Self.list_ViewPositionEventHandler_t.size()
             #jl1
             While JR.preAddI(index, -1) >= 0
             Try
-                Local layerInterface:AllBinaryLayer = AllBinaryLayer(Self.list_ViewPositionEventHandler.objectArray[index])
+                Local layerInterface:AllBinaryLayer = AllBinaryLayer(Self.list_ViewPositionEventHandler_t.objectArray[index])
                 layerInterface.onChangeEvent(ViewPositionEvent(eventObject))
             Catch e:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
             End Try
             Wend
         End If

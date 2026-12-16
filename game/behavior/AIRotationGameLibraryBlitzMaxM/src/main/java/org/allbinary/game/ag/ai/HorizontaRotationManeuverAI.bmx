@@ -25,7 +25,7 @@ Type HorizontaRotationManeuverAI Extends BasicAI Implements ArtificialIntelligen
         Self.baseVelocityInterface_HorizontaRotationManeuverAI = velocityInterfaceCompositeInterface_l.getVelocityProperties()
         Self.velocityInterface_HorizontaRotationManeuverAI_t = jcast_HorizontaRotationManeuverAI_velocityinterface(Self.baseVelocityInterface_HorizontaRotationManeuverAI)
         Local rotationAnimationInterface_l:RotationAnimationInterface = jcast_HorizontaRotationManeuverAI_rotationanimationinterface(Self.rotationAnimationInterface_HorizontaRotationManeuverAI)
-        Local angleIncrementInfo_l:AngleIncrementInfo = rotationAnimationInterface_l.getAngleInfoP().getAngleIncrementInfo()
+        Local angleIncrementInfo_l:AngleIncrementInfo = AngleIncrementInfo(rotationAnimationInterface_l.getAngleInfoP().getAngleIncrementInfo())
         rotationAnimationInterfaceCompositeInterface_l.setFrame(angleIncrementInfo_l.RIGHT_FRAME.intValue())
         Return Self
     End Method
@@ -33,7 +33,7 @@ Type HorizontaRotationManeuverAI Extends BasicAI Implements ArtificialIntelligen
 
     Method transition()
         Local rotationAnimationInterface_l:RotationAnimationInterface = jcast_HorizontaRotationManeuverAI_rotationanimationinterface(Self.rotationAnimationInterface_HorizontaRotationManeuverAI)
-        Local angleIncrementInfo_l:AngleIncrementInfo = rotationAnimationInterface_l.getAngleInfoP().getAngleIncrementInfo()
+        Local angleIncrementInfo_l:AngleIncrementInfo = AngleIncrementInfo(rotationAnimationInterface_l.getAngleInfoP().getAngleIncrementInfo())
         Local rotationAnimationInterfaceCompositeInterface_l:RotationAnimationInterfaceCompositeInterface = RotationAnimationInterfaceCompositeInterface(Self.getOwnerLayerInterface())
         rotationAnimationInterfaceCompositeInterface_l.setFrame(angleIncrementInfo_l.RIGHT_FRAME.intValue())
         Local allbinaryLayer_l:AllBinaryLayer = Self.getOwnerLayerInterface()
@@ -43,7 +43,7 @@ Type HorizontaRotationManeuverAI Extends BasicAI Implements ArtificialIntelligen
 
     Method processAI(allBinaryLayerManager_l:AllBinaryLayerManager)
         Local rotationAnimationInterface_l:RotationAnimationInterface = (jcast_HorizontaRotationManeuverAI_rotationanimationinterface(Self.rotationAnimationInterface_HorizontaRotationManeuverAI))
-        Local angleIncrementInfo_l:AngleIncrementInfo = rotationAnimationInterface_l.getAngleInfoP().getAngleIncrementInfo()
+        Local angleIncrementInfo_l:AngleIncrementInfo = AngleIncrementInfo(rotationAnimationInterface_l.getAngleInfoP().getAngleIncrementInfo())
         Local frame:Int = Self.rotationAnimationInterface_HorizontaRotationManeuverAI.getFrame()
         Local ownerLayerInterface:AllBinaryLayer = Self.getOwnerLayerInterface()
         If ((ownerLayerInterface.getXP() - ownerLayerInterface.getWidth()) <= 0) And (frame = angleIncrementInfo_l.LEFT_FRAME.intValue()) Then
@@ -57,9 +57,9 @@ Type HorizontaRotationManeuverAI Extends BasicAI Implements ArtificialIntelligen
             Self.drop()
         End If
         Local index:Int = Self.circularIndexUtil_HorizontaRotationManeuverAI_t.getIndex()
-        If ((index Mod Self.currentSpeedDivisor_HorizontaRotationManeuverAI) = 0) And ((index Mod 2) = 0) Then
+        If ((index Mod JR.nzI(Self.currentSpeedDivisor_HorizontaRotationManeuverAI)) = 0) And ((index Mod 2) = 0) Then
             Super.processKeyAI(Canvas_S.jc().UP)
-            Self.velocityInterface_HorizontaRotationManeuverAI_t.limitMaxXYVelocity(Self.velocityInterface_HorizontaRotationManeuverAI_t.getMaxForwardVelocity() / Self.currentSpeedDivisor_HorizontaRotationManeuverAI)
+            Self.velocityInterface_HorizontaRotationManeuverAI_t.limitMaxXYVelocity(Self.velocityInterface_HorizontaRotationManeuverAI_t.getMaxForwardVelocity() / JR.nzI(Self.currentSpeedDivisor_HorizontaRotationManeuverAI))
         End If
         Self.circularIndexUtil_HorizontaRotationManeuverAI_t.next_()
         If frame = angleIncrementInfo_l.LEFT_FRAME.intValue() Then
@@ -72,7 +72,7 @@ Type HorizontaRotationManeuverAI Extends BasicAI Implements ArtificialIntelligen
 
     Method reverse()
         Local rotationAnimationInterface_l:RotationAnimationInterface = jcast_HorizontaRotationManeuverAI_rotationanimationinterface(Self.rotationAnimationInterface_HorizontaRotationManeuverAI)
-        Local angleIncrementInfo_l:AngleIncrementInfo = rotationAnimationInterface_l.getAngleInfoP().getAngleIncrementInfo()
+        Local angleIncrementInfo_l:AngleIncrementInfo = AngleIncrementInfo(rotationAnimationInterface_l.getAngleInfoP().getAngleIncrementInfo())
         Local frame:Int = Self.rotationAnimationInterface_HorizontaRotationManeuverAI.getFrame()
         If frame = angleIncrementInfo_l.LEFT_FRAME.intValue() Then
             Local rotationAnimationInterfaceCompositeInterface_l:RotationAnimationInterfaceCompositeInterface = RotationAnimationInterfaceCompositeInterface(Self.getOwnerLayerInterface())

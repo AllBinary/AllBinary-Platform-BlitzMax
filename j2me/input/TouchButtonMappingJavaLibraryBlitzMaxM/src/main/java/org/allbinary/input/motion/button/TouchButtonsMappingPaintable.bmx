@@ -30,7 +30,7 @@ Type TouchButtonsMappingPaintable Extends Paintable
             Self.paintableTable_TouchButtonsMappingPaintable = Self.createPaintableTable()
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, "updateRectangle", e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "updateRectangle", e)
         End Try
     End Method
     

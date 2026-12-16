@@ -3,11 +3,11 @@
 ' juses Visitor BasicArrayListD BasicArrayList
 
 Type SteeringVisitor Extends Visitor
-    Field list_SteeringVisitor:BasicArrayList
+    Field list_SteeringVisitor_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_SteeringVisitor()
-        Self.list_SteeringVisitor = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_SteeringVisitor_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
 
     Method jinit_SteeringVisitor:SteeringVisitor()
@@ -18,7 +18,7 @@ Type SteeringVisitor Extends Visitor
     
 
     Method getList:BasicArrayList()
-        Return Self.list_SteeringVisitor
+        Return Self.list_SteeringVisitor_t
     End Method
 End Type
 

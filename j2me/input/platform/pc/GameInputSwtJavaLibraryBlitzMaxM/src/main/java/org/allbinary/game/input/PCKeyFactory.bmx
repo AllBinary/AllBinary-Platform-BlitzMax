@@ -48,7 +48,7 @@ Type PCKeyFactory Extends JObject
     Field o:PCGameKey
     Field p:PCGameKey
     Field q:PCGameKey
-    Field r:PCGameKey
+    Field r_t:PCGameKey
     Field s:PCGameKey
     Field t:PCGameKey
     Field u:PCGameKey
@@ -131,7 +131,7 @@ Type PCKeyFactory Extends JObject
         Self.o = New PCGameKey.jinit_PCGameKey(111, "o")
         Self.p = New PCGameKey.jinit_PCGameKey(112, "p")
         Self.q = New PCGameKey.jinit_PCGameKey(113, "q")
-        Self.r = New PCGameKey.jinit_PCGameKey(114, "r")
+        Self.r_t = New PCGameKey.jinit_PCGameKey(114, "r")
         Self.s = New PCGameKey.jinit_PCGameKey(115, "s")
         Self.t = New PCGameKey.jinit_PCGameKey(116, "t")
         Self.u = New PCGameKey.jinit_PCGameKey(117, "u")

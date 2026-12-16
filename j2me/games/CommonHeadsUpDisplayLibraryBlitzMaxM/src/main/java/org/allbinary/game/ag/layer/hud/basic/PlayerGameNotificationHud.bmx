@@ -58,7 +58,7 @@ Type PlayerGameNotificationHud Extends GameNotificationHud Implements UpdateMyFo
         Catch e:Exception
             Local logUtil_l:LogUtil = LogUtil_S.getInstance()
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            logUtil_l.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.UPDATE, e)
+            logUtil_l.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.UPDATE, e)
         End Try
     End Method
     

@@ -5,7 +5,7 @@
 Type GameKeyEvent Extends AllBinaryEventObject
     Field sourceId_GameKeyEvent:Int
     Field repeated_GameKeyEvent:Int
-    Field key_GameKeyEvent:Int
+    Field key_GameKeyEvent_t:Int
     Field gameActionKey_GameKeyEvent:Int
     Field originalKey_GameKeyEvent:Int
     
@@ -14,7 +14,7 @@ Type GameKeyEvent Extends AllBinaryEventObject
         Self.jinit_AllBinaryEventObject(anyType)
         Self.sourceId_GameKeyEvent = sourceId
         Self.setOriginalKey(originalKey)
-        Self.key_GameKeyEvent = key
+        Self.key_GameKeyEvent_t = key
         Self.setGameActionKey(gameActionKey)
         Self.setRepeatEvents(repeated)
         Return Self
@@ -37,7 +37,7 @@ Type GameKeyEvent Extends AllBinaryEventObject
     
 
     Method getKey:Int()
-        Return Self.key_GameKeyEvent
+        Return Self.key_GameKeyEvent_t
     End Method
     
 

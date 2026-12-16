@@ -5,7 +5,7 @@
 Type BaseResourceAnimationInterfaceFactoryInterfaceFactory Extends JObject Implements FeatureResourceAnimationInterfaceFactoryInterface
     Field logUtil_t:LogUtil
     Field commonStrings_t:CommonStrings
-    Field hashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory:ABHashtable
+    Field hashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory_t:ABHashtable
     Field rectangleHashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory:ABHashtable
     Field rectangleArrayOfArraysHashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory:ABHashtable
     Field name_BaseResourceAnimationInterfaceFactoryInterfaceFactory:String
@@ -20,7 +20,7 @@ Type BaseResourceAnimationInterfaceFactoryInterfaceFactory Extends JObject Imple
 
     Method jinit_BaseResourceAnimationInterfaceFactoryInterfaceFactory:BaseResourceAnimationInterfaceFactoryInterfaceFactory(name:String, hashtable:ABHashtable, rectangleHashtable:ABHashtable, rectangleArrayHashtable:ABHashtable)
         Self.jfields_BaseResourceAnimationInterfaceFactoryInterfaceFactory()
-        Self.hashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory = hashtable
+        Self.hashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory_t = hashtable
         Self.rectangleHashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory = rectangleHashtable
         Self.rectangleArrayOfArraysHashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory = rectangleArrayHashtable
         Self.name_BaseResourceAnimationInterfaceFactoryInterfaceFactory = name
@@ -35,7 +35,7 @@ Type BaseResourceAnimationInterfaceFactoryInterfaceFactory Extends JObject Imple
 
     Method init(level:Int)
         Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-        Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("Available List of Animations: ").append(Self.hashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory.toString()).toString(), Self, commonStrings_l.INIT)
+        Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("Available List of Animations: ").append(Self.hashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory_t.toString()).toString(), Self, commonStrings_l.INIT)
         Self.setInitialized(True)
     End Method
     
@@ -45,15 +45,15 @@ Type BaseResourceAnimationInterfaceFactoryInterfaceFactory Extends JObject Imple
     
 
     Method add(resource:String, animationInterfaceFactoryInterface:BasicAnimationInterfaceFactoryInterface)
-        If Self.hashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory.containsKey(resource) Then
+        If Self.hashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory_t.containsKey(resource) Then
             Throw New Exception.jinit_Exception(New StringMaker.jinit_StringMaker().append("Resource Already Created: ").append(resource).toString())
         End If
-        Self.hashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory.put(resource, animationInterfaceFactoryInterface)
+        Self.hashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory_t.put(resource, animationInterfaceFactoryInterface)
     End Method
     
 
     Method getBasicAnimationInterfaceFactoryInstance:BasicAnimationInterfaceFactoryInterface(resource:String)
-        Local basicAnimationInterfaceFactoryInterfaceCanBeNull:Object = Self.hashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory.get(resource)
+        Local basicAnimationInterfaceFactoryInterfaceCanBeNull:Object = Self.hashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory_t.get(resource)
         If basicAnimationInterfaceFactoryInterfaceCanBeNull = Null Then
             Return NullAnimationFactory_S.jc().NULL_NOT_FOR_USE_ANIMATION_FACTORY
         End If
@@ -78,7 +78,7 @@ Type BaseResourceAnimationInterfaceFactoryInterfaceFactory Extends JObject Imple
     Method getRectangleArrayOfArrays:Rectangle[][](resource:String)
         Local valueCanBeNull:Object = Self.rectangleArrayOfArraysHashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory.get(resource)
         If valueCanBeNull <> Null Then
-            Local rectangleArrayOfArrays:Rectangle[][] = jcast_BaseResourceAnimationInterfaceFactoryInterfaceFactory_N72700(valueCanBeNull)
+            Local rectangleArrayOfArrays:Rectangle[][] = jcast_BaseResourceAnimationInterfaceFactoryInterfaceFactory_N72869(valueCanBeNull)
             Return rectangleArrayOfArrays
         Else
             Return RectangleFactory_S.jc().ARRAY_OF_ARRAYS
@@ -114,7 +114,7 @@ Type BaseResourceAnimationInterfaceFactoryInterfaceFactory Extends JObject Imple
     
 
     Method getHashtable:ABHashtable()
-        Return Self.hashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory
+        Return Self.hashtable_BaseResourceAnimationInterfaceFactoryInterfaceFactory_t
     End Method
     
 
@@ -154,6 +154,6 @@ Type BaseResourceAnimationInterfaceFactoryInterfaceFactory_S
 End Type
 
 Extern "C"
-    Function jcast_BaseResourceAnimationInterfaceFactoryInterfaceFactory_N72700:Rectangle[][](o:Object) = "allbinary_jcast_array"
+    Function jcast_BaseResourceAnimationInterfaceFactoryInterfaceFactory_N72869:Rectangle[][](o:Object) = "allbinary_jcast_array"
 End Extern
 

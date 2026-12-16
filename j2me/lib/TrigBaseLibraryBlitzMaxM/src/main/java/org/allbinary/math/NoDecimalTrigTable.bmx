@@ -1129,7 +1129,7 @@ Type NoDecimalTrigTable Extends JObject
         Local ratio:Long = (MAX_VALUE - 1:Long)
         If dy <> 0 Then
             Local dxl:Long = (Long(dx))
-            ratio = (Long(Self.SCALE) * dxl) / Long(dy)
+            ratio = (Long(Self.SCALE) * dxl) / JR.nzL(Long(dy))
             If (dx <= 0) And (dy < 0) Then
                 ratio = Self.mathUtil_NoDecimalTrigTable_t.abslong(ratio)
             End If

@@ -14,7 +14,7 @@ Type SaveGameForm Extends CommandForm
     Method jinit_SaveGameForm:SaveGameForm(commandListener_l:CommandListener, title:String, backgrounBasicColor:BasicColor, foregroundBasicColor:BasicColor)
         Self.jinit_CommandForm(commandListener_l, title, backgrounBasicColor, foregroundBasicColor)
         Self.jfields_SaveGameForm()
-        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR)
+        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR_t)
         Local timeString:String = JLong_S.toString(ABSystemWrapper_S.getInstance().currentTimeMillis())
         Self.meUtil_SaveGameForm.appendItem(Self, New TextField.jinit_TextField("Name: ", timeString, 30, TextField_S.jc().ANY))
         Self.initCommands(commandListener_l)

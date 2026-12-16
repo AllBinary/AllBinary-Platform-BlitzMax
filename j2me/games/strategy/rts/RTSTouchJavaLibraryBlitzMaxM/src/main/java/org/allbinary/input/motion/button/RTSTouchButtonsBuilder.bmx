@@ -19,14 +19,14 @@ Type RTSTouchButtonsBuilder Extends BaseTouchInput
 
     Method getList:BasicArrayList()
         Try
-            Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR)
+            Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR_t)
             Local list:BasicArrayList = New BasicArrayListD.jinit_BasicArrayListD()
             list.addAllList(New BasicTouchButtonsBuilder.jinit_BasicTouchButtonsBuilder().getList())
             list.addAllList(New BuildingScrollTouchButtonsBuilder.jinit_BuildingScrollTouchButtonsBuilder().getList())
             list.addAllList(New UpgradeDowngradeTouchButtonsBuilder.jinit_UpgradeDowngradeTouchButtonsBuilder().getList())
             Return list
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.CONSTRUCTOR, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.CONSTRUCTOR_t, e)
             Return BasicArrayListUtil_S.getInstance().getImmutableInstance()
         End Try
         Return Null

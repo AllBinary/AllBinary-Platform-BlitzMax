@@ -121,7 +121,7 @@ Type VectorAnimation Extends IndexedAnimation Implements VectorAnimationInterfac
                 End If
             Wend
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "paintVectors", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "paintVectors", e)
         End Try
     End Method
     

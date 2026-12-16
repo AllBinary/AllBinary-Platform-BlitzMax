@@ -15,7 +15,7 @@ Type TechRTSFormInput Extends RTSFormInput
     Method jinit_TechRTSFormInput:TechRTSFormInput(groupInterface:Group[])
         Self.jinit_RTSFormInput(groupInterface)
         Self.jfields_TechRTSFormInput()
-        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory_S.getInstance()
+        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory(BasicColorFactory_S.getInstance())
         Self.noMoneyGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().NO_MONEY, SmallIntegerSingletonFactory_S.getInstance().getAt(2), basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
         Return Self
     End Method
@@ -31,16 +31,16 @@ Type TechRTSFormInput Extends RTSFormInput
 
     Method processGameSpecific(associatedRtsLayer:CollidableDestroyableDamageableLayer, rtsPlayerLayerInterface_l:RTSPlayerLayerInterface, layerManager:AllBinaryLayerManager, item:ABCustomItem, itemIndex:Int)
         Super.process(layerManager)
-        Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
+        Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
         Local stringMaker_l:StringMaker = New StringMaker.jinit_StringMaker()
         Local technologyRTSInterfaceImageItem_l:TechnologyRTSInterfaceImageItem = TechnologyRTSInterfaceImageItem(item)
         Local rtsInterface_l:RTSInterface = technologyRTSInterfaceImageItem_l.getRtsInterface()
-        Self.logUtil_t.putF(stringMaker_l.append("isUpgradeable: ").appendboolean(rtsInterface_l.isUpgradeable()).toString(), Self, commonStrings_l.PROCESS)
+        Self.logUtil_t.putF(stringMaker_l.append("isUpgradeable: ").appendboolean(rtsInterface_l.isUpgradeable()).toString(), Self, commonStrings_l.PROCESS_t)
         If rtsInterface_l.isUpgradeable() Then
             Local cost:Int = rtsInterface_l.getUpgradeCost()
             Local capital_l:Capital = rtsPlayerLayerInterface_l.getCapital()
             stringMaker_l.delete_(0, stringMaker_l.length())
-            Self.logUtil_t.putF(stringMaker_l.appendint(cost).append("<=").appendint(capital_l.getTotalMoney()).toString(), Self, commonStrings_l.PROCESS)
+            Self.logUtil_t.putF(stringMaker_l.appendint(cost).append("<=").appendint(capital_l.getTotalMoney()).toString(), Self, commonStrings_l.PROCESS_t)
             If cost <= capital_l.getTotalMoney() Then
                 rtsPlayerLayerInterface_l.add(BuildingSound_S.getInstance())
                 capital_l.removeMoney(cost)

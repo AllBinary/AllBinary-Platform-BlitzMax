@@ -31,21 +31,21 @@ Type TrueTypeFontUtil Extends TrueTypeFontUtilBase
     Method getFontBitmapGL:Image(gl:GL10, filename:String, cellSize:Int, basicColor_l:BasicColor)
         Try
             If Self.fontImage = OpenGLESImage_S.jc().NULL_OPENGL_IMAGE Then
-                Local canvasStrings_l:CanvasStrings = CanvasStrings_S.getInstance()
-                Local openGLCapabilities_l:OpenGLCapabilities = OpenGLCapabilities_S.getInstance()
+                Local canvasStrings_l:CanvasStrings = CanvasStrings(CanvasStrings_S.getInstance())
+                Local openGLCapabilities_l:OpenGLCapabilities = OpenGLCapabilities(OpenGLCapabilities_S.getInstance())
                 If openGLCapabilities_l.isTextureSizeValid(1024) And (Self.scale = 2) Then
                     Local FONT_ATLAS_1024:String = "/font_1024.png"
-                    Local image_l:Image = Image_S.createImageFromInputStream(ResourceUtil_S.getInstance().getResourceAsStream(FONT_ATLAS_1024))
+                    Local image_l:Image = Image(Image_S.createImageFromInputStream(ResourceUtil_S.getInstance().getResourceAsStream(FONT_ATLAS_1024)))
                     image_l.setName(canvasStrings_l.FONT_ATLAS)
                     Self.fontImage = OpenGLESImage(Self.preResourceImageUtil_TrueTypeFontUtil_t.encapsulate(image_l))
                 ElseIf openGLCapabilities_l.isTextureSizeValid(512) Then
                     Local FONT_ATLAS_512:String = "/font_512.png"
-                    Local image_l:Image = Image_S.createImageFromInputStream(ResourceUtil_S.getInstance().getResourceAsStream(FONT_ATLAS_512))
+                    Local image_l:Image = Image(Image_S.createImageFromInputStream(ResourceUtil_S.getInstance().getResourceAsStream(FONT_ATLAS_512)))
                     image_l.setName(canvasStrings_l.FONT_ATLAS)
                     Self.fontImage = OpenGLESImage(Self.preResourceImageUtil_TrueTypeFontUtil_t.encapsulate(image_l))
                 Else
                     Local FONT_ATLAS_512:String = "/font_512.png"
-                    Local image_l:Image = Image_S.createImageFromInputStream(ResourceUtil_S.getInstance().getResourceAsStream(FONT_ATLAS_512))
+                    Local image_l:Image = Image(Image_S.createImageFromInputStream(ResourceUtil_S.getInstance().getResourceAsStream(FONT_ATLAS_512)))
                     image_l.setName(canvasStrings_l.FONT_ATLAS)
                     Self.fontImage = OpenGLESImage(Self.preResourceImageUtil_TrueTypeFontUtil_t.encapsulate(image_l))
                 End If
@@ -54,8 +54,8 @@ Type TrueTypeFontUtil Extends TrueTypeFontUtilBase
                 Return Self.fontImage
             End If
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            PreLogUtil_S.putOE(commonStrings_l.EXCEPTION, Self, commonStrings_l.EXCEPTION, e)
+            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            PreLogUtil_S.putOE(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.EXCEPTION_t, e)
             Throw New RuntimeException.jinit_RuntimeException()
         End Try
         Return Null
@@ -82,7 +82,7 @@ Type TrueTypeFontUtil Extends TrueTypeFontUtilBase
             Local row:Int = 0
             #jl2
             While row < height
-            imageData_l.setPixels(0, row, width, pixels, row * width)
+            imageData_l.setPixels_iiiaii(0, row, width, pixels, row * width)
                 row :+ 1
             Wend
         End If
@@ -99,7 +99,7 @@ Type TrueTypeFontUtil Extends TrueTypeFontUtilBase
         Local cellsPerRow5:Int = Self.CELLS_PER_ROW * 5
         Local cellsPerRow6:Int = Self.CELLS_PER_ROW * 6
         Local cellsPerRow7:Int = Self.CELLS_PER_ROW * 7
-        Local image_l:Image = Image_S.createImageWH(Self.textureSize, Self.textureSize)
+        Local image_l:Image = Image(Image_S.createImageWH(Self.textureSize, Self.textureSize))
         Local graphics_l:Graphics = image_l.getGraphics()
         graphics_l.setColor(basicColor_l.intValue())
         Local biggestHeight:Int = 0
@@ -110,7 +110,7 @@ Type TrueTypeFontUtil Extends TrueTypeFontUtilBase
             Local index:Int = 0
             #jl3
             While index < Self.size
-            Self.characterArray[0] = Self.pattern.charAt(index)
+            Self.characterArray[0] = (Self.pattern_t)[index]
             Self._characterWidth[index] = bounds.getMaxX()
             If (bounds.getMaxY() - bounds.getPoint().getX()) > biggestHeight Then
                 biggestHeight = bounds.getMaxY() - bounds.getPoint().getX()
@@ -151,16 +151,16 @@ Type TrueTypeFontUtil Extends TrueTypeFontUtilBase
     
 
     Method getFontWidths:Int[](filename:String, fontSize:Int)
-        Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
+        Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
         If 1 Then
             Local index:Int = 0
             #jl4
             While index < Self.size
-            Self.characterArray[0] = Self.pattern.charAt(index)
+            Self.characterArray[0] = (Self.pattern_t)[index]
             If Self.characterArray[0] = Asc(" ") Then
                 Self._characterWidth[index] = (fontSize / 4)
             Else
-                Local shortPatternIndex:Int = Self.shortPattern.indexOf(Self.characterArray[0])
+                Local shortPatternIndex:Int = JR.indexOf(Self.shortPattern, Chr(Self.characterArray[0]))
                 Local w:Int = JR.d2i((Self.widthFloatArray_TrueTypeFontUtil[shortPatternIndex] / 75.0:Float)) + 19
                 Self._characterWidth[index] = w
                 If (Self.characterArray[0] = Asc(".")) Or (Self.characterArray[0] = Asc("1")) Then

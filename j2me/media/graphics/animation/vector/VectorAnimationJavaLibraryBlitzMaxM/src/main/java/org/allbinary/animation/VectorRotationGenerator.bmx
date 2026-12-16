@@ -29,8 +29,8 @@ Type VectorRotationGenerator Extends JObject
     Method getInstanceFrames:Int[][][](width:Int, height:Int, points:Int[][], frames:Int)
         Try
             Local totalAngle:Int = Self.angleFactory_VectorRotationGenerator_t.TOTAL_ANGLE
-            Local angleIncrement:Int = totalAngle / frames
-            Local pointsBasicArrayList:BasicArrayList = New BasicArrayListS.jinit_BasicArrayListS(totalAngle / angleIncrement)
+            Local angleIncrement:Int = totalAngle / JR.nzI(frames)
+            Local pointsBasicArrayList:BasicArrayList = New BasicArrayListS.jinit_BasicArrayListS(totalAngle / JR.nzI(angleIncrement))
             Local pointBasicArrayList:BasicArrayList = New BasicArrayListS.jinit_BasicArrayListS(points.Length)
             Local pointFactory_l:PointFactory = PointFactory_S.getInstance()
             Local size:Int = points.Length
@@ -52,7 +52,7 @@ Type VectorRotationGenerator Extends JObject
             Return newPoints
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.GET_INSTANCE, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.GET_INSTANCE, e)
             Return NullUtil_S.getInstance().NULL_INT_ARRAY_ARRAY_ARRAY
         End Try
         Return Null

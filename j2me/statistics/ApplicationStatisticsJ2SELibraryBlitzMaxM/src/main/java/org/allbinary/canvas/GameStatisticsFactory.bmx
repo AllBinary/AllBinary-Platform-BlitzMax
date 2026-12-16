@@ -3,11 +3,11 @@
 ' juses BaseGameStatistics StringMaker
 
 Type GameStatisticsFactory Extends BaseGameStatistics
-    Field stringBuffer_GameStatisticsFactory:StringMaker
+    Field stringBuffer_GameStatisticsFactory_t:StringMaker
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_GameStatisticsFactory()
-        Self.stringBuffer_GameStatisticsFactory = New StringMaker.jinit_StringMaker()
+        Self.stringBuffer_GameStatisticsFactory_t = New StringMaker.jinit_StringMaker()
     End Method
 
     Method jinit_GameStatisticsFactory:GameStatisticsFactory()
@@ -18,16 +18,16 @@ Type GameStatisticsFactory Extends BaseGameStatistics
     
 
     Method add(string__l:String)
-        If Self.stringBuffer_GameStatisticsFactory.length() > 12000 Then
-            Self.stringBuffer_GameStatisticsFactory.delete_(0, Self.stringBuffer_GameStatisticsFactory.length())
-            Self.stringBuffer_GameStatisticsFactory.append("Old Stats Cleared")
+        If Self.stringBuffer_GameStatisticsFactory_t.length() > 12000 Then
+            Self.stringBuffer_GameStatisticsFactory_t.delete_(0, Self.stringBuffer_GameStatisticsFactory_t.length())
+            Self.stringBuffer_GameStatisticsFactory_t.append("Old Stats Cleared")
         End If
-        Self.stringBuffer_GameStatisticsFactory.append(string__l)
+        Self.stringBuffer_GameStatisticsFactory_t.append(string__l)
     End Method
     
 
     Method toString:String()
-        Return New StringMaker.jinit_StringMaker().append(Super.toString()).append(Self.stringBuffer_GameStatisticsFactory.toString()).toString()
+        Return New StringMaker.jinit_StringMaker().append(Super.toString()).append(Self.stringBuffer_GameStatisticsFactory_t.toString()).toString()
     End Method
 End Type
 

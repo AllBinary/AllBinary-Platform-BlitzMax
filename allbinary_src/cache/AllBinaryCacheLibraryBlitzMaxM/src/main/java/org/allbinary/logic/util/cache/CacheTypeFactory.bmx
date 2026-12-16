@@ -5,14 +5,14 @@
 Type CacheTypeFactory Extends JObject
     Field NO_CACHE:CacheType
     Field CACHE:CacheType
-    Field SET:CacheType
+    Field SET_t:CacheType
     Field CACHE_VECTOR:CacheType
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_CacheTypeFactory()
         Self.NO_CACHE = New CacheType.jinit_CacheType(StringUtil_S.getInstance().EMPTY_STRING, StringUtil_S.getInstance().EMPTY_STRING)
         Self.CACHE = New CacheType.jinit_CacheType(StringUtil_S.getInstance().EMPTY_STRING, StringUtil_S.getInstance().EMPTY_STRING)
-        Self.SET = New CacheType.jinit_CacheType(StringUtil_S.getInstance().EMPTY_STRING, "Set")
+        Self.SET_t = New CacheType.jinit_CacheType(StringUtil_S.getInstance().EMPTY_STRING, "Set")
         Self.CACHE_VECTOR = New CacheType.jinit_CacheType(StringUtil_S.getInstance().EMPTY_STRING, StringUtil_S.getInstance().EMPTY_STRING)
     End Method
 

@@ -3,11 +3,11 @@
 ' juses BasicArrayListD BasicArrayList DisplayChangeEventHandler DisplayChangeEventListener BasicEventHandler
 
 Type GameLevelDisplayChangeEventListenersFactory Extends JObject
-    Field list_GameLevelDisplayChangeEventListenersFactory:BasicArrayList
+    Field list_GameLevelDisplayChangeEventListenersFactory_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_GameLevelDisplayChangeEventListenersFactory()
-        Self.list_GameLevelDisplayChangeEventListenersFactory = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_GameLevelDisplayChangeEventListenersFactory_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
 
     Method jinit_GameLevelDisplayChangeEventListenersFactory:GameLevelDisplayChangeEventListenersFactory()
@@ -17,7 +17,7 @@ Type GameLevelDisplayChangeEventListenersFactory Extends JObject
     
 
     Method add(displayChangeEventListener_l:DisplayChangeEventListener)
-        Self.list_GameLevelDisplayChangeEventListenersFactory.add(displayChangeEventListener_l)
+        Self.list_GameLevelDisplayChangeEventListenersFactory_t.add(displayChangeEventListener_l)
         DisplayChangeEventHandler_S.getInstance().addListenerInterface(displayChangeEventListener_l)
     End Method
     
@@ -26,14 +26,14 @@ Type GameLevelDisplayChangeEventListenersFactory Extends JObject
         Local displayChangeEventHandler_l:BasicEventHandler = DisplayChangeEventHandler_S.getInstance()
         Local displayChangeEventListener_l:DisplayChangeEventListener
         If 1 Then
-            Local index:Int = Self.list_GameLevelDisplayChangeEventListenersFactory.size()
+            Local index:Int = Self.list_GameLevelDisplayChangeEventListenersFactory_t.size()
             #jl1
             While JR.preAddI(index, -1) >= 0
-            displayChangeEventListener_l = DisplayChangeEventListener(Self.list_GameLevelDisplayChangeEventListenersFactory.objectArray[index])
+            displayChangeEventListener_l = DisplayChangeEventListener(Self.list_GameLevelDisplayChangeEventListenersFactory_t.objectArray[index])
             displayChangeEventHandler_l.removeListener(displayChangeEventListener_l)
             Wend
         End If
-        Self.list_GameLevelDisplayChangeEventListenersFactory.clear()
+        Self.list_GameLevelDisplayChangeEventListenersFactory_t.clear()
     End Method
 End Type
 

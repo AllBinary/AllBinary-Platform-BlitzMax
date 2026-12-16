@@ -34,7 +34,7 @@ Type ImageScaleUtil Extends JObject
 
     Method createImage3:Image(imageCache_l:ImageCache, originalImage:Image, scaleNominatorX:Float, scaleDenominatorX:Float, scaleNominatorY:Float, scaleDenominatorY:Float, cached:Int, mutable:Int)
         If (Not Self.features_ImageScaleUtil_t.isFeature(Self.gameFeatureFactory_ImageScaleUtil_t.POST_IMAGE_LOADING_MODIFICATION)) Then
-            Self.logUtil_t.putF(Self.NO_COPY_ImageScaleUtil, Self, Self.commonStrings_ImageScaleUtil_t.CONSTRUCTOR)
+            Self.logUtil_t.putF(Self.NO_COPY_ImageScaleUtil, Self, Self.commonStrings_ImageScaleUtil_t.CONSTRUCTOR_t)
             Return originalImage
         End If
         Local width:Int = originalImage.getWidth()

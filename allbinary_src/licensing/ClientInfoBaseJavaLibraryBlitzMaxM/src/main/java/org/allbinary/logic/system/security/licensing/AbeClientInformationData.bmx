@@ -3,7 +3,7 @@
 ' juses
 
 Type AbeClientInformationData Extends JObject
-    Field KEY:String
+    Field KEY_t:String
     Field NAME:String
     Field VERSION:String
     Field SPECIALNAME:String
@@ -22,7 +22,7 @@ Type AbeClientInformationData Extends JObject
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_AbeClientInformationData()
-        Self.KEY = "KEY"
+        Self.KEY_t = "KEY"
         Self.NAME = "NAME"
         Self.VERSION = "VERSION"
         Self.SPECIALNAME = "SPECIALNAME"

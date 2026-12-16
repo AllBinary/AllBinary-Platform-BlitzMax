@@ -22,7 +22,7 @@ Type GameOptionsFormFactory Extends JObject
             Return New GameOptionsForm.jinit_GameOptionsForm(commandListener_l, title, backgrounBasicColor, foregroundBasicColor)
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.INIT, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.INIT, e)
             Return CommandForm_S.getNullCommandForm()
         End Try
         Return Null

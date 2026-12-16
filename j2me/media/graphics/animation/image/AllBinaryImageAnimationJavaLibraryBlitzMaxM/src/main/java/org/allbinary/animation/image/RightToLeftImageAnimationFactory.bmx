@@ -12,7 +12,7 @@ Type RightToLeftImageAnimationFactory Extends BaseImageAnimationFactory
     
 
     Method getInstance:Animation(instanceId:Int)
-        Local scaledImage:Image = Self.animationFactoryImageScaleUtil_t.createImage(Self.getImage(), Self.animationFactoryInitializationVisitor_t.width, Self.animationFactoryInitializationVisitor_t.height, Self.scaleProperties_t.scaleWidth, Self.scaleProperties_t.scaleHeight)
+        Local scaledImage:Image = Image(Self.animationFactoryImageScaleUtil_t.createImage(Self.getImage(), Self.animationFactoryInitializationVisitor_t.width, Self.animationFactoryInitializationVisitor_t.height, Self.scaleProperties_t.scaleWidth, Self.scaleProperties_t.scaleHeight))
         If (Self.animationFactoryInitializationVisitor_t.dx <> 0) Or (Self.animationFactoryInitializationVisitor_t.dy <> 0) Then
             Self.animationFactoryImageScaleUtil_t.processAdjust(Self)
             Return New AdjustedRightToLeftImageAnimation.jinit_AdjustedRightToLeftImageAnimation(scaledImage, Self.animationFactoryInitializationVisitor_t.dx, Self.animationFactoryInitializationVisitor_t.dy, Self.animationBehaviorFactory_t.getOrCreateInstance())

@@ -4,11 +4,11 @@
 
 Type IntPermutationVisitor Extends Visitor
     Field data:Int[]
-    Field stringBuilder_IntPermutationVisitor:StringMaker
+    Field stringBuilder_IntPermutationVisitor_t:StringMaker
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_IntPermutationVisitor()
-        Self.stringBuilder_IntPermutationVisitor = New StringMaker.jinit_StringMaker()
+        Self.stringBuilder_IntPermutationVisitor_t = New StringMaker.jinit_StringMaker()
     End Method
     
 
@@ -21,8 +21,8 @@ Type IntPermutationVisitor Extends Visitor
     
 
     Method visit:Object(anyType:Object)
-        Self.stringBuilder_IntPermutationVisitor.delete_(0, Self.stringBuilder_IntPermutationVisitor.length())
-        Self.print(Self.data, Self.stringBuilder_IntPermutationVisitor)
+        Self.stringBuilder_IntPermutationVisitor_t.delete_(0, Self.stringBuilder_IntPermutationVisitor_t.length())
+        Self.print(Self.data, Self.stringBuilder_IntPermutationVisitor_t)
         Return NullUtil_S.getInstance().NULL_OBJECT
     End Method
     

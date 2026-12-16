@@ -1,6 +1,6 @@
 ' Generated Code Do Not Modify
 ' package org.allbinary.globals
-' juses LogUtil CommonStrings AppUrlGlobals WebappClassLoaderInfo StringMaker StringValidationUtil CommonSeps ClassLoader
+' juses LogUtil CommonStrings AppUrlGlobals URLGLOBALS WebappClassLoaderInfo StringMaker StringValidationUtil CommonSeps ClassLoader
 
 Type Globals Extends JObject
     Field logUtil_t:LogUtil

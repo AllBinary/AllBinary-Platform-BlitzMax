@@ -97,7 +97,7 @@ Type CommandFormInputProcessor Extends BasicMenuInputProcessor
                 Return -1
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.gameInputStrings_t.PROCESS_INPUT, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.gameInputStrings_t.PROCESS_INPUT, e)
             Return -1
         End Try
         Return 0

@@ -34,11 +34,11 @@ Type ExitRunnable Extends JObject Implements Runnable
             Self.logUtil_t.putF(Self.commonStrings_ExitRunnable_t.END_RUNNABLE, Self, Self.commonStrings_ExitRunnable_t.RUN)
             Self.processor_ExitRunnable_t.process()
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_ExitRunnable_t.EXCEPTION, Self, Self.commonStrings_ExitRunnable_t.RUN, e)
+            Self.logUtil_t.put(Self.commonStrings_ExitRunnable_t.EXCEPTION_t, Self, Self.commonStrings_ExitRunnable_t.RUN, e)
             Try
                 Self.processor_ExitRunnable_t.process()
             Catch e2:Exception
-                Self.logUtil_t.put(Self.commonStrings_ExitRunnable_t.EXCEPTION, Self, Self.commonStrings_ExitRunnable_t.RUN, e)
+                Self.logUtil_t.put(Self.commonStrings_ExitRunnable_t.EXCEPTION_t, Self, Self.commonStrings_ExitRunnable_t.RUN, e)
             End Try
         End Try
     End Method

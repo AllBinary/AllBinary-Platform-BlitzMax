@@ -4,7 +4,7 @@
 
 Type BasicCrypt Extends JObject Implements CryptInterface
     Field byteUtil_BasicCrypt_t:ByteUtil
-    Field key_BasicCrypt:Int[]
+    Field key_BasicCrypt_t:Int[]
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_BasicCrypt()
@@ -19,9 +19,9 @@ Type BasicCrypt Extends JObject Implements CryptInterface
             key = TsUtil_S.getInstance().getByteArray(keyAsString)
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            PreLogUtil_S.putOE(commonStrings_l.EXCEPTION, Self, "AbCrypt(alg,key)", e)
+            PreLogUtil_S.putOE(commonStrings_l.EXCEPTION_t, Self, "AbCrypt(alg,key)", e)
         End Try
-        Self.key_BasicCrypt = key
+        Self.key_BasicCrypt_t = key
         Return Self
     End Method
     
@@ -53,8 +53,8 @@ Type BasicCrypt Extends JObject Implements CryptInterface
         If 1 Then
             Local index:Int = 0
             #jl1
-            While index < Self.key_BasicCrypt.Length
-            value = Self.key_BasicCrypt[index]
+            While index < Self.key_BasicCrypt_t.Length
+            value = Self.key_BasicCrypt_t[index]
             array = Self.byteUtil_BasicCrypt_t.xor(array, value)
                 index :+ 1
             Wend

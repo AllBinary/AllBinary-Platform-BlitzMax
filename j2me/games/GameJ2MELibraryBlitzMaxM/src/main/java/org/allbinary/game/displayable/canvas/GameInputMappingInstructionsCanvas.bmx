@@ -21,7 +21,7 @@ Type GameInputMappingInstructionsCanvas Extends GameCommandCanvas
     Method jinit_GameInputMappingInstructionsCanvas:GameInputMappingInstructionsCanvas(commandListener_l:CommandListener, allBinaryGameLayerManager_l:AllBinaryGameLayerManager)
         Self.jinit_GameCommandCanvas(commandListener_l, GameInputMappingInstructionsCanvas_S.jc().NAME, allBinaryGameLayerManager_l.getBackgroundBasicColor(), allBinaryGameLayerManager_l.getForegroundBasicColor())
         Self.jfields_GameInputMappingInstructionsCanvas()
-        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR)
+        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR_t)
         Self.colorFillPaintable_GameInputMappingInstructionsCanvas = ColorFillPaintableFactory_S.getInstance().getInstance(allBinaryGameLayerManager_l.getBackgroundBasicColor(), False)
         Return Self
     End Method

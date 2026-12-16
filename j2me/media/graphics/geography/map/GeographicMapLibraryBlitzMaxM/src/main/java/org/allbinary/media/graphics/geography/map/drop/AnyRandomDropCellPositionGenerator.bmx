@@ -3,12 +3,12 @@
 ' juses BaseDropCellPositionGenerator BasicArrayListD BasicArrayList NullUtil BasicGeographicMapCellPositionFactory MyRandomFactory AllBinaryTiledLayer GeographicMapCellPosition AllBinaryGameLayerManager BasicGeographicMap Exception AllBinaryLayerManager
 
 Type AnyRandomDropCellPositionGenerator Extends BaseDropCellPositionGenerator
-    Field list:BasicArrayList
+    Field list_t:BasicArrayList
     Field geographicMapInterface:Object
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_AnyRandomDropCellPositionGenerator()
-        Self.list = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_t = New BasicArrayListD.jinit_BasicArrayListD()
         Self.geographicMapInterface = NullUtil_S.getInstance().NULL_OBJECT
     End Method
 
@@ -22,7 +22,7 @@ Type AnyRandomDropCellPositionGenerator Extends BaseDropCellPositionGenerator
     Method update(allBinaryGameLayerManager_l:AllBinaryGameLayerManager, geographicMapInterface:BasicGeographicMap)
         Self.geographicMapInterface = geographicMapInterface
         Local basicGeographicMapCellPositionFactory_l:BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
-        Local randomFactory:MyRandomFactory = MyRandomFactory_S.getInstance()
+        Local randomFactory:MyRandomFactory = MyRandomFactory(MyRandomFactory_S.getInstance())
         Local tiledLayer:AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
         Local total:Int = tiledLayer.getColumns() * tiledLayer.getRows()
         Local randomColumn:Int = 0
@@ -36,7 +36,7 @@ Type AnyRandomDropCellPositionGenerator Extends BaseDropCellPositionGenerator
             randomRow = randomFactory.getAbsoluteNextInt(tiledLayer.getRows())
             geographicMapCellPosition_l = basicGeographicMapCellPositionFactory_l.getAt(randomColumn, randomRow)
             If Self.isDropAllowedAt(geographicMapCellPosition_l) Then
-                Self.list.add(geographicMapCellPosition_l)
+                Self.list_t.add(geographicMapCellPosition_l)
             End If
             Wend
         End If

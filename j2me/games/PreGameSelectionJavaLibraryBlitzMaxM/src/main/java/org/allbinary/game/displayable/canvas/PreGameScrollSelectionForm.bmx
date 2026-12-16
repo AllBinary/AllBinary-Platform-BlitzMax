@@ -11,7 +11,7 @@ Type PreGameScrollSelectionForm Extends ScrollCurrentSelectionForm
     End Method
     
 
-    Method init(rectangle_l:Rectangle)
+    Method init_a1(rectangle_l:Rectangle)
         Super.init(rectangle_l, FormTypeFactory_S.getInstance().TEMP_HORIZONTAL_FORM)
     End Method
 End Type

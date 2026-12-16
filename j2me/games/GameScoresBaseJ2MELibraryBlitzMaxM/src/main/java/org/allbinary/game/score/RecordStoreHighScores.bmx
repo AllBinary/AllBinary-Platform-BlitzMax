@@ -53,11 +53,11 @@ Type RecordStoreHighScores Extends HighScores
             Local recordId:Int = recordStore_l.addRecord(highScoreBytes, 0, highScoreBytes.Length)
             Self.load()
         Catch e:RecordStoreException
-            Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION, Self, Self.commonStrings_RecordStoreHighScores_t.ADD, e)
+            Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION_t, Self, Self.commonStrings_RecordStoreHighScores_t.ADD, e)
         Catch e:IOException
-            Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION, Self, Self.commonStrings_RecordStoreHighScores_t.ADD, e)
+            Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION_t, Self, Self.commonStrings_RecordStoreHighScores_t.ADD, e)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION, Self, Self.commonStrings_RecordStoreHighScores_t.ADD, e)
+            Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION_t, Self, Self.commonStrings_RecordStoreHighScores_t.ADD, e)
         Finally
             Try
                 If recordStore_l <> Null Then
@@ -65,7 +65,7 @@ Type RecordStoreHighScores Extends HighScores
                     recordStore_l.closeRecordStore()
                 End If
             Catch e:RecordStoreException
-                Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION, Self, Self.commonStrings_RecordStoreHighScores_t.ADD, e)
+                Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION_t, Self, Self.commonStrings_RecordStoreHighScores_t.ADD, e)
             End Try
         End Try
     End Method
@@ -101,9 +101,9 @@ Type RecordStoreHighScores Extends HighScores
                 recordStore_l.deleteRecord(bestHighScore.getId())
             End If
         Catch e:RecordStoreException
-            Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION, Self, "removeLowestHighScore", e)
+            Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION_t, Self, "removeLowestHighScore", e)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION, Self, "removeLowestHighScore", e)
+            Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION_t, Self, "removeLowestHighScore", e)
         Finally
             Try
                 If recordStore_l <> Null Then
@@ -111,7 +111,7 @@ Type RecordStoreHighScores Extends HighScores
                     recordStore_l.closeRecordStore()
                 End If
             Catch e:RecordStoreException
-                Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION, Self, "removeLowestHighScore", e)
+                Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION_t, Self, "removeLowestHighScore", e)
             End Try
         End Try
     End Method
@@ -174,7 +174,7 @@ Type RecordStoreHighScores Extends HighScores
                     recordStore_l.closeRecordStore()
                 End If
             Catch e:RecordStoreException
-                Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION, Self, Self.commonStrings_RecordStoreHighScores_t.LOAD, e)
+                Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION_t, Self, Self.commonStrings_RecordStoreHighScores_t.LOAD, e)
             End Try
         End Try
     End Method
@@ -215,7 +215,7 @@ Type RecordStoreHighScores Extends HighScores
             Self.logUtil_t.putF("Not a High Score", Self, "isBestScore")
             Return False
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION, Self, Self.commonStrings_RecordStoreHighScores_t.ADD, e)
+            Self.logUtil_t.put(Self.commonStrings_RecordStoreHighScores_t.EXCEPTION_t, Self, Self.commonStrings_RecordStoreHighScores_t.ADD, e)
             Throw e
         End Try
         Return False
@@ -243,7 +243,7 @@ End Type
 
 Type RecordStoreHighScores_S
     Global jinst:RecordStoreHighScores_S
-    Field hashTable:ABHashtable
+    Field hashTable_t:ABHashtable
 
     Function jc:RecordStoreHighScores_S()
         If jinst = Null Then
@@ -254,15 +254,15 @@ Type RecordStoreHighScores_S
     End Function
 
     Method jclinit()
-        Self.hashTable = StdUtil_S.getInstance().createHashtable()
+        Self.hashTable_t = StdUtil_S.getInstance().createHashtable()
     End Method
     
 
     Function getInstance:HighScores(abeClientInformation:AbeClientInformationInterface, gameInfo_l:GameInfo, highScoreName:String, heading:String, columnTwoHeading:String, recordComparatorInterface:RecordComparator)
-        Local highScoresCanBeNull:Object = RecordStoreHighScores_S.jc().hashTable.get(highScoreName)
+        Local highScoresCanBeNull:Object = RecordStoreHighScores_S.jc().hashTable_t.get(highScoreName)
         If highScoresCanBeNull = Null Then
             Local highScores_l:HighScores = New RecordStoreHighScores.jinit_RecordStoreHighScores(abeClientInformation, gameInfo_l, highScoreName, heading, columnTwoHeading, recordComparatorInterface)
-            RecordStoreHighScores_S.jc().hashTable.put(highScores_l.getName(), highScores_l)
+            RecordStoreHighScores_S.jc().hashTable_t.put(highScores_l.getName(), highScores_l)
             Return highScores_l
         End If
         Return HighScores(highScoresCanBeNull)

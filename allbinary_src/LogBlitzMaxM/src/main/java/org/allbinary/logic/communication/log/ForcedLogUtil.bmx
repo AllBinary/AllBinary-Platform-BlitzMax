@@ -28,7 +28,7 @@ Type ForcedLogUtil_S
         Try
             Throw New Exception.jinit_Exception(message)
         Catch e:Exception
-            PreLogUtil_S.putOE(CommonStrings_S.getInstance().EXCEPTION, anyType, "log", e)
+            PreLogUtil_S.putOE(CommonStrings_S.getInstance().EXCEPTION_t, anyType, "log", e)
         End Try
     End Function
 End Type

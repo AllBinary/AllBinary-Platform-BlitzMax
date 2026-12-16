@@ -4,7 +4,7 @@
 
 Type GameDifficultyOptions Extends CommandForm
     Field meUtil_GameDifficultyOptions:MIDPUtil
-    Field list_GameDifficultyOptions:BasicArrayList
+    Field list_GameDifficultyOptions_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_GameDifficultyOptions()
@@ -15,8 +15,8 @@ Type GameDifficultyOptions Extends CommandForm
     Method jinit_GameDifficultyOptions:GameDifficultyOptions(commandListener_l:CommandListener, title:String, list:BasicArrayList, backgrounBasicColor:BasicColor, foregroundBasicColor:BasicColor)
         Self.jinit_CommandForm(commandListener_l, title, backgrounBasicColor, foregroundBasicColor)
         Self.jfields_GameDifficultyOptions()
-        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR)
-        Self.list_GameDifficultyOptions = list
+        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR_t)
+        Self.list_GameDifficultyOptions_t = list
         Self.update()
         Self.initCommands(commandListener_l)
         Local gameDifficultyFactory_l:GameDifficultyFactory = GameDifficultyFactory_S.getInstance()
@@ -52,7 +52,7 @@ Type GameDifficultyOptions Extends CommandForm
 
     Method update()
         Self.deleteAll()
-        Self.add(Self.list_GameDifficultyOptions, "Difficulty", Choice_S.jc().EXCLUSIVE)
+        Self.add(Self.list_GameDifficultyOptions_t, "Difficulty", Choice_S.jc().EXCLUSIVE)
         Super.update()
     End Method
     

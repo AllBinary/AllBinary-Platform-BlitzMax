@@ -28,7 +28,7 @@ Type ImmediateCommandFormInputProcessor Extends CommandFormInputProcessor
                 Self.gameCommandCanvas_t.repaintBehavior_t.onChangeRepaint(Self.getCanvas())
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.gameInputStrings_t.ON_PRESS_GAME_KEY, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.gameInputStrings_t.ON_PRESS_GAME_KEY, e)
         End Try
     End Method
     
@@ -41,7 +41,7 @@ Type ImmediateCommandFormInputProcessor Extends CommandFormInputProcessor
                 Self.gameCommandCanvas_t.repaintBehavior_t.onChangeRepaint(Self.getCanvas())
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.gameInputStrings_t.ON_DOWN_GAME_KEY, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.gameInputStrings_t.ON_DOWN_GAME_KEY, e)
         End Try
     End Method
     
@@ -54,7 +54,7 @@ Type ImmediateCommandFormInputProcessor Extends CommandFormInputProcessor
                 Self.gameCommandCanvas_t.repaintBehavior_t.onChangeRepaint(Self.getCanvas())
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.gameInputStrings_t.ON_UP_GAME_KEY, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.gameInputStrings_t.ON_UP_GAME_KEY, e)
         End Try
     End Method
     
@@ -67,7 +67,7 @@ Type ImmediateCommandFormInputProcessor Extends CommandFormInputProcessor
                 Self.gameCommandCanvas_t.repaintBehavior_t.onChangeRepaint(Self.getCanvas())
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "onMotionGestureEvent", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "onMotionGestureEvent", e)
         End Try
     End Method
 End Type

@@ -12,7 +12,7 @@ Type VectorBaseRotationAnimation Extends RotationAnimation Implements VectorAnim
     
 
     Method jinit_VectorBaseRotationAnimation:VectorBaseRotationAnimation(angleInfo_l:AngleInfo, currentPoints:Int[][][], basicColor_l:BasicColor, animationBehavior_l:AnimationBehavior)
-        Self.jinit_RotationAnimation(angleInfo_l, CircularIndexUtil_S.createInstance(360 / angleInfo_l.getAngleIncrementInfo().getAngleIncrement()), animationBehavior_l)
+        Self.jinit_RotationAnimation(angleInfo_l, CircularIndexUtil_S.createInstance(360 / JR.nzI(angleInfo_l.getAngleIncrementInfo().getAngleIncrement())), animationBehavior_l)
         Self.jfields_VectorBaseRotationAnimation()
         Self.setPoints(currentPoints)
         Self.setBasicColorP(basicColor_l)
@@ -82,7 +82,7 @@ Type VectorBaseRotationAnimation Extends RotationAnimation Implements VectorAnim
                 End If
             Wend
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "paintVectors", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "paintVectors", e)
         End Try
     End Method
     

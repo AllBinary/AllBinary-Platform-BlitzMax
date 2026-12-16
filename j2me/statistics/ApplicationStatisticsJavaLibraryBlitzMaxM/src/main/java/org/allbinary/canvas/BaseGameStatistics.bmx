@@ -69,7 +69,7 @@ Type BaseGameStatistics Extends JObject
     Method getRefreshRate:Int()
         Local elapsed:Long = Self.timeDelayHelper_BaseGameStatistics_t.getElapsed(Self.gameTickTimeDelayHelper_t.startTime)
         If elapsed > 1:Long Then
-            Local time:Int = JR.toShort(Int((Self.totalRefreshes_BaseGameStatistics / (elapsed Sar Self.DEFAULT_SCALE_FACTOR_BaseGameStatistics))))
+            Local time:Int = JR.toShort(Int((Self.totalRefreshes_BaseGameStatistics / JR.nzL((elapsed Sar Self.DEFAULT_SCALE_FACTOR_BaseGameStatistics)))))
             Return time
         Else
             Return 0
@@ -87,7 +87,7 @@ Type BaseGameStatistics Extends JObject
         Local totalTime:Long = Self.timeDelayHelper_BaseGameStatistics_t.getElapsed(Self.gameTickTimeDelayHelper_t.startTime)
         totalTime = (totalTime Sar Self.DEFAULT_SCALE_FACTOR_BaseGameStatistics)
         If (totalTime > 0:Long) And Self.updateDelayHelper_BaseGameStatistics.isTime(Self.gameTickTimeDelayHelper_t.startTime) Then
-            Local framesPerSec:Int = Int((Self.totalFrames_BaseGameStatistics / totalTime))
+            Local framesPerSec:Int = Int((Self.totalFrames_BaseGameStatistics / JR.nzL(totalTime)))
             If framesPerSec < 10 Then
                 Self.CHAR_ARRAY_BaseGameStatistics[1][0] = Self.SPACE_CHAR_BaseGameStatistics
                 Self.CHAR_ARRAY_BaseGameStatistics[1][1] = Self.primitiveLongSingleton_BaseGameStatistics_t.NUMBER_CHAR_ARRAY[framesPerSec]
@@ -100,7 +100,7 @@ Type BaseGameStatistics Extends JObject
                 Self.CHAR_ARRAY_BaseGameStatistics[1][0] = Self.PLUS_CHAR_BaseGameStatistics
                 Self.CHAR_ARRAY_BaseGameStatistics[1][1] = Self.PLUS_CHAR_BaseGameStatistics
             End If
-            Local refreshesPerSec:Int = Int((Self.totalRefreshes_BaseGameStatistics / totalTime))
+            Local refreshesPerSec:Int = Int((Self.totalRefreshes_BaseGameStatistics / JR.nzL(totalTime)))
             If refreshesPerSec < 10 Then
                 Self.CHAR_ARRAY_BaseGameStatistics[3][0] = Self.X_CHAR_BaseGameStatistics
                 Self.CHAR_ARRAY_BaseGameStatistics[3][1] = Self.primitiveLongSingleton_BaseGameStatistics_t.NUMBER_CHAR_ARRAY[refreshesPerSec]
@@ -124,9 +124,9 @@ Type BaseGameStatistics Extends JObject
         If totalTime > 0:Long Then
             Self.STRING_ARRAY_BaseGameStatistics[1] = JLong_S.toString(totalTime)
             Self.STRING_ARRAY_BaseGameStatistics[3] = JLong_S.toString(Self.totalFrames_BaseGameStatistics)
-            Self.STRING_ARRAY_BaseGameStatistics[5] = JLong_S.toString(Self.totalFrames_BaseGameStatistics / totalTime)
+            Self.STRING_ARRAY_BaseGameStatistics[5] = JLong_S.toString(Self.totalFrames_BaseGameStatistics / JR.nzL(totalTime))
             Self.STRING_ARRAY_BaseGameStatistics[7] = JLong_S.toString(Self.totalRefreshes_BaseGameStatistics)
-            Self.STRING_ARRAY_BaseGameStatistics[9] = JLong_S.toString(Self.totalRefreshes_BaseGameStatistics / totalTime)
+            Self.STRING_ARRAY_BaseGameStatistics[9] = JLong_S.toString(Self.totalRefreshes_BaseGameStatistics / JR.nzL(totalTime))
         Else
             Local string__l:String = Self.EMPTY_STRING_BaseGameStatistics
             Self.STRING_ARRAY_BaseGameStatistics[1] = string__l
@@ -146,12 +146,12 @@ Type BaseGameStatistics Extends JObject
         stringBuffer.append(Self.STRING_ARRAY_BaseGameStatistics[2])
         stringBuffer.appendlong(Self.totalFrames_BaseGameStatistics)
         stringBuffer.append(Self.STRING_ARRAY_BaseGameStatistics[4])
-        stringBuffer.appendlong(Self.totalFrames_BaseGameStatistics / totalTime)
+        stringBuffer.appendlong(Self.totalFrames_BaseGameStatistics / JR.nzL(totalTime))
         If Self.totalRefreshes_BaseGameStatistics > 0:Long Then
             stringBuffer.append(Self.STRING_ARRAY_BaseGameStatistics[6])
             stringBuffer.appendlong(Self.totalRefreshes_BaseGameStatistics)
             stringBuffer.append(Self.STRING_ARRAY_BaseGameStatistics[8])
-            stringBuffer.appendlong(Self.totalRefreshes_BaseGameStatistics / totalTime)
+            stringBuffer.appendlong(Self.totalRefreshes_BaseGameStatistics / JR.nzL(totalTime))
             stringBuffer.append(CommonSeps_S.getInstance().NEW_LINE)
         End If
         Return stringBuffer.toString()

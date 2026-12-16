@@ -20,7 +20,7 @@ Type AssignWaypointsUtil Extends JObject
 
     Method set(unitLayer_l:UnitLayer, ownerAdvancedRTSGameLayer:AdvancedRTSGameLayer)
         Try
-            Local list:BasicArrayList = ownerAdvancedRTSGameLayer.getWaypointBehavior().getOwnedWaypointList()
+            Local list:BasicArrayList = BasicArrayList(ownerAdvancedRTSGameLayer.getWaypointBehavior().getOwnedWaypointList())
             Local unitWaypointBehavior_l:UnitWaypointBehavior = UnitWaypointBehavior(unitLayer_l.getWaypointBehavior())
             If 1 Then
                 Local index:Int = list.size() - 1
@@ -38,8 +38,8 @@ Type AssignWaypointsUtil Extends JObject
                 unitWaypointBehavior_l.onWaypointEvent(Self.WAYPOINT_EVENT_AssignWaypointsUtil)
             End If
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, "set", e)
+            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "set", e)
         End Try
     End Method
 End Type

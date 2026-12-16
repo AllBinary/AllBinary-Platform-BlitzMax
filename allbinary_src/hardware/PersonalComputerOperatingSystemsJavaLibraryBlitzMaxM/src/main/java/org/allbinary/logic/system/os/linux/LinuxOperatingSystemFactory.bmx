@@ -35,7 +35,7 @@ Type LinuxOperatingSystemFactory Extends JObject
         Catch e:Exception
             If LogConfigTypes_S.jc().LOGGING.contains(LogConfigTypeFactory_S.getInstance().FACTORYERROR) Then
                 Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-                Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.GET_INSTANCE, e)
+                Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.GET_INSTANCE, e)
             End If
             Return NoOperatingSystem_S.jc().NO_OPERATING_SYSTEM
         End Try

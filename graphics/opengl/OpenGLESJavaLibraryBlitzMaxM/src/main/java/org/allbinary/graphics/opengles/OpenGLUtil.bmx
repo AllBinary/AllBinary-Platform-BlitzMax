@@ -11,7 +11,7 @@ Type OpenGLUtil Extends JObject
     Field preResourceImageUtil_OpenGLUtil_t:PreResourceImageUtil
     Field lockObject_OpenGLUtil:SynchObject
     Field anyType_OpenGLUtil:SynchObject
-    Field list_OpenGLUtil:BasicArrayList
+    Field list_OpenGLUtil_t:BasicArrayList
     Field runnableList:BasicArrayList
     Field created_OpenGLUtil:Int
     Field surfaceCreatedAndInitialized_OpenGLUtil:Int
@@ -26,7 +26,7 @@ Type OpenGLUtil Extends JObject
         Self.preResourceImageUtil_OpenGLUtil_t = PreResourceImageUtil_S.getInstance()
         Self.lockObject_OpenGLUtil = New SynchObject.jinit_SynchObject()
         Self.anyType_OpenGLUtil = New SynchObject.jinit_SynchObject()
-        Self.list_OpenGLUtil = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_OpenGLUtil_t = New BasicArrayListD.jinit_BasicArrayListD()
         Self.runnableList = New BasicArrayListD.jinit_BasicArrayListD()
         Self.created_OpenGLUtil = False
         Self.surfaceCreatedAndInitialized_OpenGLUtil = False
@@ -45,7 +45,7 @@ Type OpenGLUtil Extends JObject
                 PreLogUtil_S.put(CommonLabels_S.getInstance().START_LABEL + OpenGLCapabilities_S.getInstance().toString(), Self, Self.renderStrings_OpenGLUtil.ON_SURFACE_CREATED)
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_OpenGLUtil_t.EXCEPTION, Self, Self.renderStrings_OpenGLUtil.ON_SURFACE_CREATED, e)
+            Self.logUtil_t.put(Self.commonStrings_OpenGLUtil_t.EXCEPTION_t, Self, Self.renderStrings_OpenGLUtil.ON_SURFACE_CREATED, e)
         End Try
     End Method
     
@@ -55,7 +55,7 @@ Type OpenGLUtil Extends JObject
             loadTextures_l.load(gl)
             OpenGLLogUtil_S.getInstance().logError(gl)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_OpenGLUtil_t.EXCEPTION, Self, Self.renderStrings_OpenGLUtil.ON_SURFACE_CREATED, e)
+            Self.logUtil_t.put(Self.commonStrings_OpenGLUtil_t.EXCEPTION_t, Self, Self.renderStrings_OpenGLUtil.ON_SURFACE_CREATED, e)
         End Try
     End Method
     
@@ -66,7 +66,7 @@ Type OpenGLUtil Extends JObject
             Self.surfaceCreatedAndInitialized_OpenGLUtil = True
         End If
         graphics.update()
-        Local progressCanvas_l:ProgressCanvas = ProgressCanvasFactory_S.getInstance()
+        Local progressCanvas_l:ProgressCanvas = ProgressCanvas(ProgressCanvasFactory_S.getInstance())
         progressCanvas_l.update(graphics)
         (OpenGLImageCache(OpenGLImageCacheFactory_S.getInstance())).update(gl)
         Self.processRunnables()
@@ -78,7 +78,7 @@ Type OpenGLUtil Extends JObject
         Local encapsulateImage:Image = Self.preResourceImageUtil_OpenGLUtil_t.encapsulate(image_l)
         If encapsulateImage <> image_l Then
             If 1 Then
-                Self.list_OpenGLUtil.add(encapsulateImage)
+                Self.list_OpenGLUtil_t.add(encapsulateImage)
             End If
             Return encapsulateImage
         End If
@@ -88,7 +88,7 @@ Type OpenGLUtil Extends JObject
 
     Method clear()
         If 1 Then
-            Self.list_OpenGLUtil.clear()
+            Self.list_OpenGLUtil_t.clear()
         End If
     End Method
     
@@ -122,13 +122,13 @@ Type OpenGLUtil Extends JObject
     
 
     Method set(gl:GL10)
-        Local size:Int = Self.list_OpenGLUtil.size()
+        Local size:Int = Self.list_OpenGLUtil_t.size()
         Local image_l:OpenGLESImage
         If 1 Then
             Local index2:Int = 0
             #jl2
             While index2 < size
-            image_l = OpenGLESImage(Self.list_OpenGLUtil.get(index2))
+            image_l = OpenGLESImage(Self.list_OpenGLUtil_t.get(index2))
             image_l.set(gl)
                 index2 :+ 1
             Wend

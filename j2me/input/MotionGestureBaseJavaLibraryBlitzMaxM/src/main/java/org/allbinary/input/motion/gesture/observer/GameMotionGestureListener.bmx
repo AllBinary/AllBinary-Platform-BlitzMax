@@ -20,7 +20,7 @@ Type GameMotionGestureListener Extends JObject Implements MotionGestureEventList
 
     Method jinit_GameMotionGestureListener:GameMotionGestureListener(signed:CompleteMotionGestureListenerInterface)
         Self.jfields_GameMotionGestureListener()
-        Self.logUtil_t.putF(Self.commonStrings_GameMotionGestureListener_t.START, Self, Self.commonStrings_GameMotionGestureListener_t.CONSTRUCTOR)
+        Self.logUtil_t.putF(Self.commonStrings_GameMotionGestureListener_t.START, Self, Self.commonStrings_GameMotionGestureListener_t.CONSTRUCTOR_t)
         Self.signed_GameMotionGestureListener = signed
         Return Self
     End Method

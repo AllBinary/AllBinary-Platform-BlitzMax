@@ -64,7 +64,7 @@ Type AnimationDamageFloaters Extends DamageFloaters
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             Local canvasStrings_l:CanvasStrings = CanvasStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, canvasStrings_l.PAINT, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, canvasStrings_l.PAINT, e)
         End Try
     End Method
 End Type

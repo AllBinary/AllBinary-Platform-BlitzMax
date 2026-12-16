@@ -41,7 +41,7 @@ Type PathAnimation Extends Animation
 
     Method paintXY(graphics_l:Graphics, x:Int, y:Int)
         Try
-            Local waypointBehaviorBase_l:WaypointBehaviorBase = Self.pathFindingLayer_PathAnimation.getWaypointBehavior()
+            Local waypointBehaviorBase_l:WaypointBehaviorBase = WaypointBehaviorBase(Self.pathFindingLayer_PathAnimation.getWaypointBehavior())
             If waypointBehaviorBase_l <> Null Then
                 Local geographicMapCellHistory_l:GeographicMapCellHistory = waypointBehaviorBase_l.getCurrentGeographicMapCellHistory()
                 Local list:BasicArrayList = geographicMapCellHistory_l.getTracked()

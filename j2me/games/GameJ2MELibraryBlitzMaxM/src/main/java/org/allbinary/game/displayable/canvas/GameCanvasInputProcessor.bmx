@@ -45,7 +45,7 @@ Type GameCanvasInputProcessor Extends InputProcessor
             Else
                 Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(Self.gameInputStrings_t.NO_KEY).appendint(keyCode).toString(), Self, Self.gameInputStrings_t.ADD_KEY_EVENT)
             End If
-            Local keyCodeAsInteger:JInteger = Self.smallIntegerSingletonFactory_GameCanvasInputProcessor_t.getAtNoThrow(keyCode)
+            Local keyCodeAsInteger:JInteger = JR.boxInteger(Self.smallIntegerSingletonFactory_GameCanvasInputProcessor_t.getAtNoThrow(keyCode))
             Self.downKeyEventHandler_GameCanvasInputProcessor_t.fireEventI(keyCodeAsInteger)
             Self.downKeyEventHandler_GameCanvasInputProcessor_t.getInstanceForDevice(deviceId).fireEventI(keyCodeAsInteger)
         Catch e:Exception

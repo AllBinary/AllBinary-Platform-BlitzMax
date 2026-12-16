@@ -32,11 +32,11 @@ Type MathUtil Extends JObject
             Return value
         End If
         Local accumulated:Int = value Sar 1
-        Local result:Int = (accumulated + (value / accumulated)) Sar 1
+        Local result:Int = (accumulated + (value / JR.nzI(accumulated))) Sar 1
         #jl2
         Repeat
             accumulated = result
-            result = (accumulated + (value / accumulated)) Sar 1
+            result = (accumulated + (value / JR.nzI(accumulated))) Sar 1
         Until Not (accumulated > result)
         Return accumulated
     End Method

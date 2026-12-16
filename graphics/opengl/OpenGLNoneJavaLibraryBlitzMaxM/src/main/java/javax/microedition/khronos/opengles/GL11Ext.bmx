@@ -1,6 +1,6 @@
 ' Generated Code Do Not Modify
 ' package javax.microedition.khronos.opengles
-' juses FloatBuffer IntBuffer ShortBuffer Buffer
+' juses GL FloatBuffer IntBuffer ShortBuffer Buffer
 
 Interface GL11Ext Extends GL
     Method glTexParameterfv(target:Int, pname:Int, param:Float[], offset:Int)

@@ -3,11 +3,11 @@
 ' juses BasicEventHandler BasicArrayListD BasicArrayList MiniMapLayer EventListenerInterface GeographicMapCellPositionEvent EventStrings Exception AllBinaryEventObject GeographicMapCellPositionEventListenerInterface
 
 Type GeographicMapCellPositionEventHandler Extends BasicEventHandler
-    Field list_GeographicMapCellPositionEventHandler:BasicArrayList
+    Field list_GeographicMapCellPositionEventHandler_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_GeographicMapCellPositionEventHandler()
-        Self.list_GeographicMapCellPositionEventHandler = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_GeographicMapCellPositionEventHandler_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
     
 
@@ -19,34 +19,34 @@ Type GeographicMapCellPositionEventHandler Extends BasicEventHandler
     
 
     Method addListener(miniMapLayer_l:MiniMapLayer)
-        If (Not Self.list_GeographicMapCellPositionEventHandler.contains(miniMapLayer_l)) Then
-            Self.list_GeographicMapCellPositionEventHandler.add(miniMapLayer_l)
+        If (Not Self.list_GeographicMapCellPositionEventHandler_t.contains(miniMapLayer_l)) Then
+            Self.list_GeographicMapCellPositionEventHandler_t.add(miniMapLayer_l)
         End If
     End Method
     
 
     Method removeAllListeners()
-        Self.list_GeographicMapCellPositionEventHandler.clear()
+        Self.list_GeographicMapCellPositionEventHandler_t.clear()
         Super.removeAllListeners()
     End Method
     
 
     Method removeListener(eventListenerInterface_l:EventListenerInterface)
-        Self.list_GeographicMapCellPositionEventHandler.remove(eventListenerInterface_l)
+        Self.list_GeographicMapCellPositionEventHandler_t.remove(eventListenerInterface_l)
         Super.removeListener(eventListenerInterface_l)
     End Method
     
 
     Method fireEvent(eventObject:AllBinaryEventObject)
         If 1 Then
-            Local index:Int = Self.list_GeographicMapCellPositionEventHandler.size()
+            Local index:Int = Self.list_GeographicMapCellPositionEventHandler_t.size()
             #jl1
             While JR.preAddI(index, -1) >= 0
             Try
-                Local miniMapLayer_l:MiniMapLayer = MiniMapLayer(Self.list_GeographicMapCellPositionEventHandler.get(index))
+                Local miniMapLayer_l:MiniMapLayer = MiniMapLayer(Self.list_GeographicMapCellPositionEventHandler_t.get(index))
                 miniMapLayer_l.onGeographicMapCellPositionEvent(GeographicMapCellPositionEvent(eventObject))
             Catch e:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
             End Try
             Wend
         End If
@@ -57,14 +57,14 @@ Type GeographicMapCellPositionEventHandler Extends BasicEventHandler
     Method fireRemoveEvent(eventObject:AllBinaryEventObject)
         Local list:BasicArrayList = Self.eventListenerInterfaceList
         If 1 Then
-            Local index:Int = Self.list_GeographicMapCellPositionEventHandler.size()
+            Local index:Int = Self.list_GeographicMapCellPositionEventHandler_t.size()
             #jl2
             While JR.preAddI(index, -1) >= 0
             Try
-                Local miniMapLayer_l:MiniMapLayer = MiniMapLayer(Self.list_GeographicMapCellPositionEventHandler.get(index))
+                Local miniMapLayer_l:MiniMapLayer = MiniMapLayer(Self.list_GeographicMapCellPositionEventHandler_t.get(index))
                 miniMapLayer_l.onRemoveGeographicMapCellPositionEvent(GeographicMapCellPositionEvent(eventObject))
             Catch e:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
             End Try
             Wend
         End If
@@ -80,7 +80,7 @@ Type GeographicMapCellPositionEventHandler Extends BasicEventHandler
                 geographicMapCellPositionEventListenerInterface_l = (GeographicMapCellPositionEventListenerInterface(eventListenerInterface_l))
                 geographicMapCellPositionEventListenerInterface_l.onRemoveGeographicMapCellPositionEvent(GeographicMapCellPositionEvent(eventObject))
             Catch e:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
             End Try
                 index :+ 1
             Wend

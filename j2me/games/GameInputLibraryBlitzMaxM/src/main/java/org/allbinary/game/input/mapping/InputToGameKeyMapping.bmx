@@ -20,7 +20,7 @@ Type InputToGameKeyMapping Extends InputMapping
     Method jinit_InputToGameKeyMapping:InputToGameKeyMapping()
         Self.jinit_InputMapping()
         Self.jfields_InputToGameKeyMapping()
-        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR)
+        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR_t)
         Self.clear()
         Return Self
     End Method
@@ -44,7 +44,8 @@ Type InputToGameKeyMapping Extends InputMapping
     End Method
     
 
-    Method addMapping(inputToGameKeyMapping_l:InputToGameKeyMapping)
+    Method addMapping(jerased_inputToGameKeyMapping_l:Object)
+        Local inputToGameKeyMapping_l:InputToGameKeyMapping = InputToGameKeyMapping(jerased_inputToGameKeyMapping_l)
         If 1 Then
             Local index:Int = inputToGameKeyMapping_l.getMaxMappable() - 1
             #jl2
@@ -176,7 +177,7 @@ Type InputToGameKeyMapping Extends InputMapping
                 Wend
             End If
         Catch t:Throwable
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.INIT, t)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.INIT, t)
         End Try
     End Method
     

@@ -3,11 +3,11 @@
 ' juses BasicArrayListD BasicArrayList
 
 Type LockableFeatureFactory Extends JObject
-    Field list_LockableFeatureFactory:BasicArrayList
+    Field list_LockableFeatureFactory_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_LockableFeatureFactory()
-        Self.list_LockableFeatureFactory = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_LockableFeatureFactory_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
 
     Method jinit_LockableFeatureFactory:LockableFeatureFactory()
@@ -17,7 +17,7 @@ Type LockableFeatureFactory Extends JObject
     
 
     Method getList:BasicArrayList()
-        Return Self.list_LockableFeatureFactory
+        Return Self.list_LockableFeatureFactory_t
     End Method
 End Type
 

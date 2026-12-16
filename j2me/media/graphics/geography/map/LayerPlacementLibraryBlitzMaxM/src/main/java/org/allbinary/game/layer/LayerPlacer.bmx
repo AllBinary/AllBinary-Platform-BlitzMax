@@ -63,7 +63,7 @@ Type LayerPlacer Extends JObject
     Method getPoint:GPoint(layerPlacementInterface_l:LayerPlacementInterface)
         Local pointFactory_l:PointFactory = PointFactory_S.getInstance()
         Local layerPlacementType_l:LayerPlacementType = layerPlacementInterface_l.getLayerType()
-        If layerPlacementType_l = LayerPlacementTypeFactory_S.getInstance().MAP Then
+        If layerPlacementType_l = LayerPlacementTypeFactory_S.getInstance().MAP_t Then
             Local width:Int = layerPlacementInterface_l.getWidth()
             Local height:Int = layerPlacementInterface_l.getHeight()
             Local x:Int = ((Self.dimension_LayerPlacer.getX() - width) / 2)

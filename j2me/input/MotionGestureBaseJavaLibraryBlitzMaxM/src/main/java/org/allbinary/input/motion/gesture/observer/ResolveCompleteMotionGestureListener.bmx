@@ -14,7 +14,7 @@ Type ResolveCompleteMotionGestureListener Extends JObject Implements CompleteMot
     Method jinit_ResolveCompleteMotionGestureListener:ResolveCompleteMotionGestureListener()
         Self.jfields_ResolveCompleteMotionGestureListener()
         Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-        Self.logUtil_t.putF("MotionGesture to CompleteMotionGesture Reciever", Self, commonStrings_l.CONSTRUCTOR)
+        Self.logUtil_t.putF("MotionGesture to CompleteMotionGesture Reciever", Self, commonStrings_l.CONSTRUCTOR_t)
         CompleteMotionGestureInputEventHandler_S.getInstance().addListener(New GameKeyFromMotionGestureEventListener.jinit_GameKeyFromMotionGestureEventListener())
         Return Self
     End Method

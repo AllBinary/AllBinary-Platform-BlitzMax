@@ -39,7 +39,7 @@ Type RTSLayerHudPaintable Extends SelectionHudPaintable
     Method updateSelectionInfo()
         Self.setName(Self.getRtsLayer().getName())
         Local partInterface:BasicWeaponPart = BasicWeaponPart(Self.getRtsLayer().getPartInterfaceArray()[0])
-        Self.weaponProperties_RTSLayerHudPaintable = partInterface.getWeaponProperties().toStringArray()
+        Self.weaponProperties_RTSLayerHudPaintable = String[](partInterface.getWeaponProperties().toStringArray())
         Self.myFontProcessor_t = Self.updateMyFontProcessor
     End Method
     

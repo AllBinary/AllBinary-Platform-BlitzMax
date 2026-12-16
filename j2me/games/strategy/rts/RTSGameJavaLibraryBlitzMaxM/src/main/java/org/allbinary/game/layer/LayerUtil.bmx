@@ -11,7 +11,7 @@ End Type
 
 Type LayerUtil_S
     Global jinst:LayerUtil_S
-    Field HASHTABLE:String
+    Field HASHTABLE_t:String
 
     Function jc:LayerUtil_S()
         If jinst = Null Then
@@ -22,15 +22,15 @@ Type LayerUtil_S
     End Function
 
     Method jclinit()
-        Self.HASHTABLE = "Hashtable: "
+        Self.HASHTABLE_t = "Hashtable: "
     End Method
     
 
     Function toString:String(hashtable:ABHashtable, x:Int, y:Int, z:Int)
-        Local commonSeps_l:CommonSeps = CommonSeps_S.getInstance()
-        Local positionStrings_l:PositionStrings = PositionStrings_S.getInstance()
+        Local commonSeps_l:CommonSeps = CommonSeps(CommonSeps_S.getInstance())
+        Local positionStrings_l:PositionStrings = PositionStrings(PositionStrings_S.getInstance())
         Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
-        stringBuffer.append(LayerUtil_S.jc().HASHTABLE)
+        stringBuffer.append(LayerUtil_S.jc().HASHTABLE_t)
         stringBuffer.append(StringUtil_S.getInstance().toString(hashtable))
         stringBuffer.append(commonSeps_l.SPACE)
         stringBuffer.append(positionStrings_l.X_LABEL)

@@ -61,12 +61,12 @@ Type RTSLayer2SelectedLogHelper Extends RTSLayer2LogHelper
     End Method
     
 
-    Method buildingLeft(pathFindingLayerInterface_l:PathFindingLayerInterface)
+    Method buildingLeft_a1(pathFindingLayerInterface_l:PathFindingLayerInterface)
         Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(pathFindingLayerInterface_l.getName()).append(" Building Left").toString(), Self, Self.BUILDING_CHASE_RTSLayer2SelectedLogHelper)
     End Method
     
 
-    Method buildingRight(pathFindingLayerInterface_l:PathFindingLayerInterface)
+    Method buildingRight_a1(pathFindingLayerInterface_l:PathFindingLayerInterface)
         Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(pathFindingLayerInterface_l.getName()).append(" Building Right").toString(), Self, Self.BUILDING_CHASE_RTSLayer2SelectedLogHelper)
     End Method
 End Type

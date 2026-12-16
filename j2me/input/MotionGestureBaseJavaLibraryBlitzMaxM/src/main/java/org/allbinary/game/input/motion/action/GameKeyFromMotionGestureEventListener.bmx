@@ -39,7 +39,7 @@ Type GameKeyFromMotionGestureEventListener Extends CompleteMotionGestureInputEve
             End If
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, "onCompleteMotionGestureInputEvent", e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "onCompleteMotionGestureInputEvent", e)
         End Try
     End Method
 End Type

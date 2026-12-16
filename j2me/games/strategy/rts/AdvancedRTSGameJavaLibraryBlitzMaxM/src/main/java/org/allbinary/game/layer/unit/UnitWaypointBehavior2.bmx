@@ -41,8 +41,8 @@ Type UnitWaypointBehavior2 Extends UnitWaypointBehavior
         Self.jfields_UnitWaypointBehavior2()
         Self.progressTimeDelayHelper_UnitWaypointBehavior2 = New TimeDelayHelper.jinit_TimeDelayHelper(5000)
         Self.wanderPathsList_UnitWaypointBehavior2 = New BasicArrayListD.jinit_BasicArrayListD()
-        Local features_l:Features = Features_S.getInstance()
-        Self.waypointPathRunnable_UnitWaypointBehavior2 = JR.iifO(J2MEUtil_S.isHTML(), New MultipassWaypointPathRunnable.jinit_MultipassWaypointPathRunnable(), New WaypointPathRunnable.jinit_WaypointPathRunnable())
+        Local features_l:Features = Features(Features_S.getInstance())
+        Self.waypointPathRunnable_UnitWaypointBehavior2 = WaypointPathRunnableBase(JR.iifO(J2MEUtil_S.isHTML(), New MultipassWaypointPathRunnable.jinit_MultipassWaypointPathRunnable(), New WaypointPathRunnable.jinit_WaypointPathRunnable()))
         Return Self
     End Method
     
@@ -120,10 +120,10 @@ Type UnitWaypointBehavior2 Extends UnitWaypointBehavior
         Self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processPossibleTarget(Self.associatedAdvancedRTSGameLayer, Self, layerInterface, anotherTargetDistance, isShorterThanCurrentTargetDistance, isCurrentTargetDestroyed)
         If (Self.isWaypointListEmptyOrOnlyTargets() And Self.isInSensorRange(layerInterface, anotherTargetDistance)) And (isShorterThanCurrentTargetDistance Or isCurrentTargetDestroyed) Then
             Self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processSetTarget(Self.associatedAdvancedRTSGameLayer, Self, layerInterface, anotherTargetDistance)
-            Self.setTarget(layerInterface, anotherTargetDistance)
+            Self.setTarget_a2(layerInterface, anotherTargetDistance)
         ElseIf Self.isCloseRange(layerInterface, anotherTargetDistance) And (isShorterThanCurrentTargetDistance Or isCurrentTargetDestroyed) Then
             Self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processPossibleTargetCloser(Self.associatedAdvancedRTSGameLayer, Self, layerInterface, anotherTargetDistance)
-            Self.setTarget(layerInterface, anotherTargetDistance)
+            Self.setTarget_a2(layerInterface, anotherTargetDistance)
         End If
     End Method
     
@@ -141,7 +141,7 @@ Type UnitWaypointBehavior2 Extends UnitWaypointBehavior
     End Method
     
 
-    Method setTarget(layerInterface:AdvancedRTSGameLayer, anotherTargetDistance:Int)
+    Method setTarget_a2(layerInterface:AdvancedRTSGameLayer, anotherTargetDistance:Int)
         Self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTarget(Self.associatedAdvancedRTSGameLayer, Self, layerInterface, anotherTargetDistance)
         Self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(Self.unitWaypointStrings_UnitWaypointBehavior2_t.TARGET, BasicColorFactory_S.getInstance().GREEN)
         Self.associatedAdvancedRTSGameLayer.setLoad(0)
@@ -150,9 +150,9 @@ Type UnitWaypointBehavior2 Extends UnitWaypointBehavior
         Self.setTrackingWaypoint(False)
         Self.targetList.clear()
         If (Not Self.isCloseRange(layerInterface, anotherTargetDistance)) And Self.canInsertWaypoint(0, Self.currentTargetLayerInterfaceP) Then
-            Local geographicMapCellPosition_l:GeographicMapCellPosition = Self.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition()
+            Local geographicMapCellPosition_l:GeographicMapCellPosition = GeographicMapCellPosition(Self.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition())
             Local pathFindingLayerInterface_l:PathFindingLayerInterface = (PathFindingLayerInterface(Self.currentTargetLayerInterfaceP))
-            Local waypoint:WaypointBase = pathFindingLayerInterface_l.getWaypointBehavior().getWaypoint()
+            Local waypoint:WaypointBase = WaypointBase(pathFindingLayerInterface_l.getWaypointBehavior().getWaypoint())
             Local list:BasicArrayList = waypoint.getPathsListFromCacheOnly(geographicMapCellPosition_l)
             Self.setWaypointPathsList(list)
             If Self.waypointPathsListP = Null Then
@@ -197,7 +197,7 @@ Type UnitWaypointBehavior2 Extends UnitWaypointBehavior
                 Self.associatedAdvancedRTSGameLayer.getCaptionAnimationHelper().update(Self.unitWaypointStrings_UnitWaypointBehavior2_t.WAYPOINT_DESTROYED_SHORT, Self.basicColorFactory_UnitWaypointBehavior2_t.YELLOW)
                 Self.removeWaypoint(targetLayer, Self.unitWaypointStrings_UnitWaypointBehavior2_t.WAYPOINT_DESTROYED)
             Else
-                Local geographicMapCellPosition_l:GeographicMapCellPosition = Self.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition()
+                Local geographicMapCellPosition_l:GeographicMapCellPosition = GeographicMapCellPosition(Self.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition())
                 If Self.isTrackingWaypoint() Then
                     Self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.processWaypointTracked(Self.associatedAdvancedRTSGameLayer, Self)
                     If Self.visitIfAtMidPoint(geographicMapCellPosition_l) Then
@@ -210,7 +210,7 @@ Type UnitWaypointBehavior2 Extends UnitWaypointBehavior
                         Self.removeWaypoint(AdvancedRTSGameLayer(Self.currentTargetLayerInterfaceP), Self.unitWaypointStrings_UnitWaypointBehavior2_t.ALL_VISITED)
                     End If
                 ElseIf (Self.currentTargetLayerInterfaceP = Null) Or Self.waypointOverridesAttacking Then
-                    Local list:BasicArrayList = targetLayer.getWaypointBehavior().getWaypoint().getPathsListFromCacheOnly(geographicMapCellPosition_l)
+                    Local list:BasicArrayList = BasicArrayList(targetLayer.getWaypointBehavior().getWaypoint().getPathsListFromCacheOnly(geographicMapCellPosition_l))
                     Self.setWaypointPathsList(list)
                     If Self.waypointPathsListP = Null Then
                         Self.waitingOnWaypointPath_UnitWaypointBehavior2 = True
@@ -274,7 +274,7 @@ Type UnitWaypointBehavior2 Extends UnitWaypointBehavior
     
 
     Method processTargetList()
-        Self.targetWithoutCachedPathLayerInterface_UnitWaypointBehavior2 = CollidableDestroyableDamageableLayer_S.getNullInstance()
+        Self.targetWithoutCachedPathLayerInterface_UnitWaypointBehavior2 = CollidableDestroyableDamageableLayer(CollidableDestroyableDamageableLayer_S.getNullInstance())
         If 1 Then
             Local index:Int = Self.getPossibleTargetList().size() - 1
             #jl1
@@ -335,8 +335,8 @@ Type UnitWaypointBehavior2 Extends UnitWaypointBehavior
     Method updateCurrentPathGeographicMapCellPosition()
         Self.setLastPathGeographicMapCellPosition(Self.getCurrentPathGeographicMapCellPosition())
         Self.setCurrentPathGeographicMapCellPosition(Self.nextUnvisitedPathGeographicMapCellPosition_UnitWaypointBehavior2)
-        Self.nextUnvisitedPathGeographicMapCellPosition_UnitWaypointBehavior2 = Self.currentGeographicMapCellHistoryP.getFirstUnvisited()
-        Self.afterNextUnvisitedPathGeographicMapCellPosition_UnitWaypointBehavior2 = Self.currentGeographicMapCellHistoryP.getAfterIfNotLast(Self.nextUnvisitedPathGeographicMapCellPosition_UnitWaypointBehavior2)
+        Self.nextUnvisitedPathGeographicMapCellPosition_UnitWaypointBehavior2 = GeographicMapCellPosition(Self.currentGeographicMapCellHistoryP.getFirstUnvisited())
+        Self.afterNextUnvisitedPathGeographicMapCellPosition_UnitWaypointBehavior2 = GeographicMapCellPosition(Self.currentGeographicMapCellHistoryP.getAfterIfNotLast(Self.nextUnvisitedPathGeographicMapCellPosition_UnitWaypointBehavior2))
         If Self.getCurrentPathGeographicMapCellPosition() <> Self.nextUnvisitedPathGeographicMapCellPosition_UnitWaypointBehavior2 Then
             Self.progressTimeDelayHelper_UnitWaypointBehavior2.setStartTimeTNT()
         End If
@@ -501,7 +501,7 @@ Type UnitWaypointBehavior2_BuildingSteeringVisitor Extends SteeringVisitor
         
 
         Method visit:Object(anyType:Object)
-            Local logUtil_l:LogUtil = LogUtil_S.getInstance()
+            Local logUtil_l:LogUtil = LogUtil(LogUtil_S.getInstance())
             Try
                 If Self.getList().size() > 0 Then
                     Local allbinaryLayer_l:AllBinaryLayer = AllBinaryLayer(Self.getList().get(0))
@@ -516,8 +516,8 @@ Type UnitWaypointBehavior2_BuildingSteeringVisitor Extends SteeringVisitor
                 End If
                 Return NullUtil_S.getInstance().NULL_OBJECT
             Catch e:Exception
-                Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-                logUtil_l.put(commonStrings_l.EXCEPTION, Self, "visit", e)
+                Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+                logUtil_l.put(commonStrings_l.EXCEPTION_t, Self, "visit", e)
                 Return NullUtil_S.getInstance().NULL_OBJECT
             End Try
             Return Null

@@ -31,7 +31,7 @@ Type AllBinaryGameLayer Extends AllBinaryLayer Implements ViewPositionEventListe
     End Method
     
 
-    Method move()
+    Method move_a0()
     End Method
     
 

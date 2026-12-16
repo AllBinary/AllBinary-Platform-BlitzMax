@@ -7,7 +7,7 @@ Type MultipassWaypointPathRunnable Extends WaypointPathRunnableBase
     Field basicArrayListUtil_MultipassWaypointPathRunnable_t:BasicArrayListUtil
     Field multipassState_MultipassWaypointPathRunnable_t:MultipassState
     Field done_MultipassWaypointPathRunnable:Int
-    Field list_MultipassWaypointPathRunnable:BasicArrayList
+    Field list_MultipassWaypointPathRunnable_t:BasicArrayList
     Field pathFindingInfo_MultipassWaypointPathRunnable:Object
     Field FIRST_RUNNABLE_MultipassWaypointPathRunnable:Runnable
     Field SECOND_RUNNABLE_MultipassWaypointPathRunnable:Runnable
@@ -21,7 +21,7 @@ Type MultipassWaypointPathRunnable Extends WaypointPathRunnableBase
         Self.basicArrayListUtil_MultipassWaypointPathRunnable_t = BasicArrayListUtil_S.getInstance()
         Self.multipassState_MultipassWaypointPathRunnable_t = New MultipassState.jinit_MultipassState()
         Self.done_MultipassWaypointPathRunnable = False
-        Self.list_MultipassWaypointPathRunnable = Self.basicArrayListUtil_MultipassWaypointPathRunnable_t.getImmutableInstance()
+        Self.list_MultipassWaypointPathRunnable_t = Self.basicArrayListUtil_MultipassWaypointPathRunnable_t.getImmutableInstance()
         Self.pathFindingInfo_MultipassWaypointPathRunnable = NullUtil_S.getInstance().NULL_OBJECT
         Self.FIRST_RUNNABLE_MultipassWaypointPathRunnable = New MultipassWaypointPathRunnable_FirstRunnable.jinit_MultipassWaypointPathRunnable_FirstRunnable(Self, Self)
         Self.SECOND_RUNNABLE_MultipassWaypointPathRunnable = New MultipassWaypointPathRunnable_SecondRunnable.jinit_MultipassWaypointPathRunnable_SecondRunnable(Self, Self)
@@ -48,12 +48,12 @@ Type MultipassWaypointPathRunnable Extends WaypointPathRunnableBase
     
 
     Method run()
-        Local logUtil_l:LogUtil = LogUtil_S.getInstance()
+        Local logUtil_l:LogUtil = LogUtil(LogUtil_S.getInstance())
         Try
             Self.currentPassRunnable_MultipassWaypointPathRunnable.run()
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            logUtil_l.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.RUN, e)
+            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            logUtil_l.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.RUN, e)
             Self.setRunning(False)
         End Try
     End Method
@@ -90,21 +90,21 @@ Type MultipassWaypointPathRunnable Extends WaypointPathRunnableBase
         Try
             Self.pathFindingLayer.getWaypointRunnableLogHelper().start(Self.pathFindingLayer)
             Self.reset2()
-            Local geographicMapCellPosition_l:GeographicMapCellPosition = Self.pathFindingLayer.getCurrentGeographicMapCellPosition()
+            Local geographicMapCellPosition_l:GeographicMapCellPosition = GeographicMapCellPosition(Self.pathFindingLayer.getCurrentGeographicMapCellPosition())
             If geographicMapCellPosition_l = Null Then
                 Throw New Exception.jinit_Exception("Should never be running here")
             End If
             Self.pathFindingInfo_MultipassWaypointPathRunnable = Self.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathFindingInfo(geographicMapCellPosition_l)
             Local localPathFindingInfo:PathFindingInfo = jcast_MultipassWaypointPathRunnable_pathfindinginfo(Self.pathFindingInfo_MultipassWaypointPathRunnable)
-            Self.list_MultipassWaypointPathRunnable = Self.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition_l, localPathFindingInfo, Self.multipassState_MultipassWaypointPathRunnable_t)
-            If Self.list_MultipassWaypointPathRunnable <> Self.basicArrayListUtil_MultipassWaypointPathRunnable_t.getImmutableInstance() Then
+            Self.list_MultipassWaypointPathRunnable_t = BasicArrayList(Self.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition_l, localPathFindingInfo, Self.multipassState_MultipassWaypointPathRunnable_t))
+            If Self.list_MultipassWaypointPathRunnable_t <> Self.basicArrayListUtil_MultipassWaypointPathRunnable_t.getImmutableInstance() Then
                 Self.END_RUNNABLE_MultipassWaypointPathRunnable.run()
             Else
                 Self.currentPassRunnable_MultipassWaypointPathRunnable = Self.SECOND_RUNNABLE_MultipassWaypointPathRunnable
             End If
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.RUN, e)
+            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.RUN, e)
             Self.setRunning(False)
             Self.finish()
         End Try
@@ -113,15 +113,15 @@ Type MultipassWaypointPathRunnable Extends WaypointPathRunnableBase
 
     Method processSecondRunnable()
         Try
-            Local geographicMapCellPosition_l:GeographicMapCellPosition = Self.pathFindingLayer.getCurrentGeographicMapCellPosition()
+            Local geographicMapCellPosition_l:GeographicMapCellPosition = GeographicMapCellPosition(Self.pathFindingLayer.getCurrentGeographicMapCellPosition())
             Local localPathFindingInfo:PathFindingInfo = jcast_MultipassWaypointPathRunnable_pathfindinginfo(Self.pathFindingInfo_MultipassWaypointPathRunnable)
-            Self.list_MultipassWaypointPathRunnable = Self.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition_l, localPathFindingInfo, Self.multipassState_MultipassWaypointPathRunnable_t)
-            If Self.list_MultipassWaypointPathRunnable <> Self.basicArrayListUtil_MultipassWaypointPathRunnable_t.getImmutableInstance() Then
+            Self.list_MultipassWaypointPathRunnable_t = BasicArrayList(Self.targetPathFindingLayer.getWaypointBehavior().getWaypoint().getPathsList(geographicMapCellPosition_l, localPathFindingInfo, Self.multipassState_MultipassWaypointPathRunnable_t))
+            If Self.list_MultipassWaypointPathRunnable_t <> Self.basicArrayListUtil_MultipassWaypointPathRunnable_t.getImmutableInstance() Then
                 Self.END_RUNNABLE_MultipassWaypointPathRunnable.run()
             End If
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.RUN, e)
+            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.RUN, e)
             Self.setRunning(False)
             Self.finish()
         End Try
@@ -130,12 +130,12 @@ Type MultipassWaypointPathRunnable Extends WaypointPathRunnableBase
 
     Method processEndRunnable()
         Try
-            Local waypointBehavior:WaypointBehaviorBase = Self.pathFindingLayer.getWaypointBehavior()
-            waypointBehavior.setWaypointPathsList(Self.list_MultipassWaypointPathRunnable)
+            Local waypointBehavior:WaypointBehaviorBase = WaypointBehaviorBase(Self.pathFindingLayer.getWaypointBehavior())
+            waypointBehavior.setWaypointPathsList(Self.list_MultipassWaypointPathRunnable_t)
             Self.pathFindingLayer.getWaypointRunnableLogHelper().end_(Self.pathFindingLayer)
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.RUN, e)
+            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.RUN, e)
             Self.setRunning(False)
         End Try
         Self.finish()

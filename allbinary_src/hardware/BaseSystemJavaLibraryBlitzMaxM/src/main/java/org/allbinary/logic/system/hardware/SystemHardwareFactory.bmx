@@ -26,9 +26,9 @@ Type SystemHardwareFactory Extends JObject
             If Self.hardwareInterface_SystemHardwareFactory_t = NoHardware_S.getInstance() Then
                 Self.hardwareInterface_SystemHardwareFactory_t = HardwareFactory_S.getInstance().getInstance(operatingSystemInterface)
             End If
-            Self.logUtil_t.putF("Found Hardware", Self, Self.commonStrings_SystemHardwareFactory_t.CONSTRUCTOR)
+            Self.logUtil_t.putF("Found Hardware", Self, Self.commonStrings_SystemHardwareFactory_t.CONSTRUCTOR_t)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_SystemHardwareFactory_t.EXCEPTION, Self, Self.commonStrings_SystemHardwareFactory_t.CONSTRUCTOR, e)
+            Self.logUtil_t.put(Self.commonStrings_SystemHardwareFactory_t.EXCEPTION_t, Self, Self.commonStrings_SystemHardwareFactory_t.CONSTRUCTOR_t, e)
         End Try
         Return Self.hardwareInterface_SystemHardwareFactory_t
     End Method

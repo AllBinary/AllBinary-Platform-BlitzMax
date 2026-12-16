@@ -26,7 +26,7 @@ Type StartIntermissionProcessor Extends Processor
 
     Method process()
         If Self.gameCanvas_StartIntermissionProcessor.getStartIntermissionInterface().getTimeDelayHelper().isElapsedTNT(Self.WAIT_StartIntermissionProcessor) Then
-            Self.logUtil_t.putF("Intermission End", Self, Self.commonStrings_t.PROCESS)
+            Self.logUtil_t.putF("Intermission End", Self, Self.commonStrings_t.PROCESS_t)
             Self.gameCanvas_StartIntermissionProcessor.getStartIntermissionInterface().setEnabled(False)
         End If
     End Method

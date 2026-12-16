@@ -17,12 +17,12 @@ Type BuildingPropertiesFactory Extends JObject
     
 
     Method getEfficiencyPerLevel:Int(buildingLayer_l:BuildingLayer)
-        Return ((10000 / buildingLayer_l.getMaxLevel()) + (10000 Mod buildingLayer_l.getMaxLevel()))
+        Return ((10000 / JR.nzI(buildingLayer_l.getMaxLevel())) + (10000 Mod JR.nzI(buildingLayer_l.getMaxLevel())))
     End Method
     
 
     Method getDamageFloaters:DamageFloaters(buildingLayer_l:BuildingLayer)
-        Local damageFloaters_l:DamageFloaters = DamageFloaters_S.getInstance()
+        Local damageFloaters_l:DamageFloaters = DamageFloaters(DamageFloaters_S.getInstance())
         If Features_S.getInstance().isFeature(GameFeatureFactory_S.getInstance().DAMAGE_FLOATERS) Then
             damageFloaters_l = New PtsDamageFloaters.jinit_PtsDamageFloaters(buildingLayer_l)
             Self.damageFloatersPaintableInterface = damageFloaters_l
@@ -34,7 +34,7 @@ Type BuildingPropertiesFactory Extends JObject
     
 
     Method getHealthBar:Paintable(buildingLayer_l:BuildingLayer)
-        Local healthBar_l:Paintable = NullPaintable_S.getInstance()
+        Local healthBar_l:Paintable = Paintable(NullPaintable_S.getInstance())
         If Features_S.getInstance().isFeature(GameFeatureFactory_S.getInstance().HEALTH_BARS) Then
             healthBar_l = New HealthBar.jinit_HealthBar(buildingLayer_l, buildingLayer_l.getHealthInterface(), New HealthBarTwodAnimation.jinit_HealthBarTwodAnimation(AllBinaryLayer(buildingLayer_l), BasicHudFactory_S.getInstance().BOTTOMLEFT), -1)
         End If

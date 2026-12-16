@@ -11,7 +11,7 @@ Type ChangedGameFeatureListener Extends BaseChangedGameFeatureListener
     
 
     Method isChangedGameConfiguration:Int(gameConfiguration_l:GameConfiguration)
-        Return Self.list.contains(gameConfiguration_l)
+        Return Self.list_t.contains(gameConfiguration_l)
     End Method
 End Type
 

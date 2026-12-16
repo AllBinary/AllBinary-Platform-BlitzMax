@@ -16,7 +16,7 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
     Field endPoint_HumanRTSPlayerGameInput:GPoint
     Field POSSIBLE:String
     Field AT:String
-    Field METHOD_:String
+    Field METHOD__t:String
     Field ADDING:String
     Field SPACE:String
     Field multiSelectPaintable_HumanRTSPlayerGameInput_t:MultiSelectPaintable
@@ -34,7 +34,7 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
         Self.endPoint_HumanRTSPlayerGameInput = PointFactory_S.getInstance().ZERO_ZERO
         Self.POSSIBLE = "Possible: "
         Self.AT = "At: "
-        Self.METHOD_ = "makeSelection"
+        Self.METHOD__t = "makeSelection"
         Self.ADDING = "Adding: "
         Self.SPACE = CommonSeps_S.getInstance().SPACE
         Self.multiSelectPaintable_HumanRTSPlayerGameInput_t = New MultiSelectPaintable.jinit_MultiSelectPaintable()
@@ -45,7 +45,7 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
         Self.jinit_RTSPlayerGameInput(gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface_l, layerPositionFinderInterface_l, selectRTSLayerVisitorFactoryInterface_l)
         Self.jfields_HumanRTSPlayerGameInput()
         Self.touchButtonsBuilderFactory_HumanRTSPlayerGameInput_t = touchButtonsBuilderFactory_l
-        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory_S.getInstance()
+        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory(BasicColorFactory_S.getInstance())
         Self.notYoursGameNotificationEvent_HumanRTSPlayerGameInput = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().NOT_YOURS, SmallIntegerSingletonFactory_S.getInstance().getAt(2), basicColorFactory_l.PINK, BooleanFactory_S.getInstance().FALSE_)
         BasicMotionGesturesHandler_S.getInstance().addListenerInterface(Self)
         Return Self
@@ -113,7 +113,7 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
         stringBuffer.appendint(rectX2)
         stringBuffer.append(Self.SPACE)
         stringBuffer.appendint(rectY2)
-        Self.logUtil_t.putF(stringBuffer.toString(), Self, Self.METHOD_)
+        Self.logUtil_t.putF(stringBuffer.toString(), Self, Self.METHOD__t)
         Local rtsLayer_l:RTSLayer
         If 1 Then
             Local index:Int = rtsLayerList.size() - 1
@@ -129,16 +129,16 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
             stringBuffer.appendint((viewPosition.getX() + rtsLayer_l.getHalfWidth()))
             stringBuffer.append(Self.SPACE)
             stringBuffer.appendint((viewPosition.getY() + rtsLayer_l.getHalfHeight()))
-            Self.logUtil_t.putF(stringBuffer.toString(), Self, Self.METHOD_)
+            Self.logUtil_t.putF(stringBuffer.toString(), Self, Self.METHOD__t)
             If Self.rectangleCollisionUtil_HumanRTSPlayerGameInput_t.isInside(rectX1, rectY1, rectX2, rectY2, viewPosition.getX() + rtsLayer_l.getHalfWidth(), viewPosition.getY() + rtsLayer_l.getHalfHeight()) Then
-                Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(Self.ADDING).append(rtsLayer_l.getName()).toString(), Self, Self.METHOD_)
+                Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(Self.ADDING).append(rtsLayer_l.getName()).toString(), Self, Self.METHOD__t)
                 rtsLayer_l.select_()
                 Self.getSelectedBuildingPlayerGameInput().addSelectedRTSLayer(rtsLayer_l)
             End If
                 index :- 1
             Wend
         End If
-        Local gameLayer:CollidableDestroyableDamageableLayer = Self.getSelectedBuildingPlayerGameInput().getLastSelectedRtsLayer()
+        Local gameLayer:CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer(Self.getSelectedBuildingPlayerGameInput().getLastSelectedRtsLayer())
         If gameLayer <> CollidableDestroyableDamageableLayer_S.getNullInstance() Then
             Local lastRTSLayer:RTSLayer = RTSLayer(gameLayer)
             If lastRTSLayer.getScrollSelectionForm() <> ScrollSelectionForm_S.getNullScrollSelectionForm() Then
@@ -190,7 +190,7 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
     
 
     Method setSelectedRtsFormInput(selectedRtsFormInput:RTSFormInput)
-        Local logUtil_l:LogUtil = LogUtil_S.getInstance()
+        Local logUtil_l:LogUtil = LogUtil(LogUtil_S.getInstance())
         Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(CommonLabels_S.getInstance().START).append(StringUtil_S.getInstance().toString(selectedRtsFormInput)).toString(), Self, "setSelectedRtsFormInput")
         Super.setSelectedRtsFormInput(selectedRtsFormInput)
         Self.setSelectedRtsLayer(CollidableDestroyableDamageableLayer_S.getNullInstance())
@@ -264,12 +264,12 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
     
 
     Method updatePaintable()
-        Local list:BasicArrayList = Self.getSelectedBuildingPlayerGameInput().getSelectedBasicArrayList()
+        Local list:BasicArrayList = BasicArrayList(Self.getSelectedBuildingPlayerGameInput().getSelectedBasicArrayList())
         If list.size() > 1 Then
             Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(Self.getGameCanvas())
             Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
             Self.multiSelectPaintable_HumanRTSPlayerGameInput_t.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
-            Self.multiSelectPaintable_HumanRTSPlayerGameInput_t.update(list)
+            Self.multiSelectPaintable_HumanRTSPlayerGameInput_t.update_a1(list)
             Self.getRTSLayerInfoPaintable().updateRTSLayerInfoSelection(Self.multiSelectPaintable_HumanRTSPlayerGameInput_t)
         ElseIf list.size() = 1 Then
             Local rtsLayer_l:RTSLayer = RTSLayer(list.get(0))

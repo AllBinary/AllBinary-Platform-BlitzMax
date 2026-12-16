@@ -21,10 +21,10 @@ Type AngleIncrementInfo Extends JObject
         Self.angleIncrement_AngleIncrementInfo = angleIncrement
         Local angleFactory_l:AngleFactory = AngleFactory_S.getInstance()
         Local smallIntegerSingletonFactory_l:SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_S.getInstance()
-        Self.DOWN_FRAME = smallIntegerSingletonFactory_l.getAt(angleFactory_l.DOWN.getValue() / Self.angleIncrement_AngleIncrementInfo)
-        Self.UP_FRAME = smallIntegerSingletonFactory_l.getAt(angleFactory_l.UP.getValue())
-        Self.LEFT_FRAME = smallIntegerSingletonFactory_l.getAt(angleFactory_l.LEFT.getValue() / Self.angleIncrement_AngleIncrementInfo)
-        Self.RIGHT_FRAME = smallIntegerSingletonFactory_l.getAt(angleFactory_l.RIGHT.getValue() / Self.angleIncrement_AngleIncrementInfo)
+        Self.DOWN_FRAME = JR.boxInteger(smallIntegerSingletonFactory_l.getAt(angleFactory_l.DOWN.getValue() / JR.nzI(Self.angleIncrement_AngleIncrementInfo)))
+        Self.UP_FRAME = JR.boxInteger(smallIntegerSingletonFactory_l.getAt(angleFactory_l.UP.getValue()))
+        Self.LEFT_FRAME = JR.boxInteger(smallIntegerSingletonFactory_l.getAt(angleFactory_l.LEFT.getValue() / JR.nzI(Self.angleIncrement_AngleIncrementInfo)))
+        Self.RIGHT_FRAME = JR.boxInteger(smallIntegerSingletonFactory_l.getAt(angleFactory_l.RIGHT.getValue() / JR.nzI(Self.angleIncrement_AngleIncrementInfo)))
         Return Self
     End Method
     
@@ -45,7 +45,7 @@ Type AngleIncrementInfo Extends JObject
     
 
     Method getClosestGeneralDirection:Int(angle:Int)
-        Local closestDirection:JInteger = SmallIntegerSingletonFactory_S.getInstance().getAt(360)
+        Local closestDirection:JInteger = JR.boxInteger(SmallIntegerSingletonFactory_S.getInstance().getAt(360))
         If (Self.UP_FRAME.intValue() - angle) < (closestDirection.intValue() - angle) Then
             closestDirection = Self.UP_FRAME
         End If

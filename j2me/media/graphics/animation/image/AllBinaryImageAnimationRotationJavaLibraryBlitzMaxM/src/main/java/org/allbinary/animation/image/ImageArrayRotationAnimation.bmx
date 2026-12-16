@@ -14,7 +14,7 @@ Type ImageArrayRotationAnimation Extends ImageArrayBaseRotationAnimation
     
 
     Method initImageArray(imageArray:Image[], angleInfo_l:AngleInfo, totalAngle:Int)
-        Self.expectedTotalFrames_ImageArrayRotationAnimation = totalAngle / Self.angleInfo_t.getAngleIncrementInfo().getAngleIncrement()
+        Self.expectedTotalFrames_ImageArrayRotationAnimation = totalAngle / JR.nzI(Self.angleInfo_t.getAngleIncrementInfo().getAngleIncrement())
         Self.angleInfo_t.adjustAngle(0)
         If Self.expectedTotalFrames_ImageArrayRotationAnimation <> Self.getSize() Then
             Throw New Exception.jinit_Exception("Wrong Number of Frames")

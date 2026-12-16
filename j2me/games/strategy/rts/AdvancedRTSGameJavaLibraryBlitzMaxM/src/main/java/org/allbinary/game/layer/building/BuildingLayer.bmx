@@ -66,7 +66,7 @@ Type BuildingLayer Extends AdvancedRTSGameLayer Implements RotationAnimationInte
                 layerInterface.onMovementFound(Self.trackingEvent_BuildingLayer_t)
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "onMovement", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "onMovement", e)
         End Try
     End Method
     
@@ -172,10 +172,10 @@ Type BuildingLayer Extends AdvancedRTSGameLayer Implements RotationAnimationInte
     
 
     Method generateMoveOutOfBuildAreaPaths()
-        Local occupyList:BasicArrayList = Self.geographicMapCellPositionAreaBase_t.getOccupyingGeographicMapCellPositionList()
-        Local surroundList:BasicArrayList = Self.geographicMapCellPositionAreaBase_t.getSurroundingGeographicMapCellPositionList()
+        Local occupyList:BasicArrayList = BasicArrayList(Self.geographicMapCellPositionAreaBase_t.getOccupyingGeographicMapCellPositionList())
+        Local surroundList:BasicArrayList = BasicArrayList(Self.geographicMapCellPositionAreaBase_t.getSurroundingGeographicMapCellPositionList())
         Local NO_DIRECTION:Direction = DirectionFactory_S.getInstance().NO_DIRECTION
-        Local geographicMapDirectionUtil_l:GeographicMapDirectionUtil = GeographicMapDirectionUtil_S.getInstance()
+        Local geographicMapDirectionUtil_l:GeographicMapDirectionUtil = GeographicMapDirectionUtil(GeographicMapDirectionUtil_S.getInstance())
         Local pathsList:BasicArrayList
         Local occupyGeographicMapCellPosition:GeographicMapCellPosition
         Local surroundGeographicMapCellPosition:GeographicMapCellPosition
@@ -255,9 +255,9 @@ Type BuildingLayer Extends AdvancedRTSGameLayer Implements RotationAnimationInte
     
 
     Method removeVisibility()
-        Local occupyList:BasicArrayList = Self.geographicMapCellPositionAreaBase_t.getOccupyingGeographicMapCellPositionList()
+        Local occupyList:BasicArrayList = BasicArrayList(Self.geographicMapCellPositionAreaBase_t.getOccupyingGeographicMapCellPositionList())
         VisibleCellPositionsSingleton_S.getInstance().removeStationaryCellPositions(occupyList)
-        Local surroundList:BasicArrayList = Self.geographicMapCellPositionAreaBase_t.getSurroundingGeographicMapCellPositionList()
+        Local surroundList:BasicArrayList = BasicArrayList(Self.geographicMapCellPositionAreaBase_t.getSurroundingGeographicMapCellPositionList())
         VisibleCellPositionsSingleton_S.getInstance().removeStationaryCellPositions(surroundList)
     End Method
     
@@ -291,7 +291,7 @@ Type BuildingLayer Extends AdvancedRTSGameLayer Implements RotationAnimationInte
     
 
     Method createHudPaintable:SelectionHudPaintable()
-        Local buildingInfoHudPaintable_l:BuildingInfoHudPaintable = BuildingInfoHudPaintable_S.getInstance()
+        Local buildingInfoHudPaintable_l:BuildingInfoHudPaintable = BuildingInfoHudPaintable(BuildingInfoHudPaintable_S.getInstance())
         buildingInfoHudPaintable_l.setBasicColorP(Self.allBinaryGameLayerManagerP.getForegroundBasicColor())
         buildingInfoHudPaintable_l.setRtsLayer(Self)
         Return buildingInfoHudPaintable_l
@@ -299,7 +299,7 @@ Type BuildingLayer Extends AdvancedRTSGameLayer Implements RotationAnimationInte
     
 
     Method getHudPaintable:SelectionHudPaintable()
-        Local buildingInfoHudPaintable_l:BuildingInfoHudPaintable = BuildingInfoHudPaintable_S.getInstance()
+        Local buildingInfoHudPaintable_l:BuildingInfoHudPaintable = BuildingInfoHudPaintable(BuildingInfoHudPaintable_S.getInstance())
         Return buildingInfoHudPaintable_l
     End Method
     
@@ -335,8 +335,8 @@ Type BuildingLayer_S
     
 
     Function createSimulated:BuildingLayer()
-        Local nullAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = NullAnimationFactory_S.getFactoryInstance()
-        Local nullIndexedAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = NullIndexedAnimationFactory_S.getFactoryInstance()
+        Local nullAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = AnimationInterfaceFactoryInterface(NullAnimationFactory_S.getFactoryInstance())
+        Local nullIndexedAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = AnimationInterfaceFactoryInterface(NullIndexedAnimationFactory_S.getFactoryInstance())
         Return New BuildingLayer.jinit_BuildingLayer(RemoteInfo_S.jc().REMOTE_INFO, SimulatedBuildingPropertiesFactory_S.getInstance(), AdvancedRTSProperties_S.createPropertiesSimulated(), GroupFactory_S.getInstance().NULL_GROUP_ARRAY, StringUtil_S.getInstance().EMPTY_STRING, StringUtil_S.getInstance().EMPTY_STRING, Health_S.jc().NULL_HEALTH, NullRTSFormInputFactory_S.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory_S.getFactoryInstance(), RectangleFactory_S.jc().SINGLETON, 0, 0)
     End Function
     

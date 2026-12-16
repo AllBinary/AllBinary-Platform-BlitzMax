@@ -50,7 +50,7 @@ Type TopToBottomImageAnimation Extends ImageSegmentAnimation
     
 
     Method update()
-        Self.currentHeight_TopToBottomImageAnimation = (Self.getDrawHeight() * Self.getFrame()) / Self.getSize()
+        Self.currentHeight_TopToBottomImageAnimation = (Self.getDrawHeight() * Self.getFrame()) / JR.nzI(Self.getSize())
     End Method
     
 

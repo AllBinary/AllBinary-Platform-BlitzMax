@@ -3,11 +3,11 @@
 ' juses TerrainEventListenerInterface BasicArrayListD BasicArrayList ForcedLogUtil EventStrings AllBinaryEventObject TerrainEvent
 
 Type TerrainEventListener Extends JObject Implements TerrainEventListenerInterface
-    Field list_TerrainEventListener:BasicArrayList
+    Field list_TerrainEventListener_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_TerrainEventListener()
-        Self.list_TerrainEventListener = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_TerrainEventListener_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
 
     Method jinit_TerrainEventListener:TerrainEventListener()
@@ -22,13 +22,13 @@ Type TerrainEventListener Extends JObject Implements TerrainEventListenerInterfa
     
 
     Method onTerrainEvent(terrainEvent_l:TerrainEvent)
-        Self.list_TerrainEventListener.clear()
-        Self.list_TerrainEventListener.add(terrainEvent_l)
+        Self.list_TerrainEventListener_t.clear()
+        Self.list_TerrainEventListener_t.add(terrainEvent_l)
     End Method
     
 
     Method getList:BasicArrayList()
-        Return Self.list_TerrainEventListener
+        Return Self.list_TerrainEventListener_t
     End Method
 End Type
 

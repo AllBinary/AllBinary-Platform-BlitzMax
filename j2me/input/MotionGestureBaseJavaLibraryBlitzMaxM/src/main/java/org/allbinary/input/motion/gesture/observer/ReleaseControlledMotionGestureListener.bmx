@@ -22,7 +22,7 @@ Type ReleaseControlledMotionGestureListener Extends JObject Implements MotionGes
 
     Method jinit_ReleaseControlledMotionGestureListener:ReleaseControlledMotionGestureListener(signed:CompleteMotionGestureListenerInterface)
         Self.jfields_ReleaseControlledMotionGestureListener()
-        Self.logUtil_t.putF(Self.commonStrings_ReleaseControlledMotionGestureListener_t.START, Self, Self.commonStrings_ReleaseControlledMotionGestureListener_t.CONSTRUCTOR)
+        Self.logUtil_t.putF(Self.commonStrings_ReleaseControlledMotionGestureListener_t.START, Self, Self.commonStrings_ReleaseControlledMotionGestureListener_t.CONSTRUCTOR_t)
         Self.signed_ReleaseControlledMotionGestureListener = signed
         Return Self
     End Method

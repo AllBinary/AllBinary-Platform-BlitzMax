@@ -22,7 +22,7 @@ Type EmulatorCustomRenderer Extends JObject
 
     Method onSurfaceCreated(gl:GL10, eglConfig_l:EGLConfig)
         Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.renderStrings.ON_SURFACE_CREATED)
-        Local initEmulatorFactory_l:InitEmulatorFactory = InitEmulatorFactory_S.getInstance()
+        Local initEmulatorFactory_l:InitEmulatorFactory = InitEmulatorFactory(InitEmulatorFactory_S.getInstance())
         If (Not initEmulatorFactory_l.isInitEmulator()) Then
             Try
                 Local WAIT_FOR_EMULATOR:String = "Waiting on Emulator Initialization"
@@ -32,7 +32,7 @@ Type EmulatorCustomRenderer Extends JObject
                     Thread_S.sleep(180)
                 Wend
             Catch e:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.renderStrings.ON_SURFACE_CREATED, e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.renderStrings.ON_SURFACE_CREATED, e)
             End Try
         End If
     End Method

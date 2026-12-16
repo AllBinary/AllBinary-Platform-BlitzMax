@@ -5,7 +5,7 @@
 Type MiniMapLayer Extends AllBinaryLayer Implements GeographicMapCellPositionEventListenerInterface
     Field allBinaryTiledLayer_t:AllBinaryTiledLayer
     Field geographicMapCellPositionFactory_MiniMapLayer:BasicGeographicMapCellPositionFactory
-    Field list_MiniMapLayer:BasicArrayList
+    Field list_MiniMapLayer_t:BasicArrayList
     Field basicColorList_MiniMapLayer:BasicArrayList
     Field positionList_MiniMapLayer:BasicArrayList
     Field animationInterface_MiniMapLayer:CircleFilledAnimation
@@ -16,7 +16,7 @@ Type MiniMapLayer Extends AllBinaryLayer Implements GeographicMapCellPositionEve
         Self.allBinaryTiledLayer_t = geographicMapInterface.getAllBinaryTiledLayer()
         Self.geographicMapCellPositionFactory_MiniMapLayer = geographicMapInterface.getGeographicMapCellPositionFactory()
         Self.animationInterface_MiniMapLayer = New CircleFilledAnimation.jinit_CircleFilledAnimation(Self.allBinaryTiledLayer_t.getCellWidth(), Self.allBinaryTiledLayer_t.getCellHeight(), BasicColorFactory_S.getInstance().WHITE)
-        Self.list_MiniMapLayer = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_MiniMapLayer_t = New BasicArrayListD.jinit_BasicArrayListD()
         Self.basicColorList_MiniMapLayer = New BasicArrayListD.jinit_BasicArrayListD()
         Self.positionList_MiniMapLayer = New BasicArrayListD.jinit_BasicArrayListD()
         GeographicMapCellPositionEventHandler_S.getInstance().addListener(Self)
@@ -37,9 +37,9 @@ Type MiniMapLayer Extends AllBinaryLayer Implements GeographicMapCellPositionEve
 
     Method onRemoveGeographicMapCellPositionEvent(geographicMapCellPositionEvent_l:GeographicMapCellPositionEvent)
         Local colorCompositeInterface_l:ColorCompositeInterface = ColorCompositeInterface(geographicMapCellPositionEvent_l.getSource())
-        Local index:Int = Self.list_MiniMapLayer.indexOf(colorCompositeInterface_l)
+        Local index:Int = Self.list_MiniMapLayer_t.indexOf(colorCompositeInterface_l)
         If index >= 0 Then
-            Self.list_MiniMapLayer.removeAt(index)
+            Self.list_MiniMapLayer_t.removeAt(index)
             Self.basicColorList_MiniMapLayer.removeAt(index)
             Self.positionList_MiniMapLayer.removeAt(index)
         End If
@@ -49,13 +49,13 @@ Type MiniMapLayer Extends AllBinaryLayer Implements GeographicMapCellPositionEve
     Method onGeographicMapCellPositionEvent(geographicMapCellPositionEvent_l:GeographicMapCellPositionEvent)
         Local colorCompositeInterface_l:ColorCompositeInterface = ColorCompositeInterface(geographicMapCellPositionEvent_l.getSource())
         Local layerIndex:Int = -1
-        Local size:Int = Self.list_MiniMapLayer.size()
+        Local size:Int = Self.list_MiniMapLayer_t.size()
         Local nextColorCompositeInterface:ColorCompositeInterface
         If 1 Then
             Local index:Int = 0
             #jl1
             While index < size
-            nextColorCompositeInterface = ColorCompositeInterface(Self.list_MiniMapLayer.get(index))
+            nextColorCompositeInterface = ColorCompositeInterface(Self.list_MiniMapLayer_t.get(index))
             If nextColorCompositeInterface = colorCompositeInterface_l Then
                 layerIndex = index
                 Exit jl1
@@ -66,7 +66,7 @@ Type MiniMapLayer Extends AllBinaryLayer Implements GeographicMapCellPositionEve
         Local geographicMapCellPosition_l:GeographicMapCellPosition = Self.geographicMapCellPositionFactory_MiniMapLayer.getInstance(geographicMapCellPositionEvent_l.getGeographicMapCellPosition())
         Local point:GPoint = geographicMapCellPosition_l.getPoint()
         If layerIndex = -1 Then
-            Self.list_MiniMapLayer.add(colorCompositeInterface_l)
+            Self.list_MiniMapLayer_t.add(colorCompositeInterface_l)
             Local basicColor_l:BasicColor = colorCompositeInterface_l.getBasicColorP()
             Self.basicColorList_MiniMapLayer.add(basicColor_l)
             Self.positionList_MiniMapLayer.add(point)

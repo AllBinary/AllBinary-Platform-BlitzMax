@@ -25,11 +25,11 @@ Type ProgressMidlet Extends AllBinaryMidlet
             Local runnable_l:Runnable = New ExitRunnable.jinit_ExitRunnable(Self, processor_l, isProgress)
             primaryThreadPool_l.runTask(runnable_l)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "exit", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "exit", e)
             Try
                 processor_l.process()
             Catch e2:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "exit", e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "exit", e)
             End Try
         End Try
     End Method

@@ -71,7 +71,7 @@ Type PersistentInputMapping Extends JObject
         Try
             Self.inputPersistance_PersistentInputMapping_t.loadAll(abeClientInformation)
         Catch e:Exception
-            PreLogUtil_S.putOE(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.INIT, e)
+            PreLogUtil_S.putOE(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.INIT, e)
             Self.inputPersistance_PersistentInputMapping_t.deleteRecoreStore(abeClientInformation)
             Self.setDefault(abeClientInformation)
             Self.inputPersistance_PersistentInputMapping_t.loadAll(abeClientInformation)

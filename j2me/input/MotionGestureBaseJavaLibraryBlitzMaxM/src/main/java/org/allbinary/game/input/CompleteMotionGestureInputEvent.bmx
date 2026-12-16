@@ -23,7 +23,7 @@ Type CompleteMotionGestureInputEvent Extends AllBinaryEventObject Implements Com
             Self.setMotionGestureInput(motionGestureInput_l)
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, "InputToGameKeyEventAction", e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "InputToGameKeyEventAction", e)
         End Try
         Return Self
     End Method

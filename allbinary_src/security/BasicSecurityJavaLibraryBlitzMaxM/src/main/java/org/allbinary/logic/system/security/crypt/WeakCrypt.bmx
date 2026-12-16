@@ -19,7 +19,7 @@ Type WeakCrypt Extends JObject
             Self.abCrypt_WeakCrypt_t.init(WeakCrypt_S.jc().keys[key])
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            PreLogUtil_S.putOE(commonStrings_l.EXCEPTION, Self, "SuperCrypt(key)", e)
+            PreLogUtil_S.putOE(commonStrings_l.EXCEPTION_t, Self, "SuperCrypt(key)", e)
         End Try
         Return Self
     End Method

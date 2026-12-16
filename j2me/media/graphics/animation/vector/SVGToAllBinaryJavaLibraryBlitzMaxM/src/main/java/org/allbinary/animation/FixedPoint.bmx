@@ -32,7 +32,7 @@ Type FixedPoint Extends JObject
     
 
     Method div:Int(a:Int, b:Int)
-        Return Int((((Long(a)) Shl 16) / Long(b)))
+        Return Int((((Long(a)) Shl 16) / JR.nzL(Long(b))))
     End Method
     
 

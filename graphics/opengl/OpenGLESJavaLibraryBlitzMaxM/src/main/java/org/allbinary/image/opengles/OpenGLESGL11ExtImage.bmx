@@ -27,7 +27,7 @@ Type OpenGLESGL11ExtImage Extends OpenGLESImage
             Self.logUtil_t.putF(Self.commonStrings_t.START, Self, "onResize")
             Self.a_OpenGLESGL11ExtImage = DisplayInfoSingleton_S.getInstance().getLastHeight() - Self.getHeight()
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "onResize", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "onResize", e)
         End Try
     End Method
     

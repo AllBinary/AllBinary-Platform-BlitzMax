@@ -29,7 +29,7 @@ Type ImageSwtRotationUtil Extends JObject
 
     Method getRotatedImage:SwtImage(bufferedImage:SwtImage, totalAngle:Int)
         If (Not Self.features_ImageSwtRotationUtil_t.isFeature(Self.gameFeatureFactory_ImageSwtRotationUtil_t.POST_IMAGE_LOADING_MODIFICATION)) Then
-            Self.logUtil_t.putF(Self.NO_COPY_ImageSwtRotationUtil, Self, Self.commonStrings_ImageSwtRotationUtil_t.CONSTRUCTOR)
+            Self.logUtil_t.putF(Self.NO_COPY_ImageSwtRotationUtil, Self, Self.commonStrings_ImageSwtRotationUtil_t.CONSTRUCTOR_t)
             Return bufferedImage
         End If
         Return bufferedImage
@@ -38,7 +38,7 @@ Type ImageSwtRotationUtil Extends JObject
 
     Method getRotatedImage2:SwtImage(bufferedImage:SwtImage, newBufferedImage:SwtImage, gc_l:SwtGC, angle:Float)
         If (Not Self.features_ImageSwtRotationUtil_t.isFeature(Self.gameFeatureFactory_ImageSwtRotationUtil_t.POST_IMAGE_LOADING_MODIFICATION)) Then
-            Self.logUtil_t.putF(Self.NO_COPY_ImageSwtRotationUtil, Self, Self.commonStrings_ImageSwtRotationUtil_t.CONSTRUCTOR)
+            Self.logUtil_t.putF(Self.NO_COPY_ImageSwtRotationUtil, Self, Self.commonStrings_ImageSwtRotationUtil_t.CONSTRUCTOR_t)
             Return bufferedImage
         End If
         Return bufferedImage
@@ -63,7 +63,7 @@ Type ImageSwtRotationUtil Extends JObject
             Local index:Int = 0
             #jl1
             While index < size
-            angle = (totalAngle / size) * index
+            angle = (totalAngle / JR.nzI(size)) * index
             bufferedImageArray[index] = Self.getRotatedImage(bufferedImage, angle)
                 index :+ 1
             Wend
@@ -79,8 +79,8 @@ Type ImageSwtRotationUtil Extends JObject
         If size < columns Then
             columns = size
         End If
-        rows = (size / columns)
-        If (size Mod columns) <> 0 Then
+        rows = (size / JR.nzI(columns))
+        If (size Mod JR.nzI(columns)) <> 0 Then
             rows :+ 1
         End If
         Local firstBufferedImage:SwtImage = bufferedImageArray[0]

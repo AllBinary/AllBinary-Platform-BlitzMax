@@ -12,7 +12,7 @@ Type ImageToRotationImageArrayUtil Extends JObject
 
     Method generate:Image[](image_l:Image, angleIncrement:Int, totalAngle:Int)
         Local imageRotationUtil_l:ImageRotationUtil = ImageRotationUtil_S.getInstance()
-        Local totalFrames:Int = totalAngle / angleIncrement
+        Local totalFrames:Int = totalAngle / JR.nzI(angleIncrement)
         Local imageArray:Image[] = New Image[totalFrames]
         imageArray[0] = image_l
         If 1 Then

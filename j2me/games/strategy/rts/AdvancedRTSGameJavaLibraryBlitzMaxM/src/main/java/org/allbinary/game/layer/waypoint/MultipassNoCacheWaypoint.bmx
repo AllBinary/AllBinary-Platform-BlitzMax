@@ -73,8 +73,8 @@ Type MultipassNoCacheWaypoint Extends WaypointBase Implements BuildingEventListe
             End If
             Return BasicArrayListUtil_S.getInstance().getImmutableInstance()
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, "getPathsList", e)
+            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "getPathsList", e)
             Return BasicArrayListUtil_S.getInstance().getImmutableInstance()
         End Try
         Return Null

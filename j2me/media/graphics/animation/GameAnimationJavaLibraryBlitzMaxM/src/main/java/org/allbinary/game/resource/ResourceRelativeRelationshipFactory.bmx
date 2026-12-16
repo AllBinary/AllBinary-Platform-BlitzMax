@@ -4,13 +4,13 @@
 
 Type ResourceRelativeRelationshipFactory Extends JObject Implements ResourceRelativeRelationshipFactoryInterface
     Field basicArrayListUtil_ResourceRelativeRelationshipFactory_t:BasicArrayListUtil
-    Field hashtable_ResourceRelativeRelationshipFactory:ABHashtable
+    Field hashtable_ResourceRelativeRelationshipFactory_t:ABHashtable
     Field initialized_ResourceRelativeRelationshipFactory:Int
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_ResourceRelativeRelationshipFactory()
         Self.basicArrayListUtil_ResourceRelativeRelationshipFactory_t = BasicArrayListUtil_S.getInstance()
-        Self.hashtable_ResourceRelativeRelationshipFactory = StdUtil_S.getInstance().createHashtable()
+        Self.hashtable_ResourceRelativeRelationshipFactory_t = StdUtil_S.getInstance().createHashtable()
     End Method
 
     Method jinit_ResourceRelativeRelationshipFactory:ResourceRelativeRelationshipFactory()
@@ -25,7 +25,7 @@ Type ResourceRelativeRelationshipFactory Extends JObject Implements ResourceRela
     
 
     Method getResourceRelativeRelationshipList:BasicArrayList(resource:String)
-        Local listCanBeNull:Object = Self.hashtable_ResourceRelativeRelationshipFactory.get(resource)
+        Local listCanBeNull:Object = Self.hashtable_ResourceRelativeRelationshipFactory_t.get(resource)
         If listCanBeNull = Null Then
             Return Self.basicArrayListUtil_ResourceRelativeRelationshipFactory_t.getImmutableInstance()
         End If
@@ -39,7 +39,7 @@ Type ResourceRelativeRelationshipFactory Extends JObject Implements ResourceRela
             list = New BasicArrayListD.jinit_BasicArrayListD()
         End If
         list.add(hardPoint)
-        Self.hashtable_ResourceRelativeRelationshipFactory.put(resource, list)
+        Self.hashtable_ResourceRelativeRelationshipFactory_t.put(resource, list)
     End Method
     
 

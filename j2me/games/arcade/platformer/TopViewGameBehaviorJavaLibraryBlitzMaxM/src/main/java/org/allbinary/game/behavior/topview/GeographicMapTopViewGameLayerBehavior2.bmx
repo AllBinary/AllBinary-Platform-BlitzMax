@@ -26,7 +26,7 @@ Type GeographicMapTopViewGameLayerBehavior2 Extends GeographicMapTopViewLayerBeh
     End Method
     
 
-    Method gravity(velocityProperties_l:VelocityProperties, geographicMapInterfaceArray:BasicGeographicMap[], geographicMapCellTypeArray:GeographicMapCellType[], geographicMapCellPosition_l:GeographicMapCellPosition)
+    Method gravity_a4(velocityProperties_l:VelocityProperties, geographicMapInterfaceArray:BasicGeographicMap[], geographicMapCellTypeArray:GeographicMapCellType[], geographicMapCellPosition_l:GeographicMapCellPosition)
         If geographicMapCellPosition_l <> SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION Then
             Self.geographicMapBehavior_GeographicMapTopViewGameLayerBehavior2.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, geographicMapCellPosition_l)
             Local hasSolidBlock:Int = Self.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
@@ -155,7 +155,7 @@ Type GeographicMapTopViewGameLayerBehavior2 Extends GeographicMapTopViewLayerBeh
     Method left(geographicMapInterfaceArray:BasicGeographicMap[], geographicMapCellTypeArray:GeographicMapCellType[], velocityProperties_l:VelocityProperties, layer:AllBinaryLayer)
         Local geographicMapCellPosition_l:GeographicMapCellPosition = Self.getLeftPosition(geographicMapInterfaceArray, layer)
         If geographicMapCellPosition_l <> SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION Then
-            Local possibleStepGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition_l.getColumn(), geographicMapCellPosition_l.getRow() - 1)
+            Local possibleStepGeographicMapCellPosition:GeographicMapCellPosition = GeographicMapCellPosition(geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition_l.getColumn(), geographicMapCellPosition_l.getRow() - 1))
             Self.geographicMapBehavior_GeographicMapTopViewGameLayerBehavior2.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition)
             Local hasSolidBlock:Int = Self.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
             If hasSolidBlock Then
@@ -176,7 +176,7 @@ Type GeographicMapTopViewGameLayerBehavior2 Extends GeographicMapTopViewLayerBeh
     Method right(geographicMapInterfaceArray:BasicGeographicMap[], geographicMapCellTypeArray:GeographicMapCellType[], velocityProperties_l:VelocityProperties, layer:AllBinaryLayer)
         Local geographicMapCellPosition_l:GeographicMapCellPosition = Self.getRightPosition(geographicMapInterfaceArray, layer)
         If geographicMapCellPosition_l <> SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION Then
-            Local possibleStepGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition_l.getColumn(), geographicMapCellPosition_l.getRow() - 1)
+            Local possibleStepGeographicMapCellPosition:GeographicMapCellPosition = GeographicMapCellPosition(geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory().getAt(geographicMapCellPosition_l.getColumn(), geographicMapCellPosition_l.getRow() - 1))
             Self.geographicMapBehavior_GeographicMapTopViewGameLayerBehavior2.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, possibleStepGeographicMapCellPosition)
             Local hasSolidBlock:Int = Self.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)
             If hasSolidBlock Then

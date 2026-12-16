@@ -91,7 +91,7 @@ Type ImageCache Extends ImageCacheBase
             Else
                 resourceInputStream.close()
             End If
-            Self.hashtable.put(key, image_l)
+            Self.hashtable_t.put(key, image_l)
         End If
         Return image_l
     End Method

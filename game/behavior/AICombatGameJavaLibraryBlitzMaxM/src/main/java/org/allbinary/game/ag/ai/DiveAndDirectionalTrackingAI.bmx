@@ -7,7 +7,7 @@ Type DiveAndDirectionalTrackingAI Extends BasicAI Implements TrackingEventListen
     Field directionFactory_DiveAndDirectionalTrackingAI_t:DirectionFactory
     Field gameTickTimeDelayHelper_DiveAndDirectionalTrackingAI_t:GameTickTimeDelayHelper
     Field timeDelayHelper_DiveAndDirectionalTrackingAI_t:TimeDelayHelper
-    Field list_DiveAndDirectionalTrackingAI:BasicArrayList
+    Field list_DiveAndDirectionalTrackingAI_t:BasicArrayList
     Field directionalInterface_DiveAndDirectionalTrackingAI_t:DirectionalInterface
     Field velocityInterface_DiveAndDirectionalTrackingAI:BasicVelocityProperties
     Field directionToKeyMap_DiveAndDirectionalTrackingAI:Int[]
@@ -26,7 +26,7 @@ Type DiveAndDirectionalTrackingAI Extends BasicAI Implements TrackingEventListen
         Self.directionFactory_DiveAndDirectionalTrackingAI_t = DirectionFactory_S.getInstance()
         Self.gameTickTimeDelayHelper_DiveAndDirectionalTrackingAI_t = GameTickTimeDelayHelperFactory_S.getInstance()
         Self.timeDelayHelper_DiveAndDirectionalTrackingAI_t = New TimeDelayHelper.jinit_TimeDelayHelper(500)
-        Self.list_DiveAndDirectionalTrackingAI = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_DiveAndDirectionalTrackingAI_t = New BasicArrayListD.jinit_BasicArrayListD()
         Self.directionToKeyMap_DiveAndDirectionalTrackingAI = [Int(Canvas_S.jc().LEFT), Int(Canvas_S.jc().DOWN), Int(Canvas_S.jc().UP), Int(Canvas_S.jc().RIGHT)]
         Self.directionOfTarget_DiveAndDirectionalTrackingAI = Direction_S.getInstance(0)
         Self.MIN_DISTANCE_DiveAndDirectionalTrackingAI = 40
@@ -61,7 +61,7 @@ Type DiveAndDirectionalTrackingAI Extends BasicAI Implements TrackingEventListen
             Self.dive()
             Self.attack()
         End If
-        Self.list_DiveAndDirectionalTrackingAI.clear()
+        Self.list_DiveAndDirectionalTrackingAI_t.clear()
     End Method
     
 
@@ -73,10 +73,10 @@ Type DiveAndDirectionalTrackingAI Extends BasicAI Implements TrackingEventListen
     
 
     Method target(allBinaryLayerManager_l:AllBinaryLayerManager)
-        If Self.list_DiveAndDirectionalTrackingAI.size() = 0 Then
+        If Self.list_DiveAndDirectionalTrackingAI_t.size() = 0 Then
             Return
         End If
-        Local lastTrackingEvent:TrackingEvent = TrackingEvent(Self.list_DiveAndDirectionalTrackingAI.removeAt(0))
+        Local lastTrackingEvent:TrackingEvent = TrackingEvent(Self.list_DiveAndDirectionalTrackingAI_t.removeAt(0))
         Self.lastTrackingLayerInterface_DiveAndDirectionalTrackingAI = lastTrackingEvent.getLayerInterface()
         Local layerInterface:AllBinaryLayer = Self.lastTrackingLayerInterface_DiveAndDirectionalTrackingAI
         Local ownerLayerInterface:AllBinaryLayer = Self.getOwnerLayerInterface()
@@ -238,7 +238,7 @@ Type DiveAndDirectionalTrackingAI Extends BasicAI Implements TrackingEventListen
     
 
     Method onMovement(trackingEvent_l:TrackingEvent)
-        Self.list_DiveAndDirectionalTrackingAI.add(trackingEvent_l)
+        Self.list_DiveAndDirectionalTrackingAI_t.add(trackingEvent_l)
     End Method
     
 

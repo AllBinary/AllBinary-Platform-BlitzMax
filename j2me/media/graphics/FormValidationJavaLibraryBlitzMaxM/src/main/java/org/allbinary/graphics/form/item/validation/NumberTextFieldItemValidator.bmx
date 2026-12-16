@@ -60,7 +60,7 @@ Type NumberTextFieldItemValidator Extends ValidatorBase
         Local stringMaker_l:StringMaker = New StringMaker.jinit_StringMaker()
         If (textLength > 0) And (textLength < Self.maxChars_NumberTextFieldItemValidator) Then
             Try
-                Local number:JInteger = smallIntegerSingletonFactory_l.createInstance(JInteger_S.parseInt(Self.textFieldItem_NumberTextFieldItemValidator.getString()))
+                Local number:JInteger = JR.boxInteger(smallIntegerSingletonFactory_l.createInstance(JInteger_S.parseInt(Self.textFieldItem_NumberTextFieldItemValidator.getString())))
                 If number.intValue() > Self.min_NumberTextFieldItemValidator Then
                     stringMaker_l.delete_(0, stringMaker_l.length())
                     list.add(stringMaker_l.append(name).append(" is to small").toString())

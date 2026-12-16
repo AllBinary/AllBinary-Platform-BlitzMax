@@ -160,7 +160,7 @@ Type UnitWaypointBehavior Extends WaypointBehaviorBase Implements WaypointEventL
 
     Method moveAwayFromBuilding(buildingLayer_l:BuildingLayer)
         Local geographicMapCellPosition_l:GeographicMapCellPosition = Self.associatedAdvancedRTSGameLayer.getCurrentGeographicMapCellPosition()
-        Local list:BasicArrayList = buildingLayer_l.geographicMapCellPositionAreaBase_t.getOccupyingGeographicMapCellPositionList()
+        Local list:BasicArrayList = BasicArrayList(buildingLayer_l.geographicMapCellPositionAreaBase_t.getOccupyingGeographicMapCellPositionList())
         If list.contains(geographicMapCellPosition_l) Then
             If Self.insertWaypoint(0, Self.FAKE_WAYPOINT_LAYER_UnitWaypointBehavior) Then
                 Self.associatedAdvancedRTSGameLayer.waypointLogHelperP.moveAwayFromBuilding(Self.associatedAdvancedRTSGameLayer)

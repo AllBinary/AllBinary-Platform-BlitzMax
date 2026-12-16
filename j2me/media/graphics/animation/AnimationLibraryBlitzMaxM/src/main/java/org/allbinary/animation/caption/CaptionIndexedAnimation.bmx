@@ -25,7 +25,7 @@ Type CaptionIndexedAnimation Extends IndexedAnimation
         Self.dy_CaptionIndexedAnimation = dy
         Self.time_CaptionIndexedAnimation = time
         Self.END_EVENT_CaptionIndexedAnimation = New AllBinaryEventObject.jinit_AllBinaryEventObject(Self)
-        Local timePerFrame:Int = Self.time_CaptionIndexedAnimation / Self.getSize()
+        Local timePerFrame:Int = Self.time_CaptionIndexedAnimation / JR.nzI(Self.getSize())
         Self.timeDelayHelper_CaptionIndexedAnimation_t = New TimeDelayHelper.jinit_TimeDelayHelper(timePerFrame)
         Self.player_CaptionIndexedAnimation_t = player_l
         Self.player_CaptionIndexedAnimation_t.start()

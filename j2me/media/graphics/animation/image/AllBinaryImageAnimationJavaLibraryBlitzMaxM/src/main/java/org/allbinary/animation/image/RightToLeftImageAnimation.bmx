@@ -40,7 +40,7 @@ Type RightToLeftImageAnimation Extends ImageSegmentAnimation
     
 
     Method update()
-        Self.startWidth_RightToLeftImageAnimation = (Self.getDrawWidth() * Self.getFrame()) / Self.getSize()
+        Self.startWidth_RightToLeftImageAnimation = (Self.getDrawWidth() * Self.getFrame()) / JR.nzI(Self.getSize())
         Self.currentWidth_RightToLeftImageAnimation = Self.getDrawWidth() - Self.startWidth_RightToLeftImageAnimation
     End Method
     

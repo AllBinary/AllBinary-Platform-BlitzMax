@@ -20,7 +20,7 @@ Type HealthBar Extends Paintable Implements HealthListenerInterface
     
 
     Method onHealthChange()
-        Self.animationInterface_HealthBar.onHealthChange((Self.healthInterface_HealthBar_t.getHealth() * Self.allbinaryLayer_t.getWidth()) / Self.healthInterface_HealthBar_t.getMaxHealth())
+        Self.animationInterface_HealthBar.onHealthChange((Self.healthInterface_HealthBar_t.getHealth() * Self.allbinaryLayer_t.getWidth()) / JR.nzI(Self.healthInterface_HealthBar_t.getMaxHealth()))
     End Method
     
 

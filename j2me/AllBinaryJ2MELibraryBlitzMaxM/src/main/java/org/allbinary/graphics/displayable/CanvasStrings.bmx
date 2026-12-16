@@ -3,7 +3,7 @@
 ' juses BasicArrayListUtil BasicArrayList
 
 Type CanvasStrings Extends JObject
-    Field CONSTRUCTOR:String
+    Field CONSTRUCTOR_t:String
     Field PAUSE:String
     Field UN_PAUSE:String
     Field SET_FULL_SCREEN_MODE:String
@@ -24,7 +24,7 @@ Type CanvasStrings Extends JObject
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_CanvasStrings()
-        Self.CONSTRUCTOR = "MyCanvas::MyCanvas"
+        Self.CONSTRUCTOR_t = "MyCanvas::MyCanvas"
         Self.PAUSE = "MyCanvas::pause"
         Self.UN_PAUSE = "MyCanvas::unPause"
         Self.SET_FULL_SCREEN_MODE = "setFullScreenMode"

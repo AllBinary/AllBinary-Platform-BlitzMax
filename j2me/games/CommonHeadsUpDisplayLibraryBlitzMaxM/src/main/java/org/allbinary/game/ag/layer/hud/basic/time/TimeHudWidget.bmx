@@ -8,7 +8,7 @@ Type TimeHudWidget Extends BasicHud
     Field offset_TimeHudWidget:Int
     Field string__TimeHudWidget:Int[]
     Field totalDigits_TimeHudWidget:Int
-    Field timer_TimeHudWidget:HudTimer
+    Field timer_TimeHudWidget_t:HudTimer
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_TimeHudWidget()
@@ -22,7 +22,7 @@ Type TimeHudWidget Extends BasicHud
     Method jinit_TimeHudWidget:TimeHudWidget(location:Int, direction:Int, bufferZone:Int, basicColor_l:BasicColor, timer:HudTimer)
         Self.jinit_BasicHud(location, direction, bufferZone, basicColor_l)
         Self.jfields_TimeHudWidget()
-        Self.timer_TimeHudWidget = timer
+        Self.timer_TimeHudWidget_t = timer
         Self.set()
         Self.updateMaxHeight = 14
         Return Self
@@ -38,19 +38,19 @@ Type TimeHudWidget Extends BasicHud
     
 
     Method update()
-        Self.timer_TimeHudWidget.update()
+        Self.timer_TimeHudWidget_t.update()
         Self.set()
     End Method
     
 
     Method set()
-        Self.string__TimeHudWidget = Self.timer_TimeHudWidget.getTimeChars()
-        Self.totalDigits_TimeHudWidget = Self.timer_TimeHudWidget.getCurrentTotalDigits()
+        Self.string__TimeHudWidget = Self.timer_TimeHudWidget_t.getTimeChars()
+        Self.totalDigits_TimeHudWidget = Self.timer_TimeHudWidget_t.getCurrentTotalDigits()
     End Method
     
 
     Method getTimer:HudTimer()
-        Return Self.timer_TimeHudWidget
+        Return Self.timer_TimeHudWidget_t
     End Method
     
 

@@ -39,9 +39,9 @@ Type DrawStringUtil Extends JObject
                 Local width:Int = graphics_l.getFont().stringWidth(string__l)
                 Local minTotalLines:Int = 1
                 If width > maxWidth Then
-                    minTotalLines = (width / maxWidth) + 1
+                    minTotalLines = (width / JR.nzI(maxWidth)) + 1
                 End If
-                Local linePortion:Int = (string__l).Length / minTotalLines
+                Local linePortion:Int = (string__l).Length / JR.nzI(minTotalLines)
                 Local offset:Int = 0
                 Local currentLength:Int = linePortion
                 Local size:Int = (string__l).Length

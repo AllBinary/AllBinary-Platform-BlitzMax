@@ -22,7 +22,7 @@ Type VectorToImageArrayRotationAnimationFactory Extends BaseImageAnimationFactor
 
     Method init()
         Local angleFactory_l:AngleFactory = AngleFactory_S.getInstance()
-        Self.angleIncrement_VectorToImageArrayRotationAnimationFactory = angleFactory_l.TOTAL_ANGLE / GameConfigurationCentral_S.getInstance().getGameControlFidelity()
+        Self.angleIncrement_VectorToImageArrayRotationAnimationFactory = angleFactory_l.TOTAL_ANGLE / JR.nzI(GameConfigurationCentral_S.getInstance().getGameControlFidelity())
         Self.imageArray_VectorToImageArrayRotationAnimationFactory = ImageToRotationImageArrayUtil_S.getInstance().generate(Self.getImage(), Self.getAngleIncrement(), angleFactory_l.TOTAL_ANGLE)
     End Method
     
@@ -31,7 +31,7 @@ Type VectorToImageArrayRotationAnimationFactory Extends BaseImageAnimationFactor
         If (Self.animationFactoryInitializationVisitor_t.dx <> 0) Or (Self.animationFactoryInitializationVisitor_t.dy <> 0) Then
             Return New AdjustedImageArrayRotationAnimation.jinit_AdjustedImageArrayRotationAnimation(Self.imageArray_VectorToImageArrayRotationAnimationFactory, AngleInfo_S.getInstance(JR.toShort(Int(Self.getAngleIncrement()))), AngleFactory_S.getInstance().TOTAL_ANGLE, Self.animationFactoryInitializationVisitor_t.dx, Self.animationFactoryInitializationVisitor_t.dy, Self.animationBehaviorFactory_t.getOrCreateInstance())
         Else
-            Return AdjustedImageArrayRotationAnimation_S.createAnimation(Self.imageArray_VectorToImageArrayRotationAnimationFactory, AngleInfo_S.getInstance(JR.toShort(Int(Self.angleIncrement_VectorToImageArrayRotationAnimationFactory))), AngleFactory_S.getInstance().TOTAL_ANGLE, Self.animationBehaviorFactory_t.getOrCreateInstance())
+            Return AdjustedImageArrayRotationAnimation_S.createAnimation_a4(Self.imageArray_VectorToImageArrayRotationAnimationFactory, AngleInfo_S.getInstance(JR.toShort(Int(Self.angleIncrement_VectorToImageArrayRotationAnimationFactory))), AngleFactory_S.getInstance().TOTAL_ANGLE, Self.animationBehaviorFactory_t.getOrCreateInstance())
         End If
         Return Null
     End Method

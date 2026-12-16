@@ -14,7 +14,7 @@ Type NullCompleteMotionGestureReceiver Extends JObject Implements CompleteMotion
     Method jinit_NullCompleteMotionGestureReceiver:NullCompleteMotionGestureReceiver()
         Self.jfields_NullCompleteMotionGestureReceiver()
         Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-        Self.logUtil_t.putF("Null Gesture Reciever", Self, commonStrings_l.CONSTRUCTOR)
+        Self.logUtil_t.putF("Null Gesture Reciever", Self, commonStrings_l.CONSTRUCTOR_t)
         Return Self
     End Method
     

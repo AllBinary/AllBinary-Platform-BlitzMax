@@ -26,7 +26,7 @@ Type OperatingSystemFactory Extends JObject
             JR.out_println(osString)
             Self.logUtil_t.putF(osString, Self, commonStrings_l.GET_INSTANCE)
         Catch e:Exception
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.GET_INSTANCE, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.GET_INSTANCE, e)
         End Try
         Return Self.genericOperatingSystem_OperatingSystemFactory_t
     End Method

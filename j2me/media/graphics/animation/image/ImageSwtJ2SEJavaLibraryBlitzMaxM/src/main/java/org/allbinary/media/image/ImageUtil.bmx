@@ -22,16 +22,16 @@ Type ImageUtil Extends JObject
     Method jinit_ImageUtil:ImageUtil()
         Self.jfields_ImageUtil()
         Try
-            Self.logUtil_t.putF(Self.commonStrings_ImageUtil_t.START, Self, Self.commonStrings_ImageUtil_t.CONSTRUCTOR)
+            Self.logUtil_t.putF(Self.commonStrings_ImageUtil_t.START, Self, Self.commonStrings_ImageUtil_t.CONSTRUCTOR_t)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_ImageUtil_t.EXCEPTION, Self, Self.commonStrings_ImageUtil_t.CONSTRUCTOR, e)
+            Self.logUtil_t.put(Self.commonStrings_ImageUtil_t.EXCEPTION_t, Self, Self.commonStrings_ImageUtil_t.CONSTRUCTOR_t, e)
         End Try
         Return Self
     End Method
     
 
     Method create:SwtImage(width:Int, height:Int)
-        Local display_l:SwtDisplay = MicroemuBareMain_S.jc().shell_t.getDisplay()
+        Local display_l:SwtDisplay = SwtDisplay(MicroemuBareMain_S.jc().shell_t.getDisplay())
         Return New SwtImage.jinit_SwtImage(display_l, width, height)
     End Method
     
@@ -147,7 +147,7 @@ Type ImageUtil Extends JObject
     
 
     Method toString:String(bufferedImage:SwtImage)
-        Local commonLabels_l:CommonLabels = CommonLabels_S.getInstance()
+        Local commonLabels_l:CommonLabels = CommonLabels(CommonLabels_S.getInstance())
         Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
         Local imageData_l:SwtImageData = bufferedImage.getImageData()
         stringBuffer.append(" org.eclipse.swt.graphics.Image: ")

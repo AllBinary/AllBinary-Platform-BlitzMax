@@ -132,7 +132,7 @@ Type SmallIntegerSingletonFactory Extends JObject
     
 
     Method createInstance:JInteger(index:Int)
-        Local integer_l:JInteger = Self.getAt(index)
+        Local integer_l:JInteger = JR.boxInteger(Self.getAt(index))
         If integer_l = Null Then
             integer_l = New JInteger.jinit_JInteger(index)
         End If

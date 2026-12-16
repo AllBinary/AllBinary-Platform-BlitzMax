@@ -62,8 +62,8 @@ Type PathFinder Extends GeographicPathFinderBase
         Try
             Return Self.search(PathFindingNode(startPathFindingNodeList.get(0)), PathFindingNode(endPathFindingNodeList.get(0)))
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, "search", e)
+            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "search", e)
             Return Self.basicArrayListUtil_PathFinder_t.getImmutableInstance()
         End Try
         Return Null
@@ -144,7 +144,7 @@ Type PathFinder Extends GeographicPathFinderBase
         Local current:PathFindingNodeCost
         #jl5
         Repeat
-            current = Self.openPriorityQueue_PathFinder.poll()
+            current = PathFindingNodeCost(Self.openPriorityQueue_PathFinder.poll())
             Self.closedSet_PathFinder.add(current)
             If current.equals(targetNode) Then
                 Return Self.extractPath(start, current)
@@ -236,7 +236,7 @@ Type PathFinder Extends GeographicPathFinderBase
         Local total:Int = 0
         #jl10
         Repeat
-            current = Self.openPriorityQueue_PathFinder.poll()
+            current = PathFindingNodeCost(Self.openPriorityQueue_PathFinder.poll())
             Self.closedSet_PathFinder.add(current)
             If current.equals(targetNode) Then
                 Return Self.extractPath(start, current)

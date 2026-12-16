@@ -32,7 +32,7 @@ Type CompositeShaderUpdater Extends ShaderUpdater
     End Method
     
 
-    Method onSurfaceCreated(gl:GL10, eglConfig_l:EGLConfig, programHandle:Int)
+    Method onSurfaceCreated_a3(gl:GL10, eglConfig_l:EGLConfig, programHandle:Int)
     End Method
     
 

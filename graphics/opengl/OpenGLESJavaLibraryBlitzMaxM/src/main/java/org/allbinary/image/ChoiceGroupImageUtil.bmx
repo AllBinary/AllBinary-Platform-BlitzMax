@@ -10,11 +10,11 @@ Type ChoiceGroupImageUtil Extends JObject
     
 
     Method init()
-        Local features_l:Features = Features_S.getInstance()
-        Local choiceGroupFactory:ChoiceGroupImageFactory = ChoiceGroupImageFactory_S.getInstance()
+        Local features_l:Features = Features(Features_S.getInstance())
+        Local choiceGroupFactory:ChoiceGroupImageFactory = ChoiceGroupImageFactory(ChoiceGroupImageFactory_S.getInstance())
         Local imageArray:Image[] = choiceGroupFactory.getImageArray()
         If features_l.isDefault(OpenGLFeatureFactory_S.getInstance().OPENGL) Then
-            Local preResourceImageUtil_l:PreResourceImageUtil = PreResourceImageUtil_S.getInstance()
+            Local preResourceImageUtil_l:PreResourceImageUtil = PreResourceImageUtil(PreResourceImageUtil_S.getInstance())
             Local size:Int = imageArray.Length
             If 1 Then
                 Local index:Int = 0
@@ -30,11 +30,11 @@ Type ChoiceGroupImageUtil Extends JObject
     
 
     Method update(gl_l:GL)
-        Local features_l:Features = Features_S.getInstance()
-        Local choiceGroupFactory:ChoiceGroupImageFactory = ChoiceGroupImageFactory_S.getInstance()
+        Local features_l:Features = Features(Features_S.getInstance())
+        Local choiceGroupFactory:ChoiceGroupImageFactory = ChoiceGroupImageFactory(ChoiceGroupImageFactory_S.getInstance())
         Local imageArray:Image[] = choiceGroupFactory.getImageArray()
         If features_l.isDefault(OpenGLFeatureFactory_S.getInstance().OPENGL) Then
-            Local preResourceImageUtil_l:PreResourceImageUtil = PreResourceImageUtil_S.getInstance()
+            Local preResourceImageUtil_l:PreResourceImageUtil = PreResourceImageUtil(PreResourceImageUtil_S.getInstance())
             Local size:Int = imageArray.Length
             If 1 Then
                 Local index:Int = 0
@@ -50,11 +50,11 @@ Type ChoiceGroupImageUtil Extends JObject
     
 
     Method update(graphics_l:Graphics)
-        Local features_l:Features = Features_S.getInstance()
-        Local choiceGroupFactory:ChoiceGroupImageFactory = ChoiceGroupImageFactory_S.getInstance()
+        Local features_l:Features = Features(Features_S.getInstance())
+        Local choiceGroupFactory:ChoiceGroupImageFactory = ChoiceGroupImageFactory(ChoiceGroupImageFactory_S.getInstance())
         Local imageArray:Image[] = choiceGroupFactory.getImageArray()
         If features_l.isDefault(OpenGLFeatureFactory_S.getInstance().OPENGL) Then
-            Local preResourceImageUtil_l:PreResourceImageUtil = PreResourceImageUtil_S.getInstance()
+            Local preResourceImageUtil_l:PreResourceImageUtil = PreResourceImageUtil(PreResourceImageUtil_S.getInstance())
             Local size:Int = imageArray.Length
             If 1 Then
                 Local index:Int = 0

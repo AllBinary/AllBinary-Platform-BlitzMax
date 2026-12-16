@@ -3,11 +3,11 @@
 ' juses BasicEventHandler StdUtil ABHashtable BasicArrayListD BasicArrayList TerrainEventListener EventListenerInterface TerrainEvent EventStrings Exception AllBinaryEventObject TerrainEventListenerInterface
 
 Type TerrainEventHandler Extends BasicEventHandler
-    Field list_TerrainEventHandler:BasicArrayList
+    Field list_TerrainEventHandler_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_TerrainEventHandler()
-        Self.list_TerrainEventHandler = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_TerrainEventHandler_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
     
 
@@ -19,34 +19,34 @@ Type TerrainEventHandler Extends BasicEventHandler
     
 
     Method addListener(terrainEventListener_l:TerrainEventListener)
-        If (Not Self.list_TerrainEventHandler.contains(terrainEventListener_l)) Then
-            Self.list_TerrainEventHandler.add(terrainEventListener_l)
+        If (Not Self.list_TerrainEventHandler_t.contains(terrainEventListener_l)) Then
+            Self.list_TerrainEventHandler_t.add(terrainEventListener_l)
         End If
     End Method
     
 
     Method removeAllListeners()
-        Self.list_TerrainEventHandler.clear()
+        Self.list_TerrainEventHandler_t.clear()
         Super.removeAllListeners()
     End Method
     
 
     Method removeListener(eventListenerInterface_l:EventListenerInterface)
-        Self.list_TerrainEventHandler.remove(eventListenerInterface_l)
+        Self.list_TerrainEventHandler_t.remove(eventListenerInterface_l)
         Super.removeListener(eventListenerInterface_l)
     End Method
     
 
     Method fireEvent(eventObject:AllBinaryEventObject)
         If 1 Then
-            Local index:Int = Self.list_TerrainEventHandler.size()
+            Local index:Int = Self.list_TerrainEventHandler_t.size()
             #jl1
             While JR.preAddI(index, -1) >= 0
             Try
-                Local terrainEventListener_l:TerrainEventListener = TerrainEventListener(Self.list_TerrainEventHandler.get(index))
+                Local terrainEventListener_l:TerrainEventListener = TerrainEventListener(Self.list_TerrainEventHandler_t.get(index))
                 terrainEventListener_l.onTerrainEvent(TerrainEvent(eventObject))
             Catch e:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
             End Try
             Wend
         End If
@@ -62,7 +62,7 @@ End Type
 
 Type TerrainEventHandler_S
     Global jinst:TerrainEventHandler_S
-    Field hashtable:ABHashtable
+    Field hashtable_t:ABHashtable
 
     Function jc:TerrainEventHandler_S()
         If jinst = Null Then
@@ -73,20 +73,20 @@ Type TerrainEventHandler_S
     End Function
 
     Method jclinit()
-        Self.hashtable = StdUtil_S.getInstance().NULL_TABLE
+        Self.hashtable_t = StdUtil_S.getInstance().NULL_TABLE
     End Method
     
 
     Function init()
-        TerrainEventHandler_S.jc().hashtable = StdUtil_S.getInstance().createHashtable()
+        TerrainEventHandler_S.jc().hashtable_t = StdUtil_S.getInstance().createHashtable()
     End Function
     
 
     Function getInstance:TerrainEventHandler(anyType:Object)
-        Local eventHandlerCanBeNull:Object = TerrainEventHandler_S.jc().hashtable.get(anyType)
+        Local eventHandlerCanBeNull:Object = TerrainEventHandler_S.jc().hashtable_t.get(anyType)
         If eventHandlerCanBeNull = Null Then
             eventHandlerCanBeNull = New TerrainEventHandler.jinit_TerrainEventHandler()
-            TerrainEventHandler_S.jc().hashtable.put(anyType, eventHandlerCanBeNull)
+            TerrainEventHandler_S.jc().hashtable_t.put(anyType, eventHandlerCanBeNull)
         End If
         Return TerrainEventHandler(eventHandlerCanBeNull)
     End Function

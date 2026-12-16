@@ -4,12 +4,12 @@
 
 Type MakeCountedPartsSingletonArrayFactory Extends JObject
     Field logUtil_t:LogUtil
-    Field list_MakeCountedPartsSingletonArrayFactory:BasicArrayList
+    Field list_MakeCountedPartsSingletonArrayFactory_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_MakeCountedPartsSingletonArrayFactory()
         Self.logUtil_t = LogUtil_S.getInstance()
-        Self.list_MakeCountedPartsSingletonArrayFactory = BasicArrayListUtil_S.getInstance().getImmutableInstance()
+        Self.list_MakeCountedPartsSingletonArrayFactory_t = BasicArrayListUtil_S.getInstance().getImmutableInstance()
     End Method
 
     Method jinit_MakeCountedPartsSingletonArrayFactory:MakeCountedPartsSingletonArrayFactory()
@@ -19,12 +19,12 @@ Type MakeCountedPartsSingletonArrayFactory Extends JObject
     
 
     Method getUpdated:PartInterface[](partInterfaceArray:PartInterface[])
-        Self.list_MakeCountedPartsSingletonArrayFactory = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_MakeCountedPartsSingletonArrayFactory_t = New BasicArrayListD.jinit_BasicArrayListD()
         If 1 Then
             Local index:Int = 0
             #jl1
             While index < partInterfaceArray.Length
-            Self.list_MakeCountedPartsSingletonArrayFactory.add(partInterfaceArray[index])
+            Self.list_MakeCountedPartsSingletonArrayFactory_t.add(partInterfaceArray[index])
                 index :+ 1
             Wend
         End If
@@ -36,24 +36,24 @@ Type MakeCountedPartsSingletonArrayFactory Extends JObject
             #jl2
             While index < size
             layerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory(countedBasicArrayList.objectArray[index])
-            Self.list_MakeCountedPartsSingletonArrayFactory.add(New CountedLayerInterfaceFactoryPart.jinit_CountedLayerInterfaceFactoryPart(0, layerInterfaceFactoryInterface))
+            Self.list_MakeCountedPartsSingletonArrayFactory_t.add(New CountedLayerInterfaceFactoryPart.jinit_CountedLayerInterfaceFactoryPart(0, layerInterfaceFactoryInterface))
                 index :+ 1
             Wend
         End If
         Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
         stringBuffer.append("Total Parts: ")
-        stringBuffer.appendint(Self.list_MakeCountedPartsSingletonArrayFactory.size())
+        stringBuffer.appendint(Self.list_MakeCountedPartsSingletonArrayFactory_t.size())
         stringBuffer.append(" Counted: ")
         stringBuffer.appendint(countedBasicArrayList.size())
         Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
         Self.logUtil_t.putF(stringBuffer.toString(), Self, commonStrings_l.GET_INSTANCE)
-        Local newPartInterfaceArray:PartInterface[] = New PartInterface[Self.list_MakeCountedPartsSingletonArrayFactory.size()]
+        Local newPartInterfaceArray:PartInterface[] = New PartInterface[Self.list_MakeCountedPartsSingletonArrayFactory_t.size()]
         Local newSize:Int = newPartInterfaceArray.Length
         If 1 Then
             Local index:Int = 0
             #jl3
             While index < newSize
-            newPartInterfaceArray[index] = PartInterface(Self.list_MakeCountedPartsSingletonArrayFactory.get(index))
+            newPartInterfaceArray[index] = PartInterface(Self.list_MakeCountedPartsSingletonArrayFactory_t.get(index))
                 index :+ 1
             Wend
         End If

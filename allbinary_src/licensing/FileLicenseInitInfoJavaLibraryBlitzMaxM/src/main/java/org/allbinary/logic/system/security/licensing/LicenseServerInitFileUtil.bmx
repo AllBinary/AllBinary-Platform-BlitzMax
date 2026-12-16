@@ -30,7 +30,7 @@ Type LicenseServerInitFileUtil Extends JObject
                 Self.write()
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_LicenseServerInitFileUtil_t.EXCEPTION, Self, Self.commonStrings_LicenseServerInitFileUtil_t.INIT, e)
+            Self.logUtil_t.put(Self.commonStrings_LicenseServerInitFileUtil_t.EXCEPTION_t, Self, Self.commonStrings_LicenseServerInitFileUtil_t.INIT, e)
         End Try
     End Method
     
@@ -58,7 +58,7 @@ Type LicenseServerInitFileUtil Extends JObject
             Self.logUtil_t.putF("Wrote Bytes: " + String(index), Self, Self.commonStrings_LicenseServerInitFileUtil_t.INIT)
             fileOutputStream.flush()
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_LicenseServerInitFileUtil_t.EXCEPTION, Self, Self.commonStrings_LicenseServerInitFileUtil_t.INIT, e)
+            Self.logUtil_t.put(Self.commonStrings_LicenseServerInitFileUtil_t.EXCEPTION_t, Self, Self.commonStrings_LicenseServerInitFileUtil_t.INIT, e)
         Finally
             StreamUtil_S.getInstance().close(fileOutputStream)
         End Try

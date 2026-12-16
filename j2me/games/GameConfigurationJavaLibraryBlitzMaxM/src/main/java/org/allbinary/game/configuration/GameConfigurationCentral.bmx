@@ -67,7 +67,7 @@ Type GameConfigurationCentral Extends JObject
                 Self.logUtil_t.putF("No Game Configuration To Load", Self, commonStrings_l.LOAD)
             End If
         Catch e:Exception
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.LOAD, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.LOAD, e)
         End Try
     End Method
     

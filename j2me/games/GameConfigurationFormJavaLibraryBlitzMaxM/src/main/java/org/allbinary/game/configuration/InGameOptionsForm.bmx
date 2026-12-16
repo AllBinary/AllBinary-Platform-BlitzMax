@@ -7,7 +7,7 @@ Type InGameOptionsForm Extends CommandForm
 
     Method jinit_InGameOptionsForm:InGameOptionsForm(commandListener_l:CommandListener, title:String, backgrounBasicColor:BasicColor, foregroundBasicColor:BasicColor)
         Self.jinit_CommandForm(commandListener_l, title, backgrounBasicColor, foregroundBasicColor)
-        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR)
+        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR_t)
         Local gameFeatureFormUtil_l:GameFeatureFormUtil = GameFeatureFormUtil_S.getInstance()
         gameFeatureFormUtil_l.addChoiceGroup(Self, InGameFeatureChoiceGroups_S.getExclusiveInstance().get(), Choice_S.jc().EXCLUSIVE)
         gameFeatureFormUtil_l.addChoiceGroup(Self, InGameFeatureChoiceGroups_S.getMultipleInstance().get(), Choice_S.jc().MULTIPLE)

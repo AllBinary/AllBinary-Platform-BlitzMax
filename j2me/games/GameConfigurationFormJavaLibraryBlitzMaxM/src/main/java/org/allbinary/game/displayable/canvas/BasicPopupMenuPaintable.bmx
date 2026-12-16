@@ -29,7 +29,7 @@ Type BasicPopupMenuPaintable Extends Paintable Implements UpdateMyFontInterface
         Self.label_BasicPopupMenuPaintable = BasicPopupMenuPaintable_S.jc().NAME
         Self.rectangle_BasicPopupMenuPaintable_t = rectangle_l
         If J2MEUtil_S.isJ2ME() Or J2MEUtil_S.isHTML() Then
-            Self.animationInterface_BasicPopupMenuPaintable = NullAnimationFactory_S.getFactoryInstance().getInstance(0)
+            Self.animationInterface_BasicPopupMenuPaintable = Animation(NullAnimationFactory_S.getFactoryInstance().getInstance(0))
         Else
             Self.animationInterface_BasicPopupMenuPaintable = New RectangleFilledAnimation.jinit_RectangleFilledAnimation(Self.rectangle_BasicPopupMenuPaintable_t.getWidth(), Self.rectangle_BasicPopupMenuPaintable_t.getHeight(), BasicColorFactory_S.getInstance().TRANSPARENT_GREY)
         End If

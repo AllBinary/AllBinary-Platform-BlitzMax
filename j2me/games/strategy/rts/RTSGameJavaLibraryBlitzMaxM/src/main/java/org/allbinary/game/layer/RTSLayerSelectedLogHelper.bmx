@@ -138,7 +138,7 @@ Type RTSLayerSelectedLogHelper Extends RTSLayerLogHelper
     
 
     Method notOnPath(associatedAdvancedRTSGameLayer:PathFindingLayerInterface, geographicMapCellHistory_l:GeographicMapCellHistory, currentGeographicMapCellPosition:GeographicMapCellPosition, pathList:BasicArrayList)
-        Local stringUtil_l:StringUtil = StringUtil_S.getInstance()
+        Local stringUtil_l:StringUtil = StringUtil(StringUtil_S.getInstance())
         Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(associatedAdvancedRTSGameLayer.getName()).append(CommonSeps_S.getInstance().SPACE).appendint(geographicMapCellHistory_l.getTotalVisited()).append(CommonSeps_S.getInstance().SPACE).append(stringUtil_l.toString(currentGeographicMapCellPosition)).append(" - trying to move but not on path: ").append(stringUtil_l.toString(pathList)).toString(), Self, "turnTo")
     End Method
 End Type

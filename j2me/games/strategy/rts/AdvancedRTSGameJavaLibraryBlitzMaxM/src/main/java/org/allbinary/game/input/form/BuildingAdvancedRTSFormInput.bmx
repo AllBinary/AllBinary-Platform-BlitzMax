@@ -15,7 +15,7 @@ Type BuildingAdvancedRTSFormInput Extends BuildingRTSFormInput
     Method jinit_BuildingAdvancedRTSFormInput:BuildingAdvancedRTSFormInput(groupInterface:Group[], isUnitProducer:Int)
         Self.jinit_BuildingRTSFormInput(groupInterface, isUnitProducer)
         Self.jfields_BuildingAdvancedRTSFormInput()
-        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory_S.getInstance()
+        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory(BasicColorFactory_S.getInstance())
         Self.atLeastOneHouseGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, "Build At Least One House First", SmallIntegerSingletonFactory_S.getInstance().getAt(2), basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
         Return Self
     End Method

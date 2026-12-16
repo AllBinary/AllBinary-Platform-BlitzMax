@@ -17,7 +17,7 @@ Type DefaultGameInitializationListener Extends JObject Implements GameInitialize
 
     Method jinit_DefaultGameInitializationListener:DefaultGameInitializationListener()
         Self.jfields_DefaultGameInitializationListener()
-        Local gameInitializedEventHandler_l:GameInitializedEventHandler = GameInitializedEventHandler_S.getInstance()
+        Local gameInitializedEventHandler_l:GameInitializedEventHandler = GameInitializedEventHandler(GameInitializedEventHandler_S.getInstance())
         gameInitializedEventHandler_l.removeAllListeners()
         gameInitializedEventHandler_l.addListenerInterface(GameInitializedListenerInterface(Self))
         Return Self
@@ -31,7 +31,7 @@ Type DefaultGameInitializationListener Extends JObject Implements GameInitialize
 
     Method onGameInitialized(gameInitializedEvent_l:GameInitializedEvent)
         Local ON_GAME_INITIALIZED:String = "onGameInitialized"
-        Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
+        Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
         Try
             Self.logUtil_t.putF(commonStrings_l.START, Self, ON_GAME_INITIALIZED)
             #jl1
@@ -46,7 +46,7 @@ Type DefaultGameInitializationListener Extends JObject Implements GameInitialize
                 Self.swtJOGLProcessor_DefaultGameInitializationListener_t.onSurfaceChanged()
             End If
         Catch e:Exception
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, ON_GAME_INITIALIZED, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, ON_GAME_INITIALIZED, e)
         End Try
     End Method
 End Type

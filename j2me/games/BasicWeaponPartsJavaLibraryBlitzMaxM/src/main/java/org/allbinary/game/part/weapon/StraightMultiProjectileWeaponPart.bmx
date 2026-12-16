@@ -33,16 +33,16 @@ Type StraightMultiProjectileWeaponPart Extends BasicWeaponPart
         Local cosine:Long = 0:Long
         Local beamY:Int = 0
         Local weaponLayer_l:WeaponLayer
-        Local increment:Int = reducedWidth / (Self.total_StraightMultiProjectileWeaponPart - 1)
+        Local increment:Int = reducedWidth / JR.nzI((Self.total_StraightMultiProjectileWeaponPart - 1))
         Local next_:Int = -halfWidth
         If 1 Then
             Local index:Int = 0
             #jl1
             While index < Self.total_StraightMultiProjectileWeaponPart
             sine = (Long(next_) * Self.noDecimalTrigTable_StraightMultiProjectileWeaponPart_t.sin(angle))
-            beamX = Int((sine / Long(Self.noDecimalTrigTable_StraightMultiProjectileWeaponPart_t.SCALE)))
+            beamX = Int((sine / JR.nzL(Long(Self.noDecimalTrigTable_StraightMultiProjectileWeaponPart_t.SCALE))))
             cosine = (Long(next_) * Self.noDecimalTrigTable_StraightMultiProjectileWeaponPart_t.cos(angle))
-            beamY = -Int((cosine / Long(Self.noDecimalTrigTable_StraightMultiProjectileWeaponPart_t.SCALE)))
+            beamY = -Int((cosine / JR.nzL(Long(Self.noDecimalTrigTable_StraightMultiProjectileWeaponPart_t.SCALE))))
             weaponLayer_l = Self.weaponLayerCircularStaticPool_StraightMultiProjectileWeaponPart.getInstanceWeaponLayer(sourceLayerInterface, x + beamX, y + beamY, 0, angle, otherAngle, weaponProperties_l, scoreableInterface_l)
             allbinaryLayerManager_l.append(weaponLayer_l)
             next_ :+ increment

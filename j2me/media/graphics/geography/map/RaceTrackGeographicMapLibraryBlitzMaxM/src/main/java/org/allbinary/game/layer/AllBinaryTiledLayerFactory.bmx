@@ -19,7 +19,7 @@ Type AllBinaryTiledLayerFactory Extends JObject Implements AllBinaryTiledLayerFa
     
 
     Method getMiniInstance:AllBinaryTiledLayer(raceTrackData_l:RaceTrackData)
-        Local smallIntegerSingletonFactory_l:SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_S.getInstance()
+        Local smallIntegerSingletonFactory_l:SmallIntegerSingletonFactory = SmallIntegerSingletonFactory(SmallIntegerSingletonFactory_S.getInstance())
         Local tiledLayer_l:TiledLayer = New TiledLayerFactory.jinit_TiledLayerFactory().getMiniInstance(raceTrackData_l)
         Local allbinaryTiledLayer_l:AllBinaryTiledLayer = New AllBinaryJ2METiledLayer.jinit_AllBinaryJ2METiledLayer(smallIntegerSingletonFactory_l.getAt((raceTrackData_l.getId().intValue() + 100) + 1), tiledLayer_l, raceTrackData_l.getMapArray(), BasicColorFactory_S.getInstance().RED.intValue())
         allbinaryTiledLayer_l.setCells(raceTrackData_l.getMapArray())

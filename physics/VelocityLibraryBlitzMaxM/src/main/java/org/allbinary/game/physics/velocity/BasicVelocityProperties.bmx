@@ -100,9 +100,9 @@ Type BasicVelocityProperties Extends JObject Implements BasicVelocityInterface
     
 
     Method setVelocityi(magnitude:Long, angle_l:Int, otherAngle:Int)
-        Local xVector:Long = (Self.axisMathVectorUtil_BasicVelocityProperties_t.calculateX(magnitude, angle_l) / Long(Self.velocityXBasicDecimal.getScaledFactorValue()))
-        Local yVector:Long = (Self.axisMathVectorUtil_BasicVelocityProperties_t.calculateY(magnitude, angle_l) / Long(Self.velocityYBasicDecimal.getScaledFactorValue()))
-        Local zVector:Long = (Self.axisMathVectorUtil_BasicVelocityProperties_t.calculateZ(magnitude, otherAngle) / Long(Self.velocityZBasicDecimal.getScaledFactorValue()))
+        Local xVector:Long = (Self.axisMathVectorUtil_BasicVelocityProperties_t.calculateX(magnitude, angle_l) / JR.nzL(Long(Self.velocityXBasicDecimal.getScaledFactorValue())))
+        Local yVector:Long = (Self.axisMathVectorUtil_BasicVelocityProperties_t.calculateY(magnitude, angle_l) / JR.nzL(Long(Self.velocityYBasicDecimal.getScaledFactorValue())))
+        Local zVector:Long = (Self.axisMathVectorUtil_BasicVelocityProperties_t.calculateZ(magnitude, otherAngle) / JR.nzL(Long(Self.velocityZBasicDecimal.getScaledFactorValue())))
         Self.velocityXBasicDecimal.setlong(xVector)
         Self.velocityYBasicDecimal.setlong(yVector)
         Self.velocityZBasicDecimal.setlong(zVector)
@@ -110,9 +110,9 @@ Type BasicVelocityProperties Extends JObject Implements BasicVelocityInterface
     
 
     Method addVelocityi(magnitude:Long, angle_l:Int, otherAngle:Int)
-        Local xVector:Long = (Self.axisMathVectorUtil_BasicVelocityProperties_t.calculateX(magnitude, angle_l) / Long(Self.velocityXBasicDecimal.getScaledFactorValue()))
-        Local yVector:Long = (Self.axisMathVectorUtil_BasicVelocityProperties_t.calculateY(magnitude, angle_l) / Long(Self.velocityYBasicDecimal.getScaledFactorValue()))
-        Local zVector:Long = (Self.axisMathVectorUtil_BasicVelocityProperties_t.calculateZ(magnitude, otherAngle) / Long(Self.velocityZBasicDecimal.getScaledFactorValue()))
+        Local xVector:Long = (Self.axisMathVectorUtil_BasicVelocityProperties_t.calculateX(magnitude, angle_l) / JR.nzL(Long(Self.velocityXBasicDecimal.getScaledFactorValue())))
+        Local yVector:Long = (Self.axisMathVectorUtil_BasicVelocityProperties_t.calculateY(magnitude, angle_l) / JR.nzL(Long(Self.velocityYBasicDecimal.getScaledFactorValue())))
+        Local zVector:Long = (Self.axisMathVectorUtil_BasicVelocityProperties_t.calculateZ(magnitude, otherAngle) / JR.nzL(Long(Self.velocityZBasicDecimal.getScaledFactorValue())))
         Self.velocityXBasicDecimal.addlong(xVector)
         Self.velocityYBasicDecimal.addlong(yVector)
         Self.velocityZBasicDecimal.addlong(zVector)

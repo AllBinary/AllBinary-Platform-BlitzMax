@@ -42,7 +42,7 @@ Type AllBinaryArrayImageRotationAnimationFactory Extends BaseImageAnimationFacto
             Local index:Int = 0
             #jl1
             While index < size
-            scaledImageArray[index] = Self.animationFactoryImageScaleUtil_t.createImage(image_l, image_l.getWidth(), image_l.getHeight(), Self.scaleProperties_t.scaleWidth, Self.scaleProperties_t.scaleHeight)
+            scaledImageArray[index] = Image(Self.animationFactoryImageScaleUtil_t.createImage(image_l, image_l.getWidth(), image_l.getHeight(), Self.scaleProperties_t.scaleWidth, Self.scaleProperties_t.scaleHeight))
                 index :+ 1
             Wend
         End If
@@ -82,7 +82,7 @@ Type AllBinaryArrayImageRotationAnimationFactory_S
     
 
     Function createFactory:AllBinaryArrayImageRotationAnimationFactory(image_l:Image, dx:Int, dy:Int)
-        Local arrayImageRotationAnimationFactory:AllBinaryArrayImageRotationAnimationFactory = New AllBinaryArrayImageRotationAnimationFactory.jinit_AllBinaryArrayImageRotationAnimationFactory(image_l, image_l.getWidth(), image_l.getHeight(), AngleFactory_S.getInstance().TOTAL_ANGLE / GameConfigurationCentral_S.getInstance().getGameControlFidelity(), AnimationBehaviorFactory_S.getInstance())
+        Local arrayImageRotationAnimationFactory:AllBinaryArrayImageRotationAnimationFactory = New AllBinaryArrayImageRotationAnimationFactory.jinit_AllBinaryArrayImageRotationAnimationFactory(image_l, image_l.getWidth(), image_l.getHeight(), AngleFactory_S.getInstance().TOTAL_ANGLE / JR.nzI(GameConfigurationCentral_S.getInstance().getGameControlFidelity()), AnimationBehaviorFactory_S.getInstance())
         arrayImageRotationAnimationFactory.initDXY(dx, dy)
         Return arrayImageRotationAnimationFactory
     End Function

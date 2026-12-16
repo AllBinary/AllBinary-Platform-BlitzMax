@@ -6,7 +6,7 @@ Type SecretComposite Extends BaseSecretComposite
     Field byteUtil_SecretComposite_t:ByteUtil
     Field cipher_SecretComposite_t:Cipher
     Field secretKey_SecretComposite_t:SecretKey
-    Field key_SecretComposite:Int[]
+    Field key_SecretComposite_t:Int[]
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_SecretComposite()
@@ -19,7 +19,7 @@ Type SecretComposite Extends BaseSecretComposite
         Self.jfields_SecretComposite()
         Self.secretKey_SecretComposite_t = secretKey_l
         Self.cipher_SecretComposite_t = cipher_l
-        Self.key_SecretComposite = key
+        Self.key_SecretComposite_t = key
         Return Self
     End Method
     
@@ -41,8 +41,8 @@ Type SecretComposite Extends BaseSecretComposite
         If 1 Then
             Local index:Int = 0
             #jl1
-            While index < Self.key_SecretComposite.Length
-            Local value:Int = Self.key_SecretComposite[index]
+            While index < Self.key_SecretComposite_t.Length
+            Local value:Int = Self.key_SecretComposite_t[index]
             If (value < 8) And (value > 0) Then
                 array = Self.byteUtil_SecretComposite_t.xorByte(array, value)
             End If

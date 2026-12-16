@@ -19,7 +19,7 @@ Type CustomMapGenerator Extends CustomMapGeneratorBase
         Self.jfields_CustomMapGenerator()
         Self.raceTrackGeographicMap_CustomMapGenerator_t = raceTrackGeographicMap_l
         Self.geographicMapCellTypeFactory_CustomMapGenerator_t = Self.raceTrackGeographicMap_CustomMapGenerator_t.getGeographicMapCellTypeFactory()
-        Local mapArray:Int[][] = raceTrackGeographicMap_l.getRaceTrackData().getMapArray()
+        Local mapArray:Int[][] = Int[][](raceTrackGeographicMap_l.getRaceTrackData().getMapArray())
         Local size2:Int = mapArray[0].Length
         Self.customMapArray_CustomMapGenerator = JR.jnewArray2_Int(mapArray.Length, size2)
         If (mapArray.Length <> Self.customMapArray_CustomMapGenerator.Length) Or (mapArray[0].Length <> Self.customMapArray_CustomMapGenerator[0].Length) Then
@@ -30,7 +30,7 @@ Type CustomMapGenerator Extends CustomMapGeneratorBase
     
 
     Method copyMapIntoCustomMap()
-        Local mapArray:Int[][] = Self.raceTrackGeographicMap_CustomMapGenerator_t.getRaceTrackData().getMapArray()
+        Local mapArray:Int[][] = Int[][](Self.raceTrackGeographicMap_CustomMapGenerator_t.getRaceTrackData().getMapArray())
         Local startIndex2:Int = mapArray[0].Length - 1
         If 1 Then
             Local index:Int = mapArray.Length - 1

@@ -36,7 +36,7 @@ Type BasicInputMappingHelpPaintable Extends HelpPaintable
             While index < size
             gameInputMapping_l = Self.gameInputMappingArray_BasicInputMappingHelpPaintable[index]
             gameKey_l = gameInputMapping_l.getGameKey()
-            list = gameKeyMapping.getInputMapping().getMappedInput(gameKey_l)
+            list = BasicArrayList(gameKeyMapping.getInputMapping().getMappedInput(gameKey_l))
             stringMaker_l.delete_(0, stringMaker_l.length())
             keyInfo[index] = stringMaker_l.append(gameInputMapping_l.getName()).append(EQUAL).append(Self.get(list)).toString()
                 index :+ 1

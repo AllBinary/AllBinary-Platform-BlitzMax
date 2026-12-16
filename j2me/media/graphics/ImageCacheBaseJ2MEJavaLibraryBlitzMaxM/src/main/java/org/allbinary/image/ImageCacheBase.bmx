@@ -5,7 +5,7 @@
 Type ImageCacheBase Extends JObject
     Field logUtil_t:LogUtil
     Field imageFactory_t:ImageFactory
-    Field hashtable:ABHashtable
+    Field hashtable_t:ABHashtable
     Field SIZE:Int
     Field widths:Int[]
     Field heights:Int[]
@@ -18,7 +18,7 @@ Type ImageCacheBase Extends JObject
     Method jfields_ImageCacheBase()
         Self.logUtil_t = LogUtil_S.getInstance()
         Self.imageFactory_t = ImageFactory_S.getInstance()
-        Self.hashtable = StdUtil_S.getInstance().createHashtable()
+        Self.hashtable_t = StdUtil_S.getInstance().createHashtable()
         Self.SIZE = 128
         Self.widths = New Int[Self.SIZE]
         Self.heights = New Int[Self.SIZE]
@@ -52,7 +52,7 @@ Type ImageCacheBase Extends JObject
     
 
     Method getImage:Image(resourceId:Object)
-        Local imageCanBeNull:Object = Self.hashtable.get(resourceId)
+        Local imageCanBeNull:Object = Self.hashtable_t.get(resourceId)
         If imageCanBeNull = Null Then
             Return NullImage_S.jc().NULL_IMAGE
         End If
@@ -150,7 +150,7 @@ Type ImageCacheBase Extends JObject
     
 
     Method getHashtableP:ABHashtable()
-        Return Self.hashtable
+        Return Self.hashtable_t
     End Method
     
 

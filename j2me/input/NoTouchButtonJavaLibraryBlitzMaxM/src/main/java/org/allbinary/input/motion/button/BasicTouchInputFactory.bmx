@@ -16,7 +16,7 @@ Type BasicTouchInputFactory Extends JObject
     Field DOWN:TouchButtonInput
     Field NONE:TouchButtonInput
     Field initialized_BasicTouchInputFactory:Int
-    Field list_BasicTouchInputFactory:BasicArrayList
+    Field list_BasicTouchInputFactory_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_BasicTouchInputFactory()
@@ -33,7 +33,7 @@ Type BasicTouchInputFactory Extends JObject
         Self.DOWN = New TouchButtonInput.jinit_TouchButtonInput(InputFactory_S.getInstance().MAX - 39, "Down Button")
         Self.NONE = New TouchButtonInput.jinit_TouchButtonInput(InputFactory_S.getInstance().MAX - 40, "No Button")
         Self.initialized_BasicTouchInputFactory = False
-        Self.list_BasicTouchInputFactory = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_BasicTouchInputFactory_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
 
     Method jinit_BasicTouchInputFactory:BasicTouchInputFactory()
@@ -45,17 +45,17 @@ Type BasicTouchInputFactory Extends JObject
     Method init(inputToGameKeyMapping_l:InputToGameKeyMapping)
         If (Not Self.initialized_BasicTouchInputFactory) Then
             Self.initialized_BasicTouchInputFactory = True
-            Self.list_BasicTouchInputFactory.add(Self.UP)
-            Self.list_BasicTouchInputFactory.add(Self.LEFT)
-            Self.list_BasicTouchInputFactory.add(Self.RIGHT)
-            Self.list_BasicTouchInputFactory.add(Self.DOWN)
-            Self.list_BasicTouchInputFactory.add(Self.SPECIAL_BUTTON_TWO)
-            Self.list_BasicTouchInputFactory.add(Self.SPECIAL_BUTTON_FOUR)
-            Self.list_BasicTouchInputFactory.add(Self.SPECIAL_BUTTON_THREE)
-            Self.list_BasicTouchInputFactory.add(Self.SPECIAL_BUTTON_ONE)
-            Self.list_BasicTouchInputFactory.add(Self.SPECIAL_BUTTON_FIVE)
-            Self.list_BasicTouchInputFactory.add(Self.SPECIAL_BUTTON_SIX)
-            Self.updateAllList(Self.list_BasicTouchInputFactory, inputToGameKeyMapping_l)
+            Self.list_BasicTouchInputFactory_t.add(Self.UP)
+            Self.list_BasicTouchInputFactory_t.add(Self.LEFT)
+            Self.list_BasicTouchInputFactory_t.add(Self.RIGHT)
+            Self.list_BasicTouchInputFactory_t.add(Self.DOWN)
+            Self.list_BasicTouchInputFactory_t.add(Self.SPECIAL_BUTTON_TWO)
+            Self.list_BasicTouchInputFactory_t.add(Self.SPECIAL_BUTTON_FOUR)
+            Self.list_BasicTouchInputFactory_t.add(Self.SPECIAL_BUTTON_THREE)
+            Self.list_BasicTouchInputFactory_t.add(Self.SPECIAL_BUTTON_ONE)
+            Self.list_BasicTouchInputFactory_t.add(Self.SPECIAL_BUTTON_FIVE)
+            Self.list_BasicTouchInputFactory_t.add(Self.SPECIAL_BUTTON_SIX)
+            Self.updateAllList(Self.list_BasicTouchInputFactory_t, inputToGameKeyMapping_l)
         End If
     End Method
     
@@ -80,7 +80,7 @@ Type BasicTouchInputFactory Extends JObject
     
 
     Method getList:BasicArrayList()
-        Return Self.list_BasicTouchInputFactory
+        Return Self.list_BasicTouchInputFactory_t
     End Method
 End Type
 

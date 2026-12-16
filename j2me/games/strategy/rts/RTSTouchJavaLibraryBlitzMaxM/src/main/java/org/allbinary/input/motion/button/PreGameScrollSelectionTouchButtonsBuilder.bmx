@@ -22,17 +22,17 @@ Type PreGameScrollSelectionTouchButtonsBuilder Extends BaseTouchInput
             Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.GET_LIST)
             Local list:BasicArrayList = New BasicArrayListD.jinit_BasicArrayListD()
             Local touchButtonLocationHelper_l:TouchButtonLocationHelper = New TouchButtonLocationHelper.jinit_TouchButtonLocationHelper()
-            Local commonButtons_l:CommonButtons = CommonButtons_S.getInstance()
+            Local commonButtons_l:CommonButtons = CommonButtons(CommonButtons_S.getInstance())
             Local basicTouchButtonCellPositionFactory_l:BasicTouchButtonCellPositionFactory = New BasicTouchButtonCellPositionFactory.jinit_BasicTouchButtonCellPositionFactory()
-            Local LEFT:TouchButton = TouchButton_S.createButton(BasicTouchInputFactory_S.getInstance().LEFT, TouchButtonStrafeLeftResource_S.getInstance(), commonButtons_l.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_l.TOP_LEFT, touchButtonLocationHelper_l.getColumnsRemainderHalf(), touchButtonLocationHelper_l.getRowsRemainderHalf())
-            Local RIGHT:TouchButton = TouchButton_S.createButton(BasicTouchInputFactory_S.getInstance().RIGHT, TouchButtonStrafeRightResource_S.getInstance(), commonButtons_l.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_l.TOP_RIGHT, touchButtonLocationHelper_l.getColumnsRemainderHalf(), touchButtonLocationHelper_l.getRowsRemainderHalf())
-            Local START:TouchButton = TouchButton_S.createButton(BasicTouchInputFactory_S.getInstance().SPECIAL_BUTTON_FIVE, TouchButtonStartResource_S.getInstance(), commonButtons_l.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_l.BOTTOM_RIGHT, touchButtonLocationHelper_l.getColumnsRemainderHalf(), touchButtonLocationHelper_l.getRowsRemainderHalf())
+            Local LEFT:TouchButton = TouchButton(TouchButton_S.createButton(BasicTouchInputFactory_S.getInstance().LEFT, TouchButtonStrafeLeftResource_S.getInstance(), commonButtons_l.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_l.TOP_LEFT, touchButtonLocationHelper_l.getColumnsRemainderHalf(), touchButtonLocationHelper_l.getRowsRemainderHalf()))
+            Local RIGHT:TouchButton = TouchButton(TouchButton_S.createButton(BasicTouchInputFactory_S.getInstance().RIGHT, TouchButtonStrafeRightResource_S.getInstance(), commonButtons_l.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_l.TOP_RIGHT, touchButtonLocationHelper_l.getColumnsRemainderHalf(), touchButtonLocationHelper_l.getRowsRemainderHalf()))
+            Local START:TouchButton = TouchButton(TouchButton_S.createButton(BasicTouchInputFactory_S.getInstance().SPECIAL_BUTTON_FIVE, TouchButtonStartResource_S.getInstance(), commonButtons_l.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_l.BOTTOM_RIGHT, touchButtonLocationHelper_l.getColumnsRemainderHalf(), touchButtonLocationHelper_l.getRowsRemainderHalf()))
             list.add(LEFT)
             list.add(RIGHT)
             list.add(START)
             Return list
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.GET_LIST, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.GET_LIST, e)
             Return BasicArrayListUtil_S.getInstance().getImmutableInstance()
         End Try
         Return Null

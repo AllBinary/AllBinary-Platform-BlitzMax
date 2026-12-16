@@ -54,7 +54,7 @@ Type StreamUtil Extends JObject
             Return True
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.CLOSE, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.CLOSE, e)
             Return False
         End Try
         Return False

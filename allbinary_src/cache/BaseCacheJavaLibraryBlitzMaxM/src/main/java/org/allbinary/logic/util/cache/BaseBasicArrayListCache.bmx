@@ -3,11 +3,11 @@
 ' juses BasicArrayListD BasicArrayList StringMaker
 
 Type BaseBasicArrayListCache Extends JObject
-    Field list:BasicArrayList
+    Field list_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_BaseBasicArrayListCache()
-        Self.list = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
 
     Method jinit_BaseBasicArrayListCache:BaseBasicArrayListCache()
@@ -19,7 +19,7 @@ Type BaseBasicArrayListCache Extends JObject
     Method log:String()
         Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
         stringBuffer.append("S: ")
-        stringBuffer.appendint(Self.list.size())
+        stringBuffer.appendint(Self.list_t.size())
         Return stringBuffer.toString()
     End Method
 End Type

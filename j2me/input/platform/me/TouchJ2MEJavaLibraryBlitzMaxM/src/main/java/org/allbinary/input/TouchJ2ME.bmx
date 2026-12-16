@@ -17,7 +17,7 @@ Type TouchJ2ME Extends JObject
 
     Method jinit_TouchJ2ME:TouchJ2ME()
         Self.jfields_TouchJ2ME()
-        Local motionGesturesHandler:BasicMotionGesturesHandler = Self.motionRecognizer_TouchJ2ME.getMotionGestureRecognizer().getMotionGesturesHandler()
+        Local motionGesturesHandler:BasicMotionGesturesHandler = BasicMotionGesturesHandler(Self.motionRecognizer_TouchJ2ME.getMotionGestureRecognizer().getMotionGesturesHandler())
         motionGesturesHandler.addListenerInterface(New GameMotionGestureListener.jinit_GameMotionGestureListener(MotionGestureReceiveInterfaceFactory_S.getInstance()))
         Return Self
     End Method
@@ -28,7 +28,7 @@ Type TouchJ2ME Extends JObject
             Self.motionRecognizer_TouchJ2ME.processDraggedMotionEvent(x, y, Self.DEVICE_ID_TouchJ2ME, 0)
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, "pointerDragged", e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "pointerDragged", e)
         End Try
     End Method
     
@@ -38,7 +38,7 @@ Type TouchJ2ME Extends JObject
             Self.motionRecognizer_TouchJ2ME.processStartMotionEvent(x, y, Self.DEVICE_ID_TouchJ2ME, 0)
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, "pointerPressed", e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "pointerPressed", e)
         End Try
     End Method
     
@@ -48,7 +48,7 @@ Type TouchJ2ME Extends JObject
             Self.motionRecognizer_TouchJ2ME.processEndMotionEvent(x, y, Self.DEVICE_ID_TouchJ2ME, 0)
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, "pointerReleased", e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "pointerReleased", e)
         End Try
     End Method
 End Type

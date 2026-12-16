@@ -50,7 +50,7 @@ Type CompleteMotionGestureInputToGameMotionGestureInput Extends JObject
             list.add(touchMotionGestureFactory_l.RELEASED)
             motionGestureConfiguration_l.addMotionGestureAction(list, ReleaseTouchInputToGameKeyEventAction_S.getInstance())
         Catch e:Exception
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.INIT, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.INIT, e)
         End Try
     End Method
 End Type

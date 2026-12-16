@@ -39,7 +39,7 @@ Type DirectionalAnalogLocationInputProcessor Extends AnalogLocationInputProcesso
             Self.rightTriggerGameKeyEvent_DirectionalAnalogLocationInputProcessor = GameKeyEventFactory_S.getInstance().getInstanceForInput(Self, Self.gameKeyFactory_DirectionalAnalogLocationInputProcessor_t.KEY_NUM5)
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.CONSTRUCTOR, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.CONSTRUCTOR_t, e)
         End Try
         Return Self
     End Method
@@ -71,7 +71,7 @@ Type DirectionalAnalogLocationInputProcessor Extends AnalogLocationInputProcesso
             End If
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put("Unable to process analog input", Self, commonStrings_l.PROCESS, e)
+            Self.logUtil_t.put("Unable to process analog input", Self, commonStrings_l.PROCESS_t, e)
         End Try
     End Method
     

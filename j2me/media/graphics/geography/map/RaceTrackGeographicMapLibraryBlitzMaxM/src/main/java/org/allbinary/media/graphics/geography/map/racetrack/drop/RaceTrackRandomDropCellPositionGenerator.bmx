@@ -31,13 +31,13 @@ Type RaceTrackRandomDropCellPositionGenerator Extends RaceTrackDropCellPositionG
     Method update(allBinaryGameLayerManager_l:AllBinaryGameLayerManager, geographicMapInterface:BasicGeographicMap)
         Super.update(allBinaryGameLayerManager_l, geographicMapInterface)
         Local tiledLayer:AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        Self.cellWidth_RaceTrackRandomDropCellPositionGenerator = tiledLayer.getCellWidth() / Self.cellsPerRowOrColumn_RaceTrackRandomDropCellPositionGenerator
-        Self.cellHeight_RaceTrackRandomDropCellPositionGenerator = tiledLayer.getCellHeight() / Self.cellsPerRowOrColumn_RaceTrackRandomDropCellPositionGenerator
+        Self.cellWidth_RaceTrackRandomDropCellPositionGenerator = tiledLayer.getCellWidth() / JR.nzI(Self.cellsPerRowOrColumn_RaceTrackRandomDropCellPositionGenerator)
+        Self.cellHeight_RaceTrackRandomDropCellPositionGenerator = tiledLayer.getCellHeight() / JR.nzI(Self.cellsPerRowOrColumn_RaceTrackRandomDropCellPositionGenerator)
     End Method
     
 
     Method drop(allBinaryLayerManager_l:AllBinaryLayerManager, index:Int)
-        Local geographicMapCellPosition_l:GeographicMapCellPosition = GeographicMapCellPosition(Self.list.get(index))
+        Local geographicMapCellPosition_l:GeographicMapCellPosition = GeographicMapCellPosition(Self.list_t.get(index))
         Local point:GPoint = geographicMapCellPosition_l.getPoint()
         Local randomCell:Int = Self.myRandomFactory_RaceTrackRandomDropCellPositionGenerator_t.getAbsoluteNextInt(Self.totalCells_RaceTrackRandomDropCellPositionGenerator)
         Local row:Int = Self.rowArray_RaceTrackRandomDropCellPositionGenerator[randomCell]
@@ -45,8 +45,8 @@ Type RaceTrackRandomDropCellPositionGenerator Extends RaceTrackDropCellPositionG
         Local x:Int = point.getX() + (row * Self.cellWidth_RaceTrackRandomDropCellPositionGenerator)
         Local y:Int = point.getY() + (column * Self.cellHeight_RaceTrackRandomDropCellPositionGenerator)
         Local pickedUpLayerInterfaceFactory:PickedUpLayerInterfaceFactoryInterface = DropLayerFactory_S.getInstance().getRandomInstance()
-        Local tiledLayer:AllBinaryTiledLayer = Self.raceTrackGeographicMap.getAllBinaryTiledLayer()
-        Local pickupLayer:RaceTrackPickupLayer = RaceTrackPickupLayer(PickupLayerCircularStaticPool_S.getInstance().getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer.getZP() + 3))
+        Local tiledLayer:AllBinaryTiledLayer = AllBinaryTiledLayer(Self.raceTrackGeographicMap.getAllBinaryTiledLayer())
+        Local pickupLayer:RaceTrackPickupLayer = RaceTrackPickupLayer(PickupLayerCircularStaticPool_S.getInstance_a0().getInstanceXYZ(pickedUpLayerInterfaceFactory, x, y, tiledLayer.getZP() + 3))
         pickupLayer.setTiledLayer(tiledLayer)
         allBinaryLayerManager_l.append(pickupLayer)
     End Method

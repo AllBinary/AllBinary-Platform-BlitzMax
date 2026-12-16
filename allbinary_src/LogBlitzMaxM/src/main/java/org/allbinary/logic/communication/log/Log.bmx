@@ -7,7 +7,7 @@ Type Log Extends JObject
     Field specialMessage_Log:String
     Field anyType_Log:Object
     Field functionName_Log:String
-    Field exception_Log:Object
+    Field exception_Log_t:Object
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_Log()
@@ -20,7 +20,7 @@ Type Log Extends JObject
         Self.specialMessage_Log = specialMessage
         Self.anyType_Log = anyType
         Self.functionName_Log = functionName
-        Self.exception_Log = exception
+        Self.exception_Log_t = exception
         Return Self
     End Method
     
@@ -41,7 +41,7 @@ Type Log Extends JObject
     
 
     Method getThrowable:Object()
-        Return Self.exception_Log
+        Return Self.exception_Log_t
     End Method
     
 
@@ -51,7 +51,7 @@ Type Log Extends JObject
         If clazz <> Null Then
             className = clazz
         End If
-        Return Self.logFormatUtil_Log_t.get(className, Self.functionName_Log, Self.specialMessage_Log, Self.exception_Log)
+        Return Self.logFormatUtil_Log_t.get(className, Self.functionName_Log, Self.specialMessage_Log, Self.exception_Log_t)
     End Method
 End Type
 

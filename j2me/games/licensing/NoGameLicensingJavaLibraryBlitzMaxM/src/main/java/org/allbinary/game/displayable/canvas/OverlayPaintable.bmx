@@ -22,7 +22,7 @@ Type OverlayPaintable Extends InitUpdatePaintable
         Try
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.UPDATE, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.UPDATE, e)
         End Try
     End Method
     

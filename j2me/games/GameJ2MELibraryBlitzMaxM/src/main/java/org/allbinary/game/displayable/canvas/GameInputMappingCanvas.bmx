@@ -25,7 +25,7 @@ Type GameInputMappingCanvas Extends GameCommandCanvas Implements InputMappingInt
     Method jinit_GameInputMappingCanvas:GameInputMappingCanvas(abeClientInformation:AbeClientInformationInterface, commandListener_l:CommandListener, allBinaryGameLayerManager_l:AllBinaryGameLayerManager, helpPaintable_l:HelpPaintable)
         Self.jinit_GameCommandCanvas(commandListener_l, GameInputMappingCanvas_S.jc().NAME, allBinaryGameLayerManager_l.getBackgroundBasicColor(), allBinaryGameLayerManager_l.getForegroundBasicColor())
         Self.jfields_GameInputMappingCanvas()
-        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR)
+        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR_t)
         If helpPaintable_l = Null Then
             Throw New Exception.jinit_Exception("Help Paintable Exception")
         End If
@@ -80,7 +80,7 @@ Type GameInputMappingCanvas Extends GameCommandCanvas Implements InputMappingInt
     Method addGameKey(keyCode:Int, repeated:Int)
         Try
             Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("Raw Device Key Code: ").append(JInteger_S.toHexString(keyCode)).toString(), Self, Self.gameInputStrings_t.ADD_KEY_EVENT)
-            Local gameKey_l:GameKey = Self.inputToGameKeyMapping_t.getInstanceForCanvas(Self, keyCode)
+            Local gameKey_l:GameKey = GameKey(Self.inputToGameKeyMapping_t.getInstanceForCanvas(Self, keyCode))
             Local input_l:Input = Self.inputFactory_GameInputMappingCanvas_t.getInstanceById(keyCode)
             Self.processInputMapping(gameKey_l, input_l)
         Catch e:Exception
@@ -95,7 +95,7 @@ Type GameInputMappingCanvas Extends GameCommandCanvas Implements InputMappingInt
         stringBuffer.append(Self.stringUtil_t.toString(gameKey_l))
         stringBuffer.append(" Input: ")
         stringBuffer.append(Self.stringUtil_t.toString(input_l))
-        Self.logUtil_t.putF(stringBuffer.toString(), Self, Self.commonStrings_t.PROCESS)
+        Self.logUtil_t.putF(stringBuffer.toString(), Self, Self.commonStrings_t.PROCESS_t)
         If Self.selectedGameKey_GameInputMappingCanvas <> Self.NONE_GameInputMappingCanvas Then
             Self.gameActionCrud(gameKey_l, input_l)
         Else
@@ -121,7 +121,7 @@ Type GameInputMappingCanvas Extends GameCommandCanvas Implements InputMappingInt
         stringBuffer.append(Self.stringUtil_t.toString(Self.selectedInput_GameInputMappingCanvas))
         Self.logUtil_t.putF(stringBuffer.toString(), Self, "gameActionCrud")
         If Self.selectedInput_GameInputMappingCanvas = Self.NONE_GameInputMappingCanvas Then
-            Local list:BasicArrayList = Self.inputMapping_GameInputMappingCanvas.getInputMapping().getMappedInput(Self.selectedGameKey_GameInputMappingCanvas)
+            Local list:BasicArrayList = BasicArrayList(Self.inputMapping_GameInputMappingCanvas.getInputMapping().getMappedInput(Self.selectedGameKey_GameInputMappingCanvas))
             Local isInputAlreadyMappedToSelectedAction:Int = list.contains(input_l)
             If isInputAlreadyMappedToSelectedAction Then
                 Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("Already Mapped Input: ").append(Self.stringUtil_t.toString(input_l)).toString(), Self, "gameActionCrud")
@@ -162,7 +162,7 @@ Type GameInputMappingCanvas Extends GameCommandCanvas Implements InputMappingInt
 
     Method deleteCurrentMapping()
         Local METHOD_NAME:String = "deleteCurrentMapping"
-        Local list:BasicArrayList = Self.inputMapping_GameInputMappingCanvas.getInputMapping().getMappedInput(Self.selectedGameKey_GameInputMappingCanvas)
+        Local list:BasicArrayList = BasicArrayList(Self.inputMapping_GameInputMappingCanvas.getInputMapping().getMappedInput(Self.selectedGameKey_GameInputMappingCanvas))
         If list.size() > 1 Then
             Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
             stringBuffer.append("Start GameKey: ")

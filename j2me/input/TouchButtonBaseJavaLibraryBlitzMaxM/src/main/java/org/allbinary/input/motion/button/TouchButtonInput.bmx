@@ -32,7 +32,7 @@ Type TouchButtonInput Extends Input Implements GameKeyEventSourceInterface
             Self.gameKeyEvent_TouchButtonInput_t = Self.gameKeyEventFactory_TouchButtonInput_t.getInstanceForInput(Self, gameKey_l)
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.UPDATE, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.UPDATE, e)
         End Try
     End Method
     

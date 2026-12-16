@@ -19,7 +19,7 @@ Type BasicGeographicMapExtractedPathsCacheFactory Extends BaseBasicArrayListCach
                 Local index:Int = maxConcurrentPaths
                 #jl1
                 While index >= Self.maxConcurrentPaths_BasicGeographicMapExtractedPathsCacheFactory
-                Self.list.add(New BasicArrayListS.jinit_BasicArrayListS(maxPaths))
+                Self.list_t.add(New BasicArrayListS.jinit_BasicArrayListS(maxPaths))
                     index :- 1
                 Wend
             End If
@@ -30,8 +30,8 @@ Type BasicGeographicMapExtractedPathsCacheFactory Extends BaseBasicArrayListCach
     
 
     Method getPaths:BasicArrayList()
-        If Self.list.size() > 0 Then
-            Return BasicArrayList(Self.list.removeAt(0))
+        If Self.list_t.size() > 0 Then
+            Return BasicArrayList(Self.list_t.removeAt(0))
         Else
             Return New BasicArrayListS.jinit_BasicArrayListS(Self.maxPaths_BasicGeographicMapExtractedPathsCacheFactory)
         End If
@@ -49,7 +49,7 @@ Type BasicGeographicMapExtractedPathsCacheFactory Extends BaseBasicArrayListCach
             Wend
         End If
         list.clear()
-        Self.list.add(list)
+        Self.list_t.add(list)
     End Method
 End Type
 

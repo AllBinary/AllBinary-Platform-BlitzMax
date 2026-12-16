@@ -58,7 +58,7 @@ Type VectorMirrorGenerator Extends JObject
             Return newPoints
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.GET_INSTANCE, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.GET_INSTANCE, e)
             Return NullUtil_S.getInstance().NULL_INT_ARRAY_ARRAY_ARRAY
         End Try
         Return Null

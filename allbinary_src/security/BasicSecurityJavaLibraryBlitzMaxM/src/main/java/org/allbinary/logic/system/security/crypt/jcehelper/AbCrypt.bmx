@@ -27,13 +27,13 @@ Type AbCrypt Extends JObject Implements CryptInterface
             Try
                 Security_S.addProvider(New BouncyCastleProvider.jinit_BouncyCastleProvider())
             Catch e:Exception
-                PreLogUtil_S.putOE(commonStrings_l.EXCEPTION, Self, commonStrings_l.INIT, e)
+                PreLogUtil_S.putOE(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.INIT, e)
             End Try
             Local key:Int[] = Self.tsUtil_AbCrypt_t.getByteArray(keyAsString)
             Local keySpec_l:KeySpec = KeySpecFactory_S.getInstance().getInstance(Self.algorithm_AbCrypt, key)
-            Local keyFactory:SecretKeyFactory = SecretKeyFactory_S.getInstance(Self.algorithm_AbCrypt)
-            Local secretKey_l:SecretKey = keyFactory.generateSecret(keySpec_l)
-            Local cipher_l:Cipher = Cipher_S.getInstance(Self.algorithm_AbCrypt)
+            Local keyFactory:SecretKeyFactory = SecretKeyFactory(SecretKeyFactory_S.getInstance(Self.algorithm_AbCrypt))
+            Local secretKey_l:SecretKey = SecretKey(keyFactory.generateSecret(keySpec_l))
+            Local cipher_l:Cipher = Cipher(Cipher_S.getInstance(Self.algorithm_AbCrypt))
             Self.secretComposite_AbCrypt = New SecretComposite.jinit_SecretComposite(secretKey_l, cipher_l, key)
         Catch e:Exception
             PreLogUtil_S.putOE("init Failed", Self, commonStrings_l.INIT, e)

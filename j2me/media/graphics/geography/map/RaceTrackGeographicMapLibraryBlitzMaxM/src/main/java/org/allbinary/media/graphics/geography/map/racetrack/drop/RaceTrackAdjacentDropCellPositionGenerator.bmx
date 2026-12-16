@@ -6,7 +6,7 @@ Type RaceTrackAdjacentDropCellPositionGenerator Extends RaceTrackDropCellPositio
     Field layerCoveringCellPositionsUtil_RaceTrackAdjacentDropCellPositionGenerator_t:LayerCoveringCellPositionsUtil
     Field groupCommonFactory_RaceTrackAdjacentDropCellPositionGenerator_t:GroupCommonFactory
     Field surroundingCellPositions_RaceTrackAdjacentDropCellPositionGenerator:GeographicMapCellPosition[]
-    Field hashtable_RaceTrackAdjacentDropCellPositionGenerator:ABHashtable
+    Field hashtable_RaceTrackAdjacentDropCellPositionGenerator_t:ABHashtable
     Field geographicMapDirectionUtil_RaceTrackAdjacentDropCellPositionGenerator_t:GeographicMapDirectionUtil
 
     ' Java field initializers and instance blocks run after the super constructor
@@ -14,7 +14,7 @@ Type RaceTrackAdjacentDropCellPositionGenerator Extends RaceTrackDropCellPositio
         Self.layerCoveringCellPositionsUtil_RaceTrackAdjacentDropCellPositionGenerator_t = LayerCoveringCellPositionsUtil_S.getInstance()
         Self.groupCommonFactory_RaceTrackAdjacentDropCellPositionGenerator_t = GroupCommonFactory_S.getInstance()
         Self.surroundingCellPositions_RaceTrackAdjacentDropCellPositionGenerator = New GeographicMapCellPosition[4]
-        Self.hashtable_RaceTrackAdjacentDropCellPositionGenerator = StdUtil_S.getInstance().createHashtable()
+        Self.hashtable_RaceTrackAdjacentDropCellPositionGenerator_t = StdUtil_S.getInstance().createHashtable()
         Self.geographicMapDirectionUtil_RaceTrackAdjacentDropCellPositionGenerator_t = GeographicMapDirectionUtil_S.getInstance()
     End Method
     
@@ -28,7 +28,7 @@ Type RaceTrackAdjacentDropCellPositionGenerator Extends RaceTrackDropCellPositio
 
     Method getFirstNonRoadAdjacentCellPosition:GeographicMapCellPosition(column:Int, row:Int)
         Local nonRoadGeographicMapCellPosition:GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION
-        Local geographicMapCellPositionFactory:BasicGeographicMapCellPositionFactory = Self.raceTrackGeographicMap.getGeographicMapCellPositionFactory()
+        Local geographicMapCellPositionFactory:BasicGeographicMapCellPositionFactory = BasicGeographicMapCellPositionFactory(Self.raceTrackGeographicMap.getGeographicMapCellPositionFactory())
         Self.surroundingCellPositions_RaceTrackAdjacentDropCellPositionGenerator[0] = geographicMapCellPositionFactory.getAt(column, row - 1)
         Self.surroundingCellPositions_RaceTrackAdjacentDropCellPositionGenerator[1] = geographicMapCellPositionFactory.getAt(column, row + 1)
         Self.surroundingCellPositions_RaceTrackAdjacentDropCellPositionGenerator[2] = geographicMapCellPositionFactory.getAt(column - 1, row)
@@ -54,31 +54,31 @@ Type RaceTrackAdjacentDropCellPositionGenerator Extends RaceTrackDropCellPositio
     
 
     Method update(allBinaryGameLayerManager_l:AllBinaryGameLayerManager, geographicMapInterface:BasicGeographicMap)
-        Self.hashtable_RaceTrackAdjacentDropCellPositionGenerator.put(AllBinaryGameLayerManager_S.jc().ID, allBinaryGameLayerManager_l)
+        Self.hashtable_RaceTrackAdjacentDropCellPositionGenerator_t.put(AllBinaryGameLayerManager_S.jc().ID, allBinaryGameLayerManager_l)
         Super.update(allBinaryGameLayerManager_l, geographicMapInterface)
     End Method
     
 
     Method drop(allBinaryLayerManager_l:AllBinaryLayerManager, index:Int)
-        Local geographicMapCellPosition_l:GeographicMapCellPosition = GeographicMapCellPosition(Self.list.get(index))
+        Local geographicMapCellPosition_l:GeographicMapCellPosition = GeographicMapCellPosition(Self.list_t.get(index))
         Local randomGeographicMapCellPosition:GeographicMapCellPosition = Self.getFirstNonRoadAdjacentCellPosition(geographicMapCellPosition_l.getColumn(), geographicMapCellPosition_l.getRow())
         If randomGeographicMapCellPosition = Null Then
             Return
         End If
-        Local dropCellPositionHistory_l:DropCellPositionHistory = DropCellPositionHistory_S.getInstance()
+        Local dropCellPositionHistory_l:DropCellPositionHistory = DropCellPositionHistory(DropCellPositionHistory_S.getInstance())
         If (Not dropCellPositionHistory_l.isCellPositionWithDrop(geographicMapCellPosition_l)) Then
             Local direction_l:Direction = Self.geographicMapDirectionUtil_RaceTrackAdjacentDropCellPositionGenerator_t.getDirectionFromCellPositionToAdjacentCellPosition(randomGeographicMapCellPosition, geographicMapCellPosition_l)
-            Local objectCanBeNull:Object = Self.hashtable_RaceTrackAdjacentDropCellPositionGenerator.get(Self.groupCommonFactory_RaceTrackAdjacentDropCellPositionGenerator_t.ID)
+            Local objectCanBeNull:Object = Self.hashtable_RaceTrackAdjacentDropCellPositionGenerator_t.get(Self.groupCommonFactory_RaceTrackAdjacentDropCellPositionGenerator_t.ID)
             If objectCanBeNull <> Null Then
             Else
-                Self.hashtable_RaceTrackAdjacentDropCellPositionGenerator.put(Self.groupCommonFactory_RaceTrackAdjacentDropCellPositionGenerator_t.ID, BasicGroupFactory_S.getInstance().NONE_ARRAY)
+                Self.hashtable_RaceTrackAdjacentDropCellPositionGenerator_t.put(Self.groupCommonFactory_RaceTrackAdjacentDropCellPositionGenerator_t.ID, BasicGroupFactory_S.getInstance().NONE_ARRAY)
             End If
-            Self.hashtable_RaceTrackAdjacentDropCellPositionGenerator.put(DirectionFactory_S.getInstance().NAME, direction_l)
+            Self.hashtable_RaceTrackAdjacentDropCellPositionGenerator_t.put(DirectionFactory_S.getInstance().NAME, direction_l)
             Local point:GPoint = randomGeographicMapCellPosition.getPoint()
             Local x:Int = point.getX()
             Local y:Int = point.getY()
             Local z:Int = point.getZ()
-            Local layerInterface:AllBinaryLayer = RaceTrackAdjacentDropLayerFactory_S.getInstance().getRandomInstance().getNextInstance(Self.hashtable_RaceTrackAdjacentDropCellPositionGenerator, x, y, z)
+            Local layerInterface:AllBinaryLayer = AllBinaryLayer(RaceTrackAdjacentDropLayerFactory_S.getInstance().getRandomInstance().getNextInstance(Self.hashtable_RaceTrackAdjacentDropCellPositionGenerator_t, x, y, z))
             Local baseRaceTrackGeographicMap_l:BaseRaceTrackGeographicMap = BaseRaceTrackGeographicMap(Self.raceTrackGeographicMap)
             Local list:BasicArrayList = Self.layerCoveringCellPositionsUtil_RaceTrackAdjacentDropCellPositionGenerator_t.getAll(baseRaceTrackGeographicMap_l, randomGeographicMapCellPosition, layerInterface, New BasicArrayListD.jinit_BasicArrayListD())
             If dropCellPositionHistory_l.anyCellPositionWithDrop(list) Then
@@ -89,7 +89,7 @@ Type RaceTrackAdjacentDropCellPositionGenerator Extends RaceTrackDropCellPositio
                 Local index2:Int = list.size()
                 #jl2
                 While JR.preAddI(index2, -1) >= 0
-                geographicMapCellType_l = Self.raceTrackGeographicMap.getCellTypeAt(GeographicMapCellPosition(list.get(index2)))
+                geographicMapCellType_l = GeographicMapCellType(Self.raceTrackGeographicMap.getCellTypeAt(GeographicMapCellPosition(list.get(index2))))
                 If Self.raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellType_l) Then
                     Return
                 End If

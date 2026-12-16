@@ -16,7 +16,7 @@ Type RunnableCanvas Extends MyCanvas Implements RunnableInterface
     Field threadObjectUtil_t:ThreadObjectUtil
     Field SET_RUNNING:String
     Field IS_RUNNING_RunnableCanvas:String
-    Field THREAD_RunnableCanvas_u6:String
+    Field THREAD_RunnableCanvas_u6_t:String
     Field NOT_EQUAL_RunnableCanvas:String
     Field PAUSE_SLEEP_RunnableCanvas:String
     Field START_PAUSE_RunnableCanvas:String
@@ -39,7 +39,7 @@ Type RunnableCanvas Extends MyCanvas Implements RunnableInterface
         Self.threadObjectUtil_t = ThreadObjectUtil_S.getInstance()
         Self.SET_RUNNING = "setRunning"
         Self.IS_RUNNING_RunnableCanvas = "isRunning"
-        Self.THREAD_RunnableCanvas_u6 = "Thread: "
+        Self.THREAD_RunnableCanvas_u6_t = "Thread: "
         Self.NOT_EQUAL_RunnableCanvas = " != "
         Self.PAUSE_SLEEP_RunnableCanvas = "pause sleep"
         Self.START_PAUSE_RunnableCanvas = "start pause - game thread sleep at: "
@@ -53,7 +53,7 @@ Type RunnableCanvas Extends MyCanvas Implements RunnableInterface
     Method jinit_RunnableCanvas:RunnableCanvas(commandListener_l:CommandListener, childNameList:BasicArrayList, hasParam:Int)
         Self.jinit_MyCanvas(CommonStrings_S.getInstance().UNKNOWN, childNameList)
         Self.jfields_RunnableCanvas()
-        Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("RunnableCanvas delay: ").appendint(Self.loopTimeHelper.delay).toString(), Self, Self.commonStrings_t.CONSTRUCTOR)
+        Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("RunnableCanvas delay: ").appendint(Self.loopTimeHelper.delay).toString(), Self, Self.commonStrings_t.CONSTRUCTOR_t)
         Self.runnableCanvasRefreshHelper = New RunnableCanvasRefreshHelper.jinit_RunnableCanvasRefreshHelper(Self)
         If commandListener_l <> Null Then
             Self.initCommands(commandListener_l)
@@ -101,7 +101,7 @@ Type RunnableCanvas Extends MyCanvas Implements RunnableInterface
             Return Self.running_RunnableCanvas
         Else
             Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
-            stringBuffer.append(Self.THREAD_RunnableCanvas_u6)
+            stringBuffer.append(Self.THREAD_RunnableCanvas_u6_t)
             If Self.thread_RunnableCanvas_u0_t <> Null Then
                 stringBuffer.append(Self.thread_RunnableCanvas_u0_t.toString())
             End If
@@ -124,7 +124,7 @@ Type RunnableCanvas Extends MyCanvas Implements RunnableInterface
     Method setWait(wait:Int)
         Self.loopTimeHelper.delay = wait
         Self.pauseWait_RunnableCanvas = Long(wait) * 3:Long
-        Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("setWait - delay: ").appendint(Self.loopTimeHelper.delay).toString(), Self, Self.commonStrings_t.CONSTRUCTOR)
+        Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("setWait - delay: ").appendint(Self.loopTimeHelper.delay).toString(), Self, Self.commonStrings_t.CONSTRUCTOR_t)
     End Method
     
 
@@ -147,7 +147,7 @@ Type RunnableCanvas Extends MyCanvas Implements RunnableInterface
         Try
             Self.stopWaiting()
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "showNotify", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "showNotify", e)
         End Try
     End Method
     

@@ -28,7 +28,7 @@ Type DemoGameRunnable Extends GameRunnable
             Self.demoCanvas_DemoGameRunnable_t.processGame()
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.RUN, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.RUN, e)
         End Try
     End Method
     

@@ -24,8 +24,8 @@ Type LayerCoveringCellPositionsUtil Extends JObject
 
     Method getAll:BasicArrayList(geographicMapInterface:BasicGeographicMap, topLeftGeographicMapCellPosition:GeographicMapCellPosition, layerInterface:AllBinaryLayer, reusableList:BasicArrayList)
         reusableList.clear()
-        Local columns:Int = layerInterface.getWidth() / geographicMapInterface.getAllBinaryTiledLayer().getCellWidth()
-        Local rows:Int = layerInterface.getHeight() / geographicMapInterface.getAllBinaryTiledLayer().getCellHeight()
+        Local columns:Int = layerInterface.getWidth() / JR.nzI(geographicMapInterface.getAllBinaryTiledLayer().getCellWidth())
+        Local rows:Int = layerInterface.getHeight() / JR.nzI(geographicMapInterface.getAllBinaryTiledLayer().getCellHeight())
         If columns = 0 Then
             columns = 1
         End If

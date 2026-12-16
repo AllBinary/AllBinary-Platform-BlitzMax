@@ -4,12 +4,12 @@
 
 Type GroupLayerManagerListener Extends LayerManagerEventListener
     Field logUtil_t:LogUtil
-    Field list_GroupLayerManagerListener:BasicArrayList
+    Field list_GroupLayerManagerListener_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_GroupLayerManagerListener()
         Self.logUtil_t = LogUtil_S.getInstance()
-        Self.list_GroupLayerManagerListener = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_GroupLayerManagerListener_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
     
 
@@ -23,12 +23,12 @@ Type GroupLayerManagerListener Extends LayerManagerEventListener
 
     Method clear()
         Local groupList:BasicArrayList
-        Local size:Int = Self.list_GroupLayerManagerListener.size()
+        Local size:Int = Self.list_GroupLayerManagerListener_t.size()
         If 1 Then
             Local index:Int = size - 1
             #jl1
             While index >= 0
-            groupList = BasicArrayList(Self.list_GroupLayerManagerListener.objectArray[index])
+            groupList = BasicArrayList(Self.list_GroupLayerManagerListener_t.objectArray[index])
             groupList.clear()
                 index :- 1
             Wend
@@ -55,13 +55,13 @@ Type GroupLayerManagerListener Extends LayerManagerEventListener
     
 
     Method getListById:BasicArrayList(groupId:Int)
-        Local groupList:BasicArrayList = BasicArrayList(Self.list_GroupLayerManagerListener.objectArray[groupId])
+        Local groupList:BasicArrayList = BasicArrayList(Self.list_GroupLayerManagerListener_t.objectArray[groupId])
         Return groupList
     End Method
     
 
     Method getGroupSizeById:Int(groupId:Int)
-        Local groupList:BasicArrayList = BasicArrayList(Self.list_GroupLayerManagerListener.objectArray[groupId])
+        Local groupList:BasicArrayList = BasicArrayList(Self.list_GroupLayerManagerListener_t.objectArray[groupId])
         Local size:Int = groupList.size()
         Return size
     End Method
@@ -69,7 +69,7 @@ Type GroupLayerManagerListener Extends LayerManagerEventListener
 
     Method areAllOtherGroupsEmpty:Int(groupInterface:Group)
         Local id:Int = groupInterface.getGroupId()
-        Local size:Int = Self.list_GroupLayerManagerListener.size()
+        Local size:Int = Self.list_GroupLayerManagerListener_t.size()
         If 1 Then
             Local index:Int = size - 1
             #jl2
@@ -119,7 +119,7 @@ Type GroupLayerManagerListener Extends LayerManagerEventListener
     
 
     Method areAllOtherGroupsLessThan:Int(excludeGroupList:BasicArrayList, maxSize:Int)
-        Local size:Int = Self.list_GroupLayerManagerListener.size()
+        Local size:Int = Self.list_GroupLayerManagerListener_t.size()
         If 1 Then
             Local index:Int = size - 1
             #jl5
@@ -139,8 +139,8 @@ Type GroupLayerManagerListener Extends LayerManagerEventListener
 
     Method init(total:Int)
         #jl6
-        While Self.list_GroupLayerManagerListener.size() <= (total + 1)
-            Self.list_GroupLayerManagerListener.add(New BasicArrayListD.jinit_BasicArrayListD())
+        While Self.list_GroupLayerManagerListener_t.size() <= (total + 1)
+            Self.list_GroupLayerManagerListener_t.add(New BasicArrayListD.jinit_BasicArrayListD())
         Wend
     End Method
     
@@ -161,7 +161,7 @@ Type GroupLayerManagerListener Extends LayerManagerEventListener
             #jl7
             While index < size
             id = groupInterfaceArray[index].getGroupId()
-            groupList = BasicArrayList(Self.list_GroupLayerManagerListener.objectArray[id])
+            groupList = BasicArrayList(Self.list_GroupLayerManagerListener_t.objectArray[id])
             If groupList = Null Then
                 Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("id: ").appendint(id).toString(), Self, "onCreateLayerManagerEvent")
             End If
@@ -186,7 +186,7 @@ Type GroupLayerManagerListener Extends LayerManagerEventListener
             #jl8
             While index < size
             id = groupInterfaceArray[index].getGroupId()
-            groupList = BasicArrayList(Self.list_GroupLayerManagerListener.objectArray[id])
+            groupList = BasicArrayList(Self.list_GroupLayerManagerListener_t.objectArray[id])
             groupList.remove(layerInterface)
                 index :+ 1
             Wend
@@ -199,12 +199,12 @@ Type GroupLayerManagerListener Extends LayerManagerEventListener
         Local GROUP_l:String = "Group: "
         Local SPACE:String = CommonSeps_S.getInstance().SPACE
         Local TOTAL_LABEL:String = CommonLabels_S.getInstance().TOTAL_LABEL
-        Local size:Int = Self.list_GroupLayerManagerListener.size()
+        Local size:Int = Self.list_GroupLayerManagerListener_t.size()
         If 1 Then
             Local index:Int = size - 1
             #jl9
             While index >= 0
-            Local groupList:BasicArrayList = BasicArrayList(Self.list_GroupLayerManagerListener.objectArray[index])
+            Local groupList:BasicArrayList = BasicArrayList(Self.list_GroupLayerManagerListener_t.objectArray[index])
             stringBuffer.append(GROUP_l)
             stringBuffer.appendint(index)
             stringBuffer.append(SPACE)

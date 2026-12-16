@@ -22,7 +22,7 @@ Type HealthIncludingLifeBar Extends Paintable Implements HealthListenerInterface
     
 
     Method onHealthChange()
-        Self.animationInterface_HealthIncludingLifeBar.onHealthChange(((Self.healthInterface_HealthIncludingLifeBar_t.getHealth() + (Self.healthInterface_HealthIncludingLifeBar_t.getMaxHealth() * Self.life_HealthIncludingLifeBar_t.get())) * Self.allbinaryLayer_t.getWidth()) / (Self.healthInterface_HealthIncludingLifeBar_t.getMaxHealth() + (Self.healthInterface_HealthIncludingLifeBar_t.getMaxHealth() * Self.life_HealthIncludingLifeBar_t.getStartLives())))
+        Self.animationInterface_HealthIncludingLifeBar.onHealthChange(((Self.healthInterface_HealthIncludingLifeBar_t.getHealth() + (Self.healthInterface_HealthIncludingLifeBar_t.getMaxHealth() * Self.life_HealthIncludingLifeBar_t.get())) * Self.allbinaryLayer_t.getWidth()) / JR.nzI((Self.healthInterface_HealthIncludingLifeBar_t.getMaxHealth() + (Self.healthInterface_HealthIncludingLifeBar_t.getMaxHealth() * Self.life_HealthIncludingLifeBar_t.getStartLives()))))
     End Method
     
 

@@ -53,7 +53,7 @@ Type TechnologyRTSInterfaceImageItem Extends ABCustomImageItem Implements Update
         Self.adjustedCostX_TechnologyRTSInterfaceImageItem = 2 + ((Self.DOLLAR_TechnologyRTSInterfaceImageItem).Length * (fontHeight - 1))
         Self.adjustedLevelY_TechnologyRTSInterfaceImageItem = (-Self.yOffset + imageHeight) - fontHeight
         Self.adjustedLevelX_TechnologyRTSInterfaceImageItem = 2 + ((Self.LEVEL_TechnologyRTSInterfaceImageItem).Length * (fontHeight - 1))
-        Self.myFontProcessor_TechnologyRTSInterfaceImageItem_t = MyFontProcessor_S.getInstance()
+        Self.myFontProcessor_TechnologyRTSInterfaceImageItem_t = MyFontProcessor(MyFontProcessor_S.getInstance())
     End Method
     
 

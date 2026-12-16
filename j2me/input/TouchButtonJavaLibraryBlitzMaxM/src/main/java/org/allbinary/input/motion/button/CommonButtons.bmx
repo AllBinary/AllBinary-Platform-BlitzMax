@@ -13,8 +13,8 @@ Type CommonButtons Extends JObject
         Local commonButtonSize:Int = 128
         #jl1
         While commonButtonSize > 64
-            Local totalColumns:Int = displayInfo.getLastWidth() / commonButtonSize
-            Local totalRows:Int = displayInfo.getLastHeight() / commonButtonSize
+            Local totalColumns:Int = displayInfo.getLastWidth() / JR.nzI(commonButtonSize)
+            Local totalRows:Int = displayInfo.getLastHeight() / JR.nzI(commonButtonSize)
             Local max:Int = totalColumns
             If totalRows > max Then
                 max = totalRows

@@ -56,7 +56,7 @@ Type BasicHud Extends JObject Implements UpdateMyFontInterface
             Self.setY(Self.hudGraphicsPosition_BasicHud_t.getPoint().getY())
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, Self.canvasStrings_t.ON_DISPLAY_CHANGE_EVENT, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, Self.canvasStrings_t.ON_DISPLAY_CHANGE_EVENT, e)
         End Try
         Self.myFontProcessor_t = MyFontProcessor_S.getInstance()
     End Method

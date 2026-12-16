@@ -33,7 +33,7 @@ Type TouchButton Extends Paintable
         Self.xBorder = xBorder
         Self.yBorder = yBorder
         Self.updateRectangle()
-        Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("Created: ").append(Self.toString()).toString(), Self, Self.commonStrings_t.CONSTRUCTOR)
+        Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("Created: ").append(Self.toString()).toString(), Self, Self.commonStrings_t.CONSTRUCTOR_t)
         Return Self
     End Method
     
@@ -53,7 +53,7 @@ Type TouchButton Extends Paintable
             Self.animationX = point.getX()
             Self.animationY = point.getY()
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "updateRectangle", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "updateRectangle", e)
         End Try
     End Method
     

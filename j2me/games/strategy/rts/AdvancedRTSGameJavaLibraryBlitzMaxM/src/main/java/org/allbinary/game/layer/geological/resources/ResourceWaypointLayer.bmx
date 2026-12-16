@@ -12,7 +12,7 @@ Type ResourceWaypointLayer Extends WaypointLayer
     
 
     Method createHudPaintable:SelectionHudPaintable()
-        Local rtsLayerHudPaintable:GeologicalResourceInfoHudPaintable = GeologicalResourceInfoHudPaintableSingleton_S.getInstance()
+        Local rtsLayerHudPaintable:GeologicalResourceInfoHudPaintable = GeologicalResourceInfoHudPaintable(GeologicalResourceInfoHudPaintableSingleton_S.getInstance())
         rtsLayerHudPaintable.setBasicColorP(Self.allBinaryGameLayerManagerP.getForegroundBasicColor())
         rtsLayerHudPaintable.setRtsLayer(Self)
         Return rtsLayerHudPaintable
@@ -20,7 +20,7 @@ Type ResourceWaypointLayer Extends WaypointLayer
     
 
     Method getHudPaintable:SelectionHudPaintable()
-        Local rtsLayerHudPaintable:GeologicalResourceInfoHudPaintable = GeologicalResourceInfoHudPaintableSingleton_S.getInstance()
+        Local rtsLayerHudPaintable:GeologicalResourceInfoHudPaintable = GeologicalResourceInfoHudPaintable(GeologicalResourceInfoHudPaintableSingleton_S.getInstance())
         Return rtsLayerHudPaintable
     End Method
 End Type

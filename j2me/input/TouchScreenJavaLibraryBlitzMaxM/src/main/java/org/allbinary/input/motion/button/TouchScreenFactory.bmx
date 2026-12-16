@@ -23,7 +23,7 @@ Type TouchScreenFactory Extends JObject
             Self.setMultiTouch(False)
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, TouchScreenFactory_S.jc().SINGLETON, commonStrings_l.GET_INSTANCE, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, TouchScreenFactory_S.jc().SINGLETON, commonStrings_l.GET_INSTANCE, e)
         End Try
         Return Self
     End Method

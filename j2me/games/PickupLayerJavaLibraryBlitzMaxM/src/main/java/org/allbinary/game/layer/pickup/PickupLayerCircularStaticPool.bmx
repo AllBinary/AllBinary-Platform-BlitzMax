@@ -36,7 +36,7 @@ Type PickupLayerCircularStaticPool_S
     End Method
     
 
-    Function getInstance:PickupLayerCircularStaticPool()
+    Function getInstance_a0:PickupLayerCircularStaticPool()
         Return PickupLayerCircularStaticPool_S.jc().SINGLETON
     End Function
 End Type

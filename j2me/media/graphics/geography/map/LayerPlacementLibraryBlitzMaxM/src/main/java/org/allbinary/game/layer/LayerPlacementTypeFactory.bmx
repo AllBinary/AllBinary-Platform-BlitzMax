@@ -3,7 +3,7 @@
 ' juses LayerPlacementType JInteger DirectionFactory
 
 Type LayerPlacementTypeFactory Extends JObject
-    Field MAP:LayerPlacementType
+    Field MAP_t:LayerPlacementType
     Field LEFT:LayerPlacementType
     Field DOWN:LayerPlacementType
     Field UP:LayerPlacementType
@@ -11,7 +11,7 @@ Type LayerPlacementTypeFactory Extends JObject
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_LayerPlacementTypeFactory()
-        Self.MAP = New LayerPlacementType.jinit_LayerPlacementType(JInteger_S.jc().MAX_VALUE)
+        Self.MAP_t = New LayerPlacementType.jinit_LayerPlacementType(JInteger_S.jc().MAX_VALUE)
         Self.LEFT = New LayerPlacementType.jinit_LayerPlacementType(DirectionFactory_S.getInstance().LEFT.getValue())
         Self.DOWN = New LayerPlacementType.jinit_LayerPlacementType(DirectionFactory_S.getInstance().DOWN.getValue())
         Self.UP = New LayerPlacementType.jinit_LayerPlacementType(DirectionFactory_S.getInstance().UP.getValue())

@@ -3,11 +3,11 @@
 ' juses BasicEventHandler BasicArrayListD BasicArrayList PlayerGameInput EventListenerInterface EventStrings Exception JInteger UpKeyEventListenerInterface StringMaker
 
 Type UpKeyEventHandlerBase Extends BasicEventHandler
-    Field list_UpKeyEventHandlerBase:BasicArrayList
+    Field list_UpKeyEventHandlerBase_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_UpKeyEventHandlerBase()
-        Self.list_UpKeyEventHandlerBase = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_UpKeyEventHandlerBase_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
     
 
@@ -19,40 +19,40 @@ Type UpKeyEventHandlerBase Extends BasicEventHandler
     
 
     Method addListener(playerGameInput_l:PlayerGameInput)
-        If (Not Self.list_UpKeyEventHandlerBase.contains(playerGameInput_l)) Then
-            Self.list_UpKeyEventHandlerBase.add(playerGameInput_l)
+        If (Not Self.list_UpKeyEventHandlerBase_t.contains(playerGameInput_l)) Then
+            Self.list_UpKeyEventHandlerBase_t.add(playerGameInput_l)
         End If
     End Method
     
 
     Method removeAllListeners()
-        Self.list_UpKeyEventHandlerBase.clear()
+        Self.list_UpKeyEventHandlerBase_t.clear()
         Super.removeAllListeners()
     End Method
     
 
     Method removeListenerSingleThreaded(eventListenerInterface_l:EventListenerInterface)
-        Self.list_UpKeyEventHandlerBase.remove(eventListenerInterface_l)
+        Self.list_UpKeyEventHandlerBase_t.remove(eventListenerInterface_l)
         Super.removeListenerSingleThreaded(eventListenerInterface_l)
     End Method
     
 
     Method removeListener(eventListenerInterface_l:EventListenerInterface)
-        Self.list_UpKeyEventHandlerBase.remove(eventListenerInterface_l)
+        Self.list_UpKeyEventHandlerBase_t.remove(eventListenerInterface_l)
         Super.removeListener(eventListenerInterface_l)
     End Method
     
 
     Method fireEventForInteger(eventObject:JInteger)
         If 1 Then
-            Local index:Int = Self.list_UpKeyEventHandlerBase.size()
+            Local index:Int = Self.list_UpKeyEventHandlerBase_t.size()
             #jl1
             While JR.preAddI(index, -1) >= 0
             Try
-                Local playerGameInput_l:PlayerGameInput = PlayerGameInput(Self.list_UpKeyEventHandlerBase.objectArray[index])
+                Local playerGameInput_l:PlayerGameInput = PlayerGameInput(Self.list_UpKeyEventHandlerBase_t.objectArray[index])
                 playerGameInput_l.onUpKeyEvent(eventObject)
             Catch e:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
             End Try
             Wend
         End If
@@ -64,7 +64,7 @@ Type UpKeyEventHandlerBase Extends BasicEventHandler
                 eventListenerInterface_l = EventListenerInterface(Self.eventListenerInterfaceList.get(index))
                 Self.processForInteger(eventObject, eventListenerInterface_l)
             Catch e:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
             End Try
             index :+ 1
         Wend
@@ -81,17 +81,17 @@ Type UpKeyEventHandlerBase Extends BasicEventHandler
         Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
         stringBuffer.append(Super.toString())
         stringBuffer.append(UpKeyEventHandlerBase_S.jc().TOTAL_LISTENERS)
-        stringBuffer.appendint(Self.list_UpKeyEventHandlerBase.size())
+        stringBuffer.appendint(Self.list_UpKeyEventHandlerBase_t.size())
         If 1 Then
             Local index:Int = 0
             #jl3
-            While index < Self.list_UpKeyEventHandlerBase.size()
+            While index < Self.list_UpKeyEventHandlerBase_t.size()
             Try
-                Local eventListenerInterface_l:EventListenerInterface = EventListenerInterface(Self.list_UpKeyEventHandlerBase.get(index))
+                Local eventListenerInterface_l:EventListenerInterface = EventListenerInterface(Self.list_UpKeyEventHandlerBase_t.get(index))
                 stringBuffer.append(UpKeyEventHandlerBase_S.jc().LISTENER_LABEL)
                 stringBuffer.append(eventListenerInterface_l.toString())
             Catch e:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.TOSTRING, e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.TOSTRING, e)
             End Try
                 index :+ 1
             Wend

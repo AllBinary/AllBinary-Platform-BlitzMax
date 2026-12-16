@@ -5,7 +5,7 @@
 Type RTSFormInput Extends JObject
     Field logUtil_t:LogUtil
     Field groupCommonFactory_RTSFormInput_t:GroupCommonFactory
-    Field hashtable_RTSFormInput:ABHashtable
+    Field hashtable_RTSFormInput_t:ABHashtable
     Field newUnconstructedRTSLayerInterfaceArray:CollidableDestroyableDamageableLayer[]
     Field groupInterfaceArray:Group[]
     Field selectedGeographicCellPosition_RTSFormInput:GeographicMapCellPosition
@@ -17,7 +17,7 @@ Type RTSFormInput Extends JObject
     Method jfields_RTSFormInput()
         Self.logUtil_t = LogUtil_S.getInstance()
         Self.groupCommonFactory_RTSFormInput_t = GroupCommonFactory_S.getInstance()
-        Self.hashtable_RTSFormInput = StdUtil_S.getInstance().createHashtable()
+        Self.hashtable_RTSFormInput_t = StdUtil_S.getInstance().createHashtable()
         Self.newUnconstructedRTSLayerInterfaceArray = New CollidableDestroyableDamageableLayer[7]
         Self.selectedGeographicCellPosition_RTSFormInput = SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION
         Self.selectedStickyItem_RTSFormInput = ABCustomItem_S.getNullInstance()
@@ -31,14 +31,14 @@ Type RTSFormInput Extends JObject
             Local index:Int = 0
             #jl1
             While index < size
-            Self.newUnconstructedRTSLayerInterfaceArray[index] = CollidableDestroyableDamageableLayer_S.getNullInstance()
+            Self.newUnconstructedRTSLayerInterfaceArray[index] = CollidableDestroyableDamageableLayer(CollidableDestroyableDamageableLayer_S.getNullInstance())
                 index :+ 1
             Wend
         End If
         Self.groupInterfaceArray = groupInterfaceArray
-        Self.hashtable_RTSFormInput.put(DirectionFactory_S.getInstance().NAME, DirectionFactory_S.getInstance().DOWN)
+        Self.hashtable_RTSFormInput_t.put(DirectionFactory_S.getInstance().NAME, DirectionFactory_S.getInstance().DOWN)
         If groupInterfaceArray <> Null Then
-            Self.hashtable_RTSFormInput.put(Self.groupCommonFactory_RTSFormInput_t.ID, groupInterfaceArray)
+            Self.hashtable_RTSFormInput_t.put(Self.groupCommonFactory_RTSFormInput_t.ID, groupInterfaceArray)
         End If
         Return Self
     End Method
@@ -53,7 +53,7 @@ Type RTSFormInput Extends JObject
         If index < 0 Then
             Return
         End If
-        Local scrollSelectionForm_l:ScrollSelectionForm = rtsPlayerLayerInterface_l.getCurrentScrollSelectionForm()
+        Local scrollSelectionForm_l:ScrollSelectionForm = ScrollSelectionForm(rtsPlayerLayerInterface_l.getCurrentScrollSelectionForm())
         Local item:ABCustomItem = scrollSelectionForm_l.get(index)
         If item = Null Then
             Return
@@ -76,7 +76,7 @@ Type RTSFormInput Extends JObject
         If index < 0 Then
             Return False
         End If
-        Local scrollSelectionForm_l:ScrollSelectionForm = rtsPlayerLayerInterface_l.getCurrentScrollSelectionForm()
+        Local scrollSelectionForm_l:ScrollSelectionForm = ScrollSelectionForm(rtsPlayerLayerInterface_l.getCurrentScrollSelectionForm())
         Local item:ABCustomItem = scrollSelectionForm_l.get(index)
         If item = Null Then
             Return False
@@ -92,14 +92,14 @@ Type RTSFormInput Extends JObject
 
     Method getItemAt:ABCustomItem(rtsPlayerLayerInterface_l:RTSPlayerLayerInterface, point:GPoint)
         Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("Point: ").append(StringUtil_S.getInstance().toString(point)).toString(), Self, "getItemAt")
-        Local scrollSelectionForm_l:ScrollSelectionForm = rtsPlayerLayerInterface_l.getCurrentScrollSelectionForm()
+        Local scrollSelectionForm_l:ScrollSelectionForm = ScrollSelectionForm(rtsPlayerLayerInterface_l.getCurrentScrollSelectionForm())
         Return scrollSelectionForm_l.getSelectedItem(point)
     End Method
     
 
     Method getIndexAt:Int(rtsPlayerLayerInterface_l:RTSPlayerLayerInterface, point:GPoint)
         Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("Point: ").append(StringUtil_S.getInstance().toString(point)).toString(), Self, "getItemAt")
-        Local scrollSelectionForm_l:ScrollSelectionForm = rtsPlayerLayerInterface_l.getCurrentScrollSelectionForm()
+        Local scrollSelectionForm_l:ScrollSelectionForm = ScrollSelectionForm(rtsPlayerLayerInterface_l.getCurrentScrollSelectionForm())
         Return scrollSelectionForm_l.getSelectedIndexForPoint(point)
     End Method
     
@@ -109,7 +109,7 @@ Type RTSFormInput Extends JObject
         Local layerInterfaceFactoryInterface_l:LayerInterfaceFactoryInterface = item.getLayerInterfaceFactoryInterface()
         Local cellPoint:GPoint = geographicMapCellPosition_l.getPoint()
         If layerInterfaceFactoryInterface_l <> Null Then
-            Self.hashtable_RTSFormInput.put(AllBinaryGameLayerManager_S.jc().ID, layerManager)
+            Self.hashtable_RTSFormInput_t.put(AllBinaryGameLayerManager_S.jc().ID, layerManager)
             Return RTSLayer(layerInterfaceFactoryInterface_l.getNextInstance(Self.getHashtable(), cellPoint.getX(), cellPoint.getY(), cellPoint.getZ()))
         End If
         Return CollidableDestroyableDamageableLayer_S.getNullInstance()
@@ -158,7 +158,7 @@ Type RTSFormInput Extends JObject
     
 
     Method getHashtable:ABHashtable()
-        Return Self.hashtable_RTSFormInput
+        Return Self.hashtable_RTSFormInput_t
     End Method
 End Type
 

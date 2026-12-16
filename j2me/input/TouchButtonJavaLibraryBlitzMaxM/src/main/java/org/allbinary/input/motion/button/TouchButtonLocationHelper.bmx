@@ -16,9 +16,9 @@ Type TouchButtonLocationHelper Extends JObject
         Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton_S.getInstance()
         Self.totalColumns_TouchButtonLocationHelper = JMath_S.round(Float(displayInfo.getLastWidth()) / Float(buttonSize))
         Self.totalRows_TouchButtonLocationHelper = JMath_S.round(Float(displayInfo.getLastHeight()) / Float(buttonSize))
-        Self.columnsRemainder_TouchButtonLocationHelper = displayInfo.getLastWidth() Mod buttonSize
+        Self.columnsRemainder_TouchButtonLocationHelper = displayInfo.getLastWidth() Mod JR.nzI(buttonSize)
         Self.columnsRemainderHalf_TouchButtonLocationHelper = (Self.columnsRemainder_TouchButtonLocationHelper Sar 1)
-        Self.rowsRemainder_TouchButtonLocationHelper = displayInfo.getLastHeight() Mod buttonSize
+        Self.rowsRemainder_TouchButtonLocationHelper = displayInfo.getLastHeight() Mod JR.nzI(buttonSize)
         Self.rowsRemainderHalf_TouchButtonLocationHelper = (Self.rowsRemainder_TouchButtonLocationHelper Sar 1)
         Return Self
     End Method

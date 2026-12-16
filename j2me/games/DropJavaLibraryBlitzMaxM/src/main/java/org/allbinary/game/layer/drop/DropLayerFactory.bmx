@@ -3,12 +3,12 @@
 ' juses BasicArrayListD BasicArrayList BasicArrayListUtil PickedUpLayerInterfaceFactoryInterface
 
 Type DropLayerFactory Extends JObject
-    Field list_DropLayerFactory:BasicArrayList
+    Field list_DropLayerFactory_t:BasicArrayList
     Field basicArrayListUtil_DropLayerFactory_t:BasicArrayListUtil
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_DropLayerFactory()
-        Self.list_DropLayerFactory = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_DropLayerFactory_t = New BasicArrayListD.jinit_BasicArrayListD()
         Self.basicArrayListUtil_DropLayerFactory_t = BasicArrayListUtil_S.getInstance()
     End Method
     
@@ -20,27 +20,27 @@ Type DropLayerFactory Extends JObject
     
 
     Method clear()
-        Self.list_DropLayerFactory.clear()
+        Self.list_DropLayerFactory_t.clear()
     End Method
     
 
     Method getSize:Int()
-        Return Self.list_DropLayerFactory.size()
+        Return Self.list_DropLayerFactory_t.size()
     End Method
     
 
     Method getRandomInstance:PickedUpLayerInterfaceFactoryInterface()
-        Return PickedUpLayerInterfaceFactoryInterface(Self.basicArrayListUtil_DropLayerFactory_t.getRandom(Self.list_DropLayerFactory))
+        Return PickedUpLayerInterfaceFactoryInterface(Self.basicArrayListUtil_DropLayerFactory_t.getRandom(Self.list_DropLayerFactory_t))
     End Method
     
 
     Method add(layerInterfaceFactoryInterface:PickedUpLayerInterfaceFactoryInterface)
-        Self.list_DropLayerFactory.add(layerInterfaceFactoryInterface)
+        Self.list_DropLayerFactory_t.add(layerInterfaceFactoryInterface)
     End Method
     
 
     Method getList:BasicArrayList()
-        Return Self.list_DropLayerFactory
+        Return Self.list_DropLayerFactory_t
     End Method
 End Type
 

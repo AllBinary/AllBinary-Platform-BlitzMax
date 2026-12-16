@@ -3,11 +3,11 @@
 ' juses BasicEventHandler BasicArrayListD BasicArrayList PlayerGameInput EventListenerInterface GameKeyEvent EventStrings Exception AllBinaryEventObject PressGameKeyEventListenerInterface
 
 Type PressGameKeyEventHandler Extends BasicEventHandler
-    Field list_PressGameKeyEventHandler:BasicArrayList
+    Field list_PressGameKeyEventHandler_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_PressGameKeyEventHandler()
-        Self.list_PressGameKeyEventHandler = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_PressGameKeyEventHandler_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
     
 
@@ -19,34 +19,34 @@ Type PressGameKeyEventHandler Extends BasicEventHandler
     
 
     Method addListener(playerGameInput_l:PlayerGameInput)
-        If (Not Self.list_PressGameKeyEventHandler.contains(playerGameInput_l)) Then
-            Self.list_PressGameKeyEventHandler.add(playerGameInput_l)
+        If (Not Self.list_PressGameKeyEventHandler_t.contains(playerGameInput_l)) Then
+            Self.list_PressGameKeyEventHandler_t.add(playerGameInput_l)
         End If
     End Method
     
 
     Method removeAllListeners()
-        Self.list_PressGameKeyEventHandler.clear()
+        Self.list_PressGameKeyEventHandler_t.clear()
         Super.removeAllListeners()
     End Method
     
 
     Method removeListener(eventListenerInterface_l:EventListenerInterface)
-        Self.list_PressGameKeyEventHandler.remove(eventListenerInterface_l)
+        Self.list_PressGameKeyEventHandler_t.remove(eventListenerInterface_l)
         Super.removeListener(eventListenerInterface_l)
     End Method
     
 
     Method fireEvent(eventObject:AllBinaryEventObject)
         If 1 Then
-            Local index:Int = Self.list_PressGameKeyEventHandler.size()
+            Local index:Int = Self.list_PressGameKeyEventHandler_t.size()
             #jl1
             While JR.preAddI(index, -1) >= 0
             Try
-                Local playerGameInput_l:PlayerGameInput = PlayerGameInput(Self.list_PressGameKeyEventHandler.objectArray[index])
+                Local playerGameInput_l:PlayerGameInput = PlayerGameInput(Self.list_PressGameKeyEventHandler_t.objectArray[index])
                 playerGameInput_l.onPressGameKeyEvent(GameKeyEvent(eventObject))
             Catch e:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
             End Try
             Wend
         End If

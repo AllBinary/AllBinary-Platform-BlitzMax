@@ -36,10 +36,10 @@ Type MultiSelectPaintable Extends SelectionHudPaintable
     End Method
     
 
-    Method update(list:BasicArrayList)
+    Method update_a1(list:BasicArrayList)
         Self.clear()
         Local size:Int = list.size()
-        Self.totalCharArray_MultiSelectPaintable = Self.getPrimitiveLongUtil().getCharArray(size)
+        Self.totalCharArray_MultiSelectPaintable = Int[](Self.getPrimitiveLongUtil().getCharArray(size))
         If 1 Then
             Local index:Int = list.size() - 1
             #jl1

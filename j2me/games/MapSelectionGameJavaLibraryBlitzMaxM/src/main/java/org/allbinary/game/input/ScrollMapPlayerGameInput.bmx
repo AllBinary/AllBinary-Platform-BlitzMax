@@ -48,7 +48,7 @@ Type ScrollMapPlayerGameInput Extends PlayerGameInput
 
     Method scrollMiddleX()
         Local terrainTiledLayer:AllBinaryTiledLayer = Self.geographicMapInterface_ScrollMapPlayerGameInput.getAllBinaryTiledLayer()
-        Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton_S.getInstance()
+        Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton(DisplayInfoSingleton_S.getInstance())
         Self.move(-terrainTiledLayer.getXP(), 0)
         If terrainTiledLayer.getWidth() < displayInfo.getLastWidth() Then
             Local diffX:Int = ((displayInfo.getLastWidth() - terrainTiledLayer.getWidth()) Sar 1)
@@ -62,7 +62,7 @@ Type ScrollMapPlayerGameInput Extends PlayerGameInput
 
     Method scrollY(anchor:Int)
         Local terrainTiledLayer:AllBinaryTiledLayer = Self.geographicMapInterface_ScrollMapPlayerGameInput.getAllBinaryTiledLayer()
-        Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton_S.getInstance()
+        Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton(DisplayInfoSingleton_S.getInstance())
         If anchor = Graphics_S.jc().TOP Then
             Self.logUtil_t.putF("Top", Self, "scrollY")
         ElseIf anchor = Graphics_S.jc().BOTTOM Then
@@ -145,14 +145,14 @@ Type ScrollMapPlayerGameInput Extends PlayerGameInput
                 Self.update()
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.gameInputStrings_t.PROCESS_INPUT, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.gameInputStrings_t.PROCESS_INPUT, e)
         End Try
     End Method
     
 
     Method getSpecialHeight:Int()
         Local terrainTiledLayer:AllBinaryTiledLayer = Self.geographicMapInterface_ScrollMapPlayerGameInput.getAllBinaryTiledLayer()
-        Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton_S.getInstance()
+        Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton(DisplayInfoSingleton_S.getInstance())
         If terrainTiledLayer.getHeight() > displayInfo.getLastHeight() Then
             Return (terrainTiledLayer.getHeight() - displayInfo.getLastHeight())
         Else
@@ -164,7 +164,7 @@ Type ScrollMapPlayerGameInput Extends PlayerGameInput
 
     Method getSpecialWidth:Int()
         Local terrainTiledLayer:AllBinaryTiledLayer = Self.geographicMapInterface_ScrollMapPlayerGameInput.getAllBinaryTiledLayer()
-        Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton_S.getInstance()
+        Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton(DisplayInfoSingleton_S.getInstance())
         If terrainTiledLayer.getWidth() > displayInfo.getLastWidth() Then
             Return (terrainTiledLayer.getWidth() - displayInfo.getLastWidth())
         Else

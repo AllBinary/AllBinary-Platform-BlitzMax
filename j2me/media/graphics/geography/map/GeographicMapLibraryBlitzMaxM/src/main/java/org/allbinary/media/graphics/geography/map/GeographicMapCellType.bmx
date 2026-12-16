@@ -16,7 +16,7 @@ Type GeographicMapCellType Extends JObject
         Self.jfields_GeographicMapCellType()
         Self.type__GeographicMapCellType = type_
         If type_ <> JInteger_S.jc().MIN_VALUE Then
-            Local geographicMapCellTypeFactory_l:GeographicMapCellTypeFactory = GeographicMapCellTypeFactory_S.getInstance()
+            Local geographicMapCellTypeFactory_l:GeographicMapCellTypeFactory = GeographicMapCellTypeFactory(GeographicMapCellTypeFactory_S.getInstance())
             Local geographicMapCellTypeArray:GeographicMapCellType[] = geographicMapCellTypeFactory_l.getGeographicMapCellTypeArray()
             If (geographicMapCellTypeArray[type_] = Null) Or (reset = 1) Then
                 geographicMapCellTypeArray[type_] = Self

@@ -16,7 +16,7 @@ Type SimulatedBuildingPropertiesFactory Extends BuildingPropertiesFactory
     
 
     Method getDamageFloaters:DamageFloaters(buildingLayer_l:BuildingLayer)
-        Local damageFloaters_l:DamageFloaters = DamageFloaters_S.getInstance()
+        Local damageFloaters_l:DamageFloaters = DamageFloaters(DamageFloaters_S.getInstance())
         Self.damageFloatersPaintableInterface = damageFloaters_l
         Return damageFloaters_l
     End Method

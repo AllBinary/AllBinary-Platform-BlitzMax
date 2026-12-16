@@ -29,7 +29,7 @@ Type HighScoresCanvas Extends GameCommandCanvas Implements HighScoresResultsList
     Method jinit_HighScoresCanvas:HighScoresCanvas(commandListener_l:CommandListener, allBinaryGameLayerManager_l:AllBinaryGameLayerManager, gameInfo_l:GameInfo, paintable_l:HighScoresPaintable, highScoresFactoryInterface_l:HighScoresFactoryInterface, highScoresCanvasInputProcessorFactoryInterface_l:HighScoresCanvasInputProcessorFactoryInterface)
         Self.jinit_GameCommandCanvas(commandListener_l, HighScoresCanvas_S.jc().NAME, allBinaryGameLayerManager_l.getBackgroundBasicColor(), allBinaryGameLayerManager_l.getForegroundBasicColor())
         Self.jfields_HighScoresCanvas()
-        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR)
+        Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR_t)
         Self.highScoresPaintable_HighScoresCanvas_t = paintable_l
         Self.highScoresFactoryInterface_HighScoresCanvas_t = highScoresFactoryInterface_l
         Self.highScoresCanvasInputProcessor_HighScoresCanvas_t = highScoresCanvasInputProcessorFactoryInterface_l.getInstance(Self)
@@ -40,7 +40,7 @@ Type HighScoresCanvas Extends GameCommandCanvas Implements HighScoresResultsList
         If Self.highScoresHelper_HighScoresCanvas.getHighScoresArray().Length = NoHighScoresFactory_S.getInstance().NO_HIGH_SCORES.Length Then
             Self.setPaintable(Self.waitPaintable_HighScoresCanvas)
         Else
-            Self.logUtil_t.putF("Show HighScores that are already loaded", Self, Self.commonStrings_t.CONSTRUCTOR)
+            Self.logUtil_t.putF("Show HighScores that are already loaded", Self, Self.commonStrings_t.CONSTRUCTOR_t)
             Self.updateCommand(Self.currentCommand_HighScoresCanvas)
             Self.setPaintable(Self.getHighScoresPaintable())
         End If
@@ -83,7 +83,7 @@ Type HighScoresCanvas Extends GameCommandCanvas Implements HighScoresResultsList
         Try
             Self.highScoresFactoryInterface_HighScoresCanvas_t.fetchHighScores(Self.getGameInfo(), Self)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.UPDATE, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.UPDATE, e)
         End Try
     End Method
     
@@ -104,7 +104,7 @@ Type HighScoresCanvas Extends GameCommandCanvas Implements HighScoresResultsList
             Self.updateCommand(Self.currentCommand_HighScoresCanvas)
             Self.setPaintable(Self.getHighScoresPaintable())
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.UPDATE, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.UPDATE, e)
         End Try
     End Method
     

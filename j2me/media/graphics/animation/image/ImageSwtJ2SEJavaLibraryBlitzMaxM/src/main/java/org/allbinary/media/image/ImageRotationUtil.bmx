@@ -23,7 +23,7 @@ Type ImageRotationUtil Extends JObject
         Local originalImage2:Image = originalImage
         If Self.features_ImageRotationUtil_t.isFeature(OpenGLFeatureFactory_S.getInstance().OPENGL) Then
             If image_l.getType() >= OpenGLESImage_S.jc().TYPE_ Then
-                Local openGLESImage_l:OpenGLESImage = SwtOpenGLESImageBridge_S.getOpenGLESImage(image_l)
+                Local openGLESImage_l:OpenGLESImage = OpenGLESImage(SwtOpenGLESImageBridge_S.getOpenGLESImage(image_l))
                 openGLESImage_l.openGLESImageProperties_t.angle = totalAngle
                 Return
             Else

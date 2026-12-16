@@ -13,7 +13,7 @@ Type ImageBaseRotationAnimation Extends RotationAnimation
     
 
     Method jinit_ImageBaseRotationAnimation:ImageBaseRotationAnimation(image_l:Image, angleInfo_l:AngleInfo, totalAngle:Int, animationBehavior_l:AnimationBehavior)
-        Self.jinit_RotationAnimation(angleInfo_l, CircularIndexUtil_S.createInstance(totalAngle / angleInfo_l.getAngleIncrementInfo().getAngleIncrement()), animationBehavior_l)
+        Self.jinit_RotationAnimation(angleInfo_l, CircularIndexUtil_S.createInstance(totalAngle / JR.nzI(angleInfo_l.getAngleIncrementInfo().getAngleIncrement())), animationBehavior_l)
         Self.jfields_ImageBaseRotationAnimation()
         Self.image_ImageBaseRotationAnimation_t = image_l
         Return Self

@@ -3,11 +3,11 @@
 ' juses BasicArrayListD BasicArrayList Image
 
 Type OpenGLESImageExclusionUtil Extends JObject
-    Field list:BasicArrayList
+    Field list_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_OpenGLESImageExclusionUtil()
-        Self.list = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
 
     Method jinit_OpenGLESImageExclusionUtil:OpenGLESImageExclusionUtil()

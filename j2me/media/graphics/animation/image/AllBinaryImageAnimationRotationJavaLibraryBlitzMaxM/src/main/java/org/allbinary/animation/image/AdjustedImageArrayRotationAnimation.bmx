@@ -66,7 +66,7 @@ Type AdjustedImageArrayRotationAnimation_S
     End Function
     
 
-    Function createAnimation:AdjustedImageArrayRotationAnimation(imageArray:Image[], angleInfo_l:AngleInfo, totalAngle:Int, animationBehavior_l:AnimationBehavior)
+    Function createAnimation_a4:AdjustedImageArrayRotationAnimation(imageArray:Image[], angleInfo_l:AngleInfo, totalAngle:Int, animationBehavior_l:AnimationBehavior)
         Return New AdjustedImageArrayRotationAnimation.jinit_AdjustedImageArrayRotationAnimation(imageArray, angleInfo_l, totalAngle, -(imageArray[0].getWidth() Sar 2), -(imageArray[0].getHeight() Sar 2), animationBehavior_l)
     End Function
 End Type

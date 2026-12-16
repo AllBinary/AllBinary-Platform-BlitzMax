@@ -63,7 +63,7 @@ Type NullGameCanvas Extends AllBinaryGameCanvas
             Self.logUtil_t.putF(Self.commonStrings_t.START_RUNNABLE, Self, Self.commonStrings_t.RUN)
             Self.logUtil_t.putF(Self.commonStrings_t.END_RUNNABLE, Self, Self.commonStrings_t.RUN)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.RUN, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.RUN, e)
         End Try
     End Method
     
@@ -98,7 +98,7 @@ Type NullGameCanvas_S
         Try
             Return New NullGameCanvas.jinit_NullGameCanvas(AllBinaryGameLayerManager_S.getNullInstance())
         Catch e:Exception
-            LogUtil_S.getInstance().put(CommonStrings_S.getInstance().EXCEPTION, "NullGameCanvas", CommonStrings_S.getInstance().GET_INSTANCE, e)
+            LogUtil_S.getInstance().put(CommonStrings_S.getInstance().EXCEPTION_t, "NullGameCanvas", CommonStrings_S.getInstance().GET_INSTANCE, e)
             Throw New RuntimeException.jinit_RuntimeException()
         End Try
         Return Null

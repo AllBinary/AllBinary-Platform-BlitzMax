@@ -150,7 +150,7 @@ Type VisibleCellPositionsSingleton Extends JObject Implements BuildingEventListe
     
 
     Method paint(graphics_l:Graphics)
-        Self.paintSimpleTiledLayer_VisibleCellPositionsSingleton.paint(graphics_l, Self.currentlyVisibleCellPositions_VisibleCellPositionsSingleton)
+        Self.paintSimpleTiledLayer_VisibleCellPositionsSingleton.paint_a2(graphics_l, Self.currentlyVisibleCellPositions_VisibleCellPositionsSingleton)
     End Method
     
 

@@ -23,7 +23,7 @@ Type CommandForm Extends Form Implements MyCommandInterface, MenuListener
         Try
             Self.repaintProcessor_CommandForm.process()
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.CONSTRUCTOR, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.CONSTRUCTOR_t, e)
         End Try
         Return Self
     End Method

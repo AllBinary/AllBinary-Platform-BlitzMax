@@ -82,7 +82,7 @@ Type PropsTileMapPlacementVisitor Extends TileMapPlacementVisitor
     
 
     Method visit2(mapArray:Int[][], mapData:Int[][], index:Int, index2:Int)
-        Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
+        Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
         Local countX:Int = 0
         Local countY:Int = 0
         Local index3:Int = index - 1

@@ -11,7 +11,7 @@ Type FrameUtil Extends JObject
     
 
     Method getFrameForAngle:Int(angle:Int, angleIncrement:Int)
-        Return (Self.adjustAngleToFrameAngle(angle) / angleIncrement)
+        Return (Self.adjustAngleToFrameAngle(angle) / JR.nzI(angleIncrement))
     End Method
     
 

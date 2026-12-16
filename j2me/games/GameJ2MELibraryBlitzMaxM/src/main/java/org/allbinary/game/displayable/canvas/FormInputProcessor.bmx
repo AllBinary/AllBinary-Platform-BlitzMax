@@ -39,7 +39,7 @@ Type FormInputProcessor Extends InputProcessor
             Local gameKeyEvent_l:GameKeyEvent = Self.gameKeyEventFactory_FormInputProcessor_t.getInstanceForInput(Self.allBinaryGameCanvas_FormInputProcessor_t, input_l)
             Self.downKeyEventHandler_FormInputProcessor_t.fireEventForGameKeyEvent(gameKeyEvent_l)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.gameInputStrings_t.ADD_KEY_EVENT, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.gameInputStrings_t.ADD_KEY_EVENT, e)
         End Try
     End Method
     
@@ -56,7 +56,7 @@ Type FormInputProcessor Extends InputProcessor
                 Self.upGameKeyEventHandler_FormInputProcessor_t.getInstanceForDevice(deviceId).fireEvent(gameKeyEvent_l)
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.gameInputStrings_t.ADD_KEY_EVENT, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.gameInputStrings_t.ADD_KEY_EVENT, e)
         End Try
     End Method
 End Type

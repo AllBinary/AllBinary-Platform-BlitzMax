@@ -3,11 +3,11 @@
 ' juses BasicArrayListD BasicArrayList TouchButtonInput
 
 Type CurrentlyPressedTouchButtonSingleton Extends JObject
-    Field list:BasicArrayList
+    Field list_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_CurrentlyPressedTouchButtonSingleton()
-        Self.list = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
     
 
@@ -18,32 +18,32 @@ Type CurrentlyPressedTouchButtonSingleton Extends JObject
     
 
     Method size:Int()
-        Return Self.list.size()
+        Return Self.list_t.size()
     End Method
     
 
     Method removeAt:TouchButtonInput(index:Int)
-        Return TouchButtonInput(Self.list.removeAt(index))
+        Return TouchButtonInput(Self.list_t.removeAt(index))
     End Method
     
 
     Method remove:Int(touchButtonInput_l:TouchButtonInput)
-        Return Self.list.remove(touchButtonInput_l)
+        Return Self.list_t.remove(touchButtonInput_l)
     End Method
     
 
     Method get:TouchButtonInput(index:Int)
-        Return TouchButtonInput(Self.list.objectArray[index])
+        Return TouchButtonInput(Self.list_t.objectArray[index])
     End Method
     
 
     Method contains:Int(touchButtonInput_l:TouchButtonInput)
-        Return Self.list.contains(touchButtonInput_l)
+        Return Self.list_t.contains(touchButtonInput_l)
     End Method
     
 
     Method add(touchButtonInput_l:TouchButtonInput)
-        Self.list.add(touchButtonInput_l)
+        Self.list_t.add(touchButtonInput_l)
     End Method
 End Type
 

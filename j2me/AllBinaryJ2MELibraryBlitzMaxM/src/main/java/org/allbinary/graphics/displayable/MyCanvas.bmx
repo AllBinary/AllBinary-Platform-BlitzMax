@@ -30,8 +30,8 @@ Type MyCanvas Extends Canvas Implements DisplayableInterface, MyCommandInterface
     Method jinit_MyCanvas:MyCanvas(name:String, childNameList:BasicArrayList)
         Self.jinit_Canvas()
         Self.jfields_MyCanvas()
-        Self.logUtil_t.putF(Self.commonStrings_t.CONSTRUCTOR, Self, Self.commonStrings_t.CONSTRUCTOR)
-        Self.displayInfo.update(Self, Self.canvasStrings_t.CONSTRUCTOR)
+        Self.logUtil_t.putF(Self.commonStrings_t.CONSTRUCTOR_t, Self, Self.commonStrings_t.CONSTRUCTOR_t)
+        Self.displayInfo.update(Self, Self.canvasStrings_t.CONSTRUCTOR_t)
         Self.name_MyCanvas = name
         Self.childNameList_MyCanvas = childNameList
         Self.commandStack_MyCanvas = StdUtil_S.getInstance().createStack()

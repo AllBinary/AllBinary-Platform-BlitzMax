@@ -91,7 +91,7 @@ Type BasicEventHandler Extends JObject Implements BasicEventHandlerInterface
                 eventListenerInterface_l = EventListenerInterface(Self.eventListenerInterfaceList.get(index))
                 Self.process(eventObject, eventListenerInterface_l)
             Catch e:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.eventStrings_BasicEventHandler_t.FIRE_EVENT, e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.eventStrings_BasicEventHandler_t.FIRE_EVENT, e)
             End Try
             index :+ 1
         Wend
@@ -121,7 +121,7 @@ Type BasicEventHandler Extends JObject Implements BasicEventHandlerInterface
                 stringBuffer.append(Self.eventStrings_BasicEventHandler_t.LISTENER_LABEL)
                 stringBuffer.append(eventListenerInterface_l.toString())
             Catch e:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.TOSTRING, e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.TOSTRING, e)
             End Try
             index :+ 1
         Wend

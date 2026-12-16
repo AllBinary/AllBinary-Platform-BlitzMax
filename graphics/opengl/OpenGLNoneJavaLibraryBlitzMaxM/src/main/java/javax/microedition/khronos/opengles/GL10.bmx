@@ -1,6 +1,6 @@
 ' Generated Code Do Not Modify
 ' package javax.microedition.khronos.opengles
-' juses Buffer IntBuffer FloatBuffer
+' juses GL Buffer IntBuffer FloatBuffer
 
 Interface GL10 Extends GL
     Method glActiveTexture(texture:Int)

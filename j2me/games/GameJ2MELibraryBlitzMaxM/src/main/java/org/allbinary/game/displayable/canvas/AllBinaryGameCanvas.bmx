@@ -36,7 +36,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
     Field highScoresPaintable_AllBinaryGameCanvas:Paintable
     Field localPlayerGameInputList_AllBinaryGameCanvas:BasicArrayList
     Field isCheating_AllBinaryGameCanvas:Int
-    Field hashtable_AllBinaryGameCanvas:ABHashtable
+    Field hashtable_AllBinaryGameCanvas_t:ABHashtable
     Field isSingleKeyRepeatableProcessing_AllBinaryGameCanvas:Int
     Field gameInitializationInterfaceFactoryInterface_AllBinaryGameCanvas:BasicBuildGameInitializerFactory
     Field touchButtonsPaintable_AllBinaryGameCanvas:Paintable
@@ -113,7 +113,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
         Self.realHighScoresPaintable_AllBinaryGameCanvas = New HighScoresPaintable.jinit_HighScoresPaintable()
         Self.highScoresPaintable_AllBinaryGameCanvas = NullPaintable_S.getInstance()
         Self.localPlayerGameInputList_AllBinaryGameCanvas = New BasicArrayListD.jinit_BasicArrayListD()
-        Self.hashtable_AllBinaryGameCanvas = Self.stdUtil_t.NULL_TABLE
+        Self.hashtable_AllBinaryGameCanvas_t = Self.stdUtil_t.NULL_TABLE
         Self.gameInitializationInterfaceFactoryInterface_AllBinaryGameCanvas = BasicBuildGameInitializerFactory_S.jc().NULL_BASE_BUILD_GMAE_INITIALIZER_FACTORY
         Self.touchButtonsPaintable_AllBinaryGameCanvas = NullPaintable_S.getInstance()
         Self.touchPaintable = NullPaintable_S.getInstance()
@@ -193,7 +193,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
             End If
             Self.myFontProcessor_AllBinaryGameCanvas_t = MyFontProcessor_S.getInstance()
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.canvasStrings_t.ON_DISPLAY_CHANGE_EVENT, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.canvasStrings_t.ON_DISPLAY_CHANGE_EVENT, e)
         End Try
     End Method
     
@@ -223,7 +223,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
             Self.myFontProcessor_AllBinaryGameCanvas_t = Self.updateMyFontProcessor_AllBinaryGameCanvas
             Self.menuBehavior_AllBinaryGameCanvas.onDisplayChangeEvent(Self, displayChangeEvent_l)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.canvasStrings_t.ON_DISPLAY_CHANGE_EVENT, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.canvasStrings_t.ON_DISPLAY_CHANGE_EVENT, e)
         End Try
     End Method
     
@@ -269,7 +269,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
         Try
             Self.menuBehavior_AllBinaryGameCanvas.initMenu(Self)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "initMenu", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "initMenu", e)
         End Try
     End Method
     
@@ -301,7 +301,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
         Try
             Self.menuBehavior_AllBinaryGameCanvas.updateMenu(Self)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "initMenu", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "initMenu", e)
         End Try
     End Method
     
@@ -432,7 +432,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
         Self.setLayerManager(gameLayerManager)
         If (Not buffered) Then
             Local BUFF_MESSAGE:String = "XXX Not Buffering Causes Concurrency Issues XXX"
-            Self.logUtil_t.putF(BUFF_MESSAGE, Self, Self.commonStrings_t.CONSTRUCTOR)
+            Self.logUtil_t.putF(BUFF_MESSAGE, Self, Self.commonStrings_t.CONSTRUCTOR_t)
         Else
             Throw New Exception.jinit_Exception("Buffering is disabled")
         End If
@@ -595,7 +595,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
             Self.updateScreenButtonPaintable()
             Self.sensorGameUpdateProcessor_AllBinaryGameCanvas_t.sendNotifications(Self.gameLayerManager)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "itemStateChanged", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "itemStateChanged", e)
         End Try
     End Method
     
@@ -853,14 +853,14 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
     
 
     Method getLoadStateHashtable:ABHashtable()
-        Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(Self.commonLabels_t.START_LABEL).append(Self.stringUtil_t.toString(Self.hashtable_AllBinaryGameCanvas)).toString(), Self, "getLoadStateHashtable")
-        Return Self.hashtable_AllBinaryGameCanvas
+        Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(Self.commonLabels_t.START_LABEL).append(Self.stringUtil_t.toString(Self.hashtable_AllBinaryGameCanvas_t)).toString(), Self, "getLoadStateHashtable")
+        Return Self.hashtable_AllBinaryGameCanvas_t
     End Method
     
 
     Method setLoadStateHashtable(hashtable:ABHashtable)
         Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(Self.commonLabels_t.START_LABEL).append(Self.stringUtil_t.toString(hashtable)).toString(), Self, "setLoadStateHashtable")
-        Self.hashtable_AllBinaryGameCanvas = hashtable
+        Self.hashtable_AllBinaryGameCanvas_t = hashtable
     End Method
     
 
@@ -1040,7 +1040,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
             Self.gameBehavior_AllBinaryGameCanvas.run(Self)
             Self.logUtil_t.putF(Self.commonStrings_t.END_RUNNABLE, Self, Self.commonStrings_t.RUN)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.RUN, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.RUN, e)
         End Try
     End Method
     
@@ -1100,7 +1100,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
                 End If
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.SET_RUNNING, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.SET_RUNNING, e)
         End Try
     End Method
     

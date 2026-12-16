@@ -23,14 +23,14 @@ Type BaseRaceTrackGeographicMap Extends BasicGeographicMap Implements RaceTrackG
         Local miniTiledLayer:AllBinaryTiledLayer = Self.miniGeographicMap_BaseRaceTrackGeographicMap.getAllBinaryTiledLayer()
         If miniTiledLayer.getColumns() <> Self.getGeographicMapCellPositionFactory().getColumns() Then
             Local error:String = New StringMaker.jinit_StringMaker().append("RaceTrackMap has incorrect Mini Map columns: ").appendint(miniTiledLayer.getColumns()).append(" != ").appendint(Self.getGeographicMapCellPositionFactory().getColumns()).toString()
-            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.putF(commonStrings_l.EXCEPTION, Self, commonStrings_l.CONSTRUCTOR)
+            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Self.logUtil_t.putF(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.CONSTRUCTOR_t)
             Throw New Exception.jinit_Exception(error)
         End If
         If miniTiledLayer.getRows() <> Self.getGeographicMapCellPositionFactory().getRows() Then
             Local error:String = "RaceTrackMap has incorrect Mini Map rows"
-            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.putF(commonStrings_l.EXCEPTION, Self, commonStrings_l.CONSTRUCTOR)
+            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Self.logUtil_t.putF(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.CONSTRUCTOR_t)
             Throw New Exception.jinit_Exception(error)
         End If
         Return Self

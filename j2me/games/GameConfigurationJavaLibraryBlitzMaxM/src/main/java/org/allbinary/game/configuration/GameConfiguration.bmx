@@ -25,7 +25,7 @@ Type GameConfiguration Extends JObject
         Self.jfields_GameConfiguration()
         Self.setName(name)
         Self.setDefaultValue(defaultValue)
-        Self.value_GameConfiguration = Self.getDefaultValue()
+        Self.value_GameConfiguration = JR.boxInteger(Self.getDefaultValue())
         Self.setMinValue(minValue)
         Self.setMaxValue(maxValue)
         GameConfigurationSingleton_S.getInstance().getHashtable().put(Self.getName(), Self)

@@ -26,7 +26,7 @@ Type RTSLayer Extends MultiPlayerGameLayer Implements TickableInterface, GameInp
     Field destroyAnimationInterface:IndexedAnimation
     Field fireTimeHelper:TimeDelayHelper
     Field rootName_RTSLayer:String
-    Field hashtable:ABHashtable
+    Field hashtable_t:ABHashtable
     Field BUILD_VALUE_RTSLayer:Int
     Field geographicMapCellPositionAreaBase_t:GeographicMapCellPositionAreaBase
     Field healthInterface_RTSLayer:Health
@@ -51,7 +51,7 @@ Type RTSLayer Extends MultiPlayerGameLayer Implements TickableInterface, GameInp
         Self.waypointRunnableLogHelperP = WaypointRunnableLogHelper_S.getInstance()
         Self.buildFrameTimeHelper_RTSLayer = New TimeDelayHelper.jinit_TimeDelayHelper(50)
         Self.fireTimeHelper = New TimeDelayHelper.jinit_TimeDelayHelper(700)
-        Self.hashtable = StdUtil_S.getInstance().createHashtable()
+        Self.hashtable_t = StdUtil_S.getInstance().createHashtable()
         Self.BUILD_VALUE_RTSLayer = 63
         Self.healthInterface_RTSLayer = Health_S.jc().NULL_HEALTH
         Self.level_RTSLayer = 1
@@ -80,7 +80,7 @@ Type RTSLayer Extends MultiPlayerGameLayer Implements TickableInterface, GameInp
         Self.indexedButShouldBeRotationAnimationInterface = IndexedAnimation(animationInterfaceFactoryInterface_l.getInstance(0))
         Self.initAnimationInterface = Self.indexedButShouldBeRotationAnimationInterface
         Self.destroyAnimationInterface = IndexedAnimation(proceduralAnimationInterfaceFactoryInterface_l.getInstanceAnimation(Self.indexedButShouldBeRotationAnimationInterface))
-        Local animation_l:Animation = NullAnimationFactory_S.getFactoryInstance().getInstance(0)
+        Local animation_l:Animation = Animation(NullAnimationFactory_S.getFactoryInstance().getInstance(0))
         Self.rangeAnimation = animation_l
         Self.initRangeAnimation = animation_l
         Self.sensorRangeAnimation = animation_l
@@ -122,7 +122,7 @@ Type RTSLayer Extends MultiPlayerGameLayer Implements TickableInterface, GameInp
     
 
     Method deselect()
-        Local animation_l:Animation = NullAnimationFactory_S.getFactoryInstance().getInstance(0)
+        Local animation_l:Animation = Animation(NullAnimationFactory_S.getFactoryInstance().getInstance(0))
         Self.rangeAnimation = animation_l
         Self.sensorRangeAnimation = animation_l
         Self.setSelected(False)
@@ -167,7 +167,7 @@ Type RTSLayer Extends MultiPlayerGameLayer Implements TickableInterface, GameInp
                 Self.build()
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "processTick", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "processTick", e)
         End Try
     End Method
     
@@ -232,7 +232,7 @@ Type RTSLayer Extends MultiPlayerGameLayer Implements TickableInterface, GameInp
             Self.verticleBuildAnimationInterface_RTSLayer.nextFrame()
             Self.hackVerticleBuild_RTSLayer :+ 1
         End If
-        Self.percentCompleteP = (100 * Self.hackVerticleBuild_RTSLayer) / Self.BUILD_VALUE_RTSLayer
+        Self.percentCompleteP = (100 * Self.hackVerticleBuild_RTSLayer) / JR.nzI(Self.BUILD_VALUE_RTSLayer)
         Self.getHudPaintable().updateInfo()
     End Method
     
@@ -537,8 +537,8 @@ Type RTSLayer_S
     
 
     Function createSimulatedInstance:RTSLayer(remoteInfo_l:RemoteInfo)
-        Local nullAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = NullAnimationFactory_S.getFactoryInstance()
-        Local nullIndexedAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = NullIndexedAnimationFactory_S.getFactoryInstance()
+        Local nullAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = AnimationInterfaceFactoryInterface(NullAnimationFactory_S.getFactoryInstance())
+        Local nullIndexedAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = AnimationInterfaceFactoryInterface(NullIndexedAnimationFactory_S.getFactoryInstance())
         Return New RTSLayer.jinit_RTSLayer(RemoteInfo_S.jc().REMOTE_INFO, GroupFactory_S.getInstance().NULL_GROUP_ARRAY, StringUtil_S.getInstance().EMPTY_STRING, StringUtil_S.getInstance().EMPTY_STRING, Health_S.jc().NULL_HEALTH, NullRTSFormInputFactory_S.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory_S.getFactoryInstance(), RectangleFactory_S.jc().SINGLETON, 0, 0, New TileLayerPositionIntoViewPosition.jinit_TileLayerPositionIntoViewPosition())
     End Function
     

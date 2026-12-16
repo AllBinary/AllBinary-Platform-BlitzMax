@@ -28,7 +28,7 @@ Type GameFeatureItemCommandListener Extends JObject Implements ItemCommandListen
             End If
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, MidletStrings_S.getInstance().COMMAND_ACTION, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, MidletStrings_S.getInstance().COMMAND_ACTION, e)
         End Try
     End Method
 End Type

@@ -30,7 +30,7 @@ Type DemoGameStartupRunnable Extends ABRunnable
         Catch e:Exception
             Self.setRunning(False)
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.RUN, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.RUN, e)
         End Try
     End Method
     

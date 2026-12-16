@@ -28,7 +28,7 @@ Type PolygonRasterizer Extends JObject
         If numPoints < 3 Then
             Return
         End If
-        Local fixedPoint_l:FixedPoint = FixedPoint_S.getInstance()
+        Local fixedPoint_l:FixedPoint = FixedPoint(FixedPoint_S.getInstance())
         Local x:Int[] = New Int[numPoints]
         Local y:Int[] = New Int[numPoints]
         Local minY:Int = height
@@ -64,14 +64,14 @@ Type PolygonRasterizer Extends JObject
                 Local i:Int = 0
                 #jl4
                 While i < numPoints
-                Local next_:Int = (i + 1) Mod numPoints
+                Local next_:Int = (i + 1) Mod JR.nzI(numPoints)
                 Local x1:Int = x[i]
                 Local y1:Int = y[i]
                 Local x2:Int = x[next_]
                 Local y2:Int = y[next_]
                 If ((y1 < scanY) And (y2 >= scanY)) Or ((y2 < scanY) And (y1 >= scanY)) Then
                     If y2 <> y1 Then
-                        Local interX:Int = x1 + (((scanY - y1) * (x2 - x1)) / (y2 - y1))
+                        Local interX:Int = x1 + (((scanY - y1) * (x2 - x1)) / JR.nzI((y2 - y1)))
                         scanlineX[JR.postAddI(intersectCount, 1)] = interX
                     End If
                 End If

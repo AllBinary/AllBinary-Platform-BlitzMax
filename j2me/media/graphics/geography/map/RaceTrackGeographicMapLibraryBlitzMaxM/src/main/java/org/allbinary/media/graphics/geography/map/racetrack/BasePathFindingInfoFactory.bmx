@@ -52,3 +52,71 @@ Type BasePathFindingInfoFactory_S
     End Method
 End Type
 
+Type BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor Extends JObject Implements GeographicMapCellPositionFactoryInitVisitorInterface
+    Field jouter_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor:BasePathFindingInfoFactory
+    Field startLineId_RaceTrackGeographicMapCellPositionFactoryInitVisitor:Int
+    Field finishLineId_RaceTrackGeographicMapCellPositionFactoryInitVisitor:Int
+    Field pathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor:BasePathFindingInfoFactory
+    Field geographicMapInterface_RaceTrackGeographicMapCellPositionFactoryInitVisitor:BasicGeographicMap
+    Field pathFindingInfo_RaceTrackGeographicMapCellPositionFactoryInitVisitor_t:PathFindingInfo
+    Field mapArray_RaceTrackGeographicMapCellPositionFactoryInitVisitor:Int[][]
+            
+
+            Method jinit_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor:BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor(jouter:BasePathFindingInfoFactory, pathFindingInfoFactory:BasePathFindingInfoFactory, geographicMapInterface:BasicGeographicMap, pathFindingInfo_l:PathFindingInfo, mapArray:Int[][])
+                Self.jouter_BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor = jouter
+                Self.pathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor = pathFindingInfoFactory
+                Self.geographicMapInterface_RaceTrackGeographicMapCellPositionFactoryInitVisitor = geographicMapInterface
+                Self.pathFindingInfo_RaceTrackGeographicMapCellPositionFactoryInitVisitor_t = pathFindingInfo_l
+                Self.mapArray_RaceTrackGeographicMapCellPositionFactoryInitVisitor = mapArray
+                Local raceTrackGeographicMapCellTypeFactory:GeographicMapCellTypeFactory = geographicMapInterface.getGeographicMapCellTypeFactory()
+                Self.startLineId_RaceTrackGeographicMapCellPositionFactoryInitVisitor = raceTrackGeographicMapCellTypeFactory.getStartType()
+                Self.finishLineId_RaceTrackGeographicMapCellPositionFactoryInitVisitor = raceTrackGeographicMapCellTypeFactory.getEndType()
+                Return Self
+            End Method
+            
+
+            Method visit(tiledLayer:AllBinaryTiledLayer, cellPosition:GeographicMapCellPosition)
+                Local row:Int = cellPosition.getRow()
+                Local column:Int = cellPosition.getColumn()
+                Try
+                    Local cellTypeId:Int = Self.mapArray_RaceTrackGeographicMapCellPositionFactoryInitVisitor[row][column]
+                    Local geographicCellType:Int = Self.geographicMapInterface_RaceTrackGeographicMapCellPositionFactoryInitVisitor.getCellTypeFromMapCellTypeInt(cellTypeId)
+                    If geographicCellType = Self.startLineId_RaceTrackGeographicMapCellPositionFactoryInitVisitor Then
+                        Self.pathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor.addStartPathFindingNode(Self.pathFindingInfo_RaceTrackGeographicMapCellPositionFactoryInitVisitor_t, cellPosition)
+                    End If
+                    If geographicCellType = Self.finishLineId_RaceTrackGeographicMapCellPositionFactoryInitVisitor Then
+                        If geographicCellType = Self.startLineId_RaceTrackGeographicMapCellPositionFactoryInitVisitor Then
+                            Self.pathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor.addEndPathFindingNode(Self.pathFindingInfo_RaceTrackGeographicMapCellPositionFactoryInitVisitor_t, Self.geographicMapInterface_RaceTrackGeographicMapCellPositionFactoryInitVisitor.getGeographicMapCellPositionFactoryInterface().getInstance(Self.geographicMapInterface_RaceTrackGeographicMapCellPositionFactoryInitVisitor, cellPosition.getColumn(), cellPosition.getRow(), tiledLayer.getColumns(), tiledLayer.getRows(), tiledLayer.getCellWidth(), tiledLayer.getCellHeight()))
+                        Else
+                            Self.pathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor.addEndPathFindingNode(Self.pathFindingInfo_RaceTrackGeographicMapCellPositionFactoryInitVisitor_t, cellPosition)
+                        End If
+                    End If
+                    Local raceTrackGeographicMapCellTypeFactory:GeographicMapCellTypeFactory = Self.geographicMapInterface_RaceTrackGeographicMapCellPositionFactoryInitVisitor.getGeographicMapCellTypeFactory()
+                    Local geographicMapCellTypeFactory_l:GeographicMapCellTypeFactory = GeographicMapCellTypeFactory(GeographicMapCellTypeFactory_S.getInstance())
+                    If raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellTypeFactory_l.get(geographicCellType)) Then
+                        RaceTrackRoadsGeographicMapCellHistoryFactory_S.getInstance().track(cellPosition)
+                    Else
+                    End If
+                Catch e:Exception
+                    Local commonSeps_l:CommonSeps = CommonSeps(CommonSeps_S.getInstance())
+                    Self.pathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor.logUtil_t.put(New StringMaker.jinit_StringMaker().append(commonSeps_l.BRACKET_OPEN).appendint(row).append(commonSeps_l.BRACKET_CLOSE).append(commonSeps_l.BRACKET_OPEN).appendint(column).append("] in [").appendint(Self.mapArray_RaceTrackGeographicMapCellPositionFactoryInitVisitor.Length).append(commonSeps_l.BRACKET_CLOSE).append(commonSeps_l.BRACKET_OPEN).appendint(Self.mapArray_RaceTrackGeographicMapCellPositionFactoryInitVisitor[0].Length).append(commonSeps_l.BRACKET_CLOSE).toString(), Self, "visit", e)
+                    Throw e
+                End Try
+            End Method
+End Type
+
+Type BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_S
+    Global jinst:BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_S
+
+    Function jc:BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_S()
+        If jinst = Null Then
+            jinst = New BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor_S
+            jinst.jclinit()
+        End If
+        Return jinst
+    End Function
+
+    Method jclinit()
+    End Method
+End Type
+

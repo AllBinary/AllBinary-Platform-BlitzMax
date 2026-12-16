@@ -60,7 +60,7 @@ Type CustomTextBox Extends GameCommandCanvas Implements RawKeyEventListener
                 Self.textFieldItem_CustomTextBox.keyPressed(keyCode)
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.gameInputStrings_t.KEY_PRESSED, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.gameInputStrings_t.KEY_PRESSED, e)
         End Try
     End Method
     

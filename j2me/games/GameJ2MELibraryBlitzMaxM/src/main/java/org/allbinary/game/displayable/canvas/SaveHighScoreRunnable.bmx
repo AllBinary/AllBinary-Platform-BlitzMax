@@ -31,7 +31,7 @@ Type SaveHighScoreRunnable Extends JObject Implements Runnable
             End If
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            logUtil_l.put(commonStrings_l.EXCEPTION, Self, "run", e)
+            logUtil_l.put(commonStrings_l.EXCEPTION_t, Self, "run", e)
             Self.progressCanvas_SaveHighScoreRunnable_t.end_()
         End Try
     End Method

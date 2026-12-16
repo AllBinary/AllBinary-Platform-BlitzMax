@@ -99,7 +99,7 @@ Type BasicTopViewGeographicMapCellType_S
 
     Function createType:BasicTopViewGeographicMapCellType(name:String, type_:Int, cost:Int)
         Local types:BasicArrayList = New BasicArrayListS.jinit_BasicArrayListS(1)
-        types.add(type_)
+        types.add(New JInteger.jinit_JInteger(type_))
         Return New BasicTopViewGeographicMapCellType.jinit_BasicTopViewGeographicMapCellType(name, types, cost)
     End Function
 End Type

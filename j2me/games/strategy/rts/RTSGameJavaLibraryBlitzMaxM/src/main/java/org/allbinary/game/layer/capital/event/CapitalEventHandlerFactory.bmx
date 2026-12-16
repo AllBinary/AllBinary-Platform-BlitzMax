@@ -24,12 +24,14 @@ Type CapitalEventHandlerFactory_S
     Method jclinit()
         Self.capitalEventHandlerArray = New CapitalEventHandler[10]
         If 1 Then
+        If 1 Then
             Local index:Int = CapitalEventHandlerFactory_S.jc().capitalEventHandlerArray.Length - 1
             #jl1
             While index >= 0
             CapitalEventHandlerFactory_S.jc().capitalEventHandlerArray[index] = New CapitalEventHandler.jinit_CapitalEventHandler()
                 index :- 1
             Wend
+        End If
         End If
     End Method
     

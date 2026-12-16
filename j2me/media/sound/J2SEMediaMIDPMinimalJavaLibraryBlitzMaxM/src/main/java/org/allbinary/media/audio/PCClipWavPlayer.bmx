@@ -19,14 +19,14 @@ Type PCClipWavPlayer Extends BasicPlayer Implements LineListener
         Local audioInputStream_l:AudioInputStream = New AudioInputStream.jinit_AudioInputStream(New ByteArrayInputStream.jinit_ByteArrayInputStream(NullUtil_S.getInstance().NULL_BYTE_ARRAY), NullAudioFormat_S.jc().NULL_AUDIO_FORMAT, 0)
         Local clip_l:Clip = New NullClip.jinit_NullClip()
         Try
-            audioInputStream_l = AudioSystem_S.getAudioInputStream(inputStream_l)
+            audioInputStream_l = AudioInputStream(AudioSystem_S.getAudioInputStream(inputStream_l))
             clip_l = Self.create(audioInputStream_l)
             If clip_l = Null Then
-                Self.logUtil_t.put("Clip was null", Self, Self.commonStrings_t.CONSTRUCTOR, New Exception.jinit_Exception())
+                Self.logUtil_t.put("Clip was null", Self, Self.commonStrings_t.CONSTRUCTOR_t, New Exception.jinit_Exception())
                 Throw New RuntimeException.jinit_RuntimeException()
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.CONSTRUCTOR, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.CONSTRUCTOR_t, e)
         End Try
         Self.audioInputStream_PCClipWavPlayer_t = audioInputStream_l
         Self.clip_PCClipWavPlayer_t = clip_l
@@ -65,7 +65,7 @@ Type PCClipWavPlayer Extends BasicPlayer Implements LineListener
     
 
     Method create:Clip(audioInputStream_l:AudioInputStream)
-        Local clip_l:Clip = AudioSystem_S.getClip()
+        Local clip_l:Clip = Clip(AudioSystem_S.getClip())
         clip_l.addLineListener(Self)
         clip_l.open(audioInputStream_l)
         Return clip_l
@@ -163,7 +163,7 @@ Type PCClipWavPlayer_j1 Extends ARunnable
                 Try
                     Self.jouter.close2()
                 Catch e:Exception
-                    PreLogUtil_S.putOE(Self.jouter.commonStrings.EXCEPTION, Self, Self.jouter.commonStrings.PROCESS, e)
+                    PreLogUtil_S.putOE(Self.jouter.commonStrings_t.EXCEPTION_t, Self, Self.jouter.commonStrings_t.PROCESS_t, e)
                 End Try
             End Method
 End Type
@@ -182,7 +182,7 @@ Type PCClipWavPlayer_j2 Extends ARunnable
                 Try
                     Self.jouter.start2()
                 Catch e:Exception
-                    PreLogUtil_S.putOE(Self.jouter.commonStrings.EXCEPTION, Self, Self.jouter.commonStrings.PROCESS, e)
+                    PreLogUtil_S.putOE(Self.jouter.commonStrings_t.EXCEPTION_t, Self, Self.jouter.commonStrings_t.PROCESS_t, e)
                 End Try
             End Method
 End Type
@@ -201,7 +201,7 @@ Type PCClipWavPlayer_j3 Extends ARunnable
                 Try
                     Self.jouter.stop2()
                 Catch e:Exception
-                    PreLogUtil_S.putOE(Self.jouter.commonStrings.EXCEPTION, Self, Self.jouter.commonStrings.PROCESS, e)
+                    PreLogUtil_S.putOE(Self.jouter.commonStrings_t.EXCEPTION_t, Self, Self.jouter.commonStrings_t.PROCESS_t, e)
                 End Try
             End Method
 End Type

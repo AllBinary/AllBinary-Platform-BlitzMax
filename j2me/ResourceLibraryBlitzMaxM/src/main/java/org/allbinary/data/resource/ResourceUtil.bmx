@@ -24,7 +24,7 @@ Type ResourceUtil Extends JObject
 
     Method setClassLoader(classLoader_l:ClassLoader)
         Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("Resource Loader: ").append(JR.className(classLoader_l)).toString(), Self, "setClassLoader")
-        ResourceUtil_S.jc().classLoader = classLoader_l
+        ResourceUtil_S.jc().classLoader_t = classLoader_l
     End Method
     
 
@@ -44,16 +44,16 @@ Type ResourceUtil Extends JObject
         Local commonSeps_l:CommonSeps = CommonSeps_S.getInstance()
         Local index:Int = JR.indexOf(resource, commonSeps_l.COLON)
         Local resourcePath:String = (resource)[index + startIndex..]
-        Local inputStream_l:InputStream = JR.getResourceAsStream(resourcePath)
+        Local inputStream_l:InputStream = InputStream(JR.getResourceAsStream(resourcePath))
         If inputStream_l <> Null Then
             Return inputStream_l
         End If
-        Local classLoader_l:ClassLoader = jcast_ResourceUtil_classloader(ResourceUtil_S.jc().classLoader)
-        inputStream_l = classLoader_l.getResourceAsStream(resourcePath)
+        Local classLoader_l:ClassLoader = jcast_ResourceUtil_classloader(ResourceUtil_S.jc().classLoader_t)
+        inputStream_l = InputStream(classLoader_l.getResourceAsStream(resourcePath))
         If inputStream_l <> Null Then
             Return inputStream_l
         End If
-        inputStream_l = Thread_S.currentThread().getContextClassLoader().getResourceAsStream(resourcePath)
+        inputStream_l = InputStream(Thread_S.currentThread().getContextClassLoader().getResourceAsStream(resourcePath))
         If inputStream_l <> Null Then
             Return inputStream_l
         End If
@@ -67,7 +67,7 @@ End Type
 
 Type ResourceUtil_S
     Global jinst:ResourceUtil_S
-    Field classLoader:Object
+    Field classLoader_t:Object
     Field instance:ResourceUtil
 
     Function jc:ResourceUtil_S()
@@ -79,7 +79,7 @@ Type ResourceUtil_S
     End Function
 
     Method jclinit()
-        Self.classLoader = NullUtil_S.getInstance().NULL_OBJECT
+        Self.classLoader_t = NullUtil_S.getInstance().NULL_OBJECT
         Self.instance = New ResourceUtil.jinit_ResourceUtil()
     End Method
     

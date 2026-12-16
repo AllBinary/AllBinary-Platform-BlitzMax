@@ -12,7 +12,7 @@ End Type
 
 Type WebappClassLoaderInfo_S
     Global jinst:WebappClassLoaderInfo_S
-    Field classLoader:Object
+    Field classLoader_t:Object
 
     Function jc:WebappClassLoaderInfo_S()
         If jinst = Null Then
@@ -23,17 +23,17 @@ Type WebappClassLoaderInfo_S
     End Function
 
     Method jclinit()
-        Self.classLoader = NullUtil_S.getInstance().NULL_OBJECT
+        Self.classLoader_t = NullUtil_S.getInstance().NULL_OBJECT
     End Method
     
 
     Function setLoader(classLoader_l:ClassLoader)
-        WebappClassLoaderInfo_S.jc().classLoader = classLoader_l
+        WebappClassLoaderInfo_S.jc().classLoader_t = classLoader_l
     End Function
     
 
     Function getLoader:ClassLoader()
-        Return jcast_WebappClassLoaderInfo_classloader(WebappClassLoaderInfo_S.jc().classLoader)
+        Return jcast_WebappClassLoaderInfo_classloader(WebappClassLoaderInfo_S.jc().classLoader_t)
     End Function
 End Type
 

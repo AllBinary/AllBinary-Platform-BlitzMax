@@ -32,7 +32,7 @@ Type NullRotationAnimation_S
     
 
     Function createTotalAngle:NullRotationAnimation(angleInfo_l:AngleInfo, totalAngle:Int, animationBehavior_l:AnimationBehavior)
-        Return New NullRotationAnimation.jinit_NullRotationAnimation(angleInfo_l, CircularIndexUtil_S.createInstance(totalAngle / angleInfo_l.getAngleIncrementInfo().getAngleIncrement()), animationBehavior_l)
+        Return New NullRotationAnimation.jinit_NullRotationAnimation(angleInfo_l, CircularIndexUtil_S.createInstance(totalAngle / JR.nzI(angleInfo_l.getAngleIncrementInfo().getAngleIncrement())), animationBehavior_l)
     End Function
     
 

@@ -31,7 +31,7 @@ Type PreciseConstantVelocityMovement Extends BasicConstantVelocityMovement
         Self.accumulatedX_PreciseConstantVelocityMovement = Int((Long(Self.accumulatedX_PreciseConstantVelocityMovement) + velocityProperties.getVelocityXBasicDecimalP().getUnscaled()))
         Self.accumulatedY_PreciseConstantVelocityMovement = Int((Long(Self.accumulatedY_PreciseConstantVelocityMovement) + velocityProperties.getVelocityYBasicDecimalP().getUnscaled()))
         Self.accumulatedZ_PreciseConstantVelocityMovement = Int((Long(Self.accumulatedZ_PreciseConstantVelocityMovement) + velocityProperties.getVelocityZBasicDecimalP().getUnscaled()))
-        layer.moveDXYZ(Self.accumulatedX_PreciseConstantVelocityMovement / Self.factorValue_PreciseConstantVelocityMovement, Self.accumulatedY_PreciseConstantVelocityMovement / Self.factorValue_PreciseConstantVelocityMovement, Self.accumulatedZ_PreciseConstantVelocityMovement / Self.factorValue_PreciseConstantVelocityMovement)
+        layer.moveDXYZ(Self.accumulatedX_PreciseConstantVelocityMovement / JR.nzI(Self.factorValue_PreciseConstantVelocityMovement), Self.accumulatedY_PreciseConstantVelocityMovement / JR.nzI(Self.factorValue_PreciseConstantVelocityMovement), Self.accumulatedZ_PreciseConstantVelocityMovement / JR.nzI(Self.factorValue_PreciseConstantVelocityMovement))
         If mathUtil_l.abs(Self.accumulatedX_PreciseConstantVelocityMovement) > Self.factorValue_PreciseConstantVelocityMovement Then
             Self.accumulatedX_PreciseConstantVelocityMovement = 0
         End If

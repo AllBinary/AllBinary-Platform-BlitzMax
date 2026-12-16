@@ -59,7 +59,7 @@ Type RTSPlayerGameInput Extends PlayerGameInput
             Self.logUtil_t.putF(Self.commonStrings_t.START, Self, "onDisplayChangeEvent")
             Self.getRTSLayerInfoPaintable().update()
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "onDisplayChangeEvent", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "onDisplayChangeEvent", e)
         End Try
     End Method
     
@@ -115,7 +115,7 @@ Type RTSPlayerGameInput Extends PlayerGameInput
                 Self.update()
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.gameInputStrings_t.PROCESS_INPUT, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.gameInputStrings_t.PROCESS_INPUT, e)
         End Try
     End Method
     
@@ -136,14 +136,14 @@ Type RTSPlayerGameInput Extends PlayerGameInput
             SecondaryPlayerQueueFactory_S.getInstance().add(SelectSound_S.getInstance())
             Local layer:AllBinaryLayer = Self.layerPositionFinderInterface_RTSPlayerGameInput_t.getLayerInterface(geographicMapCellPosition_l)
             If layer = AllBinaryLayer_S.jc().NULL_ALLBINARY_LAYER Then
-                layer = CollidableDestroyableDamageableLayer_S.getNullInstance()
+                layer = AllBinaryLayer(CollidableDestroyableDamageableLayer_S.getNullInstance())
             Else
                 geographicMapCellPosition_l = geographicMapInterface.getCellPositionAtXY(layer.getXP(), layer.getYP())
             End If
             Local foundRTSLayer:CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer(layer)
             Self.setSelectedRTSLayer(foundRTSLayer, geographicMapCellPosition_l)
         Else
-            Local commonLabels_l:CommonLabels = CommonLabels_S.getInstance()
+            Local commonLabels_l:CommonLabels = CommonLabels(CommonLabels_S.getInstance())
             Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("Off Of Map -").append(commonLabels_l.WIDTH_LABEL).appendint(allBinaryTiledLayer_l.getWidth()).append(commonLabels_l.HEIGHT_LABEL).appendint(allBinaryTiledLayer_l.getHeight()).toString(), Self, "select")
         End If
     End Method

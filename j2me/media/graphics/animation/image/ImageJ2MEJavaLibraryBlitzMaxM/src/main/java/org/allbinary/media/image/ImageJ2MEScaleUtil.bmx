@@ -29,8 +29,8 @@ Type ImageJ2MEScaleUtil Extends JObject
         Local originalData:Int[] = New Int[image_l.getWidth() * image_l.getHeight()]
         image_l.getRGB(originalData, 0, image_l.getWidth(), 0, 0, image_l.getWidth(), image_l.getHeight())
         Local scaledData:Int[] = New Int[width * height]
-        Local heightRatioFactor:Int = (8 * sourceHeight) / height
-        Local widthRatioFactor:Int = (8 * sourceWidth) / width
+        Local heightRatioFactor:Int = (8 * sourceHeight) / JR.nzI(height)
+        Local widthRatioFactor:Int = (8 * sourceWidth) / JR.nzI(width)
         Local scaledIndex:Int = scaledData.Length - 1
         Local dx:Int = 0
         Local dy:Int = 0

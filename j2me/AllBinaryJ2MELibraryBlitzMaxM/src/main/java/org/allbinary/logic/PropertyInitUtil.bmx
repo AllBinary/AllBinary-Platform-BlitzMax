@@ -29,7 +29,7 @@ Type PropertyInitUtil_S
     Function getInstance:PropertyInitUtil(value:Int)
         Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
         Local logUtil_l:LogUtil = LogUtil_S.getInstance()
-        logUtil_l.putF(New StringMaker.jinit_StringMaker().append("PropertyInitUtil: ").appendint(value).toString(), logUtil_l, commonStrings_l.CONSTRUCTOR)
+        logUtil_l.putF(New StringMaker.jinit_StringMaker().append("PropertyInitUtil: ").appendint(value).toString(), logUtil_l, commonStrings_l.CONSTRUCTOR_t)
         Return PropertyInitUtil_S.jc().instance
     End Function
 End Type

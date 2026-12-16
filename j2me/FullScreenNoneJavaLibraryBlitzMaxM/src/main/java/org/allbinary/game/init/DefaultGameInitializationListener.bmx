@@ -46,7 +46,7 @@ Type DefaultGameInitializationListener Extends JObject Implements GameInitialize
                 Self.swtJOGLProcessor_DefaultGameInitializationListener_t.onSurfaceChanged()
             End If
         Catch e:Exception
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, ON_GAME_INITIALIZED, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, ON_GAME_INITIALIZED, e)
         End Try
     End Method
 End Type

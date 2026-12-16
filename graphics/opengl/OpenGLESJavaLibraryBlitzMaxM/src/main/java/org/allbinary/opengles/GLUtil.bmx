@@ -19,9 +19,9 @@ Type GLUtil Extends JObject
     
 
     Method makeFloatBuffer3:FloatBuffer(p_a:Float, p_b:Float, p_c:Float)
-        Local b:ByteBuffer = ByteBuffer_S.allocateDirect(3 * Self.BYTES_PER_FLOAT_GLUtil)
+        Local b:ByteBuffer = ByteBuffer(ByteBuffer_S.allocateDirect(3 * Self.BYTES_PER_FLOAT_GLUtil))
         b.order(ByteOrder_S.nativeOrder())
-        Local buffer_l:FloatBuffer = b.asFloatBuffer()
+        Local buffer_l:FloatBuffer = FloatBuffer(b.asFloatBuffer())
         buffer_l.put(p_a)
         buffer_l.put(p_b)
         buffer_l.put(p_c)
@@ -31,9 +31,9 @@ Type GLUtil Extends JObject
     
 
     Method makeFloatBuffer4:FloatBuffer(p_a:Float, p_b:Float, p_c:Float, p_d:Float)
-        Local b:ByteBuffer = ByteBuffer_S.allocateDirect(4 * Self.BYTES_PER_FLOAT_GLUtil)
+        Local b:ByteBuffer = ByteBuffer(ByteBuffer_S.allocateDirect(4 * Self.BYTES_PER_FLOAT_GLUtil))
         b.order(ByteOrder_S.nativeOrder())
-        Local buffer_l:FloatBuffer = b.asFloatBuffer()
+        Local buffer_l:FloatBuffer = FloatBuffer(b.asFloatBuffer())
         buffer_l.put(p_a)
         buffer_l.put(p_b)
         buffer_l.put(p_c)
@@ -44,9 +44,9 @@ Type GLUtil Extends JObject
     
 
     Method makeFloatBuffer:FloatBuffer(byteBuffer_l:ByteBuffer)
-        Local b:ByteBuffer = ByteBuffer_S.allocateDirect(byteBuffer_l.limit() * Self.BYTES_PER_FLOAT_GLUtil)
+        Local b:ByteBuffer = ByteBuffer(ByteBuffer_S.allocateDirect(byteBuffer_l.limit() * Self.BYTES_PER_FLOAT_GLUtil))
         b.order(ByteOrder_S.nativeOrder())
-        Local buffer_l:FloatBuffer = b.asFloatBuffer()
+        Local buffer_l:FloatBuffer = FloatBuffer(b.asFloatBuffer())
         Local unsigned:Int = 0
         Local v:Float = 0.0:Float
         #jl1

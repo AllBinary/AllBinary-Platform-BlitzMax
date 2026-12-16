@@ -41,11 +41,11 @@ Type UpgradableRTSLayerHudPaintable Extends SelectionHudPaintable
 
     Method update()
         Super.update()
-        Local commonButtons_l:CommonButtons = CommonButtons_S.getInstance()
+        Local commonButtons_l:CommonButtons = CommonButtons(CommonButtons_S.getInstance())
         Self.costY = (Self.y + commonButtons_l.STANDARD_BUTTON_SIZE)
         Self.costY1 = ((Self.y + commonButtons_l.STANDARD_BUTTON_SIZE) - Self.charHeight_UpgradableRTSLayerHudPaintable)
         Self.percentCompleteX2_UpgradableRTSLayerHudPaintable = (Self.imageX + commonButtons_l.STANDARD_BUTTON_SIZE) - Self.charWidth_UpgradableRTSLayerHudPaintable
-        Local displayInfoSingleton_l:DisplayInfoSingleton = DisplayInfoSingleton_S.getInstance()
+        Local displayInfoSingleton_l:DisplayInfoSingleton = DisplayInfoSingleton(DisplayInfoSingleton_S.getInstance())
         If displayInfoSingleton_l.getLastWidth() > 320 Then
             Self.rtsLayerCompositePaintableLateInit_UpgradableRTSLayerHudPaintable = New UpgradableWideRTSLayerPaintable.jinit_UpgradableWideRTSLayerPaintable(Self)
         Else
@@ -72,7 +72,7 @@ Type UpgradableRTSLayerHudPaintable Extends SelectionHudPaintable
         Else
             Self.percentCompleteX_UpgradableRTSLayerHudPaintable = 16
         End If
-        Self.percentCompleteArray_UpgradableRTSLayerHudPaintable = Self.getPrimitiveLongUtil().getCharArray(Self.percentComplete_UpgradableRTSLayerHudPaintable)
+        Self.percentCompleteArray_UpgradableRTSLayerHudPaintable = Int[](Self.getPrimitiveLongUtil().getCharArray(Self.percentComplete_UpgradableRTSLayerHudPaintable))
         Self.currentTotalDigits_UpgradableRTSLayerHudPaintable = Self.getPrimitiveLongUtil().getCurrentTotalDigits()
     End Method
     

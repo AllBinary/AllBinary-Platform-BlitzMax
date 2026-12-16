@@ -123,7 +123,7 @@ Type DemoCanvas Extends RunnableCanvas Implements GameCanvasRunnableInterface, M
             End If
             Self.overlayPaintable_DemoCanvas.init()
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.canvasStrings_t.ON_DISPLAY_CHANGE_EVENT, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.canvasStrings_t.ON_DISPLAY_CHANGE_EVENT, e)
         End Try
     End Method
     
@@ -430,10 +430,10 @@ Type DemoCanvas Extends RunnableCanvas Implements GameCanvasRunnableInterface, M
         Self.highScoresPaintable_DemoCanvas = NullPaintable_S.getInstance()
         Local randomLevel:Int = Self.getNextRandom()
         Self.gameCanvas_DemoCanvas = AllBinaryGameCanvas(Self.createRunnable(randomLevel))
-        Self.basicColor_DemoCanvas_t = Self.gameCanvas_DemoCanvas.getLayerManager().getForegroundBasicColor()
+        Self.basicColor_DemoCanvas_t = BasicColor(Self.gameCanvas_DemoCanvas.getLayerManager().getForegroundBasicColor())
         Self.getRealHighScoresPaintable().setBasicColorP(Self.basicColor_DemoCanvas_t)
         Self.gameCanvas_DemoCanvas.setGameCanvasStartListener(Self)
-        Local gameInfo_l:GameInfo = Self.gameCanvas_DemoCanvas.getLayerManager().getGameInfo()
+        Local gameInfo_l:GameInfo = GameInfo(Self.gameCanvas_DemoCanvas.getLayerManager().getGameInfo())
         Self.getHighScoresFactoryInterface().fetchHighScores(gameInfo_l, Self.highScoresHelper_DemoCanvas)
     End Method
     
@@ -475,7 +475,7 @@ Type DemoCanvas Extends RunnableCanvas Implements GameCanvasRunnableInterface, M
             If (Self.gameCanvas_DemoCanvas <> NullGameCanvas_S.getInstance()) And Self.gameCanvas_DemoCanvas.isGameOver() Then
                 Self.stopGameDemo()
                 Local randomLevel:Int = Self.getNextRandom()
-                Local gameInfo_l:GameInfo = Self.gameCanvas_DemoCanvas.getLayerManager().getGameInfo()
+                Local gameInfo_l:GameInfo = GameInfo(Self.gameCanvas_DemoCanvas.getLayerManager().getGameInfo())
                 gameInfo_l.setCurrentLevel(randomLevel)
                 Self.gameCanvas_DemoCanvas.setGameOver(False)
                 Self.start()
@@ -577,16 +577,21 @@ Type DemoCanvas Extends RunnableCanvas Implements GameCanvasRunnableInterface, M
                 currentDisplayableFactory_l.setRunnable(demoGameRunnable_l)
                 currentDisplayableFactory_l.setMyCanvas(Self)
             Else
-                #jl3
-                While Self.isRunning()
-                    Self.run3()
-                Wend
-                Self.end_()
+                Self.runCanvasLoop()
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.RUN, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.RUN, e)
         End Try
         Self.logUtil_t.putF(Self.commonStrings_t.END_RUNNABLE, Self, Self.commonStrings_t.RUN)
+    End Method
+    
+
+    Method runCanvasLoop()
+        #jl3
+        While Self.isRunning()
+            Self.run3()
+        Wend
+        Self.end_()
     End Method
     
 
@@ -611,7 +616,7 @@ Type DemoCanvas Extends RunnableCanvas Implements GameCanvasRunnableInterface, M
                 End If
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.SET_RUNNING, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.SET_RUNNING, e)
         End Try
     End Method
     

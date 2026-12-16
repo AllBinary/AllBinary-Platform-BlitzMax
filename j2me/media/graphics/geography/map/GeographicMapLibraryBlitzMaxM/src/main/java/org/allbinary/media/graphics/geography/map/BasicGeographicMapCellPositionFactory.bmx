@@ -77,7 +77,7 @@ Type BasicGeographicMapCellPositionFactory Extends JObject
                 Wend
             End If
         Catch e:Exception
-            Local commonSeps_l:CommonSeps = CommonSeps_S.getInstance()
+            Local commonSeps_l:CommonSeps = CommonSeps(CommonSeps_S.getInstance())
             Self.logUtil_t.put(New StringMaker.jinit_StringMaker().append(commonSeps_l.BRACKET_OPEN).appendint(rows).append(commonSeps_l.BRACKET_CLOSE).append(commonSeps_l.BRACKET_OPEN).appendint(columns).append(commonSeps_l.BRACKET_CLOSE).toString(), Self, "visit", e)
             Throw e
         End Try

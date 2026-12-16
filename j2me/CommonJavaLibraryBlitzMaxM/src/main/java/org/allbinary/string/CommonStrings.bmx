@@ -9,10 +9,10 @@ Type CommonStrings Extends JObject
     Field PLEASE_WAIT_FOR_SERVER:String
     Field PERIODS:String
     Field LOADING:String
-    Field CONSTRUCTOR:String
+    Field CONSTRUCTOR_t:String
     Field START:String
     Field END_:String
-    Field EXCEPTION:String
+    Field EXCEPTION_t:String
     Field EXCEPTION_LABEL:String
     Field CLEANUP:String
     Field INIT:String
@@ -36,7 +36,7 @@ Type CommonStrings Extends JObject
     Field START_METHOD_NAME:String
     Field END_METHOD_NAME:String
     Field GET:String
-    Field PROCESS:String
+    Field PROCESS_t:String
     Field GET_INSTANCE:String
     Field GET_LIST:String
     Field RUN:String
@@ -64,10 +64,10 @@ Type CommonStrings Extends JObject
         Self.PLEASE_WAIT_FOR_SERVER = "Please Wait Getting Data From Server..."
         Self.PERIODS = "..."
         Self.LOADING = "Loading..."
-        Self.CONSTRUCTOR = "Constructor"
+        Self.CONSTRUCTOR_t = "Constructor"
         Self.START = "Start"
         Self.END_ = "End"
-        Self.EXCEPTION = "Exception"
+        Self.EXCEPTION_t = "Exception"
         Self.EXCEPTION_LABEL = "Exception: "
         Self.CLEANUP = "cleanup"
         Self.INIT = "init"
@@ -91,7 +91,7 @@ Type CommonStrings Extends JObject
         Self.START_METHOD_NAME = Self.START
         Self.END_METHOD_NAME = "end"
         Self.GET = "get"
-        Self.PROCESS = "process"
+        Self.PROCESS_t = "process"
         Self.GET_INSTANCE = "getInstance"
         Self.GET_LIST = "getList"
         Self.RUN = "run"

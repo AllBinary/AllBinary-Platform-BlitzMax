@@ -3,11 +3,11 @@
 ' juses StdUtil ABHashtable
 
 Type ThreedObjResources Extends JObject
-    Field hashtable:ABHashtable
+    Field hashtable_t:ABHashtable
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_ThreedObjResources()
-        Self.hashtable = StdUtil_S.getInstance().createHashtable()
+        Self.hashtable_t = StdUtil_S.getInstance().createHashtable()
     End Method
 
     Method jinit_ThreedObjResources:ThreedObjResources()
@@ -17,7 +17,7 @@ Type ThreedObjResources Extends JObject
     
 
     Method get:String(resourceName:String)
-        Local resourceName2:String = String(Self.hashtable.get(resourceName))
+        Local resourceName2:String = String(Self.hashtable_t.get(resourceName))
         If resourceName2 <> Null Then
             Return resourceName2
         End If

@@ -33,7 +33,7 @@ Type KeySpecFactory Extends JObject
             End If
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            PreLogUtil_S.putOE(commonStrings_l.EXCEPTION, Self, commonStrings_l.GET_INSTANCE, e)
+            PreLogUtil_S.putOE(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.GET_INSTANCE, e)
             Throw New RuntimeException.jinit_RuntimeException()
         End Try
         Return Null

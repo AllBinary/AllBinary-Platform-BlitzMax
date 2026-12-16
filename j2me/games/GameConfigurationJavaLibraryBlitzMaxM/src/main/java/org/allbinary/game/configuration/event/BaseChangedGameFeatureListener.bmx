@@ -5,14 +5,14 @@
 Type BaseChangedGameFeatureListener Extends JObject Implements GameFeatureListenerInterface
     Field logUtil_t:LogUtil
     Field gameFeatureUtil_t:GameFeatureUtil
-    Field list:BasicArrayList
+    Field list_t:BasicArrayList
     Field changed_BaseChangedGameFeatureListener:Int
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_BaseChangedGameFeatureListener()
         Self.logUtil_t = LogUtil_S.getInstance()
         Self.gameFeatureUtil_t = GameFeatureUtil_S.getInstance()
-        Self.list = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_t = New BasicArrayListD.jinit_BasicArrayListD()
         Self.changed_BaseChangedGameFeatureListener = True
     End Method
 
@@ -29,31 +29,31 @@ Type BaseChangedGameFeatureListener Extends JObject Implements GameFeatureListen
 
     Method onGameFeatureChange(gameFeatureEvent_l:GameFeatureEvent)
         Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(Self.gameFeatureUtil_t.GAME_FEATURE_CHANGED).append(gameFeatureEvent_l.getWhatChanged()).toString(), Self, Self.gameFeatureUtil_t.ON_GAME_FEATURE_CHANGE)
-        Self.list.add(gameFeatureEvent_l.getGameOption())
+        Self.list_t.add(gameFeatureEvent_l.getGameOption())
         Self.setChanged(True)
     End Method
     
 
     Method add(gameFeature:Feature)
-        Self.list.add(gameFeature)
+        Self.list_t.add(gameFeature)
     End Method
     
 
     Method remove(gameFeature:Feature)
-        Self.list.remove(gameFeature)
+        Self.list_t.remove(gameFeature)
     End Method
     
 
     Method setChanged(initialized:Int)
         Self.changed_BaseChangedGameFeatureListener = initialized
         If (Not Self.isChanged()) Then
-            Self.list.clear()
+            Self.list_t.clear()
         End If
     End Method
     
 
     Method isChangedFeature:Int(gameFeature:Feature)
-        Local isChanged:Int = Self.list.contains(gameFeature)
+        Local isChanged:Int = Self.list_t.contains(gameFeature)
         Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
         stringBuffer.append("GameFeature: ")
         stringBuffer.append(StringUtil_S.getInstance().toString(gameFeature))

@@ -9,7 +9,7 @@ Type GeographicMapCellPositionArea Extends GeographicMapCellPositionAreaBase
     Field reusableSurroundingGeographicMapCellPositionList_GeographicMapCellPositionArea:BasicArrayList
     Field surroundingCircularIndexUtil_GeographicMapCellPositionArea:CircularIndexUtil
     Field layerInterface_GeographicMapCellPositionArea:AllBinaryLayer
-    Field LIST_GeographicMapCellPositionArea:BasicArrayList
+    Field LIST_GeographicMapCellPositionArea_t:BasicArrayList
     Field occupyingGeographicMapCellPositionList_GeographicMapCellPositionArea:BasicArrayList
     Field surroundingGeographicMapCellPositionList_GeographicMapCellPositionArea:BasicArrayList
 
@@ -20,9 +20,9 @@ Type GeographicMapCellPositionArea Extends GeographicMapCellPositionAreaBase
         Self.reusableOccupyingGeographicMapCellPositionList_GeographicMapCellPositionArea = New BasicArrayListS.jinit_BasicArrayListS(4)
         Self.reusableSurroundingGeographicMapCellPositionList_GeographicMapCellPositionArea = New BasicArrayListS.jinit_BasicArrayListS(12)
         Self.surroundingCircularIndexUtil_GeographicMapCellPositionArea = CircularIndexUtil_S.createInstance(0)
-        Self.LIST_GeographicMapCellPositionArea = BasicArrayListUtil_S.getInstance().getImmutableInstance()
-        Self.occupyingGeographicMapCellPositionList_GeographicMapCellPositionArea = Self.LIST_GeographicMapCellPositionArea
-        Self.surroundingGeographicMapCellPositionList_GeographicMapCellPositionArea = Self.LIST_GeographicMapCellPositionArea
+        Self.LIST_GeographicMapCellPositionArea_t = BasicArrayListUtil_S.getInstance().getImmutableInstance()
+        Self.occupyingGeographicMapCellPositionList_GeographicMapCellPositionArea = Self.LIST_GeographicMapCellPositionArea_t
+        Self.surroundingGeographicMapCellPositionList_GeographicMapCellPositionArea = Self.LIST_GeographicMapCellPositionArea_t
     End Method
     
 

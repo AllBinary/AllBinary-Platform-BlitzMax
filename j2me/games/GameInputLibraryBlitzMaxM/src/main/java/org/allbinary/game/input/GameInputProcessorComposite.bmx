@@ -27,7 +27,7 @@ Type GameInputProcessorComposite Extends PlayerGameInput
             Local list:BasicArrayList = Self.getGameKeyEventList()
             Self.gameInputProcessorInterface_GameInputProcessorComposite_t.onInput(list)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.UPDATE, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.UPDATE, e)
         End Try
     End Method
     

@@ -5,7 +5,7 @@
 Type Features Extends JObject
     Field logUtil_t:LogUtil
     Field commonStrings_Features_t:CommonStrings
-    Field list_Features:BasicArrayList
+    Field list_Features_t:BasicArrayList
     Field defaultList_Features:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
@@ -17,7 +17,7 @@ Type Features Extends JObject
 
     Method jinit_Features:Features()
         Self.jfields_Features()
-        Self.list_Features = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_Features_t = New BasicArrayListD.jinit_BasicArrayListD()
         Self.defaultList_Features = New BasicArrayListD.jinit_BasicArrayListD()
         Self.init()
         Return Self
@@ -33,9 +33,9 @@ Type Features Extends JObject
     
 
     Method add(gameFeature:Feature)
-        If (Not Self.list_Features.contains(gameFeature)) Then
+        If (Not Self.list_Features_t.contains(gameFeature)) Then
             Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(CommonLabels_S.getInstance().START_LABEL).append(gameFeature.toString()).toString(), Self, Self.commonStrings_Features_t.ADD)
-            Self.list_Features.add(gameFeature)
+            Self.list_Features_t.add(gameFeature)
             GameFeatureEventHandler_S.getInstance().fireEvent(New GameFeatureEvent.jinit_GameFeatureEvent(gameFeature, gameFeature.toString()))
         End If
     End Method
@@ -49,9 +49,9 @@ Type Features Extends JObject
     
 
     Method remove(gameFeature:Feature)
-        If Self.list_Features.contains(gameFeature) Then
+        If Self.list_Features_t.contains(gameFeature) Then
             Self.logUtil_t.putF(Self.commonStrings_Features_t.START, Self, Self.commonStrings_Features_t.REMOVE)
-            Self.list_Features.remove(gameFeature)
+            Self.list_Features_t.remove(gameFeature)
             GameFeatureEventHandler_S.getInstance().fireEvent(New GameFeatureEvent.jinit_GameFeatureEvent(gameFeature, gameFeature.toString()))
         End If
     End Method
@@ -83,7 +83,7 @@ Type Features Extends JObject
             Self.addDefault(MainFeatureFactory_S.getInstance().FULL_SCREEN)
             Self.addDefault(MainFeatureFactory_S.getInstance().LOAD_ONDEMAND)
         Catch e:Exception
-            PreLogUtil_S.putOE(Self.commonStrings_Features_t.EXCEPTION, Self, Self.commonStrings_Features_t.INIT, e)
+            PreLogUtil_S.putOE(Self.commonStrings_Features_t.EXCEPTION_t, Self, Self.commonStrings_Features_t.INIT, e)
         End Try
     End Method
     
@@ -94,7 +94,7 @@ Type Features Extends JObject
     
 
     Method isFeature:Int(gameFeature:Feature)
-        Return Self.list_Features.contains(gameFeature)
+        Return Self.list_Features_t.contains(gameFeature)
     End Method
     
 

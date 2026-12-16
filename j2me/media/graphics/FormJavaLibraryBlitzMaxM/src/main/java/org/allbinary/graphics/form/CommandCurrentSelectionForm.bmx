@@ -29,7 +29,7 @@ Type CommandCurrentSelectionForm Extends ScrollCurrentSelectionForm
     
 
     Method initAnimations()
-        Local nullAnimation:Animation = NullAnimationFactory_S.getFactoryInstance().getInstance(0)
+        Local nullAnimation:Animation = Animation(NullAnimationFactory_S.getFactoryInstance().getInstance(0))
         If 1 Then
             Local index:Int = Self.selectedAnimationArray.Length
             #jl1

@@ -3,11 +3,11 @@
 ' juses StdUtil ABHashtable BasicArrayList
 
 Type GameFeatureChoiceGroups Extends JObject
-    Field hashtable_GameFeatureChoiceGroups:ABHashtable
+    Field hashtable_GameFeatureChoiceGroups_t:ABHashtable
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_GameFeatureChoiceGroups()
-        Self.hashtable_GameFeatureChoiceGroups = StdUtil_S.getInstance().createHashtable()
+        Self.hashtable_GameFeatureChoiceGroups_t = StdUtil_S.getInstance().createHashtable()
     End Method
     
 
@@ -18,12 +18,12 @@ Type GameFeatureChoiceGroups Extends JObject
     
 
     Method get:ABHashtable()
-        Return Self.hashtable_GameFeatureChoiceGroups
+        Return Self.hashtable_GameFeatureChoiceGroups_t
     End Method
     
 
     Method add(name:String, list:BasicArrayList)
-        Self.hashtable_GameFeatureChoiceGroups.put(name, list)
+        Self.hashtable_GameFeatureChoiceGroups_t.put(name, list)
     End Method
 End Type
 

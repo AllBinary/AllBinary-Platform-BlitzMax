@@ -36,7 +36,7 @@ Type BasicTouchButtonCellPositionFactory Extends JObject
 
     Method jinit_BasicTouchButtonCellPositionFactory:BasicTouchButtonCellPositionFactory()
         Self.jfields_BasicTouchButtonCellPositionFactory()
-        Self.logUtil_t.putF(Self.commonStrings_BasicTouchButtonCellPositionFactory_t.START, Self, Self.commonStrings_BasicTouchButtonCellPositionFactory_t.CONSTRUCTOR)
+        Self.logUtil_t.putF(Self.commonStrings_BasicTouchButtonCellPositionFactory_t.START, Self, Self.commonStrings_BasicTouchButtonCellPositionFactory_t.CONSTRUCTOR_t)
         Local touchButtonLocationHelper_l:TouchButtonLocationHelper = New TouchButtonLocationHelper.jinit_TouchButtonLocationHelper()
         Local cellPositionFactory_l:CellPositionFactory = CellPositionFactory_S.getInstance()
         cellPositionFactory_l.init(touchButtonLocationHelper_l.getTotalColumns(), touchButtonLocationHelper_l.getTotalRows())

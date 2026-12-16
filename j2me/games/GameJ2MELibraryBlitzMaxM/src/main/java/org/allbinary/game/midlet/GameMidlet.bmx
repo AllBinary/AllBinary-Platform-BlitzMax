@@ -165,7 +165,7 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
             Super.destroyApp(True)
             PreLogUtil_S.put(Self.commonStrings_t.END_, Self, METHOD_NAME)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, METHOD_NAME, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, METHOD_NAME, e)
         End Try
         Self.logUtil_t.putF(Self.commonStrings_t.END_, Self, METHOD_NAME)
     End Method
@@ -190,7 +190,7 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
                 End If
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "startApp", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "startApp", e)
             Self.destroyApp(False)
             Self.notifyDestroyed()
         End Try
@@ -433,7 +433,7 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
     Method updateFullScreen()
         Local mainFeatureFactory_l:MainFeatureFactory = MainFeatureFactory_S.getInstance()
         Local isFullScreen:Int = Self.features_t.isFeature(mainFeatureFactory_l.FULL_SCREEN)
-        Local displayable_l:Displayable = Self.getDisplay().getCurrent()
+        Local displayable_l:Displayable = Displayable(Self.getDisplay().getCurrent())
         If (Canvas(displayable_l) <> Null) Then
             Local canvas_l:Canvas = Canvas(displayable_l)
             canvas_l.setFullScreenMode(isFullScreen)
@@ -573,7 +573,7 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
         If Self.startedBefore_GameMidlet Then
             Return False
         End If
-        Local displayable_l:Displayable = Self.getDisplay().getCurrent()
+        Local displayable_l:Displayable = Displayable(Self.getDisplay().getCurrent())
         If (DemoCanvas(displayable_l) <> Null) Then
             Local demoCanvas_l:DemoCanvas = DemoCanvas(displayable_l)
             If demoCanvas_l.isDemoLoading() Then

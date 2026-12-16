@@ -69,7 +69,7 @@ Type ReloadTechnology Extends JObject Implements RTSInterface
 
     Method upgrade()
         Self.level_ReloadTechnology :+ 1
-        Local unitTechnologySingletonFactory_l:UnitTechnologySingletonFactory = UnitTechnologySingletonFactory_S.getInstance()
+        Local unitTechnologySingletonFactory_l:UnitTechnologySingletonFactory = UnitTechnologySingletonFactory(UnitTechnologySingletonFactory_S.getInstance())
         unitTechnologySingletonFactory_l.setReload(unitTechnologySingletonFactory_l.getReload() + (Self.getLevel() * 10))
     End Method
     

@@ -45,7 +45,7 @@ Type RotationAnimationFactory_S
 
     Function createFactory:RotationAnimationFactory()
         Local totalAngle:Int = AngleFactory_S.getInstance().TOTAL_ANGLE
-        Return New RotationAnimationFactory.jinit_RotationAnimationFactory(totalAngle, JR.toShort(Int((totalAngle / GameConfigurationCentral_S.getInstance().getGameControlFidelity()))))
+        Return New RotationAnimationFactory.jinit_RotationAnimationFactory(totalAngle, JR.toShort(Int((totalAngle / JR.nzI(GameConfigurationCentral_S.getInstance().getGameControlFidelity())))))
     End Function
 End Type
 

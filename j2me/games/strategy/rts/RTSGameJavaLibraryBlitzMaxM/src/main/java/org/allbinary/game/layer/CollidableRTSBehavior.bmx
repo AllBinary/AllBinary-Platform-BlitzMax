@@ -12,8 +12,8 @@ Type CollidableRTSBehavior Extends CollidableDestroyableDamageableBehavior
     
 
     Method isCollision:Int(ownerLayer:CollidableCompositeLayer, collidableInterfaceCompositeInterface:CollidableCompositeLayer)
-        Local collisionTypeFactory_l:CollisionTypeFactory = CollisionTypeFactory_S.getInstance()
-        Local collisionType_l:CollisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
+        Local collisionTypeFactory_l:CollisionTypeFactory = CollisionTypeFactory(CollisionTypeFactory_S.getInstance())
+        Local collisionType_l:CollisionType = CollisionType(collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer))
         If collisionType_l = collisionTypeFactory_l.PICKUP Then
         ElseIf collisionType_l = collisionTypeFactory_l.COLLISION Then
             Return Super.isCollision(ownerLayer, collidableInterfaceCompositeInterface)
@@ -29,8 +29,8 @@ Type CollidableRTSBehavior Extends CollidableDestroyableDamageableBehavior
     
 
     Method collide(ownerLayer:CollidableCompositeLayer, collidableInterfaceCompositeInterface:CollidableCompositeLayer)
-        Local collisionTypeFactory_l:CollisionTypeFactory = CollisionTypeFactory_S.getInstance()
-        Local collisionType_l:CollisionType = collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer)
+        Local collisionTypeFactory_l:CollisionTypeFactory = CollisionTypeFactory(CollisionTypeFactory_S.getInstance())
+        Local collisionType_l:CollisionType = CollisionType(collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer))
         If collisionType_l = collisionTypeFactory_l.PICKUP Then
         ElseIf collisionType_l = collisionTypeFactory_l.COLLISION Then
             Super.collide(ownerLayer, collidableInterfaceCompositeInterface)

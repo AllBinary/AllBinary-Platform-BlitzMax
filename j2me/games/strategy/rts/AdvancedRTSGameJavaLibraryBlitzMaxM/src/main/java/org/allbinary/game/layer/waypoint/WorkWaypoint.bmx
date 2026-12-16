@@ -17,7 +17,7 @@ Type WorkWaypoint Extends Waypoint
         End If
         Local size:Int = Self.getConnectedWaypointList().size()
         If size > 0 Then
-            Local occupyList:BasicArrayList = Self.ownerLayer.getGeographicMapCellPositionArea().getOccupyingGeographicMapCellPositionList()
+            Local occupyList:BasicArrayList = BasicArrayList(Self.ownerLayer.getGeographicMapCellPositionArea().getOccupyingGeographicMapCellPositionList())
             Local outOfResources:Int = True
             Local geologicalGeographicMapCellPosition_l:GeologicalGeographicMapCellPosition
             Local geologicalResource_l:GeologicalResource

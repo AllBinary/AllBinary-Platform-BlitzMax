@@ -69,7 +69,7 @@ Type DamageTechnology Extends JObject Implements RTSInterface
 
     Method upgrade()
         Self.level_DamageTechnology :+ 1
-        Local unitTechnologySingletonFactory_l:UnitTechnologySingletonFactory = UnitTechnologySingletonFactory_S.getInstance()
+        Local unitTechnologySingletonFactory_l:UnitTechnologySingletonFactory = UnitTechnologySingletonFactory(UnitTechnologySingletonFactory_S.getInstance())
         unitTechnologySingletonFactory_l.setDamage(unitTechnologySingletonFactory_l.getDamage() + (Self.getLevel() * 100))
     End Method
     

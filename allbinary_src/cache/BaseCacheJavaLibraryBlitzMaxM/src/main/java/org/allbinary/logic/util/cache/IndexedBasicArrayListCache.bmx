@@ -24,7 +24,7 @@ Type IndexedBasicArrayListCache Extends BaseBasicArrayListCache Implements Cache
 
     Method init(size:Int)
         If Self.size_IndexedBasicArrayListCache < size Then
-            Self.list.ensureCapacity(size)
+            Self.list_t.ensureCapacity(size)
             If 1 Then
                 Local index:Int = size - 1
                 #jl1
@@ -39,7 +39,7 @@ Type IndexedBasicArrayListCache Extends BaseBasicArrayListCache Implements Cache
     
 
     Method getAt:Object(index:Int)
-        Return Self.list.objectArray[index]
+        Return Self.list_t.objectArray[index]
     End Method
     
 
@@ -48,12 +48,12 @@ Type IndexedBasicArrayListCache Extends BaseBasicArrayListCache Implements Cache
     
 
     Method addObject(anyType:Object)
-        Self.list.add(anyType)
+        Self.list_t.add(anyType)
     End Method
     
 
     Method add(cacheableInterface_l:CacheableInterface)
-        Self.list.add(cacheableInterface_l)
+        Self.list_t.add(cacheableInterface_l)
     End Method
     
 

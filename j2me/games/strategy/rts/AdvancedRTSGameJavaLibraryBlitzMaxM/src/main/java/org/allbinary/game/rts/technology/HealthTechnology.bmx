@@ -69,7 +69,7 @@ Type HealthTechnology Extends JObject Implements RTSInterface
 
     Method upgrade()
         Self.level_HealthTechnology :+ 1
-        Local unitTechnologySingletonFactory_l:UnitTechnologySingletonFactory = UnitTechnologySingletonFactory_S.getInstance()
+        Local unitTechnologySingletonFactory_l:UnitTechnologySingletonFactory = UnitTechnologySingletonFactory(UnitTechnologySingletonFactory_S.getInstance())
         unitTechnologySingletonFactory_l.setHealth(unitTechnologySingletonFactory_l.getHealth() + (Self.getLevel() * 100))
     End Method
     

@@ -27,7 +27,7 @@ Type LevelLayersFinder Extends JObject
         While Self.enumerationUtil_LevelLayersFinder_t.hasMoreElements(enumeration_l)
             layerHashtableCanBeNull = ABHashtable(hashtable.get(Self.enumerationUtil_LevelLayersFinder_t.nextElement(enumeration_l)))
             integerCanBeNull = JInteger(layerHashtableCanBeNull.get(ABLayer_S.jc().ID))
-            cachedIntegerCanBeNull = smallIntegerSingletonFactory_l.getAt(integerCanBeNull.intValue())
+            cachedIntegerCanBeNull = JR.boxInteger(smallIntegerSingletonFactory_l.getAt(integerCanBeNull.intValue()))
             If (Not list.contains(cachedIntegerCanBeNull)) Then
                 list.add(cachedIntegerCanBeNull)
             End If

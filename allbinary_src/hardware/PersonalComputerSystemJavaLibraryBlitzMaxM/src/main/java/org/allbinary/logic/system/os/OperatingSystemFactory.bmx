@@ -58,7 +58,7 @@ Type OperatingSystemFactory Extends JObject
             Return Self.genericOperatingSystem_OperatingSystemFactory_t
         Catch e:Exception
             If LogConfigTypes_S.jc().LOGGING.contains(LogConfigTypeFactory_S.getInstance().FACTORYERROR) Then
-                Self.logUtil_t.put(Self.commonStrings_OperatingSystemFactory_t.EXCEPTION, Self, Self.commonStrings_OperatingSystemFactory_t.GET_INSTANCE, e)
+                Self.logUtil_t.put(Self.commonStrings_OperatingSystemFactory_t.EXCEPTION_t, Self, Self.commonStrings_OperatingSystemFactory_t.GET_INSTANCE, e)
             End If
             Return NoOperatingSystem_S.jc().NO_OPERATING_SYSTEM
         End Try

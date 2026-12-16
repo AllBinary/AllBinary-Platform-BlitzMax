@@ -38,13 +38,13 @@ Type ScoreComparator Extends JObject Implements RecordComparator
             scoreTwo = inputStreamTwo.readLong()
         Catch e:EOFException
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, "compare", e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "compare", e)
         Catch e:IOException
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, "compare", e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "compare", e)
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, "compare", e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "compare", e)
         End Try
         If Self.isHighestBest_ScoreComparator Then
             Return Self.getHighTooLow(scoreOne, scoreTwo)

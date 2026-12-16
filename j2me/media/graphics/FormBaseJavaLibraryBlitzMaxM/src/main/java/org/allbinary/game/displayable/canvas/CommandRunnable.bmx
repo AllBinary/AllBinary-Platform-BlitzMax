@@ -31,7 +31,7 @@ Type CommandRunnable Extends JObject Implements Runnable
             commandListener_l.commandAction(Self.command_CommandRunnable_t, canvas)
             Self.logUtil_t.putF(Self.commonStrings_t.END_RUNNABLE, Self, Self.commonStrings_t.RUN)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.RUN, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.RUN, e)
         End Try
     End Method
 End Type

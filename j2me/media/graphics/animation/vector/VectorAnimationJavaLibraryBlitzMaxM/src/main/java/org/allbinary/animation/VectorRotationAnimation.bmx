@@ -6,7 +6,7 @@ Type VectorRotationAnimation Extends VectorBaseRotationAnimation
     
 
     Method jinit_VectorRotationAnimation:VectorRotationAnimation(currentPoints:Int[][][], basicColor_l:BasicColor, animationBehavior_l:AnimationBehavior)
-        Self.jinit_VectorBaseRotationAnimation(AngleInfo_S.getInstance(JR.toShort(Int((AngleFactory_S.getInstance().TOTAL_ANGLE / currentPoints.Length)))), currentPoints, basicColor_l, animationBehavior_l)
+        Self.jinit_VectorBaseRotationAnimation(AngleInfo_S.getInstance(JR.toShort(Int((AngleFactory_S.getInstance().TOTAL_ANGLE / JR.nzI(currentPoints.Length))))), currentPoints, basicColor_l, animationBehavior_l)
         Self.angleInfo_t.adjustAngle(Self.getFrame())
         Return Self
     End Method

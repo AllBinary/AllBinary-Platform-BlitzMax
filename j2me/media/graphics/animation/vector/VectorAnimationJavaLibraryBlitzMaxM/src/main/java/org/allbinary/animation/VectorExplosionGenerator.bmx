@@ -3,14 +3,14 @@
 ' juses VectorExplosionType VectorAnimationUtil GPoint BasicArrayList Exception BasicArrayListS RandomRotationFactory BasicArrayListD RandomTranslation PointFactory
 
 Type VectorExplosionGenerator Extends JObject
-    Field RANDOM:VectorExplosionType
+    Field RANDOM_t:VectorExplosionType
     Field ROTATION:VectorExplosionType
     Field vectorAnimationUtil_VectorExplosionGenerator_t:VectorAnimationUtil
     Field randomRotationFactory_VectorExplosionGenerator_t:RandomRotationFactory
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_VectorExplosionGenerator()
-        Self.RANDOM = New VectorExplosionType.jinit_VectorExplosionType()
+        Self.RANDOM_t = New VectorExplosionType.jinit_VectorExplosionType()
         Self.ROTATION = New VectorExplosionType.jinit_VectorExplosionType()
         Self.vectorAnimationUtil_VectorExplosionGenerator_t = VectorAnimationUtil_S.getInstance()
         Self.randomRotationFactory_VectorExplosionGenerator_t = RandomRotationFactory_S.getInstance()

@@ -3,11 +3,11 @@
 ' juses BasicArrayListD BasicArrayList OpenGLESImage GL10 Exception Image
 
 Type AllBinaryRendererBase3 Extends JObject
-    Field list:BasicArrayList
+    Field list_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_AllBinaryRendererBase3()
-        Self.list = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
 
     Method jinit_AllBinaryRendererBase3:AllBinaryRendererBase3()
@@ -18,8 +18,8 @@ Type AllBinaryRendererBase3 Extends JObject
 
     Method update(gl:GL10)
         #jl1
-        While Self.list.size() > 0
-            Local openGLESImage_l:OpenGLESImage = OpenGLESImage(Self.list.removeAt(0))
+        While Self.list_t.size() > 0
+            Local openGLESImage_l:OpenGLESImage = OpenGLESImage(Self.list_t.removeAt(0))
             If openGLESImage_l <> Null Then
                 openGLESImage_l.set(gl)
             End If
@@ -28,7 +28,7 @@ Type AllBinaryRendererBase3 Extends JObject
     
 
     Method add(image_l:Image)
-        Self.list.add(image_l)
+        Self.list_t.add(image_l)
     End Method
 End Type
 

@@ -21,7 +21,7 @@ Type PooledThread Extends Thread
     Method jinit_PooledThread:PooledThread(threadPool_l:ThreadPool)
         Self.jinit_Thread(threadPool_l.createName())
         Self.jfields_PooledThread()
-        Self.logUtil_PooledThread_t.putF(Self.commonStrings_PooledThread_t.CONSTRUCTOR, Self, Self.commonStrings_PooledThread_t.CONSTRUCTOR)
+        Self.logUtil_PooledThread_t.putF(Self.commonStrings_PooledThread_t.CONSTRUCTOR_t, Self, Self.commonStrings_PooledThread_t.CONSTRUCTOR_t)
         Self.threadPool_PooledThread_t = threadPool_l
         Return Self
     End Method

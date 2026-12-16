@@ -25,8 +25,8 @@ Type MyRandomFactory Extends JObject
     
 
     Method getNextInt:Int(range:Int)
-        Local div:Int = (JInteger_S.jc().MAX_VALUE / range) + 1
-        Return (Self.rand_MyRandomFactory.nextInt() / div)
+        Local div:Int = (JInteger_S.jc().MAX_VALUE / JR.nzI(range)) + 1
+        Return (Self.rand_MyRandomFactory.nextInt() / JR.nzI(div))
     End Method
     
 

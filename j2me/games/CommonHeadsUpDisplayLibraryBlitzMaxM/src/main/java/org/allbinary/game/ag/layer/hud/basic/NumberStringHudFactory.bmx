@@ -22,7 +22,7 @@ Type NumberStringHudFactory Extends JObject
         Catch e:Exception
             Local logUtil_l:LogUtil = LogUtil_S.getInstance()
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            logUtil_l.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.CONSTRUCTOR, e)
+            logUtil_l.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.CONSTRUCTOR_t, e)
             Throw New RuntimeException.jinit_RuntimeException()
         End Try
         Return Null

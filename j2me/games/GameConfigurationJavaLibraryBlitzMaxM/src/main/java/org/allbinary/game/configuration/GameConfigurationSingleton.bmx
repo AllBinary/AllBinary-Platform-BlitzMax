@@ -3,34 +3,34 @@
 ' juses BasicArrayList ABHashtable BasicArrayListD StdUtil GameConfiguration
 
 Type GameConfigurationSingleton Extends JObject
-    Field list_GameConfigurationSingleton:BasicArrayList
-    Field hashtable_GameConfigurationSingleton:ABHashtable
+    Field list_GameConfigurationSingleton_t:BasicArrayList
+    Field hashtable_GameConfigurationSingleton_t:ABHashtable
     
 
     Method jinit_GameConfigurationSingleton:GameConfigurationSingleton()
-        Self.list_GameConfigurationSingleton = New BasicArrayListD.jinit_BasicArrayListD()
-        Self.hashtable_GameConfigurationSingleton = StdUtil_S.getInstance().createHashtable()
+        Self.list_GameConfigurationSingleton_t = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.hashtable_GameConfigurationSingleton_t = StdUtil_S.getInstance().createHashtable()
         Return Self
     End Method
     
 
     Method getInstanceByName:GameConfiguration(name:String)
-        Return GameConfiguration(Self.hashtable_GameConfigurationSingleton.get(name))
+        Return GameConfiguration(Self.hashtable_GameConfigurationSingleton_t.get(name))
     End Method
     
 
     Method getOptionsBasicArrayList:BasicArrayList()
-        Return Self.list_GameConfigurationSingleton
+        Return Self.list_GameConfigurationSingleton_t
     End Method
     
 
     Method add(gameConfiguration_l:GameConfiguration)
-        Self.list_GameConfigurationSingleton.add(gameConfiguration_l)
+        Self.list_GameConfigurationSingleton_t.add(gameConfiguration_l)
     End Method
     
 
     Method getHashtable:ABHashtable()
-        Return Self.hashtable_GameConfigurationSingleton
+        Return Self.hashtable_GameConfigurationSingleton_t
     End Method
 End Type
 

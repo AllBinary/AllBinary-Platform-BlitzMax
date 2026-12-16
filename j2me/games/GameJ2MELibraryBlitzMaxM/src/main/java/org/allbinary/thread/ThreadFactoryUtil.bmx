@@ -31,17 +31,17 @@ Type ThreadFactoryUtil Extends JObject
         If J2MEUtil_S.isHTML() Then
             If (type_ = DemoCanvas_S.jc().TYPE_) Or (type_ = AllBinaryGameCanvas_S.jc().TYPE_) Then
                 Local demoGameSingleThreadStartRunnable:RunnableCanvasSingleThreadStartRunnable = New RunnableCanvasSingleThreadStartRunnable.jinit_RunnableCanvasSingleThreadStartRunnable(RunnableCanvas(runnable_l))
-                PreLogUtil_S.put(New StringMaker.jinit_StringMaker().append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ").append(StringUtil_S.getInstance().toString(runnable_l)).toString(), Self, commonStrings_l.CONSTRUCTOR)
+                PreLogUtil_S.put(New StringMaker.jinit_StringMaker().append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ").append(StringUtil_S.getInstance().toString(runnable_l)).toString(), Self, commonStrings_l.CONSTRUCTOR_t)
                 Local primaryThreadPool_l:ThreadPool = PrimaryThreadPool_S.getInstance()
                 primaryThreadPool_l.runTask(demoGameSingleThreadStartRunnable)
             Else
-                PreLogUtil_S.put(New StringMaker.jinit_StringMaker().append("Using Pseudo Thread for Runnable under PlayN/HTML5: ").append(StringUtil_S.getInstance().toString(runnable_l)).toString(), Self, commonStrings_l.CONSTRUCTOR)
+                PreLogUtil_S.put(New StringMaker.jinit_StringMaker().append("Using Pseudo Thread for Runnable under PlayN/HTML5: ").append(StringUtil_S.getInstance().toString(runnable_l)).toString(), Self, commonStrings_l.CONSTRUCTOR_t)
                 Local primaryThreadPool_l:ThreadPool = PrimaryThreadPool_S.getInstance()
                 primaryThreadPool_l.runTask(runnable_l)
             End If
         End If
         Local thread_l:Thread = New Thread.jinit_Thread(runnable_l, runnable_l.toString())
-        Self.logUtil_t.putF(thread_l.toString(), Self, commonStrings_l.CONSTRUCTOR)
+        Self.logUtil_t.putF(thread_l.toString(), Self, commonStrings_l.CONSTRUCTOR_t)
         Return thread_l
     End Method
     

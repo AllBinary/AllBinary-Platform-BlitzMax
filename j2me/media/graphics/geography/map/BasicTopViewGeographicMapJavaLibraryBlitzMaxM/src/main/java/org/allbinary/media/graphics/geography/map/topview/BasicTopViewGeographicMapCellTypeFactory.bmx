@@ -15,18 +15,18 @@ Type BasicTopViewGeographicMapCellTypeFactory Extends GeographicMapCellTypeFacto
 
     Method jinit_BasicTopViewGeographicMapCellTypeFactory:BasicTopViewGeographicMapCellTypeFactory(tileTypeToTileIdsMap:ABHashtable, maxTileId:Int)
         Self.jinit_GeographicMapCellTypeFactory()
-        Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-        Self.logUtil_t.putF(commonStrings_l.START, Self, commonStrings_l.CONSTRUCTOR)
+        Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+        Self.logUtil_t.putF(commonStrings_l.START, Self, commonStrings_l.CONSTRUCTOR_t)
         Self.maxTileId_BasicTopViewGeographicMapCellTypeFactory = maxTileId
-        Local basicTopViewGeographicMapStrings_l:BasicTopViewGeographicMapStrings = BasicTopViewGeographicMapStrings_S.getInstance()
-        Local geographicMapCellTypeFactory_l:GeographicMapCellTypeFactory = GeographicMapCellTypeFactory_S.getInstance()
+        Local basicTopViewGeographicMapStrings_l:BasicTopViewGeographicMapStrings = BasicTopViewGeographicMapStrings(BasicTopViewGeographicMapStrings_S.getInstance())
+        Local geographicMapCellTypeFactory_l:GeographicMapCellTypeFactory = GeographicMapCellTypeFactory(GeographicMapCellTypeFactory_S.getInstance())
         Local geographicMapCellTypeArray:GeographicMapCellType[] = geographicMapCellTypeFactory_l.getGeographicMapCellTypeArray()
         Local type_:Int = 0
         If geographicMapCellTypeArray[type_] = Null Then
             New RaceTrackGeographicMapCellType.jinit_RaceTrackGeographicMapCellType(CommonStrings_S.getInstance().UNKNOWN, type_, 999, 0)
         Else
         End If
-        Local BLOCK_CELL_TYPE:BasicTopViewGeographicMapCellType = BasicTopViewGeographicMapCellType_S.createType(basicTopViewGeographicMapStrings_l.DEFAULT_, 1, 1)
+        Local BLOCK_CELL_TYPE:BasicTopViewGeographicMapCellType = BasicTopViewGeographicMapCellType(BasicTopViewGeographicMapCellType_S.createType(basicTopViewGeographicMapStrings_l.DEFAULT_, 1, 1))
         Local OFF_MAP_CELL_TYPE:BasicTopViewGeographicMapCellType = BLOCK_CELL_TYPE
         Local FLOOR_CELL_TYPE:BasicTopViewGeographicMapCellType = BLOCK_CELL_TYPE
         Local DOOR_CELL_TYPE:BasicTopViewGeographicMapCellType = BLOCK_CELL_TYPE

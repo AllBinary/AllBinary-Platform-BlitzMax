@@ -29,7 +29,7 @@ Type TextItemNumberVisitor Extends Visitor
                     TextNotificationUtil_S.getInstance().fireError("Numbers Only")
                 Catch e:Exception
                     Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-                    Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.VISIT, e)
+                    Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.VISIT, e)
                 End Try
                 Return BooleanFactory_S.getInstance().FALSE_
             End If

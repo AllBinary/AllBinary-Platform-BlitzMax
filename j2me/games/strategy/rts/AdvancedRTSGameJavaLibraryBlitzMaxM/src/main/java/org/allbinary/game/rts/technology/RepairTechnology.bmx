@@ -69,7 +69,7 @@ Type RepairTechnology Extends JObject Implements RTSInterface
 
     Method upgrade()
         Self.level_RepairTechnology :+ 1
-        Local unitTechnologySingletonFactory_l:UnitTechnologySingletonFactory = UnitTechnologySingletonFactory_S.getInstance()
+        Local unitTechnologySingletonFactory_l:UnitTechnologySingletonFactory = UnitTechnologySingletonFactory(UnitTechnologySingletonFactory_S.getInstance())
         unitTechnologySingletonFactory_l.setRepair(unitTechnologySingletonFactory_l.getRepair() + (Self.getLevel() * 10))
     End Method
     

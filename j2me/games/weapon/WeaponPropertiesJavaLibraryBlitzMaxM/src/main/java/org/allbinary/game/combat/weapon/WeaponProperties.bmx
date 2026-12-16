@@ -23,7 +23,7 @@ Type WeaponProperties Extends SimpleWeaponProperties
         If ((speed < Self.MAX_WeaponProperties) And (speed <> 0:Long)) And (Not WeaponProperties_S.jc().messageSent) Then
             Local MESSAGE:String = "Danger Danger Danger: Speed probably to slow if using 1 degree calculations as velocity for a single axis could be below 1024: "
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            PreLogUtil_S.put(New StringMaker.jinit_StringMaker().append(MESSAGE).appendlong(speed).toString(), Self, commonStrings_l.CONSTRUCTOR)
+            PreLogUtil_S.put(New StringMaker.jinit_StringMaker().append(MESSAGE).appendlong(speed).toString(), Self, commonStrings_l.CONSTRUCTOR_t)
             WeaponProperties_S.jc().messageSent = True
         End If
         Self.setReloadTime(reloadTime)
@@ -34,7 +34,7 @@ Type WeaponProperties Extends SimpleWeaponProperties
         If dissipation <> Self.ZERO_WeaponProperties Then
             Local unscaledDamage:Long = Self.speed_WeaponProperties.getUnscaled() * Long(damage)
             Local scaledDissipation:Int = dissipation * Self.speed_WeaponProperties.getScaledFactorValue()
-            Local value:Long = (unscaledDamage / Long(scaledDissipation))
+            Local value:Long = (unscaledDamage / JR.nzL(Long(scaledDissipation)))
             Self.setRange(Int((value * 9:Long)) / 10)
         End If
         Return Self
@@ -72,7 +72,7 @@ Type WeaponProperties Extends SimpleWeaponProperties
     
 
     Method getDamageI:Int(range:Int)
-        Return (Self.getDamage() - ((Self.getDissipation() * range) / Self.speed_WeaponProperties.getScaled()))
+        Return (Self.getDamage() - ((Self.getDissipation() * range) / JR.nzI(Self.speed_WeaponProperties.getScaled())))
     End Method
     
 

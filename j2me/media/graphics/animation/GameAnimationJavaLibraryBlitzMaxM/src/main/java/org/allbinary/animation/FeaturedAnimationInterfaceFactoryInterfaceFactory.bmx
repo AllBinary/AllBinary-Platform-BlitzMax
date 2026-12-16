@@ -27,7 +27,7 @@ Type FeaturedAnimationInterfaceFactoryInterfaceFactory Extends FeaturedResourceF
             While index < size
             Local featureInterface:FeatureResourceAnimationInterfaceFactoryInterface = FeatureResourceAnimationInterfaceFactoryInterface(list.objectArray[index])
             If featureInterface.isFeature() Then
-                Local rectangle_l:Rectangle = featureInterface.getRectangle(resource)
+                Local rectangle_l:Rectangle = Rectangle(featureInterface.getRectangle(resource))
                 If rectangle_l <> RectangleFactory_S.jc().SINGLETON Then
                     Return New Rectangle.jinit_Rectangle(pointFactory_l.createXY(x, y), ((rectangle_l.getWidth() * scale) Sar 1), ((rectangle_l.getHeight() * scale) Sar 1))
                 End If
@@ -62,7 +62,7 @@ Type FeaturedAnimationInterfaceFactoryInterfaceFactory Extends FeaturedResourceF
             featureInterface = FeatureResourceAnimationInterfaceFactoryInterface(list.objectArray[index])
             If featureInterface.isFeature() Then
                 resourceTypeAvailableList.add(featureInterface)
-                animationInterfaceFactoryInterface_l = featureInterface.getBasicAnimationInterfaceFactoryInstance(resource)
+                animationInterfaceFactoryInterface_l = BasicAnimationInterfaceFactoryInterface(featureInterface.getBasicAnimationInterfaceFactoryInstance(resource))
                 If animationInterfaceFactoryInterface_l <> NullAnimationFactory_S.jc().NULL_NOT_FOR_USE_ANIMATION_FACTORY Then
                     Return animationInterfaceFactoryInterface_l
                 End If

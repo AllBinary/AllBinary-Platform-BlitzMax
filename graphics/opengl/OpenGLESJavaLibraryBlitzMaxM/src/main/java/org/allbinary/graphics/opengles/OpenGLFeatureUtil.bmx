@@ -7,9 +7,9 @@ Type OpenGLFeatureUtil Extends JObject
     
 
     Method jinit_OpenGLFeatureUtil:OpenGLFeatureUtil()
-        Local openGLConfiguration_l:OpenGLConfiguration = OpenGLConfiguration_S.getInstance()
-        Local features_l:Features = Features_S.getInstance()
-        Local openGLFeatureFactory_l:OpenGLFeatureFactory = OpenGLFeatureFactory_S.getInstance()
+        Local openGLConfiguration_l:OpenGLConfiguration = OpenGLConfiguration(OpenGLConfiguration_S.getInstance())
+        Local features_l:Features = Features(Features_S.getInstance())
+        Local openGLFeatureFactory_l:OpenGLFeatureFactory = OpenGLFeatureFactory(OpenGLFeatureFactory_S.getInstance())
         Self.anyThreed_OpenGLFeatureUtil = openGLConfiguration_l.isOpenGL() And (features_l.isFeature(openGLFeatureFactory_l.OPENGL_2D_AND_3D) Or features_l.isFeature(openGLFeatureFactory_l.OPENGL_3D))
         Return Self
     End Method

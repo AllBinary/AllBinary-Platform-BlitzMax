@@ -17,7 +17,7 @@ Type GameConfigurationTextInput Extends JObject
         Self.jfields_GameConfigurationTextInput()
         Self.setText(text)
         Self.setLabel(label)
-        GameConfigurationTextInput_S.jc().hashtable.put(Self.getLabel(), Self)
+        GameConfigurationTextInput_S.jc().hashtable_t.put(Self.getLabel(), Self)
         Return Self
     End Method
     
@@ -44,7 +44,7 @@ End Type
 
 Type GameConfigurationTextInput_S
     Global jinst:GameConfigurationTextInput_S
-    Field hashtable:ABHashtable
+    Field hashtable_t:ABHashtable
     Field SIMULATOR_IP:GameConfigurationTextInput
     Field SIMULATOR_PORT:GameConfigurationTextInput
 
@@ -57,7 +57,7 @@ Type GameConfigurationTextInput_S
     End Function
 
     Method jclinit()
-        Self.hashtable = StdUtil_S.getInstance().createHashtable()
+        Self.hashtable_t = StdUtil_S.getInstance().createHashtable()
         Self.SIMULATOR_IP = New GameConfigurationTextInput.jinit_GameConfigurationTextInput("IP: ", "192.168.1.3")
         Self.SIMULATOR_PORT = New GameConfigurationTextInput.jinit_GameConfigurationTextInput("Port: ", "8010")
     End Method
@@ -65,13 +65,13 @@ Type GameConfigurationTextInput_S
 
     Function update(textField_l:TextField)
         Local anyType:Object = textField_l.getLabel()
-        Local gameConfigurationTextInput_l:GameConfigurationTextInput = GameConfigurationTextInput(GameConfigurationTextInput_S.jc().hashtable.get(anyType))
+        Local gameConfigurationTextInput_l:GameConfigurationTextInput = GameConfigurationTextInput(GameConfigurationTextInput_S.jc().hashtable_t.get(anyType))
         gameConfigurationTextInput_l.setText(textField_l.getString())
     End Function
     
 
     Function getHashtable:ABHashtable()
-        Return GameConfigurationTextInput_S.jc().hashtable
+        Return GameConfigurationTextInput_S.jc().hashtable_t
     End Function
 End Type
 

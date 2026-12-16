@@ -1,6 +1,6 @@
 ' Generated Code Do Not Modify
 ' package javax.microedition.khronos.opengles
-' juses Buffer FloatBuffer IntBuffer
+' juses GL10 Buffer FloatBuffer IntBuffer
 
 Interface GL11 Extends GL10
     Method glBindBuffer(target:Int, buffer_l:Int)

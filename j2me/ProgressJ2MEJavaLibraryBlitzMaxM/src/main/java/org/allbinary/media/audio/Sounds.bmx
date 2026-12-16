@@ -39,7 +39,7 @@ Type Sounds Extends JObject
             While i < soundInterfaceArray.Length
             Local soundInterface:Sound = soundInterfaceArray[i]
             If soundInterface <> Null Then
-                indexInteger = smallIntegerSingletonFactory_l.getAt(i)
+                indexInteger = JR.boxInteger(smallIntegerSingletonFactory_l.getAt(i))
                 indexString = indexInteger.toString()
                 stringBuffer.delete_(0, stringBuffer.length())
                 stringBuffer.append(commonLabels_l.INDEX_LABEL)

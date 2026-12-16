@@ -27,7 +27,7 @@ Type RTSLayerUtil Extends JObject
         ElseIf lastLevel < currentLevel Then
             reloadTime = reloadTime - 50:Long
         End If
-        Local newWeaponProperties:WeaponProperties = New WeaponProperties.jinit_WeaponProperties(reloadTime, weaponProperties_l.getTargetingTime(), weaponProperties_l.getSpeed().getUnscaled(), (weaponProperties_l.getDamage() / lastLevel) * currentLevel, weaponProperties_l.getDissipation())
+        Local newWeaponProperties:WeaponProperties = New WeaponProperties.jinit_WeaponProperties(reloadTime, weaponProperties_l.getTargetingTime(), weaponProperties_l.getSpeed().getUnscaled(), (weaponProperties_l.getDamage() / JR.nzI(lastLevel)) * currentLevel, weaponProperties_l.getDissipation())
         Return newWeaponProperties
     End Method
     
@@ -67,12 +67,12 @@ Type RTSLayerUtil Extends JObject
     
 
     Method getCostExponential:Long(cost:Long)
-        Return (((cost * cost) * cost) / (cost * 1000:Long))
+        Return (((cost * cost) * cost) / JR.nzL((cost * 1000:Long)))
     End Method
     
 
     Method getWeaponPropertiesCost:Int(weaponProperties_l:WeaponProperties)
-        Local cost:Long = (Long((weaponProperties_l.getDamage() + weaponProperties_l.getRange())) + ((Self.MAX_RELOAD_TIME_RTSLayerUtil / weaponProperties_l.getReloadTime()) Sar 1))
+        Local cost:Long = (Long((weaponProperties_l.getDamage() + weaponProperties_l.getRange())) + ((Self.MAX_RELOAD_TIME_RTSLayerUtil / JR.nzL(weaponProperties_l.getReloadTime())) Sar 1))
         cost = Self.getCostExponential(cost)
         Return Int(cost)
     End Method

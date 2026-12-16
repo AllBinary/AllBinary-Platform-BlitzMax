@@ -106,7 +106,7 @@ Type MultipleScrollSelectionHorizontalForm Extends ScrollSelectionForm Implement
                 Wend
             End If
         Catch e:Exception
-            PreLogUtil_S.put(Self.commonStrings_t.EXCEPTION, Self, Self.canvasStrings_t.PAINT)
+            PreLogUtil_S.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.canvasStrings_t.PAINT)
         End Try
     End Method
 End Type
@@ -126,7 +126,7 @@ Type MultipleScrollSelectionHorizontalForm_S
     End Method
     
 
-    Function createForm:ScrollSelectionForm(title:String, items:ABCustomItem[], rectangle_l:Rectangle, formType_l:FormType, border:Int, backgroundBasicColor:BasicColor, foregroundBasicColor:BasicColor)
+    Function createForm_a7:ScrollSelectionForm(title:String, items:ABCustomItem[], rectangle_l:Rectangle, formType_l:FormType, border:Int, backgroundBasicColor:BasicColor, foregroundBasicColor:BasicColor)
         Local scrollSelectionForm_l:ScrollSelectionForm = New MultipleScrollSelectionHorizontalForm.jinit_MultipleScrollSelectionHorizontalForm(title, items, ItemPaintableFactory_S.getInstance(), border, backgroundBasicColor, foregroundBasicColor)
         scrollSelectionForm_l.init(rectangle_l, formType_l)
         Return scrollSelectionForm_l

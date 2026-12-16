@@ -39,7 +39,7 @@ Type HighScoreRunnable Extends ARunnable
             logUtil_l.putF(stringMaker_l.append("HighScoresCanvas - Now that the canvas has completed repaint go ahead and fetch the scores: ").appendlong(currentTimeMillis).toString(), Self, commonStrings_l.RUN)
             highScoresCanvas_l.executeUpdate()
         Catch e:Exception
-            logUtil_l.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.RUN, e)
+            logUtil_l.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.RUN, e)
         End Try
     End Method
 End Type

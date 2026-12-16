@@ -86,8 +86,8 @@ Type CurrentlyPressedTouchButtonSingletonDebug Extends CurrentlyPressedTouchButt
     
 
     Method removeAt:TouchButtonInput(index:Int)
-        Local touchButtonInput_l:TouchButtonInput = Super.removeAt(index)
-        Self.listString_CurrentlyPressedTouchButtonSingletonDebug = Self.list.toString()
+        Local touchButtonInput_l:TouchButtonInput = TouchButtonInput(Super.removeAt(index))
+        Self.listString_CurrentlyPressedTouchButtonSingletonDebug = Self.list_t.toString()
         Self.string__CurrentlyPressedTouchButtonSingletonDebug_t = New StringMaker.jinit_StringMaker().append(Self.listString_CurrentlyPressedTouchButtonSingletonDebug).append(Self.appendText_CurrentlyPressedTouchButtonSingletonDebug).toString()
         Return touchButtonInput_l
     End Method
@@ -95,7 +95,7 @@ Type CurrentlyPressedTouchButtonSingletonDebug Extends CurrentlyPressedTouchButt
 
     Method remove:Int(touchButtonInput_l:TouchButtonInput)
         Local isRemoved:Int = Super.remove(touchButtonInput_l)
-        Self.listString_CurrentlyPressedTouchButtonSingletonDebug = Self.list.toString()
+        Self.listString_CurrentlyPressedTouchButtonSingletonDebug = Self.list_t.toString()
         Self.string__CurrentlyPressedTouchButtonSingletonDebug_t = New StringMaker.jinit_StringMaker().append(Self.listString_CurrentlyPressedTouchButtonSingletonDebug).append(Self.appendText_CurrentlyPressedTouchButtonSingletonDebug).toString()
         Return isRemoved
     End Method
@@ -103,7 +103,7 @@ Type CurrentlyPressedTouchButtonSingletonDebug Extends CurrentlyPressedTouchButt
 
     Method add(touchButtonInput_l:TouchButtonInput)
         Super.add(touchButtonInput_l)
-        Self.listString_CurrentlyPressedTouchButtonSingletonDebug = Self.list.toString()
+        Self.listString_CurrentlyPressedTouchButtonSingletonDebug = Self.list_t.toString()
         Self.string__CurrentlyPressedTouchButtonSingletonDebug_t = New StringMaker.jinit_StringMaker().append(Self.listString_CurrentlyPressedTouchButtonSingletonDebug).append(Self.appendText_CurrentlyPressedTouchButtonSingletonDebug).toString()
     End Method
     

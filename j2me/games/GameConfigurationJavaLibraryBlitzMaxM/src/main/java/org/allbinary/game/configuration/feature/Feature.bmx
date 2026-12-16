@@ -26,7 +26,7 @@ End Type
 
 Type Feature_S
     Global jinst:Feature_S
-    Field hashtable:ABHashtable
+    Field hashtable_t:ABHashtable
 
     Function jc:Feature_S()
         If jinst = Null Then
@@ -37,17 +37,17 @@ Type Feature_S
     End Function
 
     Method jclinit()
-        Self.hashtable = StdUtil_S.getInstance().createHashtable()
+        Self.hashtable_t = StdUtil_S.getInstance().createHashtable()
     End Method
     
 
     Function getInstance:Feature(name:String)
-        Return Feature(Feature_S.jc().hashtable.get(name))
+        Return Feature(Feature_S.jc().hashtable_t.get(name))
     End Function
     
 
     Function add(name:String, gameFeature:Feature)
-        Feature_S.jc().hashtable.put(name, gameFeature)
+        Feature_S.jc().hashtable_t.put(name, gameFeature)
     End Function
 End Type
 

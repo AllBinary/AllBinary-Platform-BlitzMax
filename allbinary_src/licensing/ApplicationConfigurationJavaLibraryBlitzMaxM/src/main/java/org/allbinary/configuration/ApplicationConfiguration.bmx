@@ -7,7 +7,7 @@ Type ApplicationConfiguration Extends JObject
     Field fullscreen_ApplicationConfiguration:Int
     Field showTitleBar_ApplicationConfiguration:Int
     Field progressBarView_ApplicationConfiguration:Int
-    Field FILE_ApplicationConfiguration:String
+    Field FILE_ApplicationConfiguration_t:String
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_ApplicationConfiguration()
@@ -15,21 +15,21 @@ Type ApplicationConfiguration Extends JObject
         Self.fullscreen_ApplicationConfiguration = True
         Self.showTitleBar_ApplicationConfiguration = False
         Self.progressBarView_ApplicationConfiguration = False
-        Self.FILE_ApplicationConfiguration = "ReloadConfiguration.dat"
+        Self.FILE_ApplicationConfiguration_t = "ReloadConfiguration.dat"
     End Method
     
 
     Method jinit_ApplicationConfiguration:ApplicationConfiguration()
         Self.jfields_ApplicationConfiguration()
         Try
-            If FileFactory_S.getInstance().isFile(Self.FILE_ApplicationConfiguration) Then
+            If FileFactory_S.getInstance().isFile(Self.FILE_ApplicationConfiguration_t) Then
                 Self.read()
             Else
                 Self.write()
             End If
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.CONSTRUCTOR, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.CONSTRUCTOR_t, e)
         End Try
         Return Self
     End Method
@@ -37,7 +37,7 @@ Type ApplicationConfiguration Extends JObject
 
     Method read()
         Local fileInputStreamFactory:FileStreamFactory = FileStreamFactory_S.getInstance()
-        Local fileInputStream:InputStream = fileInputStreamFactory.getFileInputStreamInstance(StringUtil_S.getInstance().EMPTY_STRING, Self.FILE_ApplicationConfiguration)
+        Local fileInputStream:InputStream = fileInputStreamFactory.getFileInputStreamInstance(StringUtil_S.getInstance().EMPTY_STRING, Self.FILE_ApplicationConfiguration_t)
         Local dataInputStream:AbDataInputStream = New AbDataInputStream.jinit_AbDataInputStream(fileInputStream)
         Local fullScreen:Int = dataInputStream.readInt()
         If fullScreen = 0 Then
@@ -72,7 +72,7 @@ Type ApplicationConfiguration Extends JObject
         Try
             Self.logUtil_t.putF("Write Configuration: " + Self.toString(), Self, "write")
             Local fileInputStreamFactory:FileStreamFactory = FileStreamFactory_S.getInstance()
-            Local fileOutputStream:OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil_S.getInstance().EMPTY_STRING, Self.FILE_ApplicationConfiguration)
+            Local fileOutputStream:OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil_S.getInstance().EMPTY_STRING, Self.FILE_ApplicationConfiguration_t)
             Local dataOutputStream:AbDataOutputStream = New AbDataOutputStream.jinit_AbDataOutputStream(fileOutputStream)
             closeable_l = dataOutputStream
             If Self.isFullscreen() Then

@@ -4,13 +4,13 @@
 
 Type GeographicMapDirectionUtil Extends JObject
     Field MESSAGE_GeographicMapDirectionUtil:String
-    Field ERROR_GeographicMapDirectionUtil:String
+    Field ERROR_GeographicMapDirectionUtil_t:String
     Field EQUAL_GeographicMapDirectionUtil:String
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_GeographicMapDirectionUtil()
         Self.MESSAGE_GeographicMapDirectionUtil = "Cell Position should have been cached!!!"
-        Self.ERROR_GeographicMapDirectionUtil = "Error: "
+        Self.ERROR_GeographicMapDirectionUtil_t = "Error: "
         Self.EQUAL_GeographicMapDirectionUtil = " == "
     End Method
     
@@ -26,7 +26,7 @@ Type GeographicMapDirectionUtil Extends JObject
         Local fromRow:Int = fromGeographicMapCellPosition.getRow()
         Local goColumn:Int = toGeographicMapCellPosition.getColumn()
         Local goRow:Int = toGeographicMapCellPosition.getRow()
-        Local directionFactory_l:DirectionFactory = DirectionFactory_S.getInstance()
+        Local directionFactory_l:DirectionFactory = DirectionFactory(DirectionFactory_S.getInstance())
         If (fromColumn - 1) = goColumn Then
             Return directionFactory_l.LEFT
         ElseIf (fromColumn + 1) = goColumn Then
@@ -49,7 +49,7 @@ Type GeographicMapDirectionUtil Extends JObject
         Local fromRow:Int = fromGeographicMapCellPosition.getRow()
         Local goColumn:Int = toGeographicMapCellPosition.getColumn()
         Local goRow:Int = toGeographicMapCellPosition.getRow()
-        Local directionFactory_l:DirectionFactory = DirectionFactory_S.getInstance()
+        Local directionFactory_l:DirectionFactory = DirectionFactory(DirectionFactory_S.getInstance())
         If fromRow = goRow Then
             If (fromColumn - 1) = goColumn Then
                 Return directionFactory_l.LEFT
@@ -88,7 +88,7 @@ Type GeographicMapDirectionUtil Extends JObject
         Local fromRow:Int = fromGeographicMapCellPosition.getRow()
         Local goColumn:Int = toGeographicMapCellPosition.getColumn()
         Local goRow:Int = toGeographicMapCellPosition.getRow()
-        Local directionFactory_l:DirectionFactory = DirectionFactory_S.getInstance()
+        Local directionFactory_l:DirectionFactory = DirectionFactory(DirectionFactory_S.getInstance())
         If fromColumn > goColumn Then
             Return directionFactory_l.LEFT
         ElseIf fromColumn < goColumn Then
@@ -110,7 +110,7 @@ Type GeographicMapDirectionUtil Extends JObject
         Local fromRow:Int = fromGeographicMapCellPosition.getRow()
         Local goColumn:Int = toGeographicMapCellPosition.getColumn()
         Local goRow:Int = toGeographicMapCellPosition.getRow()
-        Local directionFactory_l:DirectionFactory = DirectionFactory_S.getInstance()
+        Local directionFactory_l:DirectionFactory = DirectionFactory(DirectionFactory_S.getInstance())
         If fromGeographicMapCellPosition = toGeographicMapCellPosition Then
             Return directionFactory_l.NO_DIRECTION
         ElseIf fromRow = goRow Then
@@ -137,7 +137,7 @@ Type GeographicMapDirectionUtil Extends JObject
             End If
         End If
         Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
-        stringBuffer.append(Self.ERROR_GeographicMapDirectionUtil)
+        stringBuffer.append(Self.ERROR_GeographicMapDirectionUtil_t)
         stringBuffer.append(CellPosition_S.toStringCellPosition(fromGeographicMapCellPosition))
         stringBuffer.append(Self.EQUAL_GeographicMapDirectionUtil)
         stringBuffer.append(CellPosition_S.toStringCellPosition(toGeographicMapCellPosition))

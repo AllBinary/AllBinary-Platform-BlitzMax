@@ -19,7 +19,7 @@ Type ImageArrayBaseRotationAnimation Extends RotationAnimation
     
 
     Method jinit_ImageArrayBaseRotationAnimation:ImageArrayBaseRotationAnimation(originalImageArray:Image[], angleInfo_l:AngleInfo, animationBehavior_l:AnimationBehavior)
-        Self.jinit_RotationAnimation(angleInfo_l, CircularIndexUtil_S.createInstance(360 / angleInfo_l.getAngleIncrementInfo().getAngleIncrement()), animationBehavior_l)
+        Self.jinit_RotationAnimation(angleInfo_l, CircularIndexUtil_S.createInstance(360 / JR.nzI(angleInfo_l.getAngleIncrementInfo().getAngleIncrement())), animationBehavior_l)
         Self.jfields_ImageArrayBaseRotationAnimation()
         Self.originalImageArray_ImageArrayBaseRotationAnimation = originalImageArray
         Self.setImageArray(Self.imageModifierUtil_ImageArrayBaseRotationAnimation_t.getImageArray(originalImageArray))

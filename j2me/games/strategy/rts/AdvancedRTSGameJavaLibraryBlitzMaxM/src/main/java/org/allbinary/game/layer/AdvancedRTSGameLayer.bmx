@@ -120,9 +120,9 @@ Type AdvancedRTSGameLayer Extends RTSLayer Implements DestroyedEventListenerInte
     Method buildingChase:Int(allbinaryLayer_l:AllBinaryLayer, cellPosition:GeographicMapCellPosition)
         Local geographicMapCellPosition_l:GeographicMapCellPosition = Self.getCurrentGeographicMapCellPosition()
         Local buildingDirection:Direction = GeographicMapDirectionUtil_S.getInstance().getDirectionFromCellPositionToAdjacentCellPosition(geographicMapCellPosition_l, cellPosition)
-        Local angleInfo_l:AngleInfo = Self.getRotationAnimationInterface().getAngleInfoP()
+        Local angleInfo_l:AngleInfo = AngleInfo(Self.getRotationAnimationInterface().getAngleInfoP())
         Local angle:Int = FrameUtil_S.getInstance().adjustAngleToFrameAngle(angleInfo_l.getAngle() + 90)
-        Local gameKeyEventFactory_l:GameKeyEventFactory = GameKeyEventFactory_S.getInstance()
+        Local gameKeyEventFactory_l:GameKeyEventFactory = GameKeyEventFactory(GameKeyEventFactory_S.getInstance())
         If buildingDirection = DirectionFactory_S.getInstance().UP Then
             Self.rtsLayer2LogHelper_t.buildingAbove(Self)
             If (angle > 180) And (angle < 360) Then
@@ -202,13 +202,13 @@ Type AdvancedRTSGameLayer Extends RTSLayer Implements DestroyedEventListenerInte
         Super.setSelected(selected)
         If Self.debug Then
             If selected Then
-                Self.waypointLogHelperP = WaypointSelectedLogHelper_S.getInstance()
-                Self.waypoint2LogHelperP = Waypoint2SelectedLogHelper_S.getInstance()
-                Self.waypointRunnableLogHelperP = WaypointRunnableSelectedLogHelper_S.getInstance()
+                Self.waypointLogHelperP = WaypointLogHelper(WaypointSelectedLogHelper_S.getInstance())
+                Self.waypoint2LogHelperP = Waypoint2LogHelper(Waypoint2SelectedLogHelper_S.getInstance())
+                Self.waypointRunnableLogHelperP = WaypointRunnableLogHelper(WaypointRunnableSelectedLogHelper_S.getInstance())
             Else
-                Self.waypointLogHelperP = WaypointLogHelper_S.getInstance()
-                Self.waypoint2LogHelperP = Waypoint2LogHelper_S.getInstance()
-                Self.waypointRunnableLogHelperP = WaypointRunnableLogHelper_S.getInstance()
+                Self.waypointLogHelperP = WaypointLogHelper(WaypointLogHelper_S.getInstance())
+                Self.waypoint2LogHelperP = Waypoint2LogHelper(Waypoint2LogHelper_S.getInstance())
+                Self.waypointRunnableLogHelperP = WaypointRunnableLogHelper(WaypointRunnableLogHelper_S.getInstance())
             End If
         End If
     End Method
@@ -223,7 +223,7 @@ Type AdvancedRTSGameLayer Extends RTSLayer Implements DestroyedEventListenerInte
                 waypoint.reset()
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "onDestroyed", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "onDestroyed", e)
         End Try
     End Method
 End Type
@@ -244,8 +244,8 @@ Type AdvancedRTSGameLayer_S
     
 
     Function createSimulated:AdvancedRTSGameLayer()
-        Local nullAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = NullAnimationFactory_S.getFactoryInstance()
-        Local nullIndexedAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = NullIndexedAnimationFactory_S.getFactoryInstance()
+        Local nullAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = AnimationInterfaceFactoryInterface(NullAnimationFactory_S.getFactoryInstance())
+        Local nullIndexedAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = AnimationInterfaceFactoryInterface(NullIndexedAnimationFactory_S.getFactoryInstance())
         Return New AdvancedRTSGameLayer.jinit_AdvancedRTSGameLayer(RemoteInfo_S.jc().REMOTE_INFO, NullPathFindingLayer_S.jc().NULL_PATH_FINDING_LAYER, AdvancedRTSProperties_S.createPropertiesSimulated(), GroupFactory_S.getInstance().NULL_GROUP_ARRAY, StringUtil_S.getInstance().EMPTY_STRING, StringUtil_S.getInstance().EMPTY_STRING, Health_S.jc().NULL_HEALTH, NullRTSFormInputFactory_S.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory_S.getFactoryInstance(), RectangleFactory_S.jc().SINGLETON, 0, 0, New TileLayerPositionIntoViewPosition.jinit_TileLayerPositionIntoViewPosition())
     End Function
 End Type

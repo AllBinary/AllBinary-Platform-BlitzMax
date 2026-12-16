@@ -131,7 +131,7 @@ Type InputMappingHelpPaintable Extends HelpPaintable
             While index < size
             gameInputMapping_l = Self.gameInputMappingArray_InputMappingHelpPaintable[index]
             gameKey_l = gameInputMapping_l.getGameKey()
-            list = gameKeyMapping.getInputMapping().getMappedInput(gameKey_l)
+            list = BasicArrayList(gameKeyMapping.getInputMapping().getMappedInput(gameKey_l))
             Local size2:Int = list.size()
             inputBasicColorArray[index] = New BasicColor[size2]
             If 1 Then

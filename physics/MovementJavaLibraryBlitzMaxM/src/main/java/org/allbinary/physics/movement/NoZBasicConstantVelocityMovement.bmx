@@ -32,8 +32,8 @@ Type NoZBasicConstantVelocityMovement Extends Movement Implements VelocityInterf
 
     Method moveOutsideRadius(layer:AllBinaryLayer, radius:Long, angle:Int, otherAngle:Int)
         Local scaleFactorValue:Int = Self.speedBasicDecimal_NoZBasicConstantVelocityMovement.getScaledFactorValue()
-        Local xVector:Int = Int((Self.axisMathVectorUtil_NoZBasicConstantVelocityMovement_t.calculateX(radius, angle) / Long(scaleFactorValue)))
-        Local yVector:Int = Int((Self.axisMathVectorUtil_NoZBasicConstantVelocityMovement_t.calculateY(radius, angle) / Long(scaleFactorValue)))
+        Local xVector:Int = Int((Self.axisMathVectorUtil_NoZBasicConstantVelocityMovement_t.calculateX(radius, angle) / JR.nzL(Long(scaleFactorValue))))
+        Local yVector:Int = Int((Self.axisMathVectorUtil_NoZBasicConstantVelocityMovement_t.calculateY(radius, angle) / JR.nzL(Long(scaleFactorValue))))
         layer.moveDXYZ(xVector, yVector, 0)
     End Method
     

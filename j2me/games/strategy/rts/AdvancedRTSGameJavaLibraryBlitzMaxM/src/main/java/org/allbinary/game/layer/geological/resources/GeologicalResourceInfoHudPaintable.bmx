@@ -30,7 +30,7 @@ Type GeologicalResourceInfoHudPaintable Extends WaypointInfoHudPaintable
     Method updateSelectionInfo()
         Super.updateSelectionInfo()
         Local rtsLayer_l:RTSLayer = RTSLayer(Self.rtsLayerP)
-        Local list:BasicArrayList = rtsLayer_l.geographicMapCellPositionAreaBase_t.getOccupyingGeographicMapCellPositionList()
+        Local list:BasicArrayList = BasicArrayList(rtsLayer_l.geographicMapCellPositionAreaBase_t.getOccupyingGeographicMapCellPositionList())
         Local total:Int = 0
         If 1 Then
             Local index:Int = list.size()

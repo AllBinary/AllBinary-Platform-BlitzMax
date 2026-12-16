@@ -19,12 +19,12 @@ Type BasicNeededTouchButtonsBuilder Extends BaseTouchInput
 
     Method getList:BasicArrayList()
         Try
-            Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR)
+            Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR_t)
             Local list:BasicArrayList = New BasicArrayListD.jinit_BasicArrayListD()
             Local touchButtonLocationHelper_l:TouchButtonLocationHelper = New TouchButtonLocationHelper.jinit_TouchButtonLocationHelper()
             Local basicTouchButtonCellPositionFactory_l:BasicTouchButtonCellPositionFactory = New BasicTouchButtonCellPositionFactory.jinit_BasicTouchButtonCellPositionFactory()
             Local commonButtons_l:CommonButtons = CommonButtons_S.getInstance()
-            Local animationInterface:Animation = NullAnimationFactory_S.getFactoryInstance().getInstance(0)
+            Local animationInterface:Animation = Animation(NullAnimationFactory_S.getFactoryInstance().getInstance(0))
             Local UP:TouchButton = New TouchButton.jinit_TouchButton(BasicTouchInputFactory_S.getInstance().UP, animationInterface, animationInterface, commonButtons_l.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_l.SECOND_FROM_BOTTOM_LEFT, touchButtonLocationHelper_l.getColumnsRemainderHalf(), touchButtonLocationHelper_l.getRowsRemainderHalf())
             Local DOWN:TouchButton = New TouchButton.jinit_TouchButton(BasicTouchInputFactory_S.getInstance().DOWN, animationInterface, animationInterface, commonButtons_l.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_l.BOTTOM_LEFT, touchButtonLocationHelper_l.getColumnsRemainderHalf(), touchButtonLocationHelper_l.getRowsRemainderHalf())
             Local LEFT:TouchButton = New TouchButton.jinit_TouchButton(BasicTouchInputFactory_S.getInstance().LEFT, animationInterface, animationInterface, commonButtons_l.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_l.BOTTOM_SECOND_FROM_RIGHT, touchButtonLocationHelper_l.getColumnsRemainderHalf(), touchButtonLocationHelper_l.getRowsRemainderHalf())
@@ -35,7 +35,7 @@ Type BasicNeededTouchButtonsBuilder Extends BaseTouchInput
             list.add(RIGHT)
             Return list
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.GET_LIST, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.GET_LIST, e)
             Return BasicArrayListUtil_S.getInstance().getImmutableInstance()
         End Try
         Return Null

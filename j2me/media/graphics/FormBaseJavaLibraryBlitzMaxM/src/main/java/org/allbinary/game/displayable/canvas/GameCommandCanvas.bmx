@@ -72,7 +72,7 @@ Type GameCommandCanvas Extends MyCanvas Implements MenuListener, DisplayChangeEv
             Self.menuForm_GameCommandCanvas.init(rectangle_l, FormTypeFactory_S.getInstance().VERTICAL_CENTER_FORM)
             Self.update()
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.canvasStrings_t.ON_DISPLAY_CHANGE_EVENT, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.canvasStrings_t.ON_DISPLAY_CHANGE_EVENT, e)
         End Try
         Self.myFontProcessor_t = MyFontProcessor_S.getInstance()
     End Method

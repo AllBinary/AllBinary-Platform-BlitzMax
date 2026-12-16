@@ -298,13 +298,13 @@ Type ScrollSelectionForm_S
             Else
                 Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
                 Local logUtil_l:LogUtil = LogUtil_S.getInstance()
-                logUtil_l.putF(commonStrings_l.EXCEPTION, logUtil_l, commonStrings_l.EXCEPTION)
+                logUtil_l.putF(commonStrings_l.EXCEPTION_t, logUtil_l, commonStrings_l.EXCEPTION_t)
                 Return PaintableForm_S.getNullPaintableForm()
             End If
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             Local logUtil_l:LogUtil = LogUtil_S.getInstance()
-            logUtil_l.put(commonStrings_l.EXCEPTION, logUtil_l, commonStrings_l.EXCEPTION, e)
+            logUtil_l.put(commonStrings_l.EXCEPTION_t, logUtil_l, commonStrings_l.EXCEPTION_t, e)
             Return PaintableForm_S.getNullPaintableForm()
         End Try
         Return Null

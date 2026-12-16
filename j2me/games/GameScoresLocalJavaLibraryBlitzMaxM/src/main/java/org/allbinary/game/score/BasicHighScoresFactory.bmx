@@ -41,7 +41,7 @@ Type BasicHighScoresFactory Extends HighScoresBase
             Self.highScoresArray_BasicHighScoresFactory[0] = RecordStoreHighScores_S.getInstance(Self.abeClientInformation_BasicHighScoresFactory, gameInfo_l, Self.TOP_BasicHighScoresFactory, Self.PERSONAL_HIGH_SCORES_BasicHighScoresFactory, Self.SCORES_BasicHighScoresFactory, New ScoreComparator.jinit_ScoreComparator(True))
             highScoresResultsListener_l.setHighScoresArray(Self.highScoresArray_BasicHighScoresFactory)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.FETCH_BasicHighScoresFactory, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.FETCH_BasicHighScoresFactory, e)
         End Try
     End Method
     

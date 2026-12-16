@@ -19,7 +19,7 @@ Type ReleaseTouchInputToGameKeyEventAction Extends GameKeyCompleteMotionGestureI
             Self.setGameKeyEvent(GameKeyEventFactory_S.getInstance().getInstanceForInput(Self, Self.NONE_ReleaseTouchInputToGameKeyEventAction))
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.CONSTRUCTOR, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.CONSTRUCTOR_t, e)
         End Try
         Return Self
     End Method

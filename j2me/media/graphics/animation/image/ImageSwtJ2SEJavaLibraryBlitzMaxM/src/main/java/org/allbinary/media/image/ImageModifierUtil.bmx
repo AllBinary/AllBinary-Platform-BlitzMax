@@ -38,7 +38,7 @@ Type ImageModifierUtil Extends JObject
         Local b:Int = basicColor_l.blue
         Local width:Int = image_l.getWidth()
         Local height:Int = image_l.getHeight()
-        Local imageData_l:SwtImageData = newBufferedImage.getImageData()
+        Local imageData_l:SwtImageData = SwtImageData(newBufferedImage.getImageData())
         If imageData_l.depth = 24 Then
             Local rx:Int = 0
             Local gx:Int = 0
@@ -74,7 +74,7 @@ Type ImageModifierUtil Extends JObject
     Method changeColor(unusedOriginalImage:Image, image_l:Image, imageIndex:Int, basicColor_l:BasicColor)
         If Self.features_ImageModifierUtil_t.isFeature(OpenGLFeatureFactory_S.getInstance().OPENGL) Then
             If image_l.getType() >= OpenGLESImage_S.jc().TYPE_ Then
-                Local openGLESImage_l:OpenGLESImage = SwtOpenGLESImageBridge_S.getOpenGLESImage(image_l)
+                Local openGLESImage_l:OpenGLESImage = OpenGLESImage(SwtOpenGLESImageBridge_S.getOpenGLESImage(image_l))
                 openGLESImage_l.imageProcessor = ModifierOpenGLESImageProcessor_S.getInstance()
                 openGLESImage_l.openGLESImageProperties_t.redf = basicColor_l.getRedComponent()
                 openGLESImage_l.openGLESImageProperties_t.greenf = basicColor_l.getGreenComponent()
@@ -97,7 +97,7 @@ Type ImageModifierUtil Extends JObject
         Local rx:Int = 0
         Local gx:Int = 0
         Local bx:Int = 0
-        Local imageData_l:SwtImageData = newBufferedImage.getImageData()
+        Local imageData_l:SwtImageData = SwtImageData(newBufferedImage.getImageData())
         If imageData_l.depth = 24 Then
             Local size:Int = imageData_l.data.Length
             If 1 Then
@@ -123,7 +123,7 @@ Type ImageModifierUtil Extends JObject
     Method setAlpha(unusedOriginalImage:Image, image_l:Image, imageIndex:Int, alphaInt:Int)
         If Self.features_ImageModifierUtil_t.isFeature(OpenGLFeatureFactory_S.getInstance().OPENGL) Then
             If image_l.getType() >= OpenGLESImage_S.jc().TYPE_ Then
-                Local openGLESImage_l:OpenGLESImage = SwtOpenGLESImageBridge_S.getOpenGLESImage(image_l)
+                Local openGLESImage_l:OpenGLESImage = OpenGLESImage(SwtOpenGLESImageBridge_S.getOpenGLESImage(image_l))
                 openGLESImage_l.imageProcessor = ModifierOpenGLESImageProcessor_S.getInstance()
                 openGLESImage_l.openGLESImageProperties_t.alphaf = (Float(alphaInt)) / 255.0:Float
                 Return
@@ -164,8 +164,8 @@ Type ImageModifierUtil Extends JObject
             End If
             Return newImageArray
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            PreLogUtil_S.putOE(commonStrings_l.EXCEPTION, Self, "getImageArray", e)
+            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            PreLogUtil_S.putOE(commonStrings_l.EXCEPTION_t, Self, "getImageArray", e)
             Return originalImageArray
         End Try
         Return Null

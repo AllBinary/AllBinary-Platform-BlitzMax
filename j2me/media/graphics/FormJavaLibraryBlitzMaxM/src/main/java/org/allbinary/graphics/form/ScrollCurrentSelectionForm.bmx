@@ -180,7 +180,7 @@ Type ScrollCurrentSelectionForm Extends ScrollSelectionForm Implements UpdateMyF
                 Wend
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.canvasStrings_t.PAINT, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.canvasStrings_t.PAINT, e)
         End Try
     End Method
 End Type

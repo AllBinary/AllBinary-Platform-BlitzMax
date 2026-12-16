@@ -26,7 +26,7 @@ Type GeographicMapTopViewLayerBehavior Extends TopViewGameLayerBehavior
     End Method
     
 
-    Method gravity(velocityProperties_l:VelocityProperties, geographicMapInterfaceArray:BasicGeographicMap[], geographicMapCellTypeArray:GeographicMapCellType[], geographicMapCellPosition_l:GeographicMapCellPosition)
+    Method gravity_a4(velocityProperties_l:VelocityProperties, geographicMapInterfaceArray:BasicGeographicMap[], geographicMapCellTypeArray:GeographicMapCellType[], geographicMapCellPosition_l:GeographicMapCellPosition)
     End Method
     
 

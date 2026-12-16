@@ -3,11 +3,11 @@
 ' juses BasicEventHandler BasicArrayListD BasicArrayList PlayerGameInput EventListenerInterface GameKeyEvent EventStrings Exception AllBinaryEventObject UpGameKeyEventListenerInterface StringMaker
 
 Type UpGameKeyEventHandlerBase Extends BasicEventHandler
-    Field list_UpGameKeyEventHandlerBase:BasicArrayList
+    Field list_UpGameKeyEventHandlerBase_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_UpGameKeyEventHandlerBase()
-        Self.list_UpGameKeyEventHandlerBase = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_UpGameKeyEventHandlerBase_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
     
 
@@ -19,40 +19,40 @@ Type UpGameKeyEventHandlerBase Extends BasicEventHandler
     
 
     Method addListener(playerGameInput_l:PlayerGameInput)
-        If (Not Self.list_UpGameKeyEventHandlerBase.contains(playerGameInput_l)) Then
-            Self.list_UpGameKeyEventHandlerBase.add(playerGameInput_l)
+        If (Not Self.list_UpGameKeyEventHandlerBase_t.contains(playerGameInput_l)) Then
+            Self.list_UpGameKeyEventHandlerBase_t.add(playerGameInput_l)
         End If
     End Method
     
 
     Method removeAllListeners()
-        Self.list_UpGameKeyEventHandlerBase.clear()
+        Self.list_UpGameKeyEventHandlerBase_t.clear()
         Super.removeAllListeners()
     End Method
     
 
     Method removeListenerSingleThreaded(eventListenerInterface_l:EventListenerInterface)
-        Self.list_UpGameKeyEventHandlerBase.remove(eventListenerInterface_l)
+        Self.list_UpGameKeyEventHandlerBase_t.remove(eventListenerInterface_l)
         Super.removeListenerSingleThreaded(eventListenerInterface_l)
     End Method
     
 
     Method removeListener(eventListenerInterface_l:EventListenerInterface)
-        Self.list_UpGameKeyEventHandlerBase.remove(eventListenerInterface_l)
+        Self.list_UpGameKeyEventHandlerBase_t.remove(eventListenerInterface_l)
         Super.removeListener(eventListenerInterface_l)
     End Method
     
 
     Method fireEvent(eventObject:AllBinaryEventObject)
         If 1 Then
-            Local index:Int = Self.list_UpGameKeyEventHandlerBase.size()
+            Local index:Int = Self.list_UpGameKeyEventHandlerBase_t.size()
             #jl1
             While JR.preAddI(index, -1) >= 0
             Try
-                Local playerGameInput_l:PlayerGameInput = PlayerGameInput(Self.list_UpGameKeyEventHandlerBase.objectArray[index])
+                Local playerGameInput_l:PlayerGameInput = PlayerGameInput(Self.list_UpGameKeyEventHandlerBase_t.objectArray[index])
                 playerGameInput_l.onUpGameKeyEvent(GameKeyEvent(eventObject))
             Catch e:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
             End Try
             Wend
         End If
@@ -68,7 +68,7 @@ Type UpGameKeyEventHandlerBase Extends BasicEventHandler
 
     Method toString:String()
         Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
-        Local size:Int = Self.list_UpGameKeyEventHandlerBase.size()
+        Local size:Int = Self.list_UpGameKeyEventHandlerBase_t.size()
         stringBuffer.append(Super.toString())
         stringBuffer.append(UpGameKeyEventHandlerBase_S.jc().TOTAL_LISTENERS)
         stringBuffer.appendint(size)
@@ -77,11 +77,11 @@ Type UpGameKeyEventHandlerBase Extends BasicEventHandler
             #jl2
             While index < size
             Try
-                Local eventListenerInterface_l:EventListenerInterface = EventListenerInterface(Self.list_UpGameKeyEventHandlerBase.get(index))
+                Local eventListenerInterface_l:EventListenerInterface = EventListenerInterface(Self.list_UpGameKeyEventHandlerBase_t.get(index))
                 stringBuffer.append(UpGameKeyEventHandlerBase_S.jc().LISTENER_LABEL)
                 stringBuffer.append(eventListenerInterface_l.toString())
             Catch e:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.TOSTRING, e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.TOSTRING, e)
             End Try
                 index :+ 1
             Wend

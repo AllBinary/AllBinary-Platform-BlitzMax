@@ -23,7 +23,7 @@ Type ResourceUtil Extends JObject
     
 
     Method getResourceAsStream:InputStream(resource:String)
-        Local inputStream_l:InputStream = JR.getResourceAsStream(resource)
+        Local inputStream_l:InputStream = InputStream(JR.getResourceAsStream(resource))
         If inputStream_l = Null Then
             inputStream_l = Self.getResourceAsStreamAtStart(resource, 2)
             If inputStream_l = Null Then
@@ -32,36 +32,36 @@ Type ResourceUtil Extends JObject
                     Local stringMaker_l:StringMaker = New StringMaker.jinit_StringMaker()
                     Local index:Int = JR.lastIndexOf(resource, Chr(Asc("/")))
                     Local resourcePath:String = (resource)[index + 1..]
-                    inputStream_l = JR.getResourceAsStream(resourcePath)
+                    inputStream_l = InputStream(JR.getResourceAsStream(resourcePath))
                     If inputStream_l = Null Then
                         resourcePath = (resource)[index..]
-                        inputStream_l = JR.getResourceAsStream(resourcePath)
+                        inputStream_l = InputStream(JR.getResourceAsStream(resourcePath))
                         If inputStream_l = Null Then
                             Local RES:String = "res"
                             resourcePath = stringMaker_l.append(RES).append((resource)[index..]).toString()
-                            inputStream_l = JR.getResourceAsStream(resourcePath)
+                            inputStream_l = InputStream(JR.getResourceAsStream(resourcePath))
                             If inputStream_l = Null Then
                                 stringMaker_l.delete_(0, stringMaker_l.length())
                                 resourcePath = stringMaker_l.append("/").append(RES).append((resource)[index..]).toString()
-                                inputStream_l = JR.getResourceAsStream(resourcePath)
+                                inputStream_l = InputStream(JR.getResourceAsStream(resourcePath))
                                 Local COLON:String = CommonSeps_S.getInstance().COLON
                                 If inputStream_l = Null Then
                                     stringMaker_l.delete_(0, stringMaker_l.length())
                                     resourcePath = stringMaker_l.append(RES).append(COLON).append((resource)[index..]).toString()
-                                    inputStream_l = JR.getResourceAsStream(resourcePath)
+                                    inputStream_l = InputStream(JR.getResourceAsStream(resourcePath))
                                     If inputStream_l = Null Then
                                         stringMaker_l.delete_(0, stringMaker_l.length())
                                         resourcePath = stringMaker_l.append(RES).append(COLON).append((resource)[index + 1..]).toString()
-                                        inputStream_l = JR.getResourceAsStream(resourcePath)
+                                        inputStream_l = InputStream(JR.getResourceAsStream(resourcePath))
                                         If inputStream_l = Null Then
                                             Local RESOURCE_STRING:String = "resource"
                                             stringMaker_l.delete_(0, stringMaker_l.length())
                                             resourcePath = stringMaker_l.append(RESOURCE_STRING).append(COLON).append((resource)[index..]).toString()
-                                            inputStream_l = JR.getResourceAsStream(resourcePath)
+                                            inputStream_l = InputStream(JR.getResourceAsStream(resourcePath))
                                             If inputStream_l = Null Then
                                                 stringMaker_l.delete_(0, stringMaker_l.length())
                                                 resourcePath = stringMaker_l.append(RESOURCE_STRING).append(COLON).append((resource)[index + 1..]).toString()
-                                                inputStream_l = JR.getResourceAsStream(resourcePath)
+                                                inputStream_l = InputStream(JR.getResourceAsStream(resourcePath))
                                                 If inputStream_l = Null Then
                                                     stringMaker_l.delete_(0, stringMaker_l.length())
                                                     Throw New Exception.jinit_Exception(stringMaker_l.append("Unable to obtain: ").append(resource).toString())
@@ -84,7 +84,7 @@ Type ResourceUtil Extends JObject
         Local stringMaker_l:StringMaker = New StringMaker.jinit_StringMaker()
         Local index:Int = JR.indexOf(resource, CommonSeps_S.getInstance().COLON)
         Local resourcePath:String = (resource)[index + startIndex..]
-        Local inputStream_l:InputStream = JR.getResourceAsStream(resourcePath)
+        Local inputStream_l:InputStream = InputStream(JR.getResourceAsStream(resourcePath))
         If inputStream_l <> Null Then
             Return inputStream_l
         End If

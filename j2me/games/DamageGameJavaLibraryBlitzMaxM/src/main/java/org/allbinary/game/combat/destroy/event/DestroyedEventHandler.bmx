@@ -3,11 +3,11 @@
 ' juses BasicEventHandler BasicArrayListD BasicArrayList CollidableDestroyableDamageableLayer EventListenerInterface DestroyedEvent EventStrings Exception AllBinaryEventObject DestroyedEventListenerInterface
 
 Type DestroyedEventHandler Extends BasicEventHandler
-    Field list_DestroyedEventHandler:BasicArrayList
+    Field list_DestroyedEventHandler_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_DestroyedEventHandler()
-        Self.list_DestroyedEventHandler = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_DestroyedEventHandler_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
     
 
@@ -19,34 +19,34 @@ Type DestroyedEventHandler Extends BasicEventHandler
     
 
     Method addListener(collidableDestroyableDamageableLayer_l:CollidableDestroyableDamageableLayer)
-        If (Not Self.list_DestroyedEventHandler.contains(collidableDestroyableDamageableLayer_l)) Then
-            Self.list_DestroyedEventHandler.add(collidableDestroyableDamageableLayer_l)
+        If (Not Self.list_DestroyedEventHandler_t.contains(collidableDestroyableDamageableLayer_l)) Then
+            Self.list_DestroyedEventHandler_t.add(collidableDestroyableDamageableLayer_l)
         End If
     End Method
     
 
     Method removeAllListeners()
-        Self.list_DestroyedEventHandler.clear()
+        Self.list_DestroyedEventHandler_t.clear()
         Super.removeAllListeners()
     End Method
     
 
     Method removeListener(eventListenerInterface_l:EventListenerInterface)
-        Self.list_DestroyedEventHandler.remove(eventListenerInterface_l)
+        Self.list_DestroyedEventHandler_t.remove(eventListenerInterface_l)
         Super.removeListener(eventListenerInterface_l)
     End Method
     
 
     Method fireEvent(eventObject:AllBinaryEventObject)
         If 1 Then
-            Local index:Int = Self.list_DestroyedEventHandler.size()
+            Local index:Int = Self.list_DestroyedEventHandler_t.size()
             #jl1
             While JR.preAddI(index, -1) >= 0
             Try
-                Local collidableDestroyableDamageableLayer_l:CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer(Self.list_DestroyedEventHandler.objectArray[index])
+                Local collidableDestroyableDamageableLayer_l:CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer(Self.list_DestroyedEventHandler_t.objectArray[index])
                 collidableDestroyableDamageableLayer_l.onDestroyed(DestroyedEvent(eventObject))
             Catch e:Exception
-                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
+                Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
             End Try
             Wend
         End If

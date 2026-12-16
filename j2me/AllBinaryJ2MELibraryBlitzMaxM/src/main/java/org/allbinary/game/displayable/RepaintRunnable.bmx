@@ -20,7 +20,7 @@ Type RepaintRunnable Extends ARunnable
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             Local logUtil_l:LogUtil = LogUtil_S.getInstance()
-            logUtil_l.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.RUN, e)
+            logUtil_l.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.RUN, e)
         End Try
     End Method
 End Type

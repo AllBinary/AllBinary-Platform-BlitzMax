@@ -66,7 +66,7 @@ Type TouchButtonsPaintableComposite Extends ProcessPaintable Implements Complete
             Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("GameKey: ").append(StringUtil_S.getInstance().toString(gameKey_l)).append(" MotionGestureInput: ").append(StringUtil_S.getInstance().toString(motionGestureInput_l)).toString(), Self, Self.METHOD_NAME_TouchButtonsPaintableComposite)
             Self.inputMappingInterface_TouchButtonsPaintableComposite_t.processInputMapping(gameKey_l, motionGestureInput_l)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.METHOD_NAME_TouchButtonsPaintableComposite, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.METHOD_NAME_TouchButtonsPaintableComposite, e)
         End Try
     End Method
     

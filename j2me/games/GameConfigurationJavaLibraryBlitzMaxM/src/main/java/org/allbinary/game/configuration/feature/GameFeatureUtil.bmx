@@ -128,7 +128,7 @@ Type GameFeatureUtil Extends JObject
     
 
     Method isExclusive:Int(itemLabel:String)
-        Local enumeration_l:Enumeration = GameFeatureChoiceGroups_S.getExclusiveInstance().get().keys()
+        Local enumeration_l:Enumeration = Enumeration(GameFeatureChoiceGroups_S.getExclusiveInstance().get().keys())
         Local name:String = ""
         #jl4
         While Self.enumerationUtil_GameFeatureUtil_t.hasMoreElements(enumeration_l)

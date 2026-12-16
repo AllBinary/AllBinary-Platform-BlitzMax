@@ -12,7 +12,7 @@ Type ImageAnimationFactory Extends BaseImageAnimationFactory
     
 
     Method getInstance:Animation(instanceId:Int)
-        Local scaledImage:Image = Self.animationFactoryImageScaleUtil_t.createImage(Self.getImage(), Self.animationFactoryInitializationVisitor_t.width, Self.animationFactoryInitializationVisitor_t.height, Self.scaleProperties_t.scaleWidth, Self.scaleProperties_t.scaleHeight)
+        Local scaledImage:Image = Image(Self.animationFactoryImageScaleUtil_t.createImage(Self.getImage(), Self.animationFactoryInitializationVisitor_t.width, Self.animationFactoryInitializationVisitor_t.height, Self.scaleProperties_t.scaleWidth, Self.scaleProperties_t.scaleHeight))
         Local openGLUtil_l:OpenGLUtil = OpenGLUtil_S.getInstance()
         scaledImage = openGLUtil_l.addImage(scaledImage)
         If (Self.animationFactoryInitializationVisitor_t.dx <> 0) Or (Self.animationFactoryInitializationVisitor_t.dy <> 0) Then

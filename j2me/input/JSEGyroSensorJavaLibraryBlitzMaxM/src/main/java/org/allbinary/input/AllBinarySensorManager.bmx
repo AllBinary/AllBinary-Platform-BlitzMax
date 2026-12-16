@@ -5,13 +5,13 @@
 Type AllBinarySensorManager Extends JObject
     Field ORIENTATION_SENSOR_INPUT:String
     Field ORIENTATION_TYPE:String
-    Field list_AllBinarySensorManager:BasicArrayList
+    Field list_AllBinarySensorManager_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_AllBinarySensorManager()
         Self.ORIENTATION_SENSOR_INPUT = "Orientation Sensor Input"
         Self.ORIENTATION_TYPE = "Orientation Type"
-        Self.list_AllBinarySensorManager = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_AllBinarySensorManager_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
     
 
@@ -26,7 +26,7 @@ Type AllBinarySensorManager Extends JObject
     
 
     Method getSensorNamesList:BasicArrayList()
-        Return Self.list_AllBinarySensorManager
+        Return Self.list_AllBinarySensorManager_t
     End Method
     
 

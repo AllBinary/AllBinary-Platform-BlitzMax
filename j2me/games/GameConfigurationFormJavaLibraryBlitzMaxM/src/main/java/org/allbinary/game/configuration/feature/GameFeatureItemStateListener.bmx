@@ -44,7 +44,7 @@ Type GameFeatureItemStateListener Extends JObject Implements ItemStateListener
             End If
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, "itemStateChanged", e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "itemStateChanged", e)
         End Try
     End Method
 End Type

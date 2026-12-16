@@ -9,7 +9,7 @@ Type AllBinaryMidlet Extends MIDlet Implements CommandListener
     Field SETTING__AllBinaryMidlet:String
     Field _DISPLAY__AllBinaryMidlet:String
     Field SETTING_NO_TITLE_AllBinaryMidlet:String
-    Field hashtable_AllBinaryMidlet:ABHashtable
+    Field hashtable_AllBinaryMidlet_t:ABHashtable
     Field midletDestroyed_AllBinaryMidlet:Int
 
     ' Java field initializers and instance blocks run after the super constructor
@@ -20,14 +20,14 @@ Type AllBinaryMidlet Extends MIDlet Implements CommandListener
         Self.SETTING__AllBinaryMidlet = "Setting: "
         Self._DISPLAY__AllBinaryMidlet = " Display: "
         Self.SETTING_NO_TITLE_AllBinaryMidlet = "Setting: No Title, Display: "
-        Self.hashtable_AllBinaryMidlet = StdUtil_S.getInstance().createHashtable()
+        Self.hashtable_AllBinaryMidlet_t = StdUtil_S.getInstance().createHashtable()
     End Method
     
 
     Method jinit_AllBinaryMidlet:AllBinaryMidlet()
         Self.jinit_MIDlet()
         Self.jfields_AllBinaryMidlet()
-        Self.logUtil_t.putF(Self.commonStrings_t.CONSTRUCTOR, Self, "AllBinaryMidlet::AllBinaryMidlet")
+        Self.logUtil_t.putF(Self.commonStrings_t.CONSTRUCTOR_t, Self, "AllBinaryMidlet::AllBinaryMidlet")
         Return Self
     End Method
     
@@ -84,20 +84,20 @@ Type AllBinaryMidlet Extends MIDlet Implements CommandListener
             PreLogUtil_S.put(Memory_S.getInfo(), Self, METHOD_NAME)
             Self.setDestroyed(True)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, METHOD_NAME, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, METHOD_NAME, e)
         End Try
     End Method
     
 
     Method setStartStateHashtable(hashtable:ABHashtable)
         Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(CommonLabels_S.getInstance().START_LABEL).append(StringUtil_S.getInstance().toString(hashtable)).toString(), Self, "setStartStateHashtable")
-        Self.hashtable_AllBinaryMidlet = hashtable
+        Self.hashtable_AllBinaryMidlet_t = hashtable
     End Method
     
 
     Method getStartStateHashtable:ABHashtable()
-        Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(CommonLabels_S.getInstance().START_LABEL).append(StringUtil_S.getInstance().toString(Self.hashtable_AllBinaryMidlet)).toString(), Self, "getStartStateHashtable")
-        Return Self.hashtable_AllBinaryMidlet
+        Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(CommonLabels_S.getInstance().START_LABEL).append(StringUtil_S.getInstance().toString(Self.hashtable_AllBinaryMidlet_t)).toString(), Self, "getStartStateHashtable")
+        Return Self.hashtable_AllBinaryMidlet_t
     End Method
     
 

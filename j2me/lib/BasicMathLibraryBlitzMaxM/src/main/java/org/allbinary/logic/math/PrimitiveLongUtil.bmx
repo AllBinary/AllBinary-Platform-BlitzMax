@@ -42,7 +42,7 @@ Type PrimitiveLongUtil Extends JObject
         Local lastValue:Int = 0
         #jl1
         While div >= 1
-            Local digit:Int = (value - lastValue) / div
+            Local digit:Int = (value - lastValue) / JR.nzI(div)
             If (digit >= 0) And (digit < 10) Then
                 If (digit = 0) And (index = 0) Then
                 Else
@@ -92,7 +92,7 @@ Type PrimitiveLongUtil_S
         If (powerOfTen Mod 10) <> 0 Then
             Local logUtil_l:LogUtil = LogUtil_S.getInstance()
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            logUtil_l.put(commonStrings_l.EXCEPTION, primitiveLongUtil_l, commonStrings_l.CONSTRUCTOR, New Exception.jinit_Exception("Max must be power of 10"))
+            logUtil_l.put(commonStrings_l.EXCEPTION_t, primitiveLongUtil_l, commonStrings_l.CONSTRUCTOR_t, New Exception.jinit_Exception("Max must be power of 10"))
         End If
         Return primitiveLongUtil_l
     End Function

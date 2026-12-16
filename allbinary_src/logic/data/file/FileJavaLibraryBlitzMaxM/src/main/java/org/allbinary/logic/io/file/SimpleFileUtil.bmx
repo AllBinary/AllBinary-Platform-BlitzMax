@@ -43,7 +43,7 @@ Type SimpleFileUtil Extends JObject
             Self.streamUtil_SimpleFileUtil_t.close(inputStream_l)
         Catch e:Exception
             Self.streamUtil_SimpleFileUtil_t.close(inputStream_l)
-            Self.logUtil_t.put(Self.commonStrings_SimpleFileUtil_t.EXCEPTION, Self, Self.commonStrings_SimpleFileUtil_t.ADD, e)
+            Self.logUtil_t.put(Self.commonStrings_SimpleFileUtil_t.EXCEPTION_t, Self, Self.commonStrings_SimpleFileUtil_t.ADD, e)
         End Try
         If byteArray = Null Then
             Return stringList

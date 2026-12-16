@@ -5,12 +5,12 @@
 Type CompositeGroup Extends JObject
     Field logUtil_t:LogUtil
     Field groupInterface_CompositeGroup:Group
-    Field list_CompositeGroup:BasicArrayList
+    Field list_CompositeGroup_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_CompositeGroup()
         Self.logUtil_t = LogUtil_S.getInstance()
-        Self.list_CompositeGroup = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_CompositeGroup_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
     
 
@@ -22,7 +22,7 @@ Type CompositeGroup Extends JObject
     
 
     Method clear()
-        Self.list_CompositeGroup.clear()
+        Self.list_CompositeGroup_t.clear()
     End Method
     
 
@@ -35,12 +35,12 @@ Type CompositeGroup Extends JObject
         stringBuffer.append(groupCommonFactory_l.TO_LABEL)
         stringBuffer.append(StringUtil_S.getInstance().toString(Self.groupInterface_CompositeGroup))
         Self.logUtil_t.putF(stringBuffer.toString(), Self, commonStrings_l.ADD)
-        Self.list_CompositeGroup.add(groupInterface)
+        Self.list_CompositeGroup_t.add(groupInterface)
     End Method
     
 
     Method isInGroup:Int(groupInterface:Group)
-        If Self.list_CompositeGroup.contains(groupInterface) Then
+        If Self.list_CompositeGroup_t.contains(groupInterface) Then
             Return True
         Else
             Return False

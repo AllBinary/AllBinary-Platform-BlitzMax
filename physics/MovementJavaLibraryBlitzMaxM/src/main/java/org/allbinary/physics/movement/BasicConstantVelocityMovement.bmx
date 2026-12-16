@@ -32,9 +32,9 @@ Type BasicConstantVelocityMovement Extends Movement Implements VelocityInterface
 
     Method moveOutsideRadius(layer:AllBinaryLayer, radius:Long, angle:Int, otherAngle:Int)
         Local scaleFactorValue:Int = Self.speedBasicDecimal_BasicConstantVelocityMovement.getScaledFactorValue()
-        Local xVector:Int = Int((Self.axisMathVectorUtil_BasicConstantVelocityMovement_t.calculateX(radius, angle) / Long(scaleFactorValue)))
-        Local yVector:Int = Int((Self.axisMathVectorUtil_BasicConstantVelocityMovement_t.calculateY(radius, angle) / Long(scaleFactorValue)))
-        Local zVector:Int = Int((Self.axisMathVectorUtil_BasicConstantVelocityMovement_t.calculateZ(radius, otherAngle) / Long(scaleFactorValue)))
+        Local xVector:Int = Int((Self.axisMathVectorUtil_BasicConstantVelocityMovement_t.calculateX(radius, angle) / JR.nzL(Long(scaleFactorValue))))
+        Local yVector:Int = Int((Self.axisMathVectorUtil_BasicConstantVelocityMovement_t.calculateY(radius, angle) / JR.nzL(Long(scaleFactorValue))))
+        Local zVector:Int = Int((Self.axisMathVectorUtil_BasicConstantVelocityMovement_t.calculateZ(radius, otherAngle) / JR.nzL(Long(scaleFactorValue))))
         layer.moveDXYZ(xVector, yVector, zVector)
     End Method
     

@@ -31,7 +31,7 @@ Type VirtualKeyboardEventHandler Extends BasicEventHandler
             Thread_S.sleep(120)
             Self.fireEvent(Self.SHOW_EVENT)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "open", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "open", e)
         End Try
     End Method
     
@@ -41,7 +41,7 @@ Type VirtualKeyboardEventHandler Extends BasicEventHandler
             Thread_S.sleep(120)
             Self.fireEvent(Self.HIDE_EVENT)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.CLOSE, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.CLOSE, e)
         End Try
     End Method
 End Type

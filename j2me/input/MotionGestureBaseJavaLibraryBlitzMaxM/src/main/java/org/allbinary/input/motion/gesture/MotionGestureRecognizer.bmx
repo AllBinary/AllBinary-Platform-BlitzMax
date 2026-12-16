@@ -37,7 +37,7 @@ Type MotionGestureRecognizer Extends JObject
             scrolledMotionGesturesHandler_l = ScrolledMotionGesturesHandler_S.getInstance()
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
-            Self.logUtil_t.put(commonStrings_l.EXCEPTION, Self, commonStrings_l.CONSTRUCTOR, e)
+            Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.CONSTRUCTOR_t, e)
         End Try
         Self.motionGesturesHandler_MotionGestureRecognizer = BasicMotionGesturesHandler(motionGesturesHandler)
         Self.movedMotionGesturesHandler_MotionGestureRecognizer = movedMotionGesturesHandler_l

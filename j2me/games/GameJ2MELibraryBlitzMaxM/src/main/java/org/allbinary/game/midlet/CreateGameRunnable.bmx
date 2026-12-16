@@ -6,7 +6,7 @@ Type CreateGameRunnable Extends JObject Implements Runnable
     Field logUtil_t:LogUtil
     Field commonStrings_t:CommonStrings
     Field demoGameMidlet_CreateGameRunnable_t:DemoGameMidlet
-    Field hashtable_CreateGameRunnable:ABHashtable
+    Field hashtable_CreateGameRunnable_t:ABHashtable
     Field startGameMidletEvent_CreateGameRunnable:DemoGameMidletEvent
 
     ' Java field initializers and instance blocks run after the super constructor
@@ -19,7 +19,7 @@ Type CreateGameRunnable Extends JObject Implements Runnable
     Method jinit_CreateGameRunnable:CreateGameRunnable(demoGameMidlet_l:DemoGameMidlet, hashtable:ABHashtable)
         Self.jfields_CreateGameRunnable()
         Self.demoGameMidlet_CreateGameRunnable_t = demoGameMidlet_l
-        Self.hashtable_CreateGameRunnable = hashtable
+        Self.hashtable_CreateGameRunnable_t = hashtable
         Self.startGameMidletEvent_CreateGameRunnable = New DemoGameMidletEvent.jinit_DemoGameMidletEvent(Self, DemoGameMidletStateFactory_S.getInstance().START_GAME)
         Return Self
     End Method
@@ -32,12 +32,12 @@ Type CreateGameRunnable Extends JObject Implements Runnable
             Self.demoGameMidlet_CreateGameRunnable_t.commandAction(MyCommandsFactory_S.getInstance().SET_DISPLAYABLE, progressCanvas_l)
             Self.demoGameMidlet_CreateGameRunnable_t.stopGameCanvasRunnableInterface()
             Self.demoGameMidlet_CreateGameRunnable_t.setGameCanvasRunnableInterface(Self.demoGameMidlet_CreateGameRunnable_t.createGameCanvasRunnableInterface())
-            Self.demoGameMidlet_CreateGameRunnable_t.getGameCanvasRunnableInterface().setLoadStateHashtable(Self.hashtable_CreateGameRunnable)
+            Self.demoGameMidlet_CreateGameRunnable_t.getGameCanvasRunnableInterface().setLoadStateHashtable(Self.hashtable_CreateGameRunnable_t)
             Self.demoGameMidlet_CreateGameRunnable_t.startGameCanvasRunnableInterface()
             DemoGameMidletEventHandler_S.getInstance().fireEvent(Self.startGameMidletEvent_CreateGameRunnable)
             Self.logUtil_t.putF(Self.commonStrings_t.END_RUNNABLE, Self, Self.commonStrings_t.RUN)
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, Self.commonStrings_t.RUN, e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, Self.commonStrings_t.RUN, e)
         End Try
     End Method
 End Type

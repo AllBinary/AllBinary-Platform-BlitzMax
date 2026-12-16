@@ -7,7 +7,7 @@ Type EmptyRaceRaceTrackGeographicMapCellTypeFactory Extends RaceTrackGeographicM
 
     Method jinit_EmptyRaceRaceTrackGeographicMapCellTypeFactory:EmptyRaceRaceTrackGeographicMapCellTypeFactory()
         Self.jinit_RaceTrackGeographicMapCellTypeFactory()
-        Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
+        Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
         Self.EMPTY_CELL_TYPE = New RaceTrackGeographicMapCellType.jinit_RaceTrackGeographicMapCellType(commonStrings_l.EMPTY, 0, PathFindingNodeCostInfoData_S.getInstance().MAX_NODE_COST, 1)
         Self.EASY_CELL_TYPE = New RaceTrackGeographicMapCellType.jinit_RaceTrackGeographicMapCellType("Easy", 19, 1, 0)
         Self.FINISH_LINE_ROAD_CELL_TYPE = Self.DEFAULT_FINISH_LINE_ROAD_CELL_TYPE

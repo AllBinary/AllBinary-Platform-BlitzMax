@@ -7,7 +7,7 @@ Type AllBinarySensorManager Extends JObject
     Field commonStrings_AllBinarySensorManager_t:CommonStrings
     Field ORIENTATION_SENSOR_INPUT:String
     Field ORIENTATION_TYPE:String
-    Field list_AllBinarySensorManager:BasicArrayList
+    Field list_AllBinarySensorManager_t:BasicArrayList
 
     ' Java field initializers and instance blocks run after the super constructor
     Method jfields_AllBinarySensorManager()
@@ -15,7 +15,7 @@ Type AllBinarySensorManager Extends JObject
         Self.commonStrings_AllBinarySensorManager_t = CommonStrings_S.getInstance()
         Self.ORIENTATION_SENSOR_INPUT = "Orientation Sensor Input"
         Self.ORIENTATION_TYPE = "Orientation Type"
-        Self.list_AllBinarySensorManager = New BasicArrayListD.jinit_BasicArrayListD()
+        Self.list_AllBinarySensorManager_t = New BasicArrayListD.jinit_BasicArrayListD()
     End Method
     
 
@@ -25,7 +25,7 @@ Type AllBinarySensorManager Extends JObject
             GyroSensorFactory_S.init()
             AccelerometerSensorFactory_S.init()
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_AllBinarySensorManager_t.EXCEPTION, Self, Self.commonStrings_AllBinarySensorManager_t.CONSTRUCTOR, e)
+            Self.logUtil_t.put(Self.commonStrings_AllBinarySensorManager_t.EXCEPTION_t, Self, Self.commonStrings_AllBinarySensorManager_t.CONSTRUCTOR_t, e)
         End Try
         Return Self
     End Method
@@ -36,7 +36,7 @@ Type AllBinarySensorManager Extends JObject
     
 
     Method getSensorNamesList:BasicArrayList()
-        Return Self.list_AllBinarySensorManager
+        Return Self.list_AllBinarySensorManager_t
     End Method
     
 

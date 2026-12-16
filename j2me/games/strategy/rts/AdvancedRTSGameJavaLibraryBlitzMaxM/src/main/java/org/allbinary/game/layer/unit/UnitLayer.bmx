@@ -67,13 +67,13 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
             Self.damageFloaters_UnitLayer_t = New PtsDamageFloaters.jinit_PtsDamageFloaters(Self)
             Self.damageFloatersPaintableInterface_UnitLayer = Self.damageFloaters_UnitLayer_t
         Else
-            Self.damageFloatersPaintableInterface_UnitLayer = NullPaintable_S.getInstance()
+            Self.damageFloatersPaintableInterface_UnitLayer = Paintable(NullPaintable_S.getInstance())
             Self.damageFloaters_UnitLayer_t = New DamageFloaters.jinit_DamageFloaters()
         End If
         If Features_S.getInstance().isFeature(GameFeatureFactory_S.getInstance().HEALTH_BARS) Then
             Self.healthBar_UnitLayer = New HealthBar.jinit_HealthBar(Self, Self.getHealthInterface(), New HealthBarTwodAnimation.jinit_HealthBarTwodAnimation(AllBinaryLayer(Self), BasicHudFactory_S.getInstance().BOTTOMLEFT), -1)
         Else
-            Self.healthBar_UnitLayer = NullPaintable_S.getInstance()
+            Self.healthBar_UnitLayer = Paintable(NullPaintable_S.getInstance())
         End If
         Self.decalAnimation_UnitLayer = RotationAnimation(decalAnimationInterfaceFactoryInterface.getInstance(0))
         Self.initResourceAnimation_UnitLayer = RotationAnimation(resourceAnimationInterfaceFactoryInterface.getInstance(0))
@@ -101,8 +101,8 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
         hashtable.put(ABLayer_S.jc().ID, Self)
         hashtable.put(AllBinaryGameLayerManager_S.jc().ID, Self.allBinaryGameLayerManagerP)
         Self.setWaypointBehavior(New UnitWaypointBehavior2.jinit_UnitWaypointBehavior2(Self, AdvancedRTSGameLayer(Self.waypointLayerInterfaceFactoryInterface_UnitLayer.getNextInstance(hashtable, Self.x, Self.y, Self.z))))
-        Local features_l:Features = Features_S.getInstance()
-        Local waypoint:WaypointBase = JR.iifO(J2MEUtil_S.isHTML(), New MultipassNoCacheWaypoint.jinit_MultipassNoCacheWaypoint(Self, AttackSound_S.getInstance()), New NoCacheWaypoint.jinit_NoCacheWaypoint(Self, AttackSound_S.getInstance()))
+        Local features_l:Features = Features(Features_S.getInstance())
+        Local waypoint:WaypointBase = WaypointBase(JR.iifO(J2MEUtil_S.isHTML(), New MultipassNoCacheWaypoint.jinit_MultipassNoCacheWaypoint(Self, AttackSound_S.getInstance()), New NoCacheWaypoint.jinit_NoCacheWaypoint(Self, AttackSound_S.getInstance())))
         Self.getWaypointBehavior().setWaypoint(waypoint)
         Super.updateWaypointBehavior(geographicMapInterface)
         Self.initRangeHack()
@@ -129,7 +129,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
             Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(Self.allBinaryGameLayerManagerP)
             Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
             Local tiledLayer:AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-            Local totalCells:Int = (sensorRange / tiledLayer.getCellHeight()) / 2
+            Local totalCells:Int = (sensorRange / JR.nzI(tiledLayer.getCellHeight())) / 2
             Local geographicMapCellPositionFactory:BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
             Local column:Int = currentGeographicMapCellPosition.getColumn()
             Local row:Int = currentGeographicMapCellPosition.getRow()
@@ -183,7 +183,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
     
 
     Method deselect()
-        Self.pathAnimation_UnitLayer = NullAnimationFactory_S.getFactoryInstance().getInstance(0)
+        Self.pathAnimation_UnitLayer = Animation(NullAnimationFactory_S.getFactoryInstance().getInstance(0))
         Super.deselect()
     End Method
     
@@ -192,14 +192,14 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
         Super.setSelected(selected)
         If selected Then
             If Self.debug Then
-                Self.rtsLogHelper = RTSLayerSelectedLogHelper_S.getInstance()
+                Self.rtsLogHelper = RTSLayerLogHelper(RTSLayerSelectedLogHelper_S.getInstance())
             End If
-            Self.rtsLayer2LogHelper_t = RTSLayer2SelectedLogHelper_S.getInstance()
+            Self.rtsLayer2LogHelper_t = RTSLayer2LogHelper(RTSLayer2SelectedLogHelper_S.getInstance())
         Else
             If Self.debug Then
-                Self.rtsLogHelper = RTSLayerLogHelper_S.getInstance()
+                Self.rtsLogHelper = RTSLayerLogHelper(RTSLayerLogHelper_S.getInstance())
             End If
-            Self.rtsLayer2LogHelper_t = RTSLayer2LogHelper_S.getInstance()
+            Self.rtsLayer2LogHelper_t = RTSLayer2LogHelper(RTSLayer2LogHelper_S.getInstance())
         End If
     End Method
     
@@ -244,7 +244,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
                 layerInterface.onMovementFound(Self.getTrackingEvent())
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "onMovement", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "onMovement", e)
         End Try
     End Method
     
@@ -261,9 +261,9 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
         Local basicWeaponPart_l:BasicWeaponPart = BasicWeaponPart(Self.getPartInterfaceArray()[0])
         Local weaponProperties_l:WeaponProperties = basicWeaponPart_l.getWeaponProperties()
         Self.weaponRange_UnitLayer = weaponProperties_l.getRange()
-        Self.initRangeAnimation = AdjustedCircleAnimation_S.createW(Self.weaponRange_UnitLayer, Self.weaponRange_UnitLayer, Self.getWidth(), Self.basicColorFactory_UnitLayer_t.GREEN)
+        Self.initRangeAnimation = Animation(AdjustedCircleAnimation_S.createW(Self.weaponRange_UnitLayer, Self.weaponRange_UnitLayer, Self.getWidth(), Self.basicColorFactory_UnitLayer_t.GREEN))
         Local sensorRange:Int = Self.weaponRange_UnitLayer * UnitLayer_S.jc().SENSOR_RANGE_MULTIPLIER
-        Self.initSensorRangeAnimation = AdjustedCircleAnimation_S.createW(sensorRange, sensorRange, Self.getWidth(), Self.basicColorFactory_UnitLayer_t.RED)
+        Self.initSensorRangeAnimation = Animation(AdjustedCircleAnimation_S.createW(sensorRange, sensorRange, Self.getWidth(), Self.basicColorFactory_UnitLayer_t.RED))
         Self.getUnitWaypointBehavior().initRange(Self.weaponRange_UnitLayer)
         Self.fireTimeHelper.delay = (Int(weaponProperties_l.getReloadTime()))
     End Method
@@ -391,7 +391,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
     Method fireAll(layerManager:AllBinaryLayerManager)
         Local angleInfo_l:AngleInfo = Self.rotationAnimationInterfaceP.getAngleInfoP()
         Local angle:Int = Int((angleInfo_l.getAngle() + Self.slightAngle))
-        Self.hashtable.put(SmallIntegerSingletonFactory_S.getInstance().getAt(1), SmallIntegerSingletonFactory_S.getInstance().getAt(Int(AngleFactory_S.getInstance().getAt(angle).getValue())))
+        Self.hashtable_t.put(SmallIntegerSingletonFactory_S.getInstance().getAt(1), SmallIntegerSingletonFactory_S.getInstance().getAt(Int(AngleFactory_S.getInstance().getAt(angle).getValue())))
         Local salvoInterface_l:SalvoInterface = SalvoInterface(Self.getPartInterfaceArray()[0])
         salvoInterface_l.process(layerManager, JR.toShort(Int(angle)), JR.toShort(Int(90)))
     End Method
@@ -445,7 +445,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
         Local angleInfo_l:AngleInfo = Self.rotationAnimationInterfaceP.getAngleInfoP()
         Local angle:Int = FrameUtil_S.getInstance().adjustAngleToFrameAngle(angleInfo_l.getAngle() - 270)
         Self.rtsLogHelper.turnTo(Self, dx, dy, angleInfo_l, angle, Self.movementAngle_UnitLayer, evading, targetAngle)
-        Local gameKeyEventFactory_l:GameKeyEventFactory = GameKeyEventFactory_S.getInstance()
+        Local gameKeyEventFactory_l:GameKeyEventFactory = GameKeyEventFactory(GameKeyEventFactory_S.getInstance())
         If (dx = 0) And (dy = 0) Then
             Self.rtsLogHelper.doneMoving(Self)
             Return True
@@ -553,7 +553,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
     
 
     Method fireOrMove()
-        Local gameKeyEventFactory_l:GameKeyEventFactory = GameKeyEventFactory_S.getInstance()
+        Local gameKeyEventFactory_l:GameKeyEventFactory = GameKeyEventFactory(GameKeyEventFactory_S.getInstance())
         If Self.getUnitWaypointBehavior().needToMove() Then
             Self.rtsLayer2LogHelper_t.steeringUp(Self)
             If Self.showMoreCaptionStates And (Not Self.captionAnimationHelper_UnitLayer.isShowing()) Then
@@ -584,7 +584,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
                 Local cellPosition:GeographicMapCellPosition = GeographicMapCellPosition(DropCellPositionHistory_S.getInstance().getCellPositionWithDrop(UnitLayer_S.getPartialpositionlist()))
                 If cellPosition = Self.cellPositionFactory_UnitLayer_t.NONE Then
                     Local tiledLayer:AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-                    Local tiledLayerUtil_l:TiledLayerUtil = TiledLayerUtil_S.getInstance()
+                    Local tiledLayerUtil_l:TiledLayerUtil = TiledLayerUtil(TiledLayerUtil_S.getInstance())
                     Local x:Int = Self.x + Int(velocityXScaled)
                     Local y:Int = Self.y + Int(velocityYScaled)
                     x = tiledLayerUtil_l.keepOnMapX(tiledLayer, x, Self.getWidth())
@@ -605,7 +605,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
                 SecondaryPlayerQueueFactory_S.getInstance().add(Self.moveSoundInterface_UnitLayer)
             End If
         Catch e:Exception
-            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION, Self, "move", e)
+            Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, "move", e)
         End Try
     End Method
     
@@ -722,7 +722,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
     
 
     Method createHudPaintable:SelectionHudPaintable()
-        Local rtsLayerHudPaintable_l:RTSLayerHudPaintable = RTSLayerHudPaintable_S.getInstance()
+        Local rtsLayerHudPaintable_l:RTSLayerHudPaintable = RTSLayerHudPaintable(RTSLayerHudPaintable_S.getInstance())
         rtsLayerHudPaintable_l.setBasicColorP(Self.allBinaryGameLayerManagerP.getForegroundBasicColor())
         rtsLayerHudPaintable_l.setRtsLayer(Self)
         Return rtsLayerHudPaintable_l
@@ -730,7 +730,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
     
 
     Method getHudPaintable:SelectionHudPaintable()
-        Local rtsLayerHudPaintable_l:RTSLayerHudPaintable = RTSLayerHudPaintable_S.getInstance()
+        Local rtsLayerHudPaintable_l:RTSLayerHudPaintable = RTSLayerHudPaintable(RTSLayerHudPaintable_S.getInstance())
         Return rtsLayerHudPaintable_l
     End Method
     
