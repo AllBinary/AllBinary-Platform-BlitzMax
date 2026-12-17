@@ -28,7 +28,7 @@ Type PolygonRasterizer Extends JObject
         If numPoints < 3 Then
             Return
         End If
-        Local fixedPoint_l:FixedPoint = FixedPoint(FixedPoint_S.getInstance())
+        Local fixedPoint_l:FixedPoint = FixedPoint_S.getInstance()
         Local x:Int[] = New Int[numPoints]
         Local y:Int[] = New Int[numPoints]
         Local minY:Int = height

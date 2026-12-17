@@ -25,9 +25,9 @@ Type RTSScrollSelectionFormFactory_S
     
 
     Function getInstance:ScrollSelectionForm(formLabel:String, items:ABCustomItem[])
-        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory(BasicColorFactory_S.getInstance())
+        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory_S.getInstance()
         Local touchButtonLocationHelper_l:TouchButtonLocationHelper = New TouchButtonLocationHelper.jinit_TouchButtonLocationHelper()
-        Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton(DisplayInfoSingleton_S.getInstance())
+        Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton_S.getInstance()
         Local menuX:Int = CommonButtons_S.getInstance().STANDARD_BUTTON_SIZE + touchButtonLocationHelper_l.getColumnsRemainderHalf()
         Local width:Int = displayInfo.getLastWidth() - (menuX * 2)
         Local menuRectangle:Rectangle = New Rectangle.jinit_Rectangle(PointFactory_S.getInstance().createXY(menuX, 16), width, CommonButtons_S.getInstance().STANDARD_BUTTON_SIZE)

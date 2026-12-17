@@ -45,7 +45,7 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
         Self.jinit_RTSPlayerGameInput(gameCanvas, inputList, playerInputId, towerInfoPaintable, rtsPlayerLayerInterface_l, layerPositionFinderInterface_l, selectRTSLayerVisitorFactoryInterface_l)
         Self.jfields_HumanRTSPlayerGameInput()
         Self.touchButtonsBuilderFactory_HumanRTSPlayerGameInput_t = touchButtonsBuilderFactory_l
-        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory(BasicColorFactory_S.getInstance())
+        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory_S.getInstance()
         Self.notYoursGameNotificationEvent_HumanRTSPlayerGameInput = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().NOT_YOURS, SmallIntegerSingletonFactory_S.getInstance().getAt(2), basicColorFactory_l.PINK, BooleanFactory_S.getInstance().FALSE_)
         BasicMotionGesturesHandler_S.getInstance().addListenerInterface(Self)
         Return Self
@@ -190,7 +190,7 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
     
 
     Method setSelectedRtsFormInput(selectedRtsFormInput:RTSFormInput)
-        Local logUtil_l:LogUtil = LogUtil(LogUtil_S.getInstance())
+        Local logUtil_l:LogUtil = LogUtil_S.getInstance()
         Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(CommonLabels_S.getInstance().START).append(StringUtil_S.getInstance().toString(selectedRtsFormInput)).toString(), Self, "setSelectedRtsFormInput")
         Super.setSelectedRtsFormInput(selectedRtsFormInput)
         Self.setSelectedRtsLayer(CollidableDestroyableDamageableLayer_S.getNullInstance())

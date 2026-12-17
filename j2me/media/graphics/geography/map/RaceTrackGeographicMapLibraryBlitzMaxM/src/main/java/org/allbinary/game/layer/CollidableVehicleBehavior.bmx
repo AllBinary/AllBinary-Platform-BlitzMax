@@ -21,7 +21,7 @@ Type CollidableVehicleBehavior Extends CollidableDestroyableDamageableBehavior
     
 
     Method collide(ownerLayer:CollidableCompositeLayer, collidableInterfaceCompositeInterface_l:CollidableCompositeLayer)
-        Local collisionTypeFactory_l:CollisionTypeFactory = CollisionTypeFactory(CollisionTypeFactory_S.getInstance())
+        Local collisionTypeFactory_l:CollisionTypeFactory = CollisionTypeFactory_S.getInstance()
         Local collisionType_l:CollisionType = CollisionType(collidableInterfaceCompositeInterface_l.getCollidableInferface().getCollisionTypeWith(ownerLayer))
         If collisionType_l = collisionTypeFactory_l.PICKUP Then
             Local collidableDestroyableDamageableLayer_l:CollidableDestroyableDamageableLayer = (CollidableDestroyableDamageableLayer(ownerLayer))

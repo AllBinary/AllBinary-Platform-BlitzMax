@@ -12,7 +12,7 @@ Type VisualWaypointLayer Extends WaypointLayer
     
 
     Method createHudPaintable:SelectionHudPaintable()
-        Local rtsLayerHudPaintable:WaypointInfoHudPaintable = WaypointInfoHudPaintable(WaypointInfoHudPaintableSingleton_S.getInstance())
+        Local rtsLayerHudPaintable:WaypointInfoHudPaintable = WaypointInfoHudPaintableSingleton_S.getInstance()
         rtsLayerHudPaintable.setBasicColorP(Self.allBinaryGameLayerManagerP.getForegroundBasicColor())
         rtsLayerHudPaintable.setRtsLayer(Self)
         Return rtsLayerHudPaintable
@@ -20,7 +20,7 @@ Type VisualWaypointLayer Extends WaypointLayer
     
 
     Method getHudPaintable:SelectionHudPaintable()
-        Local rtsLayerHudPaintable:WaypointInfoHudPaintable = WaypointInfoHudPaintable(WaypointInfoHudPaintableSingleton_S.getInstance())
+        Local rtsLayerHudPaintable:WaypointInfoHudPaintable = WaypointInfoHudPaintableSingleton_S.getInstance()
         Return rtsLayerHudPaintable
     End Method
 End Type

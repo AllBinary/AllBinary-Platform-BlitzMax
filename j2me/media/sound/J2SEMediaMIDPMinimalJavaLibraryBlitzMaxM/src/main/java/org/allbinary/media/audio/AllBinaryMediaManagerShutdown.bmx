@@ -27,8 +27,8 @@ Type AllBinaryMediaManagerShutdown_S
     
 
     Function shutdown(soundsFactoryInterface_l:SoundsFactoryInterface)
-        Local logUtil_l:LogUtil = LogUtil(LogUtil_S.getInstance())
-        Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+        Local logUtil_l:LogUtil = LogUtil_S.getInstance()
+        Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
         logUtil_l.putF(commonStrings_l.START, AllBinaryMediaManagerShutdown_S.jc().instance, "shutdown")
         AllBinaryMediaManager_S.shutdown(soundsFactoryInterface_l)
     End Function

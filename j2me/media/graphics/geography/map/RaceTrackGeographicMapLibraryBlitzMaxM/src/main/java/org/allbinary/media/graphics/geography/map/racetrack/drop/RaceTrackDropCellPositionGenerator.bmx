@@ -48,7 +48,7 @@ Type RaceTrackDropCellPositionGenerator Extends BaseDropCellPositionGenerator
         Local baseRaceTrackGeographicMap_l:BaseRaceTrackGeographicMap = BaseRaceTrackGeographicMap(geographicMapInterface)
         Self.raceTrackGeographicMap = baseRaceTrackGeographicMap_l
         Self.raceTrackGeographicMapCellTypeFactory = jcast_RaceTrackDropCellPositionGenerator_racetrackgeographicmapcelltypefactory(baseRaceTrackGeographicMap_l.getGeographicMapCellTypeFactory())
-        Local roadGeographicMapCellHistory:GeographicMapCellHistory = GeographicMapCellHistory(RaceTrackRoadsGeographicMapCellHistoryFactory_S.getInstance())
+        Local roadGeographicMapCellHistory:GeographicMapCellHistory = RaceTrackRoadsGeographicMapCellHistoryFactory_S.getInstance()
         Local trackedList:BasicArrayList = roadGeographicMapCellHistory.getTracked()
         Local geographicMapCellPosition_l:GeographicMapCellPosition
         Local lastIndex:Int = trackedList.size() - 1

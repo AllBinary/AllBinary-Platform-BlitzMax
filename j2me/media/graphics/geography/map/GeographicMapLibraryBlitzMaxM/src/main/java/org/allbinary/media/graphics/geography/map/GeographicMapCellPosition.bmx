@@ -11,7 +11,7 @@ Type GeographicMapCellPosition Extends CellPosition
         Self.jinit_CellPosition(column, row, columns, rows)
         Local x:Int = Self.getColumn() * width
         Local y:Int = Self.getRow() * height
-        Local pointFactory_l:PointFactory = PointFactory(PointFactory_S.getInstance())
+        Local pointFactory_l:PointFactory = PointFactory_S.getInstance()
         Self.point_GeographicMapCellPosition = pointFactory_l.createXY(x, y)
         Self.midPoint_GeographicMapCellPosition = pointFactory_l.createXY(x + (width Sar 1), y + (height Sar 1))
         Return Self

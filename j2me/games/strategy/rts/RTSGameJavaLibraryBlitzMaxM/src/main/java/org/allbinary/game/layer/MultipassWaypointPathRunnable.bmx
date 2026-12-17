@@ -48,11 +48,11 @@ Type MultipassWaypointPathRunnable Extends WaypointPathRunnableBase
     
 
     Method run()
-        Local logUtil_l:LogUtil = LogUtil(LogUtil_S.getInstance())
+        Local logUtil_l:LogUtil = LogUtil_S.getInstance()
         Try
             Self.currentPassRunnable_MultipassWaypointPathRunnable.run()
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             logUtil_l.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.RUN, e)
             Self.setRunning(False)
         End Try
@@ -103,7 +103,7 @@ Type MultipassWaypointPathRunnable Extends WaypointPathRunnableBase
                 Self.currentPassRunnable_MultipassWaypointPathRunnable = Self.SECOND_RUNNABLE_MultipassWaypointPathRunnable
             End If
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.RUN, e)
             Self.setRunning(False)
             Self.finish()
@@ -120,7 +120,7 @@ Type MultipassWaypointPathRunnable Extends WaypointPathRunnableBase
                 Self.END_RUNNABLE_MultipassWaypointPathRunnable.run()
             End If
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.RUN, e)
             Self.setRunning(False)
             Self.finish()
@@ -134,7 +134,7 @@ Type MultipassWaypointPathRunnable Extends WaypointPathRunnableBase
             waypointBehavior.setWaypointPathsList(Self.list_MultipassWaypointPathRunnable_t)
             Self.pathFindingLayer.getWaypointRunnableLogHelper().end_(Self.pathFindingLayer)
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.RUN, e)
             Self.setRunning(False)
         End Try

@@ -27,11 +27,11 @@ Type ImageModifierUtil Extends JObject
     Method setColor(unusedOriginalImage:Image, image_l:Image, imageIndex:Int, basicColor_l:BasicColor)
         Local newBufferedImage:SwtImage
         If image_l.isMutable() Then
-            Local swtImage:MicroemuSwtMutableImage = MicroemuSwtMutableImage(image_l)
-            newBufferedImage = Image(swtImage.getImage())
+            Local swtImage_l:MicroemuSwtMutableImage = MicroemuSwtMutableImage(image_l)
+            newBufferedImage = SwtImage(swtImage_l.getImage())
         Else
-            Local swtImage:MicroemuSwtImmutableImage = MicroemuSwtImmutableImage(image_l)
-            newBufferedImage = Image(swtImage.getImage())
+            Local swtImage_l:MicroemuSwtImmutableImage = MicroemuSwtImmutableImage(image_l)
+            newBufferedImage = SwtImage(swtImage_l.getImage())
         End If
         Local r:Int = basicColor_l.red
         Local g:Int = basicColor_l.green
@@ -74,7 +74,7 @@ Type ImageModifierUtil Extends JObject
     Method changeColor(unusedOriginalImage:Image, image_l:Image, imageIndex:Int, basicColor_l:BasicColor)
         If Self.features_ImageModifierUtil_t.isFeature(OpenGLFeatureFactory_S.getInstance().OPENGL) Then
             If image_l.getType() >= OpenGLESImage_S.jc().TYPE_ Then
-                Local openGLESImage_l:OpenGLESImage = OpenGLESImage(SwtOpenGLESImageBridge_S.getOpenGLESImage(image_l))
+                Local openGLESImage_l:OpenGLESImage = SwtOpenGLESImageBridge_S.getOpenGLESImage(image_l)
                 openGLESImage_l.imageProcessor = ModifierOpenGLESImageProcessor_S.getInstance()
                 openGLESImage_l.openGLESImageProperties_t.redf = basicColor_l.getRedComponent()
                 openGLESImage_l.openGLESImageProperties_t.greenf = basicColor_l.getGreenComponent()
@@ -84,11 +84,11 @@ Type ImageModifierUtil Extends JObject
         End If
         Local newBufferedImage:SwtImage
         If image_l.isMutable() Then
-            Local swtImage:MicroemuSwtMutableImage = MicroemuSwtMutableImage(image_l)
-            newBufferedImage = Image(swtImage.getImage())
+            Local swtImage_l:MicroemuSwtMutableImage = MicroemuSwtMutableImage(image_l)
+            newBufferedImage = SwtImage(swtImage_l.getImage())
         Else
-            Local swtImage:MicroemuSwtImmutableImage = MicroemuSwtImmutableImage(image_l)
-            newBufferedImage = Image(swtImage.getImage())
+            Local swtImage_l:MicroemuSwtImmutableImage = MicroemuSwtImmutableImage(image_l)
+            newBufferedImage = SwtImage(swtImage_l.getImage())
         End If
         Local MAX:Float = 255.0:Float
         Local r:Float = (Float(basicColor_l.red)) / MAX
@@ -123,7 +123,7 @@ Type ImageModifierUtil Extends JObject
     Method setAlpha(unusedOriginalImage:Image, image_l:Image, imageIndex:Int, alphaInt:Int)
         If Self.features_ImageModifierUtil_t.isFeature(OpenGLFeatureFactory_S.getInstance().OPENGL) Then
             If image_l.getType() >= OpenGLESImage_S.jc().TYPE_ Then
-                Local openGLESImage_l:OpenGLESImage = OpenGLESImage(SwtOpenGLESImageBridge_S.getOpenGLESImage(image_l))
+                Local openGLESImage_l:OpenGLESImage = SwtOpenGLESImageBridge_S.getOpenGLESImage(image_l)
                 openGLESImage_l.imageProcessor = ModifierOpenGLESImageProcessor_S.getInstance()
                 openGLESImage_l.openGLESImageProperties_t.alphaf = (Float(alphaInt)) / 255.0:Float
                 Return
@@ -137,11 +137,11 @@ Type ImageModifierUtil Extends JObject
         Local alpha:Int = JR.toByte(Int(alphaInt))
         Local newBufferedImage:SwtImage
         If image_l.isMutable() Then
-            Local swtImage:MicroemuSwtMutableImage = MicroemuSwtMutableImage(image_l)
-            newBufferedImage = Image(swtImage.getImage())
+            Local swtImage_l:MicroemuSwtMutableImage = MicroemuSwtMutableImage(image_l)
+            newBufferedImage = SwtImage(swtImage_l.getImage())
         Else
-            Local swtImage:MicroemuSwtImmutableImage = MicroemuSwtImmutableImage(image_l)
-            newBufferedImage = Image(swtImage.getImage())
+            Local swtImage_l:MicroemuSwtImmutableImage = MicroemuSwtImmutableImage(image_l)
+            newBufferedImage = SwtImage(swtImage_l.getImage())
         End If
         newBufferedImage.getImageData().alpha = alpha
     End Method
@@ -164,7 +164,7 @@ Type ImageModifierUtil Extends JObject
             End If
             Return newImageArray
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             PreLogUtil_S.putOE(commonStrings_l.EXCEPTION_t, Self, "getImageArray", e)
             Return originalImageArray
         End Try

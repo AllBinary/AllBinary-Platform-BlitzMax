@@ -92,13 +92,13 @@ Type BasePathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVis
                         End If
                     End If
                     Local raceTrackGeographicMapCellTypeFactory:GeographicMapCellTypeFactory = Self.geographicMapInterface_RaceTrackGeographicMapCellPositionFactoryInitVisitor.getGeographicMapCellTypeFactory()
-                    Local geographicMapCellTypeFactory_l:GeographicMapCellTypeFactory = GeographicMapCellTypeFactory(GeographicMapCellTypeFactory_S.getInstance())
+                    Local geographicMapCellTypeFactory_l:GeographicMapCellTypeFactory = GeographicMapCellTypeFactory_S.getInstance()
                     If raceTrackGeographicMapCellTypeFactory.isPath(geographicMapCellTypeFactory_l.get(geographicCellType)) Then
                         RaceTrackRoadsGeographicMapCellHistoryFactory_S.getInstance().track(cellPosition)
                     Else
                     End If
                 Catch e:Exception
-                    Local commonSeps_l:CommonSeps = CommonSeps(CommonSeps_S.getInstance())
+                    Local commonSeps_l:CommonSeps = CommonSeps_S.getInstance()
                     Self.pathFindingInfoFactory_RaceTrackGeographicMapCellPositionFactoryInitVisitor.logUtil_t.put(New StringMaker.jinit_StringMaker().append(commonSeps_l.BRACKET_OPEN).appendint(row).append(commonSeps_l.BRACKET_CLOSE).append(commonSeps_l.BRACKET_OPEN).appendint(column).append("] in [").appendint(Self.mapArray_RaceTrackGeographicMapCellPositionFactoryInitVisitor.Length).append(commonSeps_l.BRACKET_CLOSE).append(commonSeps_l.BRACKET_OPEN).appendint(Self.mapArray_RaceTrackGeographicMapCellPositionFactoryInitVisitor[0].Length).append(commonSeps_l.BRACKET_CLOSE).toString(), Self, "visit", e)
                     Throw e
                 End Try

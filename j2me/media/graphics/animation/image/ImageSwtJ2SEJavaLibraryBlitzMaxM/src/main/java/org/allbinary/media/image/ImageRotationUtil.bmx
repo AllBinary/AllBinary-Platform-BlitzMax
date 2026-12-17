@@ -23,20 +23,20 @@ Type ImageRotationUtil Extends JObject
         Local originalImage2:Image = originalImage
         If Self.features_ImageRotationUtil_t.isFeature(OpenGLFeatureFactory_S.getInstance().OPENGL) Then
             If image_l.getType() >= OpenGLESImage_S.jc().TYPE_ Then
-                Local openGLESImage_l:OpenGLESImage = OpenGLESImage(SwtOpenGLESImageBridge_S.getOpenGLESImage(image_l))
+                Local openGLESImage_l:OpenGLESImage = SwtOpenGLESImageBridge_S.getOpenGLESImage(image_l)
                 openGLESImage_l.openGLESImageProperties_t.angle = totalAngle
                 Return
             Else
                 PreLogUtil_S.put((("OpenGL but image is: " + JR.str(image_l)) + " type: ") + String(image_l.getType()), Self, "rotateImage")
             End If
         End If
-        Local originalSwtImage:SwtImage = (Image(originalImage2.getImage()))
+        Local originalSwtImage:SwtImage = (SwtImage(originalImage2.getImage()))
         Local gc_l:SwtGC = Null
         Local copySwtImage:SwtImage = Null
         If image_l.isMutable() Then
-            Local swtImage:MicroemuSwtMutableImage = MicroemuSwtMutableImage(image_l)
-            copySwtImage = Image(swtImage.getImage())
-            gc_l = swtImage.getGc()
+            Local swtImage_l:MicroemuSwtMutableImage = MicroemuSwtMutableImage(image_l)
+            copySwtImage = SwtImage(swtImage_l.getImage())
+            gc_l = swtImage_l.getGc()
             Self.imageSwtRotationUtil_ImageRotationUtil_t.rotateImage(originalSwtImage, copySwtImage, gc_l, totalAngle)
         Else
             PreLogUtil_S.put("No rotation for: " + image_l.toString(), Self, "rotateImage")

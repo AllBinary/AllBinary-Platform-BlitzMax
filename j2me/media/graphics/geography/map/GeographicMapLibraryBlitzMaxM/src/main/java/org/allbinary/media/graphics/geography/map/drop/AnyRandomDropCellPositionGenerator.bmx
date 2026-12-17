@@ -22,7 +22,7 @@ Type AnyRandomDropCellPositionGenerator Extends BaseDropCellPositionGenerator
     Method update(allBinaryGameLayerManager_l:AllBinaryGameLayerManager, geographicMapInterface:BasicGeographicMap)
         Self.geographicMapInterface = geographicMapInterface
         Local basicGeographicMapCellPositionFactory_l:BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
-        Local randomFactory:MyRandomFactory = MyRandomFactory(MyRandomFactory_S.getInstance())
+        Local randomFactory:MyRandomFactory = MyRandomFactory_S.getInstance()
         Local tiledLayer:AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
         Local total:Int = tiledLayer.getColumns() * tiledLayer.getRows()
         Local randomColumn:Int = 0

@@ -62,12 +62,12 @@ Type CollidableUnitBehavior Extends CollidableRTSBehavior
 
     Method collideUnit(ownerLayer:CollidableCompositeLayer, unitLayer_l:UnitLayer)
         Local ownerUnitLayer:UnitLayer = UnitLayer(ownerLayer)
-        Local partialPositionList:BasicArrayList = BasicArrayList(UnitLayer_S.getPartialpositionlist())
+        Local partialPositionList:BasicArrayList = UnitLayer_S.getPartialpositionlist()
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(ownerUnitLayer.allBinaryGameLayerManagerP)
         Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
         Local basicGeographicMap_l:BasicGeographicMap = geographicMapInterface
-        Local dropCellPositionHistory_l:DropCellPositionHistory = DropCellPositionHistory(DropCellPositionHistory_S.getInstance())
-        Local tiledLayerUtil_l:TiledLayerUtil = TiledLayerUtil(TiledLayerUtil_S.getInstance())
+        Local dropCellPositionHistory_l:DropCellPositionHistory = DropCellPositionHistory_S.getInstance()
+        Local tiledLayerUtil_l:TiledLayerUtil = TiledLayerUtil_S.getInstance()
         Local tiledLayer:AllBinaryTiledLayer = basicGeographicMap_l.getAllBinaryTiledLayer()
         If (ownerLayer.getXP() < unitLayer_l.getXP()) And (ownerLayer.getX2() > unitLayer_l.getXP()) Then
             Local diff:Int = ownerLayer.getWidth() + 1
@@ -136,7 +136,7 @@ Type CollidableUnitBehavior_SimpleSteeringVisitor Extends SteeringVisitor
         
 
         Method visit:Object(anyType:Object)
-            Local logUtil_l:LogUtil = LogUtil(LogUtil_S.getInstance())
+            Local logUtil_l:LogUtil = LogUtil_S.getInstance()
             Try
                 Local ownerLayer:CollidableCompositeLayer = CollidableCompositeLayer(anyType)
                 If Self.getList().size() > 0 Then
@@ -150,7 +150,7 @@ Type CollidableUnitBehavior_SimpleSteeringVisitor Extends SteeringVisitor
                 End If
                 Return NullUtil_S.getInstance().NULL_OBJECT
             Catch e:Exception
-                Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+                Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
                 logUtil_l.put(commonStrings_l.EXCEPTION_t, Self, "visit", e)
                 Return NullUtil_S.getInstance().NULL_OBJECT
             End Try

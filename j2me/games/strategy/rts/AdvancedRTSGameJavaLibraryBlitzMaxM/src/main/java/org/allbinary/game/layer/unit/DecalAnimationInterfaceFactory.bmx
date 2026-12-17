@@ -14,7 +14,7 @@ Type DecalAnimationInterfaceFactory Extends JObject
         If basicColor_l = BasicColorFactory_S.getInstance().RED Then
             animationInterfaceFactoryInterface_l = FeaturedAnimationInterfaceFactoryInterfaceFactory_S.getInstance().get(basicGameResources_l.RESOURCE)
         Else
-            animationInterfaceFactoryInterface_l = AnimationInterfaceFactoryInterface(NullRotationAnimationFactory_S.getFactoryInstance())
+            animationInterfaceFactoryInterface_l = NullRotationAnimationFactory_S.getFactoryInstance()
         End If
         Return animationInterfaceFactoryInterface_l
     End Method

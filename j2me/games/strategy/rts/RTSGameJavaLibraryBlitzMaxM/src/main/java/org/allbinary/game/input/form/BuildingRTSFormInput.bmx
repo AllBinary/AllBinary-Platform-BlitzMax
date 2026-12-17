@@ -25,8 +25,8 @@ Type BuildingRTSFormInput Extends RTSFormInput
         Self.jinit_RTSFormInput(groupInterface)
         Self.jfields_BuildingRTSFormInput()
         Self.isUnitProducer_BuildingRTSFormInput = isUnitProducer
-        Local smallIntegerSingletonFactory_l:SmallIntegerSingletonFactory = SmallIntegerSingletonFactory(SmallIntegerSingletonFactory_S.getInstance())
-        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory(BasicColorFactory_S.getInstance())
+        Local smallIntegerSingletonFactory_l:SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_S.getInstance()
+        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory_S.getInstance()
         Self.buildOnPathGameNotificationEvent_BuildingRTSFormInput = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().BUILD_ON_PATH, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.PINK, BooleanFactory_S.getInstance().FALSE_)
         Self.spotTakenGameNotificationEvent_BuildingRTSFormInput = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().SPOT_TAKEN, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.PINK, BooleanFactory_S.getInstance().FALSE_)
         Self.selectBuildSpotGameNotificationEvent_BuildingRTSFormInput = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().SELECT_BUILD_SPOT, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.PINK, BooleanFactory_S.getInstance().FALSE_)
@@ -80,7 +80,7 @@ Type BuildingRTSFormInput Extends RTSFormInput
     
 
     Method buildFromMotionInput(rtsPlayerLayerInterface_l:RTSPlayerLayerInterface, layerManager:AllBinaryLayerManager, item:ABCustomItem, itemIndex:Int)
-        Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+        Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
         Self.logUtil_t.putF(commonStrings_l.START, Self, "buildFromMotionInput")
         If layerManager = Null Then
             Throw New RuntimeException.jinit_RuntimeException()

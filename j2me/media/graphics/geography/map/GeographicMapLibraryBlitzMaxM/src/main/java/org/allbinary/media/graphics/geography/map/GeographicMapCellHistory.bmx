@@ -40,7 +40,7 @@ Type GeographicMapCellHistory Extends JObject Implements UpdateMyFontInterface
     Method updateMeasurement(graphics_l:Graphics)
         Local font_l:Font = graphics_l.getFont()
         Self.fontHeight_GeographicMapCellHistory = font_l.getHeight()
-        Self.myFontProcessor_GeographicMapCellHistory_t = MyFontProcessor(MyFontProcessor_S.getInstance())
+        Self.myFontProcessor_GeographicMapCellHistory_t = MyFontProcessor_S.getInstance()
     End Method
     
 
@@ -273,7 +273,7 @@ Type GeographicMapCellHistory Extends JObject Implements UpdateMyFontInterface
                 Wend
             End If
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "paintNotVisited", e)
         End Try
     End Method

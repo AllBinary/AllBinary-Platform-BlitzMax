@@ -136,14 +136,14 @@ Type RTSPlayerGameInput Extends PlayerGameInput
             SecondaryPlayerQueueFactory_S.getInstance().add(SelectSound_S.getInstance())
             Local layer:AllBinaryLayer = Self.layerPositionFinderInterface_RTSPlayerGameInput_t.getLayerInterface(geographicMapCellPosition_l)
             If layer = AllBinaryLayer_S.jc().NULL_ALLBINARY_LAYER Then
-                layer = AllBinaryLayer(CollidableDestroyableDamageableLayer_S.getNullInstance())
+                layer = CollidableDestroyableDamageableLayer_S.getNullInstance()
             Else
                 geographicMapCellPosition_l = geographicMapInterface.getCellPositionAtXY(layer.getXP(), layer.getYP())
             End If
             Local foundRTSLayer:CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer(layer)
             Self.setSelectedRTSLayer(foundRTSLayer, geographicMapCellPosition_l)
         Else
-            Local commonLabels_l:CommonLabels = CommonLabels(CommonLabels_S.getInstance())
+            Local commonLabels_l:CommonLabels = CommonLabels_S.getInstance()
             Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("Off Of Map -").append(commonLabels_l.WIDTH_LABEL).appendint(allBinaryTiledLayer_l.getWidth()).append(commonLabels_l.HEIGHT_LABEL).appendint(allBinaryTiledLayer_l.getHeight()).toString(), Self, "select")
         End If
     End Method

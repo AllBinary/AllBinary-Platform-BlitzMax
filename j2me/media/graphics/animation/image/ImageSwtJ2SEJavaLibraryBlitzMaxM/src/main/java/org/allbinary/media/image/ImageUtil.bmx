@@ -147,7 +147,7 @@ Type ImageUtil Extends JObject
     
 
     Method toString:String(bufferedImage:SwtImage)
-        Local commonLabels_l:CommonLabels = CommonLabels(CommonLabels_S.getInstance())
+        Local commonLabels_l:CommonLabels = CommonLabels_S.getInstance()
         Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
         Local imageData_l:SwtImageData = bufferedImage.getImageData()
         stringBuffer.append(" org.eclipse.swt.graphics.Image: ")

@@ -18,8 +18,8 @@ Type FullScreenUtil Extends JObject
     
 
     Method init(fullScreenInterface:Canvas)
-        Local mainFeatureFactory_l:MainFeatureFactory = MainFeatureFactory(MainFeatureFactory_S.getInstance())
-        Local features_l:Features = Features(Features_S.getInstance())
+        Local mainFeatureFactory_l:MainFeatureFactory = MainFeatureFactory_S.getInstance()
+        Local features_l:Features = Features_S.getInstance()
         If features_l.isFeature(mainFeatureFactory_l.FULL_SCREEN) Then
             fullScreenInterface.setFullScreenMode(True)
         Else
@@ -29,8 +29,8 @@ Type FullScreenUtil Extends JObject
     
 
     Method isScreenChange:Int(isFullScreen:Int)
-        Local mainFeatureFactory_l:MainFeatureFactory = MainFeatureFactory(MainFeatureFactory_S.getInstance())
-        Local features_l:Features = Features(Features_S.getInstance())
+        Local mainFeatureFactory_l:MainFeatureFactory = MainFeatureFactory_S.getInstance()
+        Local features_l:Features = Features_S.getInstance()
         If features_l.isFeature(mainFeatureFactory_l.FULL_SCREEN) <> isFullScreen Then
             Return True
         End If

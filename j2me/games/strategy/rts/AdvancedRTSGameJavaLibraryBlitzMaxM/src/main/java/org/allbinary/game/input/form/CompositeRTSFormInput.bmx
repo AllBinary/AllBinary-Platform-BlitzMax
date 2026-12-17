@@ -49,7 +49,7 @@ Type CompositeRTSFormInput Extends RTSFormInput
     
 
     Method processGameSpecific(associatedRtsLayer:CollidableDestroyableDamageableLayer, rtsPlayerLayerInterface_l:RTSPlayerLayerInterface, layerManager:AllBinaryLayerManager, item:ABCustomItem, index:Int)
-        Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+        Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
         Self.logUtil_t.putF(((CommonLabels_S.getInstance().INDEX_LABEL + String(index)) + " > ") + String(Self.itemIndex_CompositeRTSFormInput[0]), Self, commonStrings_l.PROCESS_t)
         If Self.isStickyItemSelected() And (associatedRtsLayer = CollidableDestroyableDamageableLayer_S.getNullInstance()) Then
             If Self.getSelectedStickyItemIndex() <= Self.itemIndex_CompositeRTSFormInput[0] Then

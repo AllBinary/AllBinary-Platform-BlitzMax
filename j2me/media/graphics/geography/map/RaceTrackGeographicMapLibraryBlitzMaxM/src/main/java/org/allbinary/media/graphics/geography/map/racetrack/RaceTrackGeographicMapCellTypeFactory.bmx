@@ -26,7 +26,7 @@ Type RaceTrackGeographicMapCellTypeFactory Extends GeographicMapCellTypeFactory
     Method jinit_RaceTrackGeographicMapCellTypeFactory:RaceTrackGeographicMapCellTypeFactory()
         Self.jinit_GeographicMapCellTypeFactory()
         Self.jfields_RaceTrackGeographicMapCellTypeFactory()
-        Local raceTrackGeographicMapCellTypes_l:RaceTrackGeographicMapCellTypes = RaceTrackGeographicMapCellTypes(RaceTrackGeographicMapCellTypes_S.getInstance())
+        Local raceTrackGeographicMapCellTypes_l:RaceTrackGeographicMapCellTypes = RaceTrackGeographicMapCellTypes_S.getInstance()
         Self.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes_l.BOTTOM_LEFT_TURN_ROAD_CELL_TYPE
         Self.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes_l.BOTTOM_RIGHT_TURN_ROAD_CELL_TYPE
         Self.TOP_LEFT_TURN_ROAD_CELL_TYPE = raceTrackGeographicMapCellTypes_l.TOP_LEFT_TURN_ROAD_CELL_TYPE

@@ -7,7 +7,7 @@ Type NullShaderComposite Extends ShaderComposite
 
     Method jinit_NullShaderComposite:NullShaderComposite(requiresOpenGLVersion:String, shaderArray:Shader[], compositeShaderUpdater_l:CompositeShaderUpdater, shaderInitializer_l:ShaderInitializer, modelViewProjection_l:ModelViewProjection, colorOpenGLProcessor:OpenGLProcessor, vertexOpenGLProcessor:OpenGLProcessor, disableProgramShaderOpenGLProcessor:OpenGLProcessor)
         Self.jinit_ShaderComposite(requiresOpenGLVersion, shaderArray, compositeShaderUpdater_l, shaderInitializer_l, modelViewProjection_l, colorOpenGLProcessor, vertexOpenGLProcessor, disableProgramShaderOpenGLProcessor)
-        Self.useProgramShaderOpenGLProcessor = OpenGLProcessor(NullOpenGLProcessorFactory_S.getInstance())
+        Self.useProgramShaderOpenGLProcessor = NullOpenGLProcessorFactory_S.getInstance()
         Return Self
     End Method
 End Type

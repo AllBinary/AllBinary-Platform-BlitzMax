@@ -66,7 +66,7 @@ Type OpenGLUtil Extends JObject
             Self.surfaceCreatedAndInitialized_OpenGLUtil = True
         End If
         graphics.update()
-        Local progressCanvas_l:ProgressCanvas = ProgressCanvas(ProgressCanvasFactory_S.getInstance())
+        Local progressCanvas_l:ProgressCanvas = ProgressCanvasFactory_S.getInstance()
         progressCanvas_l.update(graphics)
         (OpenGLImageCache(OpenGLImageCacheFactory_S.getInstance())).update(gl)
         Self.processRunnables()

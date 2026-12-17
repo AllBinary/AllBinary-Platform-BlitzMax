@@ -62,7 +62,7 @@ Type PathFinder Extends GeographicPathFinderBase
         Try
             Return Self.search(PathFindingNode(startPathFindingNodeList.get(0)), PathFindingNode(endPathFindingNodeList.get(0)))
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "search", e)
             Return Self.basicArrayListUtil_PathFinder_t.getImmutableInstance()
         End Try

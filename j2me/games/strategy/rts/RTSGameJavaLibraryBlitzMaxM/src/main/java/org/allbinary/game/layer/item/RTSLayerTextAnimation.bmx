@@ -27,7 +27,7 @@ Type RTSLayerTextAnimation Extends Animation Implements UpdateMyFontInterface
     Method updateMeasurement(graphics_l:Graphics)
         Local font_l:Font = graphics_l.getFont()
         Self.fontHeight_RTSLayerTextAnimation = font_l.getHeight()
-        Self.myFontProcessor_RTSLayerTextAnimation_t = MyFontProcessor(MyFontProcessor_S.getInstance())
+        Self.myFontProcessor_RTSLayerTextAnimation_t = MyFontProcessor_S.getInstance()
     End Method
     
 

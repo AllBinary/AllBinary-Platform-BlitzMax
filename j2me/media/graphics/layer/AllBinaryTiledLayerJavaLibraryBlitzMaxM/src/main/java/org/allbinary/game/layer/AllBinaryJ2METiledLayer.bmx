@@ -42,7 +42,7 @@ Type AllBinaryJ2METiledLayer Extends AllBinaryTiledLayer
         Local tile:Int = 0
         Local tileHeight:Int = Self.tiledLayerP.getCellHeight()
         Local tileWidth:Int = Self.tiledLayerP.getCellWidth()
-        Local commonSeps_l:CommonSeps = CommonSeps(CommonSeps_S.getInstance())
+        Local commonSeps_l:CommonSeps = CommonSeps_S.getInstance()
         Local stringMaker_l:StringMaker = New StringMaker.jinit_StringMaker()
         If 1 Then
             Local rowIndex:Int = firstRow

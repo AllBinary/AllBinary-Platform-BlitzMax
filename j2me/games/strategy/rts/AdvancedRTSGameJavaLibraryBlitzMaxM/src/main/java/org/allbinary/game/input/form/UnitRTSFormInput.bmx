@@ -9,8 +9,8 @@ Type UnitRTSFormInput Extends RTSFormInput
 
     Method jinit_UnitRTSFormInput:UnitRTSFormInput(groupInterface:Group[])
         Self.jinit_RTSFormInput(groupInterface)
-        Local smallIntegerSingletonFactory_l:SmallIntegerSingletonFactory = SmallIntegerSingletonFactory(SmallIntegerSingletonFactory_S.getInstance())
-        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory(BasicColorFactory_S.getInstance())
+        Local smallIntegerSingletonFactory_l:SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_S.getInstance()
+        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory_S.getInstance()
         Self.noMoneyGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().NO_MONEY, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
         Self.newUnitGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().NEW_UNIT, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
         Self.getHashtable().put(WorkWaypoint_S.jc().ID, smallIntegerSingletonFactory_l.getAt(50))

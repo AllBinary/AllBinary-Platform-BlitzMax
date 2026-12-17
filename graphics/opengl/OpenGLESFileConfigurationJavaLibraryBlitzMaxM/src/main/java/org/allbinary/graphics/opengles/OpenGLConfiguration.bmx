@@ -43,8 +43,8 @@ Type OpenGLConfiguration Extends JObject
     
 
     Method read()
-        Local openGLFeatureFactory_l:OpenGLFeatureFactory = OpenGLFeatureFactory(OpenGLFeatureFactory_S.getInstance())
-        Local fileInputStreamFactory:FileStreamFactory = FileStreamFactory(FileStreamFactory_S.getInstance())
+        Local openGLFeatureFactory_l:OpenGLFeatureFactory = OpenGLFeatureFactory_S.getInstance()
+        Local fileInputStreamFactory:FileStreamFactory = FileStreamFactory_S.getInstance()
         Local fileInputStream:InputStream = fileInputStreamFactory.getFileInputStreamInstance(StringUtil_S.getInstance().EMPTY_STRING, Self.FILE_OpenGLConfiguration_t)
         Local dataInputStream_l:DataInputStream = New DataInputStream.jinit_DataInputStream(fileInputStream)
         Local openGLValue:Int = dataInputStream_l.readInt()
@@ -99,7 +99,7 @@ Type OpenGLConfiguration Extends JObject
         Local closeable_l:Closeable = NullCloseable_S.jc().NULL_CLOSEABLE
         Try
             PreLogUtil_S.put("Write Configuration: " + Self.toString(), Self, "write")
-            Local fileInputStreamFactory:FileStreamFactory = FileStreamFactory(FileStreamFactory_S.getInstance())
+            Local fileInputStreamFactory:FileStreamFactory = FileStreamFactory_S.getInstance()
             Local fileOutputStream:OutputStream = fileInputStreamFactory.getFileOutputStreamInstance(StringUtil_S.getInstance().EMPTY_STRING, Self.FILE_OpenGLConfiguration_t)
             Local dataOutputStream:AbDataOutputStream = New AbDataOutputStream.jinit_AbDataOutputStream(fileOutputStream)
             closeable_l = dataOutputStream
@@ -122,9 +122,9 @@ Type OpenGLConfiguration Extends JObject
     
 
     Method init()
-        Local features_l:Features = Features(Features_S.getInstance())
+        Local features_l:Features = Features_S.getInstance()
         If ChangedGameFeatureListener_S.getInstance().isChangedFeature(MainFeatureFactory_S.getInstance().STATIC) Then
-            Local openGLFeatureFactory_l:OpenGLFeatureFactory = OpenGLFeatureFactory(OpenGLFeatureFactory_S.getInstance())
+            Local openGLFeatureFactory_l:OpenGLFeatureFactory = OpenGLFeatureFactory_S.getInstance()
             If Self.isOpenGL() Then
                 If (features_l.isFeature(openGLFeatureFactory_l.OPENGL_2D) Or features_l.isFeature(openGLFeatureFactory_l.OPENGL_3D)) Or features_l.isFeature(openGLFeatureFactory_l.OPENGL_2D_AND_3D) Then
                     If (Not features_l.isDefault(OpenGLFeatureFactory_S.getInstance().OPENGL)) Then
@@ -155,8 +155,8 @@ Type OpenGLConfiguration Extends JObject
     
 
     Method update(gameFeature:Feature, colorLocked:Int)
-        Local features_l:Features = Features(Features_S.getInstance())
-        Local openGLFeatureFactory_l:OpenGLFeatureFactory = OpenGLFeatureFactory(OpenGLFeatureFactory_S.getInstance())
+        Local features_l:Features = Features_S.getInstance()
+        Local openGLFeatureFactory_l:OpenGLFeatureFactory = OpenGLFeatureFactory_S.getInstance()
         Local modified:Int = False
         If gameFeature = openGLFeatureFactory_l.OPENGL Then
             If features_l.isFeature(gameFeature) Then
@@ -268,7 +268,7 @@ Type OpenGLConfiguration Extends JObject
 
     Method toString:String()
         Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
-        Local stringUtil_l:StringUtil = StringUtil(StringUtil_S.getInstance())
+        Local stringUtil_l:StringUtil = StringUtil_S.getInstance()
         stringBuffer.append(" isOpenGL: ")
         stringBuffer.appendboolean(Self.isOpenGL())
         stringBuffer.append(" VersionSelector: ")

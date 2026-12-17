@@ -36,7 +36,7 @@ Type OwnershipPaintable Extends Paintable Implements UpdateMyFontInterface
         Local font_l:Font = graphics_l.getFont()
         Self.COPYRIGHT_Y_OwnershipPaintable = 2 * font_l.getHeight()
         Self.beginWidth_OwnershipPaintable = (font_l.stringWidth(Self.COPYRIGHT_OwnershipPaintable) Sar 1)
-        Self.myFontProcessor_OwnershipPaintable_t = MyFontProcessor(MyFontProcessor_S.getInstance())
+        Self.myFontProcessor_OwnershipPaintable_t = MyFontProcessor_S.getInstance()
     End Method
     
 

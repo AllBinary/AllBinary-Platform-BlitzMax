@@ -130,8 +130,8 @@ Type PreGameSelectionGameInputProcessor_PreGameSelectionRunnable Extends ABRunna
                 Self.setRunning(False)
             Catch e:Exception
                 Self.setRunning(False)
-                Local logUtil_l:LogUtil = LogUtil(LogUtil_S.getInstance())
-                Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+                Local logUtil_l:LogUtil = LogUtil_S.getInstance()
+                Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
                 logUtil_l.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.RUN, e)
             End Try
         End Method

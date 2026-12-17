@@ -18,11 +18,11 @@ Type BasicPlatormGeographicMapCellTypeFactory Extends GeographicMapCellTypeFacto
     Method jinit_BasicPlatormGeographicMapCellTypeFactory:BasicPlatormGeographicMapCellTypeFactory(tileTypeToTileIdsMap:ABHashtable, maxTileId:Int)
         Self.jinit_GeographicMapCellTypeFactory()
         Self.jfields_BasicPlatormGeographicMapCellTypeFactory()
-        Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+        Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
         Self.logUtil_t.putF(commonStrings_l.START, Self, commonStrings_l.INIT)
         Self.maxTileId_BasicPlatormGeographicMapCellTypeFactory = maxTileId
         New GeographicMapCellType.jinit_GeographicMapCellType(0, 0)
-        Local BLOCK_CELL_TYPE:BasicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType(BasicPlatormGeographicMapCellType_S.createType(1))
+        Local BLOCK_CELL_TYPE:BasicPlatormGeographicMapCellType = BasicPlatormGeographicMapCellType_S.createType(1)
         Local JUMP_THRU_CELL_TYPE:BasicPlatormGeographicMapCellType = BLOCK_CELL_TYPE
         Local LADDER_CELL_TYPE:BasicPlatormGeographicMapCellType = BLOCK_CELL_TYPE
         Local PLATFORM:String = "Platform"

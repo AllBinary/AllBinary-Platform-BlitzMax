@@ -69,7 +69,7 @@ Type SpeedTechnology Extends JObject Implements RTSInterface
 
     Method upgrade()
         Self.level_SpeedTechnology :+ 1
-        Local unitTechnologySingletonFactory_l:UnitTechnologySingletonFactory = UnitTechnologySingletonFactory(UnitTechnologySingletonFactory_S.getInstance())
+        Local unitTechnologySingletonFactory_l:UnitTechnologySingletonFactory = UnitTechnologySingletonFactory_S.getInstance()
         unitTechnologySingletonFactory_l.setSpeed(unitTechnologySingletonFactory_l.getSpeed() + (Self.getLevel() * 100))
     End Method
     

@@ -32,7 +32,7 @@ Type UnitItemArrayFactory Extends JObject Implements ItemArraySingletonFactoryIn
     
 
     Method createNamedFlagItem:ABCustomItem(flagResources:FlagGameResources, name:String, layerInterfaceFactoryInterface_l:LayerInterfaceFactoryInterface)
-        Local IMAGE_CACHE_l:ImageCache = ImageCache(GameFeatureImageCacheFactory_S.getInstance())
+        Local IMAGE_CACHE_l:ImageCache = GameFeatureImageCacheFactory_S.getInstance()
         Local image_l:Image = IMAGE_CACHE_l.getWithKey(flagResources.RESOURCE_ICON)
         Local item:ABCustomItem = New LayerInterfaceFactoryImageItem.jinit_LayerInterfaceFactoryImageItem(name, image_l, ImageItem_S.jc().LAYOUT_DEFAULT, flagResources.NAME, Self.basicColor_UnitItemArrayFactory_t, [Animation(New RTSLayerTextAnimation.jinit_RTSLayerTextAnimation(RTSGameStrings_S.getInstance().DRAGGABLE, image_l))], layerInterfaceFactoryInterface_l)
         Return item

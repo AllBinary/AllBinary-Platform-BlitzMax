@@ -22,12 +22,12 @@ Type UpgradeDowngradeTouchButtonsBuilder Extends BaseTouchInput
             Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.commonStrings_t.CONSTRUCTOR_t)
             Local list:BasicArrayList = New BasicArrayListD.jinit_BasicArrayListD()
             Local touchButtonLocationHelper_l:TouchButtonLocationHelper = New TouchButtonLocationHelper.jinit_TouchButtonLocationHelper()
-            Local cellPositionFactory_l:CellPositionFactory = CellPositionFactory(CellPositionFactory_S.getInstance())
+            Local cellPositionFactory_l:CellPositionFactory = CellPositionFactory_S.getInstance()
             Local basicTouchButtonCellPositionFactory_l:BasicTouchButtonCellPositionFactory = New BasicTouchButtonCellPositionFactory.jinit_BasicTouchButtonCellPositionFactory()
             If (basicTouchButtonCellPositionFactory_l.SECOND_FROM_TOP_LEFT <> cellPositionFactory_l.NONE) And (basicTouchButtonCellPositionFactory_l.SECOND_FROM_TOP_RIGHT <> cellPositionFactory_l.NONE) Then
-                Local commonButtons_l:CommonButtons = CommonButtons(CommonButtons_S.getInstance())
-                Local UP:TouchButton = TouchButton(TouchButton_S.createButton(BasicTouchInputFactory_S.getInstance().SPECIAL_BUTTON_TWO, TouchButtonUpgradeResource_S.getInstance(), commonButtons_l.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_l.SECOND_FROM_TOP_LEFT, touchButtonLocationHelper_l.getColumnsRemainderHalf(), touchButtonLocationHelper_l.getRowsRemainderHalf()))
-                Local DOWN:TouchButton = TouchButton(TouchButton_S.createButton(BasicTouchInputFactory_S.getInstance().SPECIAL_BUTTON_ONE, TouchButtonDowngradeResource_S.getInstance(), commonButtons_l.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_l.SECOND_FROM_TOP_RIGHT, touchButtonLocationHelper_l.getColumnsRemainderHalf(), touchButtonLocationHelper_l.getRowsRemainderHalf()))
+                Local commonButtons_l:CommonButtons = CommonButtons_S.getInstance()
+                Local UP:TouchButton = TouchButton_S.createButton(BasicTouchInputFactory_S.getInstance().SPECIAL_BUTTON_TWO, TouchButtonUpgradeResource_S.getInstance(), commonButtons_l.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_l.SECOND_FROM_TOP_LEFT, touchButtonLocationHelper_l.getColumnsRemainderHalf(), touchButtonLocationHelper_l.getRowsRemainderHalf())
+                Local DOWN:TouchButton = TouchButton_S.createButton(BasicTouchInputFactory_S.getInstance().SPECIAL_BUTTON_ONE, TouchButtonDowngradeResource_S.getInstance(), commonButtons_l.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_l.SECOND_FROM_TOP_RIGHT, touchButtonLocationHelper_l.getColumnsRemainderHalf(), touchButtonLocationHelper_l.getRowsRemainderHalf())
                 list.add(UP)
                 list.add(DOWN)
             End If

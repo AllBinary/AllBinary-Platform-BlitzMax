@@ -26,7 +26,7 @@ Type GeographicMapDirectionUtil Extends JObject
         Local fromRow:Int = fromGeographicMapCellPosition.getRow()
         Local goColumn:Int = toGeographicMapCellPosition.getColumn()
         Local goRow:Int = toGeographicMapCellPosition.getRow()
-        Local directionFactory_l:DirectionFactory = DirectionFactory(DirectionFactory_S.getInstance())
+        Local directionFactory_l:DirectionFactory = DirectionFactory_S.getInstance()
         If (fromColumn - 1) = goColumn Then
             Return directionFactory_l.LEFT
         ElseIf (fromColumn + 1) = goColumn Then
@@ -49,7 +49,7 @@ Type GeographicMapDirectionUtil Extends JObject
         Local fromRow:Int = fromGeographicMapCellPosition.getRow()
         Local goColumn:Int = toGeographicMapCellPosition.getColumn()
         Local goRow:Int = toGeographicMapCellPosition.getRow()
-        Local directionFactory_l:DirectionFactory = DirectionFactory(DirectionFactory_S.getInstance())
+        Local directionFactory_l:DirectionFactory = DirectionFactory_S.getInstance()
         If fromRow = goRow Then
             If (fromColumn - 1) = goColumn Then
                 Return directionFactory_l.LEFT
@@ -88,7 +88,7 @@ Type GeographicMapDirectionUtil Extends JObject
         Local fromRow:Int = fromGeographicMapCellPosition.getRow()
         Local goColumn:Int = toGeographicMapCellPosition.getColumn()
         Local goRow:Int = toGeographicMapCellPosition.getRow()
-        Local directionFactory_l:DirectionFactory = DirectionFactory(DirectionFactory_S.getInstance())
+        Local directionFactory_l:DirectionFactory = DirectionFactory_S.getInstance()
         If fromColumn > goColumn Then
             Return directionFactory_l.LEFT
         ElseIf fromColumn < goColumn Then
@@ -110,7 +110,7 @@ Type GeographicMapDirectionUtil Extends JObject
         Local fromRow:Int = fromGeographicMapCellPosition.getRow()
         Local goColumn:Int = toGeographicMapCellPosition.getColumn()
         Local goRow:Int = toGeographicMapCellPosition.getRow()
-        Local directionFactory_l:DirectionFactory = DirectionFactory(DirectionFactory_S.getInstance())
+        Local directionFactory_l:DirectionFactory = DirectionFactory_S.getInstance()
         If fromGeographicMapCellPosition = toGeographicMapCellPosition Then
             Return directionFactory_l.NO_DIRECTION
         ElseIf fromRow = goRow Then

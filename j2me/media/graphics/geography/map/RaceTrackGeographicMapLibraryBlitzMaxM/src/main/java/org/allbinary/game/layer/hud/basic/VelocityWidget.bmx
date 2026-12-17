@@ -31,7 +31,7 @@ Type VelocityWidget Extends BasicHud
         Self.powerOfTenVelocity_VelocityWidget = powerOfTenVelocity
         Self.maxVelocity_VelocityWidget = powerOfTenVelocity
         Self.velocity_VelocityWidget = 0
-        Self.primitiveLongUtil_VelocityWidget_t = PrimitiveLongUtil(PrimitiveLongUtil_S.createPowerOfTen(powerOfTenVelocity))
+        Self.primitiveLongUtil_VelocityWidget_t = PrimitiveLongUtil_S.createPowerOfTen(powerOfTenVelocity)
         Self.updateMaxHeight = 14
         Return Self
     End Method

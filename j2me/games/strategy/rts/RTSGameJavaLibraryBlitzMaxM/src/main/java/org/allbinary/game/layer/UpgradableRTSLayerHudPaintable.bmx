@@ -41,11 +41,11 @@ Type UpgradableRTSLayerHudPaintable Extends SelectionHudPaintable
 
     Method update()
         Super.update()
-        Local commonButtons_l:CommonButtons = CommonButtons(CommonButtons_S.getInstance())
+        Local commonButtons_l:CommonButtons = CommonButtons_S.getInstance()
         Self.costY = (Self.y + commonButtons_l.STANDARD_BUTTON_SIZE)
         Self.costY1 = ((Self.y + commonButtons_l.STANDARD_BUTTON_SIZE) - Self.charHeight_UpgradableRTSLayerHudPaintable)
         Self.percentCompleteX2_UpgradableRTSLayerHudPaintable = (Self.imageX + commonButtons_l.STANDARD_BUTTON_SIZE) - Self.charWidth_UpgradableRTSLayerHudPaintable
-        Local displayInfoSingleton_l:DisplayInfoSingleton = DisplayInfoSingleton(DisplayInfoSingleton_S.getInstance())
+        Local displayInfoSingleton_l:DisplayInfoSingleton = DisplayInfoSingleton_S.getInstance()
         If displayInfoSingleton_l.getLastWidth() > 320 Then
             Self.rtsLayerCompositePaintableLateInit_UpgradableRTSLayerHudPaintable = New UpgradableWideRTSLayerPaintable.jinit_UpgradableWideRTSLayerPaintable(Self)
         Else

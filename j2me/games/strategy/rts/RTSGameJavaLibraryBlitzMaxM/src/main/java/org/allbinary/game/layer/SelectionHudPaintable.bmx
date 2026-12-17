@@ -34,23 +34,23 @@ Type SelectionHudPaintable Extends InitUpdatePaintable Implements UpdateMyFontIn
         Self.jinit_InitUpdatePaintable()
         Self.jfields_SelectionHudPaintable()
         Self.update()
-        Self.primitiveLongUtil_SelectionHudPaintable_t = PrimitiveLongUtil(PrimitiveLongUtil_S.createPowerOfTen(10000))
+        Self.primitiveLongUtil_SelectionHudPaintable_t = PrimitiveLongUtil_S.createPowerOfTen(10000)
         Return Self
     End Method
     
 
     Method updateMeasurement(graphics_l:Graphics)
-        Local commonButtons_l:CommonButtons = CommonButtons(CommonButtons_S.getInstance())
+        Local commonButtons_l:CommonButtons = CommonButtons_S.getInstance()
         Local font_l:Font = graphics_l.getFont()
         Self.setHeight(commonButtons_l.STANDARD_BUTTON_SIZE + font_l.getHeight())
-        Self.myFontProcessor_t = MyFontProcessor(MyFontProcessor_S.getInstance())
+        Self.myFontProcessor_t = MyFontProcessor_S.getInstance()
     End Method
     
 
     Method update()
-        Local commonButtons_l:CommonButtons = CommonButtons(CommonButtons_S.getInstance())
+        Local commonButtons_l:CommonButtons = CommonButtons_S.getInstance()
         Local touchButtonLocationHelper_l:TouchButtonLocationHelper = New TouchButtonLocationHelper.jinit_TouchButtonLocationHelper()
-        Local displayInfoSingleton_l:DisplayInfoSingleton = DisplayInfoSingleton(DisplayInfoSingleton_S.getInstance())
+        Local displayInfoSingleton_l:DisplayInfoSingleton = DisplayInfoSingleton_S.getInstance()
         Self.x_SelectionHudPaintable = commonButtons_l.STANDARD_BUTTON_SIZE + touchButtonLocationHelper_l.getColumnsRemainderHalf()
         Self.textX = Self.getX() + 4
         Self.width_SelectionHudPaintable = displayInfoSingleton_l.getLastWidth() - (Self.getX() * 2)

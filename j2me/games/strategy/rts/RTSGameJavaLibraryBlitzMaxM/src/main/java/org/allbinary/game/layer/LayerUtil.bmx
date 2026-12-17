@@ -27,8 +27,8 @@ Type LayerUtil_S
     
 
     Function toString:String(hashtable:ABHashtable, x:Int, y:Int, z:Int)
-        Local commonSeps_l:CommonSeps = CommonSeps(CommonSeps_S.getInstance())
-        Local positionStrings_l:PositionStrings = PositionStrings(PositionStrings_S.getInstance())
+        Local commonSeps_l:CommonSeps = CommonSeps_S.getInstance()
+        Local positionStrings_l:PositionStrings = PositionStrings_S.getInstance()
         Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
         stringBuffer.append(LayerUtil_S.jc().HASHTABLE_t)
         stringBuffer.append(StringUtil_S.getInstance().toString(hashtable))

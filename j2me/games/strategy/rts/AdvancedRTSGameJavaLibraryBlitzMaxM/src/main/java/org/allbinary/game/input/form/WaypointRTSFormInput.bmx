@@ -24,8 +24,8 @@ Type WaypointRTSFormInput Extends RTSFormInput
         Self.jinit_RTSFormInput(groupInterface)
         Self.jfields_WaypointRTSFormInput()
         Self.isPrimaryWaypointCreator_WaypointRTSFormInput = isPrimaryWaypointCreator
-        Local smallIntegerSingletonFactory_l:SmallIntegerSingletonFactory = SmallIntegerSingletonFactory(SmallIntegerSingletonFactory_S.getInstance())
-        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory(BasicColorFactory_S.getInstance())
+        Local smallIntegerSingletonFactory_l:SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_S.getInstance()
+        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory_S.getInstance()
         Self.dragToSpotGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().DRAG_TO_SPOT, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
         Self.spotTakenGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().SPOT_TAKEN, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
         Self.buildingCollisionGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().BUILDING_COLLISION, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)

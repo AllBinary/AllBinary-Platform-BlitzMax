@@ -17,7 +17,7 @@ Type SelectAdvancedRTSLayerVisitor Extends Visitor
         Local selectedLayer:CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer(anyType)
         If (selectedLayer <> CollidableDestroyableDamageableLayer_S.getNullInstance()) And (selectedLayer.getType() = BuildingLayer_S.getStaticType()) Then
             Local rtsGameLayer:AdvancedRTSGameLayer = AdvancedRTSGameLayer(selectedLayer)
-            Local assignWaypointsUtil_l:AssignWaypointsUtil = AssignWaypointsUtil(AssignWaypointsUtil_S.getInstance())
+            Local assignWaypointsUtil_l:AssignWaypointsUtil = AssignWaypointsUtil_S.getInstance()
             Local list:BasicArrayList = Self.selectedRTSLayersPlayerGameInput_SelectAdvancedRTSLayerVisitor_t.getSelectedBasicArrayList()
             Local currentRTSLayer:RTSLayer
             Local unitLayer_l:UnitLayer

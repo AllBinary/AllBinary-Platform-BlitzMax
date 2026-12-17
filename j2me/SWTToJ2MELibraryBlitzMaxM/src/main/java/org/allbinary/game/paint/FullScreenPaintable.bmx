@@ -30,7 +30,7 @@ Type FullScreenPaintable Extends Paintable Implements UpdateMyFontInterface
         Local font_l:Font = graphics_l.getFont()
         Self.Y_FullScreenPaintable = 4 * font_l.getHeight()
         Self.beginWidth_FullScreenPaintable = (font_l.stringWidth(Self.FULLSCREEN_TEXT_FullScreenPaintable) Sar 1)
-        Self.myFontProcessor_FullScreenPaintable_t = MyFontProcessor(MyFontProcessor_S.getInstance())
+        Self.myFontProcessor_FullScreenPaintable_t = MyFontProcessor_S.getInstance()
     End Method
     
 

@@ -15,12 +15,12 @@ Type AdvancedRTSLayerFormFactory Extends RTSLayerFormFactory
     Method jinit_AdvancedRTSLayerFormFactory:AdvancedRTSLayerFormFactory(label:String, itemArrayFactoryInterface:ItemArraySingletonFactoryInterface)
         Self.jinit_RTSLayerFormFactory()
         Self.jfields_AdvancedRTSLayerFormFactory()
-        Local scrollSelectionForm_l:ScrollSelectionForm = ScrollSelectionForm(ScrollSelectionForm_S.getNullScrollSelectionForm())
+        Local scrollSelectionForm_l:ScrollSelectionForm = ScrollSelectionForm_S.getNullScrollSelectionForm()
         Try
             Local items:ABCustomItem[] = itemArrayFactoryInterface.getItems()
-            scrollSelectionForm_l = ScrollSelectionForm(RTSScrollSelectionFormFactory_S.getInstance(label, items))
+            scrollSelectionForm_l = RTSScrollSelectionFormFactory_S.getInstance(label, items)
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.CONSTRUCTOR_t, e)
         End Try
         Self.scrollSelectionForm_AdvancedRTSLayerFormFactory_t = scrollSelectionForm_l

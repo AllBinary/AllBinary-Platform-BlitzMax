@@ -537,8 +537,8 @@ Type RTSLayer_S
     
 
     Function createSimulatedInstance:RTSLayer(remoteInfo_l:RemoteInfo)
-        Local nullAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = AnimationInterfaceFactoryInterface(NullAnimationFactory_S.getFactoryInstance())
-        Local nullIndexedAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = AnimationInterfaceFactoryInterface(NullIndexedAnimationFactory_S.getFactoryInstance())
+        Local nullAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = NullAnimationFactory_S.getFactoryInstance()
+        Local nullIndexedAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = NullIndexedAnimationFactory_S.getFactoryInstance()
         Return New RTSLayer.jinit_RTSLayer(RemoteInfo_S.jc().REMOTE_INFO, GroupFactory_S.getInstance().NULL_GROUP_ARRAY, StringUtil_S.getInstance().EMPTY_STRING, StringUtil_S.getInstance().EMPTY_STRING, Health_S.jc().NULL_HEALTH, NullRTSFormInputFactory_S.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory_S.getFactoryInstance(), RectangleFactory_S.jc().SINGLETON, 0, 0, New TileLayerPositionIntoViewPosition.jinit_TileLayerPositionIntoViewPosition())
     End Function
     

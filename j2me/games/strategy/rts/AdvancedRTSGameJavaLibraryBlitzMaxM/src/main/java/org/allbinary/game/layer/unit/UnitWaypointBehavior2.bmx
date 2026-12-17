@@ -41,7 +41,7 @@ Type UnitWaypointBehavior2 Extends UnitWaypointBehavior
         Self.jfields_UnitWaypointBehavior2()
         Self.progressTimeDelayHelper_UnitWaypointBehavior2 = New TimeDelayHelper.jinit_TimeDelayHelper(5000)
         Self.wanderPathsList_UnitWaypointBehavior2 = New BasicArrayListD.jinit_BasicArrayListD()
-        Local features_l:Features = Features(Features_S.getInstance())
+        Local features_l:Features = Features_S.getInstance()
         Self.waypointPathRunnable_UnitWaypointBehavior2 = WaypointPathRunnableBase(JR.iifO(J2MEUtil_S.isHTML(), New MultipassWaypointPathRunnable.jinit_MultipassWaypointPathRunnable(), New WaypointPathRunnable.jinit_WaypointPathRunnable()))
         Return Self
     End Method
@@ -274,7 +274,7 @@ Type UnitWaypointBehavior2 Extends UnitWaypointBehavior
     
 
     Method processTargetList()
-        Self.targetWithoutCachedPathLayerInterface_UnitWaypointBehavior2 = CollidableDestroyableDamageableLayer(CollidableDestroyableDamageableLayer_S.getNullInstance())
+        Self.targetWithoutCachedPathLayerInterface_UnitWaypointBehavior2 = CollidableDestroyableDamageableLayer_S.getNullInstance()
         If 1 Then
             Local index:Int = Self.getPossibleTargetList().size() - 1
             #jl1
@@ -501,7 +501,7 @@ Type UnitWaypointBehavior2_BuildingSteeringVisitor Extends SteeringVisitor
         
 
         Method visit:Object(anyType:Object)
-            Local logUtil_l:LogUtil = LogUtil(LogUtil_S.getInstance())
+            Local logUtil_l:LogUtil = LogUtil_S.getInstance()
             Try
                 If Self.getList().size() > 0 Then
                     Local allbinaryLayer_l:AllBinaryLayer = AllBinaryLayer(Self.getList().get(0))
@@ -516,7 +516,7 @@ Type UnitWaypointBehavior2_BuildingSteeringVisitor Extends SteeringVisitor
                 End If
                 Return NullUtil_S.getInstance().NULL_OBJECT
             Catch e:Exception
-                Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+                Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
                 logUtil_l.put(commonStrings_l.EXCEPTION_t, Self, "visit", e)
                 Return NullUtil_S.getInstance().NULL_OBJECT
             End Try

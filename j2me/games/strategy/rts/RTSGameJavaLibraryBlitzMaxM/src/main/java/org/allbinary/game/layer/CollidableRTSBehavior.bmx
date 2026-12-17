@@ -12,7 +12,7 @@ Type CollidableRTSBehavior Extends CollidableDestroyableDamageableBehavior
     
 
     Method isCollision:Int(ownerLayer:CollidableCompositeLayer, collidableInterfaceCompositeInterface:CollidableCompositeLayer)
-        Local collisionTypeFactory_l:CollisionTypeFactory = CollisionTypeFactory(CollisionTypeFactory_S.getInstance())
+        Local collisionTypeFactory_l:CollisionTypeFactory = CollisionTypeFactory_S.getInstance()
         Local collisionType_l:CollisionType = CollisionType(collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer))
         If collisionType_l = collisionTypeFactory_l.PICKUP Then
         ElseIf collisionType_l = collisionTypeFactory_l.COLLISION Then
@@ -29,7 +29,7 @@ Type CollidableRTSBehavior Extends CollidableDestroyableDamageableBehavior
     
 
     Method collide(ownerLayer:CollidableCompositeLayer, collidableInterfaceCompositeInterface:CollidableCompositeLayer)
-        Local collisionTypeFactory_l:CollisionTypeFactory = CollisionTypeFactory(CollisionTypeFactory_S.getInstance())
+        Local collisionTypeFactory_l:CollisionTypeFactory = CollisionTypeFactory_S.getInstance()
         Local collisionType_l:CollisionType = CollisionType(collidableInterfaceCompositeInterface.getCollidableInferface().getCollisionTypeWith(ownerLayer))
         If collisionType_l = collisionTypeFactory_l.PICKUP Then
         ElseIf collisionType_l = collisionTypeFactory_l.COLLISION Then

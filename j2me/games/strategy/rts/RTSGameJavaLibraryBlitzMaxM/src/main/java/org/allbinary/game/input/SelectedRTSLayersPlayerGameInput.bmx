@@ -32,8 +32,8 @@ Type SelectedRTSLayersPlayerGameInput Extends PlayerGameInput
         Self.rtsPlayerLayerInterface_SelectedRTSLayersPlayerGameInput_t = rtsPlayerLayerInterface_l
         Self.list_SelectedRTSLayersPlayerGameInput_t = list
         Self.selectRTSLayerVisitorInterface_SelectedRTSLayersPlayerGameInput = selectRTSLayerVisitorFactoryInterface_l.create(Self)
-        Local smallIntegerSingletonFactory_l:SmallIntegerSingletonFactory = SmallIntegerSingletonFactory(SmallIntegerSingletonFactory_S.getInstance())
-        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory(BasicColorFactory_S.getInstance())
+        Local smallIntegerSingletonFactory_l:SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_S.getInstance()
+        Local basicColorFactory_l:BasicColorFactory = BasicColorFactory_S.getInstance()
         Self.upgradeGameNotificationEvent_SelectedRTSLayersPlayerGameInput = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().UPGRADE, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.PINK, BooleanFactory_S.getInstance().FALSE_)
         Self.noMoneyGameNotificationEvent_SelectedRTSLayersPlayerGameInput = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().NO_MONEY, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.PINK, BooleanFactory_S.getInstance().FALSE_)
         Self.downgradeGameNotificationEvent_SelectedRTSLayersPlayerGameInput = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().DOWNGRADE, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.PINK, BooleanFactory_S.getInstance().FALSE_)

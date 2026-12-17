@@ -38,7 +38,7 @@ Type AssignWaypointsUtil Extends JObject
                 unitWaypointBehavior_l.onWaypointEvent(Self.WAYPOINT_EVENT_AssignWaypointsUtil)
             End If
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "set", e)
         End Try
     End Method

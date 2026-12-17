@@ -10,7 +10,7 @@ Type PGUtil Extends JObject
     
 
     Method flattenCubicBezier(x0:Int, y0:Int, x1:Int, y1:Int, x2:Int, y2:Int, x3:Int, y3:Int, outX:Int[], outY:Int[], count:Int[], maxPoints:Int)
-        Local fixedPoint_l:FixedPoint = FixedPoint(FixedPoint_S.getInstance())
+        Local fixedPoint_l:FixedPoint = FixedPoint_S.getInstance()
         Local steps:Int = 10
         If 1 Then
             Local i:Int = 1

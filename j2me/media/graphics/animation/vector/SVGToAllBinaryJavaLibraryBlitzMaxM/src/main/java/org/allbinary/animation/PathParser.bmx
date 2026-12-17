@@ -61,7 +61,7 @@ Type PathParser_S
     Function parsePath:Int(d:String, outX:Int[], outY:Int[], maxPoints:Int)
         Local tokens:String[] = PathParser_S.tokenize(d)
         Local count:Int[] = [Int(0)]
-        Local fixedPoint_l:FixedPoint = FixedPoint(FixedPoint_S.getInstance())
+        Local fixedPoint_l:FixedPoint = FixedPoint_S.getInstance()
         Local curX:Int = 0
         Local curY:Int = 0
         Local startX:Int = 0

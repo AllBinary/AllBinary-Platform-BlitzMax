@@ -23,7 +23,7 @@ Type PlayerTopViewCharacterBehavior Extends TopViewCharacterBehavior
     
 
     Method terrainMove(layer:AllBinaryLayer, geographicMapInterfaceArray:BasicGeographicMap[], x:Int, y:Int)
-        Local basicGeographicMapUtil_l:BasicGeographicMapUtil = BasicGeographicMapUtil(BasicGeographicMapUtil_S.getInstance())
+        Local basicGeographicMapUtil_l:BasicGeographicMapUtil = BasicGeographicMapUtil_S.getInstance()
         basicGeographicMapUtil_l.setPosition(geographicMapInterfaceArray, x, y)
     End Method
     

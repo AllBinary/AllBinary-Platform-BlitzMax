@@ -40,7 +40,7 @@ Type ImageCopyUtil Extends JObject
     Method createImageForRotation:Image(originalImage:Image)
         If Self.features_ImageCopyUtil_t.isFeature(Self.openGLFeatureFactory_ImageCopyUtil_t.OPENGL) Then
             Local image_l:Image = originalImage
-            image_l = Image(SwtOpenGLESImageBridge_S.addImage(Self.openGLUtil_ImageCopyUtil_t, image_l))
+            image_l = SwtOpenGLESImageBridge_S.addImage(Self.openGLUtil_ImageCopyUtil_t, image_l)
             Return image_l
         Else
             Return Self.createImage(originalImage)
@@ -57,8 +57,8 @@ Type ImageCopyUtil Extends JObject
         Local originalImage2:Image = originalImage
         If Self.features_ImageCopyUtil_t.isFeature(Self.openGLFeatureFactory_ImageCopyUtil_t.OPENGL) Then
             If originalImage.getType() >= OpenGLESImage_S.jc().TYPE_ Then
-                Local openGLESImage_l:OpenGLESImage = OpenGLESImage(SwtOpenGLESImageBridge_S.getOpenGLESImage(originalImage))
-                originalImage2 = Image(SwtOpenGLESImageBridge_S.getBitmapImage(openGLESImage_l))
+                Local openGLESImage_l:OpenGLESImage = SwtOpenGLESImageBridge_S.getOpenGLESImage(originalImage)
+                originalImage2 = SwtOpenGLESImageBridge_S.getBitmapImage(openGLESImage_l)
             End If
         End If
         Local image_l:Image = Null
@@ -69,7 +69,7 @@ Type ImageCopyUtil Extends JObject
             Local originalImmutableImage:MicroemuSwtImmutableImage = MicroemuSwtImmutableImage(originalImage2)
             image_l = New MicroemuSwtMutableImage.jinit_MicroemuSwtMutableImage(MicroemuSwtDeviceComponent_S.createImage(originalImmutableImage.image_t.getImageData()))
         End If
-        image_l = Image(SwtOpenGLESImageBridge_S.addImage(Self.openGLUtil_ImageCopyUtil_t, image_l))
+        image_l = SwtOpenGLESImageBridge_S.addImage(Self.openGLUtil_ImageCopyUtil_t, image_l)
         Return image_l
     End Method
     
@@ -85,8 +85,8 @@ Type ImageCopyUtil Extends JObject
                 Return Self.createImage2(originalImage, width, height, mutable)
             End If
             If originalImage.getType() >= OpenGLESImage_S.jc().TYPE_ Then
-                Local openGLESImage_l:OpenGLESImage = OpenGLESImage(SwtOpenGLESImageBridge_S.getOpenGLESImage(originalImage))
-                originalImage2 = Image(SwtOpenGLESImageBridge_S.getBitmapImage(openGLESImage_l))
+                Local openGLESImage_l:OpenGLESImage = SwtOpenGLESImageBridge_S.getOpenGLESImage(originalImage)
+                originalImage2 = SwtOpenGLESImageBridge_S.getBitmapImage(openGLESImage_l)
             End If
         End If
         Local image_l:Image = Null
@@ -114,7 +114,7 @@ Type ImageCopyUtil Extends JObject
                 image_l = New MicroemuSwtImmutableImage.jinit_MicroemuSwtImmutableImage(originalImmutableImage.getName(), New MicroemuPostLoadSwtImmutableImageProcessor.jinit_MicroemuPostLoadSwtImmutableImageProcessor(originalImmutableImage))
             End If
         End If
-        image_l = Image(SwtOpenGLESImageBridge_S.addImage(Self.openGLUtil_ImageCopyUtil_t, image_l))
+        image_l = SwtOpenGLESImageBridge_S.addImage(Self.openGLUtil_ImageCopyUtil_t, image_l)
         Return image_l
     End Method
     
@@ -127,9 +127,9 @@ Type ImageCopyUtil Extends JObject
         End If
         Local image_l:Image = Null
         If Self.features_ImageCopyUtil_t.isFeature(Self.openGLFeatureFactory_ImageCopyUtil_t.OPENGL) Then
-            Local displayInfoSingleton_l:DisplayInfoSingleton = DisplayInfoSingleton(DisplayInfoSingleton_S.getInstance())
+            Local displayInfoSingleton_l:DisplayInfoSingleton = DisplayInfoSingleton_S.getInstance()
             If originalImage.getType() >= OpenGLESImage_S.jc().TYPE_ Then
-                Local openGLESImage_l:OpenGLESImage = OpenGLESImage(SwtOpenGLESImageBridge_S.getOpenGLESImage(originalImage))
+                Local openGLESImage_l:OpenGLESImage = SwtOpenGLESImageBridge_S.getOpenGLESImage(originalImage)
                 Local openGLESImageProperties_l:OpenGLESImageProperties = openGLESImage_l.openGLESImageProperties_t
                 Local openGLWidth:Int = openGLESImage_l.openGLBitmap.getWidth()
                 Local openGLHeight:Int = openGLESImage_l.openGLBitmap.getHeight()
@@ -143,10 +143,10 @@ Type ImageCopyUtil Extends JObject
                     openGLESImageProperties_l.scaleX2 :+ 1.0:Float / Float(openGLWidth)
                     openGLESImageProperties_l.scaleY2 :+ 1.0:Float / Float(openGLHeight)
                 End If
-                image_l = Image(SwtOpenGLESImageBridge_S.asImage(openGLESImage_l))
+                image_l = SwtOpenGLESImageBridge_S.asImage(openGLESImage_l)
             Else
                 image_l = originalImage
-                Local openGLESImage_l:OpenGLESImage = OpenGLESImage(SwtOpenGLESImageBridge_S.getOpenGLESImage(SwtOpenGLESImageBridge_S.addImage(Self.openGLUtil_ImageCopyUtil_t, image_l)))
+                Local openGLESImage_l:OpenGLESImage = SwtOpenGLESImageBridge_S.getOpenGLESImage(SwtOpenGLESImageBridge_S.addImage(Self.openGLUtil_ImageCopyUtil_t, image_l))
                 Local openGLESImageProperties_l:OpenGLESImageProperties = openGLESImage_l.openGLESImageProperties_t
                 openGLESImageProperties_l.scaleX2 = ((Float(width)) / Float(openGLESImage_l.getWidth()))
                 openGLESImageProperties_l.scaleX = openGLESImageProperties_l.scaleX2
@@ -173,7 +173,7 @@ Type ImageCopyUtil Extends JObject
                         openGLESImageProperties_l.scaleY = 1.0:Float
                     End If
                 End If
-                image_l = Image(SwtOpenGLESImageBridge_S.asImage(openGLESImage_l))
+                image_l = SwtOpenGLESImageBridge_S.asImage(openGLESImage_l)
             End If
         Else
             If originalImage2.isMutable() And mutable Then
@@ -195,7 +195,7 @@ Type ImageCopyUtil Extends JObject
                     image_l = New MicroemuSwtImmutableImage.jinit_MicroemuSwtImmutableImage(originalImmutableImage.getName(), New MicroemuPostLoadSwtImmutableImageProcessor.jinit_MicroemuPostLoadSwtImmutableImageProcessor(originalImmutableImage))
                 End If
             End If
-            image_l = Image(SwtOpenGLESImageBridge_S.addImage(Self.openGLUtil_ImageCopyUtil_t, image_l))
+            image_l = SwtOpenGLESImageBridge_S.addImage(Self.openGLUtil_ImageCopyUtil_t, image_l)
         End If
         Return image_l
     End Method
@@ -218,7 +218,7 @@ Type ImageCopyUtil Extends JObject
         End If
         Local image_l:Image = Self.createImageWH(originalImage, newWidth, newHeight, True)
         If image_l.isMutable() Then
-            Local originalImageData:SwtImageData = SwtImageData((Image(originalImage.getImage())).getImageData())
+            Local originalImageData:SwtImageData = SwtImageData((SwtImage(originalImage.getImage())).getImageData())
             Local mutableImage2:MicroemuSwtMutableImage = MicroemuSwtMutableImage(image_l)
             Local halfWidthDelta:Int = (newWidth - originalImage.getWidth()) / 2
             Local halfHeightDelta:Int = (newHeight - originalImage.getHeight()) / 2
@@ -249,11 +249,11 @@ Type ImageCopyUtil Extends JObject
                     index :+ 1
                 Wend
             End If
-            (Image(mutableImage2.getImage())).getImageData().setPixels(0, 0, image_l.getWidth(), newPixelArray, 0)
+            (SwtImage(mutableImage2.getImage())).getImageData().setPixels(0, 0, image_l.getWidth(), newPixelArray, 0)
             Return image_l
         Else
             Local originalImmutableImage:MicroemuSwtImmutableImage = MicroemuSwtImmutableImage(image_l)
-            Local originalImageData:SwtImageData = SwtImageData((Image(originalImage.getImage())).getImageData())
+            Local originalImageData:SwtImageData = SwtImageData((SwtImage(originalImage.getImage())).getImageData())
             Local halfWidthDelta:Int = (newWidth - originalImage.getWidth()) / 2
             Local halfHeightDelta:Int = (newHeight - originalImage.getHeight()) / 2
             Local originalPixelArray:Int[] = New Int[originalImage.getWidth() * originalImage.getHeight()]
@@ -283,7 +283,7 @@ Type ImageCopyUtil Extends JObject
                     index :+ 1
                 Wend
             End If
-            (Image(originalImmutableImage.getImage())).getImageData().setPixels(0, 0, image_l.getWidth(), newPixelArray, 0)
+            (SwtImage(originalImmutableImage.getImage())).getImageData().setPixels(0, 0, image_l.getWidth(), newPixelArray, 0)
             Return image_l
         End If
         Return Null

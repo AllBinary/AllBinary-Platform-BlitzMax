@@ -31,7 +31,7 @@ Type RTSFormInput Extends JObject
             Local index:Int = 0
             #jl1
             While index < size
-            Self.newUnconstructedRTSLayerInterfaceArray[index] = CollidableDestroyableDamageableLayer(CollidableDestroyableDamageableLayer_S.getNullInstance())
+            Self.newUnconstructedRTSLayerInterfaceArray[index] = CollidableDestroyableDamageableLayer_S.getNullInstance()
                 index :+ 1
             Wend
         End If

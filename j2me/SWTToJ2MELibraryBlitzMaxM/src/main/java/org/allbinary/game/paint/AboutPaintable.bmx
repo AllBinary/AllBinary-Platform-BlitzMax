@@ -58,7 +58,7 @@ Type AboutPaintable Extends Paintable Implements UpdateMyFontInterface
                 index :+ 1
             Wend
         End If
-        Self.myFontProcessor_AboutPaintable_t = MyFontProcessor(MyFontProcessor_S.getInstance())
+        Self.myFontProcessor_AboutPaintable_t = MyFontProcessor_S.getInstance()
     End Method
     
 

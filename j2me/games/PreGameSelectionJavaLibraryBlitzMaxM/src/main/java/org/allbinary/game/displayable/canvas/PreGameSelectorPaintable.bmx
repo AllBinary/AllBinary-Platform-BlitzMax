@@ -11,7 +11,7 @@ Type PreGameSelectorPaintable Extends InitUpdatePaintable
     Method jinit_PreGameSelectorPaintable:PreGameSelectorPaintable(title:String, preGameScrollSelectionForm_l:PreGameScrollSelectionForm)
         Self.jinit_InitUpdatePaintable()
         Self.title_PreGameSelectorPaintable = title
-        Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton(DisplayInfoSingleton_S.getInstance())
+        Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton_S.getInstance()
         Self.canvasDrawLineString_PreGameSelectorPaintable_t = New CanvasDrawLineString.jinit_CanvasDrawLineString(displayInfo.getLastHalfWidth(), 0)
         Self.preGameScrollSelectionForm_PreGameSelectorPaintable_t = preGameScrollSelectionForm_l
         Return Self
@@ -19,7 +19,7 @@ Type PreGameSelectorPaintable Extends InitUpdatePaintable
     
 
     Method update()
-        Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton(DisplayInfoSingleton_S.getInstance())
+        Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton_S.getInstance()
         Self.canvasDrawLineString_PreGameSelectorPaintable_t = New CanvasDrawLineString.jinit_CanvasDrawLineString(displayInfo.getLastHalfWidth(), 0)
     End Method
     

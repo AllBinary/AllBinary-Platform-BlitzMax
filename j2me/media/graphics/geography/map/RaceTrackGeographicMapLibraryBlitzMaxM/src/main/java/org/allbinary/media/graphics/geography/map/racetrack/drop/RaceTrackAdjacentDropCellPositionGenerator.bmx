@@ -65,7 +65,7 @@ Type RaceTrackAdjacentDropCellPositionGenerator Extends RaceTrackDropCellPositio
         If randomGeographicMapCellPosition = Null Then
             Return
         End If
-        Local dropCellPositionHistory_l:DropCellPositionHistory = DropCellPositionHistory(DropCellPositionHistory_S.getInstance())
+        Local dropCellPositionHistory_l:DropCellPositionHistory = DropCellPositionHistory_S.getInstance()
         If (Not dropCellPositionHistory_l.isCellPositionWithDrop(geographicMapCellPosition_l)) Then
             Local direction_l:Direction = Self.geographicMapDirectionUtil_RaceTrackAdjacentDropCellPositionGenerator_t.getDirectionFromCellPositionToAdjacentCellPosition(randomGeographicMapCellPosition, geographicMapCellPosition_l)
             Local objectCanBeNull:Object = Self.hashtable_RaceTrackAdjacentDropCellPositionGenerator_t.get(Self.groupCommonFactory_RaceTrackAdjacentDropCellPositionGenerator_t.ID)

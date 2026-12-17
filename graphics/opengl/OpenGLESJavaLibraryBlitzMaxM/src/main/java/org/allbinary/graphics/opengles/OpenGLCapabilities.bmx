@@ -81,9 +81,9 @@ Type OpenGLCapabilities Extends JObject
     Method initCapabilities(gl:GL10)
         Local METHOD_NAME:String = "initGLCapabilities"
         Try
-            Local features_l:Features = Features(Features_S.getInstance())
-            Local openGLFeatureFactory_l:OpenGLFeatureFactory = OpenGLFeatureFactory(OpenGLFeatureFactory_S.getInstance())
-            Local openGLImageSpecificFactory_l:OpenGLImageSpecificFactory = OpenGLImageSpecificFactory(OpenGLImageSpecificFactory_S.getInstance())
+            Local features_l:Features = Features_S.getInstance()
+            Local openGLFeatureFactory_l:OpenGLFeatureFactory = OpenGLFeatureFactory_S.getInstance()
+            Local openGLImageSpecificFactory_l:OpenGLImageSpecificFactory = OpenGLImageSpecificFactory_S.getInstance()
             Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
             Self.glVersionString_OpenGLCapabilities = gl.glGetString(GL10_S.jc().GL_VERSION)
             Local GL_SHADING_LANGUAGE_VERSION:Int = $8b8c
@@ -100,7 +100,7 @@ Type OpenGLCapabilities Extends JObject
                     Self.shaderVersion = JInteger_S.parseInt((Self.glShaderVersionString_OpenGLCapabilities).Replace(CommonSeps_S.getInstance().PERIOD, StringUtil_S.getInstance().EMPTY_STRING))
                 End If
             Catch e:Exception
-                Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+                Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
                 Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, METHOD_NAME, e)
             End Try
             Self.glRenderer_OpenGLCapabilities = gl.glGetString(GL10_S.jc().GL_RENDERER)
@@ -158,7 +158,7 @@ Type OpenGLCapabilities Extends JObject
                     End If
                 End If
             End If
-            Local stringUtil_l:StringUtil = StringUtil(StringUtil_S.getInstance())
+            Local stringUtil_l:StringUtil = StringUtil_S.getInstance()
             If features_l.isDefault(openGLFeatureFactory_l.OPENGL_AUTO_SELECT) Then
                 If Self.vertexBufferObjectSupport_OpenGLCapabilities Then
                     openGLImageSpecificFactory_l.setImageFactory(New OpenGLESGL11VBOImageFactory.jinit_OpenGLESGL11VBOImageFactory())
@@ -180,7 +180,7 @@ Type OpenGLCapabilities Extends JObject
             Self.maxTextureSize = maxTextureSizeArray[0]
             Self.initialized_OpenGLCapabilities = True
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, METHOD_NAME, e)
         End Try
     End Method
@@ -260,7 +260,7 @@ Type OpenGLCapabilities Extends JObject
     
 
     Method toString:String()
-        Local commonSeps_l:CommonSeps = CommonSeps(CommonSeps_S.getInstance())
+        Local commonSeps_l:CommonSeps = CommonSeps_S.getInstance()
         Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
         stringBuffer.append("GL_VERSION: ")
         stringBuffer.append(Self.glVersionString_OpenGLCapabilities)
@@ -295,7 +295,7 @@ Type OpenGLCapabilities Extends JObject
                 Wend
             End If
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             PreLogUtil_S.putOE(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.TOSTRING, e)
         End Try
         Return stringBuffer.toString()

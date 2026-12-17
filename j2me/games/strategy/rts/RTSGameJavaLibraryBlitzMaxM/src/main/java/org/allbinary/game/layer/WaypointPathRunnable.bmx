@@ -30,7 +30,7 @@ Type WaypointPathRunnable Extends WaypointPathRunnableBase
             Self.pathFindingLayer.getWaypointRunnableLogHelper().end_(Self.pathFindingLayer)
             Thread_S.sleep(15:Long + (Self.priorityP * 2))
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.RUN, e)
             Self.setRunning(False)
         End Try

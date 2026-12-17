@@ -44,8 +44,8 @@ Type AllBinaryMediaManager_S
     
 
     Function init(soundsFactoryInterface_l:SoundsFactoryInterface)
-        Local logUtil_l:LogUtil = LogUtil(LogUtil_S.getInstance())
-        Local commonString:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+        Local logUtil_l:LogUtil = LogUtil_S.getInstance()
+        Local commonString:CommonStrings = CommonStrings_S.getInstance()
         logUtil_l.putF(commonString.START, AllBinaryMediaManager_S.jc().THIS, commonString.INIT)
         ProgressCanvasFactory_S.getInstance().addNormalPortion(50, "Media Manager")
         New Sounds.jinit_Sounds(soundsFactoryInterface_l).init()
@@ -68,8 +68,8 @@ Type AllBinaryMediaManager_S
                 Local bufferedInputStream_l:BufferedInputStream = New BufferedInputStream.jinit_BufferedInputStream(inputStream_l)
                 Return New PCClipWavPlayer.jinit_PCClipWavPlayer(bufferedInputStream_l)
             Catch e:Exception
-                Local logUtil_l:LogUtil = LogUtil(LogUtil_S.getInstance())
-                Local commonString:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+                Local logUtil_l:LogUtil = LogUtil_S.getInstance()
+                Local commonString:CommonStrings = CommonStrings_S.getInstance()
                 logUtil_l.put(commonString.EXCEPTION_t, AllBinaryMediaManager_S.jc().THIS, AllBinaryMediaManager_S.jc().CREATE_PLAYER, e)
                 Return NoPlayer_S.jc().NO_PLAYER
             End Try

@@ -23,7 +23,7 @@ Type ImageMiniMapLayer Extends MiniMapLayer
     Method init()
         Local aWidth:Int = Self.allBinaryTiledLayer_t.getWidth()
         Local aHeight:Int = Self.allBinaryTiledLayer_t.getHeight()
-        Self.image_ImageMiniMapLayer_t = Image(PaintableToImageUtil_S.getImage(Self.allBinaryTiledLayer_t, aWidth, aHeight))
+        Self.image_ImageMiniMapLayer_t = PaintableToImageUtil_S.getImage(Self.allBinaryTiledLayer_t, aWidth, aHeight)
     End Method
     
 

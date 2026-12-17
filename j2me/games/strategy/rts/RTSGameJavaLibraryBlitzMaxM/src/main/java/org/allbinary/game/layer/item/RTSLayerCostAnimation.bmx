@@ -39,7 +39,7 @@ Type RTSLayerCostAnimation Extends Animation Implements TechEventListenerInterfa
         Local font_l:Font = graphics_l.getFont()
         Self.fontHeight_RTSLayerCostAnimation = font_l.getHeight()
         Self.adjustedCostX_RTSLayerCostAnimation = font_l.stringWidth(Self.DOLLAR_RTSLayerCostAnimation)
-        Self.myFontProcessor_RTSLayerCostAnimation_t = MyFontProcessor(MyFontProcessor_S.getInstance())
+        Self.myFontProcessor_RTSLayerCostAnimation_t = MyFontProcessor_S.getInstance()
     End Method
     
 
@@ -52,7 +52,7 @@ Type RTSLayerCostAnimation Extends Animation Implements TechEventListenerInterfa
         Try
             Self.update()
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "onTechEvent", e)
         End Try
     End Method

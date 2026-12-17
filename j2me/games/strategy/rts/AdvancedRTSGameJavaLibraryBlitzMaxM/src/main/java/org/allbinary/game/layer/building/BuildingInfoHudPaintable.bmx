@@ -24,13 +24,13 @@ Type BuildingInfoHudPaintable Extends SelectionHudPaintable
     Method jinit_BuildingInfoHudPaintable:BuildingInfoHudPaintable()
         Self.jinit_SelectionHudPaintable()
         Self.jfields_BuildingInfoHudPaintable()
-        Local numberStringHudFactory_l:NumberStringHudFactory = NumberStringHudFactory(NumberStringHudFactory_S.getInstance())
+        Local numberStringHudFactory_l:NumberStringHudFactory = NumberStringHudFactory_S.getInstance()
         Local productivityHud:NumberStringHud = numberStringHudFactory_l.NULL_NUMBER_STRING_HUD
         Local efficiencyHud:NumberStringHud = numberStringHudFactory_l.NULL_NUMBER_STRING_HUD
         Local healthHud:NumberStringHud = numberStringHudFactory_l.NULL_NUMBER_STRING_HUD
         Local maxHealthHud:NumberStringHud = numberStringHudFactory_l.NULL_NUMBER_STRING_HUD
         Try
-            Local basicHudFactory_l:BasicHudFactory = BasicHudFactory(BasicHudFactory_S.getInstance())
+            Local basicHudFactory_l:BasicHudFactory = BasicHudFactory_S.getInstance()
             Local basicColor_l:BasicColor = Self.getBasicColorP()
             Local textX:Int = Self.textX
             Local y:Int = Self.y
@@ -39,7 +39,7 @@ Type BuildingInfoHudPaintable Extends SelectionHudPaintable
             healthHud = New BuildingInfoHudPaintable_BuildingNumberHud.jinit_BuildingInfoHudPaintable_BuildingNumberHud(Self.HEALTH_BuildingInfoHudPaintable, 99999, basicHudFactory_l, basicColor_l, textX, y, 3, 0, True)
             maxHealthHud = New BuildingInfoHudPaintable_BuildingNumberHud.jinit_BuildingInfoHudPaintable_BuildingNumberHud("/ ", 99999, basicHudFactory_l, basicColor_l, textX, y, 3, (Self.HEALTH_BuildingInfoHudPaintable).Length + 1, False)
         Catch e:Exception
-            Local commonStrings_l:CommonStrings = CommonStrings(CommonStrings_S.getInstance())
+            Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, commonStrings_l.CONSTRUCTOR_t, e)
         End Try
         Self.productivityHud_BuildingInfoHudPaintable = productivityHud
@@ -54,7 +54,7 @@ Type BuildingInfoHudPaintable Extends SelectionHudPaintable
         Local font_l:Font = graphics_l.getFont()
         Local totalLength:Int = (Self.HEALTH_BuildingInfoHudPaintable).Length + MathUtil_S.getInstance().getTotalDigits(Self.currentHealth_BuildingInfoHudPaintable)
         Self.maxHealthHud_BuildingInfoHudPaintable.setX(Self.textX + MyFontProcessor_S.defaultStringWidth(font_l, totalLength))
-        Self.myFontProcessor_t = MyFontProcessor(MyFontProcessor_S.getInstance())
+        Self.myFontProcessor_t = MyFontProcessor_S.getInstance()
     End Method
     
 
