@@ -1,6 +1,6 @@
 ' Generated Code Do Not Modify
 ' package org.allbinary.media.audio
-' juses Clip NullJ2SEControl BooleanControl AudioFormat LineUnavailableException AudioInputStream IOException NullAudioFormat DataLine_Info Control Control_Type LineListener
+' juses Clip NullJ2SEControl BooleanControl AudioFormat LineUnavailableException AudioInputStream IOException NullAudioFormat DataLine_Info SampledControl SampledControl_Type LineListener
 
 Type NullClip Extends JObject Implements Clip
 
@@ -122,17 +122,17 @@ Type NullClip Extends JObject Implements Clip
     End Method
     
 
-    Method getControls:Control[]()
-        Return New Control[0]
+    Method getControls:SampledControl[]()
+        Return New SampledControl[0]
     End Method
     
 
-    Method isControlSupported:Int(control_l:Control_Type)
+    Method isControlSupported:Int(control_l:SampledControl_Type)
         Return False
     End Method
     
 
-    Method getControl:Control(control_l:Control_Type)
+    Method getControl:SampledControl(control_l:SampledControl_Type)
         Return NullClip_S.jc().NULL_CONTROL
     End Method
     
@@ -158,7 +158,7 @@ Type NullClip_S
     End Function
 
     Method jclinit()
-        Self.NULL_CONTROL = New NullJ2SEControl.jinit_NullJ2SEControl(BooleanControl_S.jc().Type_.MUTE)
+        Self.NULL_CONTROL = New NullJ2SEControl.jinit_NullJ2SEControl(BooleanControl_Type_S.jc().MUTE)
     End Method
 End Type
 

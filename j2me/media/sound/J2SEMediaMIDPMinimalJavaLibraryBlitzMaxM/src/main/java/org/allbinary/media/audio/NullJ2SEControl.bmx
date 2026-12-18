@@ -1,12 +1,12 @@
 ' Generated Code Do Not Modify
 ' package org.allbinary.media.audio
-' juses Control Type_
+' juses SampledControl SampledControl_Type
 
-Type NullJ2SEControl Extends Control
+Type NullJ2SEControl Extends SampledControl
     
 
-    Method jinit_NullJ2SEControl:NullJ2SEControl(type__l:Type_)
-        Self.jinit_Control(type__l)
+    Method jinit_NullJ2SEControl:NullJ2SEControl(type__l:SampledControl_Type)
+        Self.jinit_SampledControl(type__l)
         Return Self
     End Method
 End Type

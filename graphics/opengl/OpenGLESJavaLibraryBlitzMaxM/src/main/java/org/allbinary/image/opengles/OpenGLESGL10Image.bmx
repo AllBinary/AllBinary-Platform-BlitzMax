@@ -108,8 +108,8 @@ Type OpenGLESGL10Image_j1 Extends OpenGLESImageDraw
             Self.regionRectangleFloatArray[9] = Self.regionRectangleFloatArray[3]
             Self.regionRectangleFloatArray[10] = Self.regionRectangleFloatArray[7]
             Self.regionTextureRectangleFloatArray[0] = x_src / imageWidth
-            Self.regionTextureRectangleFloatArray[1] = (y_src + height) / imageHeight
-            Self.regionTextureRectangleFloatArray[2] = (x_src + width) / imageWidth
+            Self.regionTextureRectangleFloatArray[1] = (y_src + height) / JR.nz(imageHeight)
+            Self.regionTextureRectangleFloatArray[2] = (x_src + width) / JR.nz(imageWidth)
             Self.regionTextureRectangleFloatArray[3] = Self.regionTextureRectangleFloatArray[1]
             Self.regionTextureRectangleFloatArray[4] = Self.regionTextureRectangleFloatArray[0]
             Self.regionTextureRectangleFloatArray[5] = y_src / imageHeight

@@ -22,7 +22,7 @@ Type NullAudioFormat_S
     End Function
 
     Method jclinit()
-        Self.NULL_AUDIO_FORMAT = New AudioFormat.jinit_AudioFormat(AudioFormat_S.jc().Encoding.PCM_UNSIGNED, 0.0:Float, 0, 0, 0, 0.0:Float, False)
+        Self.NULL_AUDIO_FORMAT = New AudioFormat.jinit_AudioFormat(AudioFormat_Encoding_S.jc().PCM_UNSIGNED, 0.0:Float, 0, 0, 0, 0.0:Float, False)
     End Method
 End Type
 

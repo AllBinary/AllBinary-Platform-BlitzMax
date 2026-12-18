@@ -115,7 +115,7 @@ Type TrueTypeFontUtil Extends TrueTypeFontUtilBase
             If (bounds.getMaxY() - bounds.getPoint().getX()) > biggestHeight Then
                 biggestHeight = bounds.getMaxY() - bounds.getPoint().getX()
             End If
-            x = (index Mod Self.CELLS_PER_ROW) * cellSize
+            x = (index Mod JR.nz(Self.CELLS_PER_ROW)) * cellSize
             x :+ (cellSize Sar 1)
             x :- (Self._characterWidth[index] Sar 1)
             y = -(cellSize Sar 1)

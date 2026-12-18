@@ -99,7 +99,7 @@ Type PCClipWavPlayer Extends BasicPlayer Implements LineListener
     
 
     Method getVolume:Float()
-        Local masterGainFloatControl:FloatControl = FloatControl(Self.clip_PCClipWavPlayer_t.getControl(FloatControl_S.jc().Type_.MASTER_GAIN))
+        Local masterGainFloatControl:FloatControl = FloatControl(Self.clip_PCClipWavPlayer_t.getControl(FloatControl_Type_S.jc().MASTER_GAIN))
         Return Float(JMath_S.pow(10.0:Float, masterGainFloatControl.getValue() / 20.0:Float))
     End Method
     
@@ -108,7 +108,7 @@ Type PCClipWavPlayer Extends BasicPlayer Implements LineListener
         If (volume < 0.0:Float) Or (volume > 1.0:Float) Then
             Throw New IllegalArgumentException.jinit_IllegalArgumentException("Volume: " + JR.fstr(volume))
         End If
-        Local masterGainFloatControl:FloatControl = FloatControl(Self.clip_PCClipWavPlayer_t.getControl(FloatControl_S.jc().Type_.MASTER_GAIN))
+        Local masterGainFloatControl:FloatControl = FloatControl(Self.clip_PCClipWavPlayer_t.getControl(FloatControl_Type_S.jc().MASTER_GAIN))
         masterGainFloatControl.setValue(20.0:Float * Float(JMath_S.log10(volume)))
     End Method
     
@@ -119,7 +119,7 @@ Type PCClipWavPlayer Extends BasicPlayer Implements LineListener
     
 
     Method update(event:LineEvent)
-        If event.getType().equals(LineEvent_S.jc().Type_.STOP) Then
+        If event.getType().equals(LineEvent_Type_S.jc().STOP) Then
             Local size:Int = Self.listenersList.size()
             If 1 Then
                 Local index:Int = 0
