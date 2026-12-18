@@ -187,7 +187,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
             Local popupMenuRectangle:Rectangle = Self.myFormUtil_t.getPopupMenuRectangle()
             Local basicPopupMenuPaintable_l:BasicPopupMenuPaintable = (BasicPopupMenuPaintable(Self.getOpenMenuPaintable()))
             basicPopupMenuPaintable_l.init(popupMenuRectangle)
-            If Self.getPopupMenuInputProcessor() <> NoMenuInputProcessor_S.getInstance() Then
+            If Object(Self.getPopupMenuInputProcessor()) <> Object(NoMenuInputProcessor_S.getInstance()) Then
                 Local popupMenuInputProcessor_l:PopupMenuInputProcessor = (jcast_AllBinaryGameCanvas_popupmenuinputprocessor(Self.getPopupMenuInputProcessor()))
                 popupMenuInputProcessor_l.init(popupMenuRectangle)
             End If
@@ -802,7 +802,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
             End If
             Self.setInitialized(True)
         End If
-        If Self.getCustomCommandListener() = NullCommandListener_S.jc().NULL_COMMAND_LISTENER Then
+        If Object(Self.getCustomCommandListener()) = Object(NullCommandListener_S.jc().NULL_COMMAND_LISTENER) Then
             Self.logUtil_t.putF("Show Game Paintable in DemoCanvas Thread", Self, Self.BUILD_GAME)
             Self.gameCanvasStartListener_AllBinaryGameCanvas.showGamePaintable()
         Else
@@ -1025,12 +1025,12 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
             progressCanvas_l.addNormalPortion(50, "Game Thread")
             Self.setCurrentThread()
             Self.setRunning(True)
-            If Self.getCustomCommandListener() = NullCommandListener_S.jc().NULL_COMMAND_LISTENER Then
+            If Object(Self.getCustomCommandListener()) = Object(NullCommandListener_S.jc().NULL_COMMAND_LISTENER) Then
                 Thread_S.sleep(Self.YIELD_SLEEP_AllBinaryGameCanvas)
             End If
             Self.shouldWait()
             Self.threadInit()
-            If Self.getCustomCommandListener() = NullCommandListener_S.jc().NULL_COMMAND_LISTENER Then
+            If Object(Self.getCustomCommandListener()) = Object(NullCommandListener_S.jc().NULL_COMMAND_LISTENER) Then
                 Thread_S.sleep(Self.YIELD_SLEEP_AllBinaryGameCanvas)
             End If
             Self.open()

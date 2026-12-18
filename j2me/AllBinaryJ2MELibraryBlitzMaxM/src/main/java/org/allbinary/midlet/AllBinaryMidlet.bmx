@@ -34,7 +34,7 @@ Type AllBinaryMidlet Extends MIDlet Implements CommandListener
 
     Method setDisplay(newDisplay:Displayable)
         Local title:String = StringUtil_S.getInstance().EMPTY_STRING
-        If newDisplay <> NullCanvas_S.jc().NULL_CANVAS Then
+        If Object(newDisplay) <> Object(NullCanvas_S.jc().NULL_CANVAS) Then
             title = newDisplay.getTitle()
             Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(Self.SETTING__AllBinaryMidlet).append(title).append(Self._DISPLAY__AllBinaryMidlet).append(StringUtil_S.getInstance().toString(newDisplay)).toString(), Self, Self.SET_DISPLAY_AllBinaryMidlet)
         End If

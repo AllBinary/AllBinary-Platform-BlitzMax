@@ -177,7 +177,7 @@ Type PCKeyFactory Extends JObject
     
 
     Method isSubmission:Int(input_l:Input)
-        If input_l = Self.ENTER Then
+        If Object(input_l) = Object(Self.ENTER) Then
             Return True
         End If
         Return False
@@ -185,7 +185,7 @@ Type PCKeyFactory Extends JObject
     
 
     Method isDelete:Int(input_l:Input)
-        If input_l = Self.DEL Then
+        If Object(input_l) = Object(Self.DEL) Then
             Return True
         End If
         Return False
@@ -193,7 +193,7 @@ Type PCKeyFactory Extends JObject
     
 
     Method isBackSpace:Int(input_l:Input)
-        If input_l = Self.BACK_SPACE Then
+        If Object(input_l) = Object(Self.BACK_SPACE) Then
             Return True
         End If
         Return False
@@ -201,7 +201,7 @@ Type PCKeyFactory Extends JObject
     
 
     Method isUp:Int(input_l:Input)
-        If (input_l = Self.DPAD_UP) Or (input_l = Self.DPAD_UP2) Then
+        If (Object(input_l) = Object(Self.DPAD_UP)) Or (Object(input_l) = Object(Self.DPAD_UP2)) Then
             Return True
         End If
         Return False
@@ -209,7 +209,7 @@ Type PCKeyFactory Extends JObject
     
 
     Method isDown:Int(input_l:Input)
-        If (input_l = Self.DPAD_DOWN) Or (input_l = Self.DPAD_DOWN2) Then
+        If (Object(input_l) = Object(Self.DPAD_DOWN)) Or (Object(input_l) = Object(Self.DPAD_DOWN2)) Then
             Return True
         End If
         Return False
@@ -217,7 +217,7 @@ Type PCKeyFactory Extends JObject
     
 
     Method isLeft:Int(input_l:Input)
-        If (input_l = Self.DPAD_LEFT) Or (input_l = Self.DPAD_LEFT2) Then
+        If (Object(input_l) = Object(Self.DPAD_LEFT)) Or (Object(input_l) = Object(Self.DPAD_LEFT2)) Then
             Return True
         End If
         Return False
@@ -225,7 +225,7 @@ Type PCKeyFactory Extends JObject
     
 
     Method isRight:Int(input_l:Input)
-        If (input_l = Self.DPAD_RIGHT) Or (input_l = Self.DPAD_RIGHT2) Then
+        If (Object(input_l) = Object(Self.DPAD_RIGHT)) Or (Object(input_l) = Object(Self.DPAD_RIGHT2)) Then
             Return True
         End If
         Return False
@@ -233,7 +233,7 @@ Type PCKeyFactory Extends JObject
     
 
     Method isEnter:Int(input_l:Input)
-        If input_l = Self.ENTER Then
+        If Object(input_l) = Object(Self.ENTER) Then
             Return True
         End If
         Return False

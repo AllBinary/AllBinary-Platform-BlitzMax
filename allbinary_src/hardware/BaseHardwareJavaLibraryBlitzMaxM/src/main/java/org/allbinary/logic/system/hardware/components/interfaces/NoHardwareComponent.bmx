@@ -10,7 +10,7 @@ Type NoHardwareComponent Extends JObject Implements HardwareComponentInterface
     
 
     Method compareTo:Int(componentInterface:HardwareComponentInterface)
-        If Self = componentInterface Then
+        If Object(Self) = Object(componentInterface) Then
             Return True
         End If
         Return False

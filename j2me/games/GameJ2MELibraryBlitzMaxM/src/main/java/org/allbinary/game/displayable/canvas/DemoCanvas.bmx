@@ -652,7 +652,7 @@ Type DemoCanvas Extends RunnableCanvas Implements GameCanvasRunnableInterface, M
 
     Method isDemoLoading:Int()
         Local gameCanvas:AllBinaryGameCanvas = Self.gameCanvas_DemoCanvas
-        If gameCanvas = NullGameCanvas_S.getInstance() Then
+        If Object(gameCanvas) = Object(NullGameCanvas_S.getInstance()) Then
             Return True
         ElseIf gameCanvas.isInitialized() Then
             Return False

@@ -51,7 +51,7 @@ Type GameCommandCanvas Extends MyCanvas Implements MenuListener, DisplayChangeEv
         Self.foregroundColor = Self.foregroundBasicColor.intValue()
         Self.backgroundColor = Self.backgroundBasicColor.intValue()
         Self.initCommands(cmdListener)
-        If cmdListener <> NullCommandListener_S.jc().NULL_COMMAND_LISTENER Then
+        If Object(cmdListener) <> Object(NullCommandListener_S.jc().NULL_COMMAND_LISTENER) Then
             Try
                 Self.initMenu()
                 Self.repaintProcessor_GameCommandCanvas.process()

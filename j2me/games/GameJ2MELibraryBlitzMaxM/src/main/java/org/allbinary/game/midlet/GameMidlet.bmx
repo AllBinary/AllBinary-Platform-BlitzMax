@@ -128,7 +128,7 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
         Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.UN_PAUSE_APP_BACKGROUND_GameMidlet)
         AllBinarySensorManager_S.getInstance().init()
         Local gameCanvasRunnableInterface_l:GameCanvasRunnableInterface = Self.allbinaryGameCanvasRunnableInterface_GameMidlet
-        If gameCanvasRunnableInterface_l <> NullGameCanvasRunnable_S.jc().NULL_GAME_CANVAS_RUNNABLE Then
+        If Object(gameCanvasRunnableInterface_l) <> Object(NullGameCanvasRunnable_S.jc().NULL_GAME_CANVAS_RUNNABLE) Then
             gameCanvasRunnableInterface_l.unPause()
         Else
             Self.logUtil_t.putF("<<<<<< Null", Self, Self.UN_PAUSE_APP_BACKGROUND_GameMidlet)
@@ -178,12 +178,12 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
             Local START_APP:String = "startApp"
             Self.logUtil_t.putF(Self.commonStrings_t.START, Self, START_APP)
             Local gameCanvasRunnableInterface_l:Object = Self.allbinaryGameCanvasRunnableInterface_GameMidlet
-            If gameCanvasRunnableInterface_l = NullGameCanvasRunnable_S.jc().NULL_GAME_CANVAS_RUNNABLE Then
+            If Object(gameCanvasRunnableInterface_l) = Object(NullGameCanvasRunnable_S.jc().NULL_GAME_CANVAS_RUNNABLE) Then
                 Self.gameMidletStateFactory_GameMidlet_t.setCurrentGameState(Self.gameStateFactory_t.NO_GAME_STATE)
                 Self.setDemo()
             Else
                 Self.logUtil_t.putF("GameCanvasRunnableInterface is available", Self, START_APP)
-                If gameCanvasRunnableInterface_l = Self.getCurrentDisplayable() Then
+                If Object(gameCanvasRunnableInterface_l) = Object(Self.getCurrentDisplayable()) Then
                     Self.unPauseAppBackground(False)
                 Else
                     Self.logUtil_t.putF("GameCanvasRunnableInterface is not current displayable", Self, START_APP)
@@ -486,7 +486,7 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
         ColorChangeEventHandler_S.getInstance().removeAllListeners()
         GameEventHandlerUtil_S.removeAllListeners()
         Local gameCanvasRunnableInterface_l:GameCanvasRunnableInterface = Self.allbinaryGameCanvasRunnableInterface_GameMidlet
-        If gameCanvasRunnableInterface_l <> NullGameCanvasRunnable_S.jc().NULL_GAME_CANVAS_RUNNABLE Then
+        If Object(gameCanvasRunnableInterface_l) <> Object(NullGameCanvasRunnable_S.jc().NULL_GAME_CANVAS_RUNNABLE) Then
             Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("Set Running False: ").append(gameCanvasRunnableInterface_l.toString()).toString(), Self, Self.gameStrings_t.STOP_GAME_CANVAS_RUNNABLE_INTERFACE)
             gameCanvasRunnableInterface_l.setRunning(False)
         Else

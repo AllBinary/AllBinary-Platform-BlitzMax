@@ -33,7 +33,7 @@ Type AssignWaypointsUtil Extends JObject
                 Wend
             End If
             Local waypointLayer:PathFindingLayerInterface = PrimaryWaypointHelper_S.getInstance().getWaypointLayer()
-            If waypointLayer <> NullPathFindingLayer_S.jc().NULL_PATH_FINDING_LAYER Then
+            If Object(waypointLayer) <> Object(NullPathFindingLayer_S.jc().NULL_PATH_FINDING_LAYER) Then
                 Self.WAYPOINT_EVENT_AssignWaypointsUtil.setRtsLayer(waypointLayer)
                 unitWaypointBehavior_l.onWaypointEvent(Self.WAYPOINT_EVENT_AssignWaypointsUtil)
             End If

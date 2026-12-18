@@ -217,7 +217,7 @@ Type AdvancedRTSGameLayer Extends RTSLayer Implements DestroyedEventListenerInte
     Method onDestroyed(destroyedEvent_l:DestroyedEvent)
         Try
             Local layerInterface:AllBinaryLayer = destroyedEvent_l.getLayerInterface()
-            If layerInterface = Self Then
+            If Object(layerInterface) = Object(Self) Then
                 DestroyedEventHandler_S.getInstance().removeListener(Self)
                 Local waypoint:WaypointBase = WaypointBase(Self.getWaypointBehavior().getWaypoint())
                 waypoint.reset()

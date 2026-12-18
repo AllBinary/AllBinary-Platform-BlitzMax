@@ -23,7 +23,7 @@ Type J2MEGameInputMapping Extends PersistentInputMapping
     
 
     Method isDelete:Int(input_l:Input)
-        If input_l = GameKeyFactory_S.getInstance().GAME_D Then
+        If Object(input_l) = Object(GameKeyFactory_S.getInstance().GAME_D) Then
             Return True
         Else
             Return False

@@ -158,7 +158,7 @@ Type OpenGLConfiguration Extends JObject
         Local features_l:Features = Features_S.getInstance()
         Local openGLFeatureFactory_l:OpenGLFeatureFactory = OpenGLFeatureFactory_S.getInstance()
         Local modified:Int = False
-        If gameFeature = openGLFeatureFactory_l.OPENGL Then
+        If Object(gameFeature) = Object(openGLFeatureFactory_l.OPENGL) Then
             If features_l.isFeature(gameFeature) Then
                 If (Not Self.isOpenGL()) Then
                     Self.setOpenGL(True)
@@ -171,24 +171,24 @@ Type OpenGLConfiguration Extends JObject
                 End If
             End If
         End If
-        If (gameFeature = openGLFeatureFactory_l.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS) Or (gameFeature = openGLFeatureFactory_l.OPENGL_AS_GAME_THREAD) Then
+        If (Object(gameFeature) = Object(openGLFeatureFactory_l.OPENGL_AND_GAME_HAVE_DIFFERENT_THREADS)) Or (Object(gameFeature) = Object(openGLFeatureFactory_l.OPENGL_AS_GAME_THREAD)) Then
             If features_l.isFeature(gameFeature) Then
-                If gameFeature <> Self.getType() Then
+                If Object(gameFeature) <> Object(Self.getType()) Then
                     Self.setType(OpenGLFeature(gameFeature))
                     modified = True
                 End If
             End If
         End If
-        If ((gameFeature = openGLFeatureFactory_l.IMAGE_COLOR_DEPTH_4444) Or (gameFeature = openGLFeatureFactory_l.IMAGE_COLOR_DEPTH_565)) Or (gameFeature = openGLFeatureFactory_l.IMAGE_COLOR_DEPTH_8888) Then
+        If ((Object(gameFeature) = Object(openGLFeatureFactory_l.IMAGE_COLOR_DEPTH_4444)) Or (Object(gameFeature) = Object(openGLFeatureFactory_l.IMAGE_COLOR_DEPTH_565))) Or (Object(gameFeature) = Object(openGLFeatureFactory_l.IMAGE_COLOR_DEPTH_8888)) Then
             If features_l.isFeature(gameFeature) Then
-                If Self.getImageColor() <> gameFeature Then
+                If Object(Self.getImageColor()) <> Object(gameFeature) Then
                     Self.setImageColor(OpenGLFeature(gameFeature))
                     If colorLocked Then
-                        If gameFeature = openGLFeatureFactory_l.IMAGE_COLOR_DEPTH_4444 Then
+                        If Object(gameFeature) = Object(openGLFeatureFactory_l.IMAGE_COLOR_DEPTH_4444) Then
                             Self.setColor(openGLFeatureFactory_l.OPENGL_COLOR_DEPTH_4444)
-                        ElseIf gameFeature = openGLFeatureFactory_l.IMAGE_COLOR_DEPTH_565 Then
+                        ElseIf Object(gameFeature) = Object(openGLFeatureFactory_l.IMAGE_COLOR_DEPTH_565) Then
                             Self.setColor(openGLFeatureFactory_l.OPENGL_COLOR_DEPTH_565)
-                        ElseIf gameFeature = openGLFeatureFactory_l.IMAGE_COLOR_DEPTH_8888 Then
+                        ElseIf Object(gameFeature) = Object(openGLFeatureFactory_l.IMAGE_COLOR_DEPTH_8888) Then
                             Self.setColor(openGLFeatureFactory_l.OPENGL_COLOR_DEPTH_8888)
                         End If
                     End If
@@ -196,15 +196,15 @@ Type OpenGLConfiguration Extends JObject
                 End If
             End If
         End If
-        If ((gameFeature = openGLFeatureFactory_l.OPENGL_COLOR_DEPTH_4444) Or (gameFeature = openGLFeatureFactory_l.OPENGL_COLOR_DEPTH_565)) Or (gameFeature = openGLFeatureFactory_l.OPENGL_COLOR_DEPTH_8888) Then
+        If ((Object(gameFeature) = Object(openGLFeatureFactory_l.OPENGL_COLOR_DEPTH_4444)) Or (Object(gameFeature) = Object(openGLFeatureFactory_l.OPENGL_COLOR_DEPTH_565))) Or (Object(gameFeature) = Object(openGLFeatureFactory_l.OPENGL_COLOR_DEPTH_8888)) Then
             If features_l.isFeature(gameFeature) Then
-                If Self.getColor() <> gameFeature Then
+                If Object(Self.getColor()) <> Object(gameFeature) Then
                     Self.setColor(OpenGLFeature(gameFeature))
                     modified = True
                 End If
             End If
         End If
-        If (gameFeature = openGLFeatureFactory_l.OPENGL_AUTO_SELECT) Or (gameFeature = openGLFeatureFactory_l.OPENGL_MINIMUM) Then
+        If (Object(gameFeature) = Object(openGLFeatureFactory_l.OPENGL_AUTO_SELECT)) Or (Object(gameFeature) = Object(openGLFeatureFactory_l.OPENGL_MINIMUM)) Then
             If features_l.isFeature(gameFeature) Then
                 Self.setVersionSelector(OpenGLFeature(gameFeature))
             End If

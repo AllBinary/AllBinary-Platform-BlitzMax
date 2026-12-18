@@ -106,7 +106,7 @@ Type UnitWaypointBehavior2 Extends UnitWaypointBehavior
 
     Method onEnemyMovement(layerInterface:AdvancedRTSGameLayer)
         Local anotherTargetDistance:Int = Self.layerDistanceUtil_UnitWaypointBehavior2_t.getDistance(Self.associatedAdvancedRTSGameLayer, layerInterface)
-        If layerInterface = Self.currentTargetLayerInterfaceP Then
+        If Object(layerInterface) = Object(Self.currentTargetLayerInterfaceP) Then
             Self.setCurrentTargetDistance(anotherTargetDistance)
         Else
             Self.processPossibleTarget(layerInterface, anotherTargetDistance)
@@ -172,7 +172,7 @@ Type UnitWaypointBehavior2 Extends UnitWaypointBehavior
                 Self.clearTarget()
                 Return
             End If
-            If Self.currentTargetLayerInterfaceP = Self.waypointPathRunnable_UnitWaypointBehavior2.getTargetLayer() Then
+            If Object(Self.currentTargetLayerInterfaceP) = Object(Self.waypointPathRunnable_UnitWaypointBehavior2.getTargetLayer()) Then
                 Self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.setTargetPathIgnoreNewPath(Self.associatedAdvancedRTSGameLayer, Self)
                 Self.insertWaypoint(0, Self.currentTargetLayerInterfaceP)
                 Self.setRandomGeographicMapCellHistory(Self.waypointPathsListP)
@@ -373,7 +373,7 @@ Type UnitWaypointBehavior2 Extends UnitWaypointBehavior
         Self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.removeWaypoint(Self.associatedAdvancedRTSGameLayer, Self, waypointLayer, reason)
         Self.targetList.remove(waypointLayer)
         Self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.removeWaypointList(Self.associatedAdvancedRTSGameLayer, Self, Self.targetList)
-        If Self.currentTargetLayerInterfaceP = waypointLayer Then
+        If Object(Self.currentTargetLayerInterfaceP) = Object(waypointLayer) Then
             Self.associatedAdvancedRTSGameLayer.waypoint2LogHelperP.removeWaypointClear(Self.associatedAdvancedRTSGameLayer)
             Self.clearTarget()
         End If

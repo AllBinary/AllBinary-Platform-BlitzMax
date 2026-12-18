@@ -80,7 +80,7 @@ Type UnitWaypointBehavior Extends WaypointBehaviorBase Implements WaypointEventL
     
 
     Method addWaypointFromBuilding(advancedRTSGameLayer_l:AdvancedRTSGameLayer)
-        If (advancedRTSGameLayer_l = PrimaryWaypointHelper_S.getInstance().getWaypointLayer()) Or (advancedRTSGameLayer_l.getParentLayer() = Self.associatedAdvancedRTSGameLayer.getParentLayer()) Then
+        If (Object(advancedRTSGameLayer_l) = Object(PrimaryWaypointHelper_S.getInstance().getWaypointLayer())) Or (advancedRTSGameLayer_l.getParentLayer() = Self.associatedAdvancedRTSGameLayer.getParentLayer()) Then
             If (Not Self.targetList.contains(advancedRTSGameLayer_l)) Then
                 Self.associatedAdvancedRTSGameLayer.waypointLogHelperP.addWaypointFromBuilding(Self.associatedAdvancedRTSGameLayer, advancedRTSGameLayer_l)
                 If advancedRTSGameLayer_l.isDestroyed() Then

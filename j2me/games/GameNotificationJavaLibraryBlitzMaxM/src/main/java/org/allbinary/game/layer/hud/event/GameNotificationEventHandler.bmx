@@ -25,7 +25,7 @@ Type GameNotificationEventHandler Extends BasicEventHandler
             eventListenerInterface_l = EventListenerInterface(list.objectArray[0])
         End If
         Super.removeAllListeners()
-        If eventListenerInterface_l <> NullEventListener_S.jc().NULL_EVENT_LISTENER Then
+        If Object(eventListenerInterface_l) <> Object(NullEventListener_S.jc().NULL_EVENT_LISTENER) Then
             Self.addListenerInterface(eventListenerInterface_l)
         End If
     End Method

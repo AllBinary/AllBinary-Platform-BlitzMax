@@ -63,7 +63,7 @@ Type FeaturedAnimationInterfaceFactoryInterfaceFactory Extends FeaturedResourceF
             If featureInterface.isFeature() Then
                 resourceTypeAvailableList.add(featureInterface)
                 animationInterfaceFactoryInterface_l = BasicAnimationInterfaceFactoryInterface(featureInterface.getBasicAnimationInterfaceFactoryInstance(resource))
-                If animationInterfaceFactoryInterface_l <> NullAnimationFactory_S.jc().NULL_NOT_FOR_USE_ANIMATION_FACTORY Then
+                If Object(animationInterfaceFactoryInterface_l) <> Object(NullAnimationFactory_S.jc().NULL_NOT_FOR_USE_ANIMATION_FACTORY) Then
                     Return animationInterfaceFactoryInterface_l
                 End If
             End If

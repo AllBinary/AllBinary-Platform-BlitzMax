@@ -168,7 +168,7 @@ Type SelectedRTSLayersPlayerGameInput Extends PlayerGameInput
 
     Method addSelectedRTSLayer(selectedLayer:RTSLayer)
         Self.paintSelectedRTSLayersList_SelectedRTSLayersPlayerGameInput = BasicArrayListUtil_S.getInstance().getImmutableInstance()
-        If selectedLayer = CollidableDestroyableDamageableLayer_S.getNullInstance() Then
+        If Object(selectedLayer) = Object(CollidableDestroyableDamageableLayer_S.getNullInstance()) Then
             Self.deselectAll()
             Self.selectedRTSLayersList_SelectedRTSLayersPlayerGameInput.clear()
         Else

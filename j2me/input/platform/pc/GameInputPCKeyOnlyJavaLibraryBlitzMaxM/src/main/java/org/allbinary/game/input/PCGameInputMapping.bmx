@@ -23,7 +23,7 @@ Type PCGameInputMapping Extends PersistentInputMapping
     
 
     Method isDelete:Int(input_l:Input)
-        If input_l = PCKeyFactory_S.getInstance().DEL Then
+        If Object(input_l) = Object(PCKeyFactory_S.getInstance().DEL) Then
             Return True
         Else
             Return False

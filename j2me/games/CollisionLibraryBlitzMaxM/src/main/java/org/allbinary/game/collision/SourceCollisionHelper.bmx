@@ -12,7 +12,7 @@ Type SourceCollisionHelper Extends CollisionHelper
     
 
     Method isCollidable:Int(layerInterface:CollidableCompositeLayer)
-        If Self.sourceLayerInterface <> layerInterface Then
+        If Object(Self.sourceLayerInterface) <> Object(layerInterface) Then
             Return True
         End If
         Return False

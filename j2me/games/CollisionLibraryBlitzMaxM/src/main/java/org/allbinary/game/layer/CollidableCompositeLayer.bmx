@@ -14,7 +14,7 @@ Type CollidableCompositeLayer Extends AllBinaryGameLayer Implements CollidableIn
     Method jinit_CollidableCompositeLayer:CollidableCompositeLayer(name:String, layerInfo:Rectangle, viewPosition:ViewPositionBase, collidableBaseBehaviorFactory_l:CollidableBaseBehaviorFactory)
         Self.jinit_AllBinaryGameLayer(name, layerInfo, viewPosition)
         Self.jfields_CollidableCompositeLayer()
-        If collidableBaseBehaviorFactory_l <> CollidableNeverCollideBehaviorFactory_S.getInstance() Then
+        If Object(collidableBaseBehaviorFactory_l) <> Object(CollidableNeverCollideBehaviorFactory_S.getInstance()) Then
             Self.setCollidableInferface(collidableBaseBehaviorFactory_l.createBehavior())
         End If
         Return Self

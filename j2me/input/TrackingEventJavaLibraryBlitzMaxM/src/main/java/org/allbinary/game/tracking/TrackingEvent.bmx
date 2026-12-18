@@ -14,7 +14,7 @@ Type TrackingEvent Extends AllBinaryEventObject
     Method jinit_TrackingEvent:TrackingEvent(allBinaryLayerInterface:Object)
         Self.jinit_AllBinaryEventObject(allBinaryLayerInterface)
         Self.jfields_TrackingEvent()
-        If allBinaryLayerInterface <> TrackingEventHandler_S.getInstance() Then
+        If Object(allBinaryLayerInterface) <> Object(TrackingEventHandler_S.getInstance()) Then
             Self.setLayerInterface(AllBinaryLayer(allBinaryLayerInterface))
         End If
         Return Self
