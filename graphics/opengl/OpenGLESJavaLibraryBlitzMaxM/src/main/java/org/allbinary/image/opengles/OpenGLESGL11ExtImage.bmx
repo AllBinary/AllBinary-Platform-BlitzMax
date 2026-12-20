@@ -3,7 +3,8 @@
 ' juses OpenGLESImage LogUtil DisplayInfoSingleton Image PlatformBitmapBaseFactory PlatformTextureBaseFactory Exception DisplayChangeEvent GL11 GL10 GL11Ext OpenGLLogUtil GL
 
 Type OpenGLESGL11ExtImage Extends OpenGLESImage
-    ' logUtil is the field of OpenGLESImage
+    ' logUtil hides the field of OpenGLESImage
+    Field logUtil_t:LogUtil
     Field a_OpenGLESGL11ExtImage:Int
     Field rectangle_OpenGLESGL11ExtImage:Int[]
 

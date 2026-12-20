@@ -3,7 +3,8 @@
 ' juses AllBinaryMidlet LogUtil AbeClientInformationInterface ClientInformationFactory MidletExitProcessorFactory Processor PrimaryThreadPool ThreadPool ExitRunnable Runnable Exception
 
 Type ProgressMidlet Extends AllBinaryMidlet
-    ' logUtil is the field of AllBinaryMidlet
+    ' logUtil hides the field of AllBinaryMidlet
+    Field logUtil_t:LogUtil
     Field abeClientInformation:AbeClientInformationInterface
 
     ' Java field initializers and instance blocks run after the super constructor
