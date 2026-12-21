@@ -45,13 +45,13 @@ Type GameKeyEventFactory Extends JObject
     
 
     Method getInstanceForKey:GameKeyEvent(anyType:GameKeyEventSourceInterface, key:Int)
-        Local gameKeyEvent_l:GameKeyEvent = Self.ARRAY_GameKeyEventFactory[anyType.getSourceId()][key]
+        Local gameKeyEvent_l:GameKeyEvent = GameKeyEvent(JR.agetO(GameKeyEvent[](JR.agetO(Self.ARRAY_GameKeyEventFactory, anyType.getSourceId())), key))
         Return gameKeyEvent_l
     End Method
     
 
     Method getInstanceForInput:GameKeyEvent(anyType:GameKeyEventSourceInterface, input_l:Input)
-        Local gameKeyEvent_l:GameKeyEvent = Self.ARRAY_GameKeyEventFactory[anyType.getSourceId()][input_l.getId()]
+        Local gameKeyEvent_l:GameKeyEvent = GameKeyEvent(JR.agetO(GameKeyEvent[](JR.agetO(Self.ARRAY_GameKeyEventFactory, anyType.getSourceId())), input_l.getId()))
         Return gameKeyEvent_l
     End Method
 End Type

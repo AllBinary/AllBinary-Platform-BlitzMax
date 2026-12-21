@@ -21,7 +21,7 @@ Type UnitRTSFormInput Extends RTSFormInput
     Method setAllBinaryGameLayerManager(allBinaryGameLayerManager_l:AllBinaryGameLayerManager)
         Super.setAllBinaryGameLayerManager(allBinaryGameLayerManager_l)
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(allBinaryGameLayerManager_l)
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         Self.noMoneyGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
         Self.newUnitGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
     End Method
@@ -41,7 +41,7 @@ Type UnitRTSFormInput Extends RTSFormInput
             Local positionedLayer:RTSLayer = RTSLayer(Self.newUnconstructedRTSLayerInterfaceArray[itemIndex])
             positionedLayer.setPosition(selectedCellPoint.getX(), selectedCellPoint.getY(), positionedLayer.getZP())
             Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(positionedLayer.allBinaryGameLayerManagerP)
-            Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+            Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
             positionedLayer.geographicMapCellPositionAreaBase_t.update(geographicMapInterface)
         End If
         Local cellPoint:GPoint = geographicMapCellPosition_l.getMidPoint()

@@ -63,7 +63,7 @@ Type VisibleCellPositionsSingleton Extends JObject Implements BuildingEventListe
             #jl1
             While index >= 0
             Local cellPosition_l:CellPosition = CellPosition(list.get(index))
-            Self.stationaryVisibleCellPositions_VisibleCellPositionsSingleton[cellPosition_l.getRow()][cellPosition_l.getColumn()] :+ 1
+            JR.ptrI(Int[](JR.agetO(Self.stationaryVisibleCellPositions_VisibleCellPositionsSingleton, cellPosition_l.getRow())), cellPosition_l.getColumn())[0] :+ 1
                 index :- 1
             Wend
         End If
@@ -76,7 +76,7 @@ Type VisibleCellPositionsSingleton Extends JObject Implements BuildingEventListe
             #jl2
             While index >= 0
             Local cellPosition_l:CellPosition = CellPosition(list.get(index))
-            Self.stationaryVisibleCellPositions_VisibleCellPositionsSingleton[cellPosition_l.getRow()][cellPosition_l.getColumn()] :- 1
+            JR.ptrI(Int[](JR.agetO(Self.stationaryVisibleCellPositions_VisibleCellPositionsSingleton, cellPosition_l.getRow())), cellPosition_l.getColumn())[0] :- 1
                 index :- 1
             Wend
         End If
@@ -127,7 +127,7 @@ Type VisibleCellPositionsSingleton Extends JObject Implements BuildingEventListe
             #jl5
             While index >= 0
             Local cellPosition_l:CellPosition = CellPosition(list.get(index))
-            Self.visibleCellPositions_VisibleCellPositionsSingleton[cellPosition_l.getRow()][cellPosition_l.getColumn()] :+ 1
+            JR.ptrI(Int[](JR.agetO(Self.visibleCellPositions_VisibleCellPositionsSingleton, cellPosition_l.getRow())), cellPosition_l.getColumn())[0] :+ 1
                 index :- 1
             Wend
         End If
@@ -135,7 +135,7 @@ Type VisibleCellPositionsSingleton Extends JObject Implements BuildingEventListe
     
 
     Method isVisible:Int(cellPosition_l:CellPosition)
-        If Self.visibleCellPositions_VisibleCellPositionsSingleton[cellPosition_l.getRow()][cellPosition_l.getColumn()] > 0 Then
+        If JR.ptrI(Int[](JR.agetO(Self.visibleCellPositions_VisibleCellPositionsSingleton, cellPosition_l.getRow())), cellPosition_l.getColumn())[0] > 0 Then
             Return True
         Else
             Return False

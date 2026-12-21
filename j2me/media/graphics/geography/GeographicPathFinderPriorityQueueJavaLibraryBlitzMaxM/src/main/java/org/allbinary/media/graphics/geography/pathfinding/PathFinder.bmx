@@ -135,12 +135,12 @@ Type PathFinder Extends GeographicPathFinderBase
                 column :+ 1
             Wend
         End If
-        Local startNode:PathFindingNodeCost = Self.costArray_PathFinder[start.getColumn()][start.getRow()]
+        Local startNode:PathFindingNodeCost = PathFindingNodeCost(JR.agetO(PathFindingNodeCost[](JR.agetO(Self.costArray_PathFinder, start.getColumn())), start.getRow()))
         Self.openPriorityQueue_PathFinder.add(startNode)
         Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(Self.geographicMapInterface_PathFinder)
         Local basicGeographicMapCellPositionFactory_l:BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
         Local allBinaryTiledLayer_l:AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        Local targetNode:PathFindingNodeCost = Self.costArray_PathFinder[target.getColumn()][target.getRow()]
+        Local targetNode:PathFindingNodeCost = PathFindingNodeCost(JR.agetO(PathFindingNodeCost[](JR.agetO(Self.costArray_PathFinder, target.getColumn())), target.getRow()))
         Local current:PathFindingNodeCost
         #jl5
         Repeat
@@ -221,7 +221,7 @@ Type PathFinder Extends GeographicPathFinderBase
                 column :+ 1
             Wend
         End If
-        Local startNode:PathFindingNodeCost = Self.costArray_PathFinder[start.getColumn()][start.getRow()]
+        Local startNode:PathFindingNodeCost = PathFindingNodeCost(JR.agetO(PathFindingNodeCost[](JR.agetO(Self.costArray_PathFinder, start.getColumn())), start.getRow()))
         Self.openPriorityQueue_PathFinder.add(startNode)
         multipassState_l.step_ :+ 1
     End Method
@@ -231,7 +231,7 @@ Type PathFinder Extends GeographicPathFinderBase
         Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(Self.geographicMapInterface_PathFinder)
         Local basicGeographicMapCellPositionFactory_l:BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
         Local allBinaryTiledLayer_l:AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        Local targetNode:PathFindingNodeCost = Self.costArray_PathFinder[target.getColumn()][target.getRow()]
+        Local targetNode:PathFindingNodeCost = PathFindingNodeCost(JR.agetO(PathFindingNodeCost[](JR.agetO(Self.costArray_PathFinder, target.getColumn())), target.getRow()))
         Local current:PathFindingNodeCost
         Local total:Int = 0
         #jl10

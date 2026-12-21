@@ -64,7 +64,7 @@ Type CollidableUnitBehavior Extends CollidableRTSBehavior
         Local ownerUnitLayer:UnitLayer = UnitLayer(ownerLayer)
         Local partialPositionList:BasicArrayList = UnitLayer_S.getPartialpositionlist()
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(ownerUnitLayer.allBinaryGameLayerManagerP)
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         Local basicGeographicMap_l:BasicGeographicMap = geographicMapInterface
         Local dropCellPositionHistory_l:DropCellPositionHistory = DropCellPositionHistory_S.getInstance()
         Local tiledLayerUtil_l:TiledLayerUtil = TiledLayerUtil_S.getInstance()

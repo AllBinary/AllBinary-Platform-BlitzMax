@@ -31,14 +31,14 @@ Type BufferedGameCanvasPaintHelper Extends ProcessPaintable
 
     Method process()
         Local myCanvas_l:MyCanvas = (MyCanvas(Self.gameCanvas_BufferedGameCanvasPaintHelper))
-        myCanvas_l.draw(Self.offScreenImage_BufferedGameCanvasPaintHelper[Self.circularIndexUtil_BufferedGameCanvasPaintHelper_t.getIndex()].getGraphics())
+        myCanvas_l.draw(Image(JR.agetO(Self.offScreenImage_BufferedGameCanvasPaintHelper, Self.circularIndexUtil_BufferedGameCanvasPaintHelper_t.getIndex())).getGraphics())
         Self.circularIndexUtil_BufferedGameCanvasPaintHelper_t.next_()
         Self.drawCircularIndexUtil_BufferedGameCanvasPaintHelper.next_()
     End Method
     
 
     Method paint(graphics_l:Graphics)
-        Self.previousImage_BufferedGameCanvasPaintHelper = Self.offScreenImage_BufferedGameCanvasPaintHelper[Self.drawCircularIndexUtil_BufferedGameCanvasPaintHelper.getIndex()]
+        Self.previousImage_BufferedGameCanvasPaintHelper = Image(JR.agetO(Self.offScreenImage_BufferedGameCanvasPaintHelper, Self.drawCircularIndexUtil_BufferedGameCanvasPaintHelper.getIndex()))
         graphics_l.drawImage(Self.previousImage_BufferedGameCanvasPaintHelper, 0, 0, Self.anchor_BufferedGameCanvasPaintHelper)
     End Method
 End Type

@@ -21,7 +21,7 @@ Type ColorFromEventUtil Extends JObject
     Method getForegroundColor:BasicColor(gameCanvasInterface:AllBinaryGameCanvas)
         Local color:BasicColor = Self.YELLOW_ColorFromEventUtil
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(gameCanvasInterface.getLayerManager())
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         If geographicMapInterface <> Null Then
             Local foregroundBasicColor:BasicColor = geographicMapInterface.getForegroundBasicColor()
             color = foregroundBasicColor

@@ -26,12 +26,12 @@ Type HighScoresHelper Extends HighScoresHelperBase
     
 
     Method getNextHighScores:HighScores()
-        Local highScores_l:HighScores = Self.highScoresArrayP[Self.circularIndexUtil_HighScoresHelper_t.getIndex()]
+        Local highScores_l:HighScores = HighScores(JR.agetO(Self.highScoresArrayP, Self.circularIndexUtil_HighScoresHelper_t.getIndex()))
         Local index:Int = 0
         #jl1
         While ((highScores_l.getTotal() < 1) Or (Self.lastIndex = Self.circularIndexUtil_HighScoresHelper_t.getIndex())) And (index < Self.highScoresArrayP.Length)
             Self.circularIndexUtil_HighScoresHelper_t.next_()
-            highScores_l = Self.highScoresArrayP[Self.circularIndexUtil_HighScoresHelper_t.getIndex()]
+            highScores_l = HighScores(JR.agetO(Self.highScoresArrayP, Self.circularIndexUtil_HighScoresHelper_t.getIndex()))
             index :+ 1
         Wend
         Self.lastIndex = Self.circularIndexUtil_HighScoresHelper_t.getIndex()

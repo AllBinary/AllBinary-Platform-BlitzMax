@@ -81,7 +81,7 @@ Type BasicGeographicMapUtil Extends JObject
             #jl1
             While JR.preAddI(index, -1) >= startIndex
             geographicMapInterface = geographicMapInterfaceArray[index]
-            tiledLayerArray[JR.postAddI(count, 1)] = geographicMapInterface.getAllBinaryTiledLayer()
+            JR.asetO(tiledLayerArray, JR.postAddI(count, 1), geographicMapInterface.getAllBinaryTiledLayer())
             Wend
         End If
         Return tiledLayerArray

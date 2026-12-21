@@ -43,7 +43,7 @@ Type BuildingRTSFormInput Extends RTSFormInput
     Method setAllBinaryGameLayerManager(allBinaryGameLayerManager_l:AllBinaryGameLayerManager)
         Super.setAllBinaryGameLayerManager(allBinaryGameLayerManager_l)
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(allBinaryGameLayerManager_l)
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         Self.buildOnPathGameNotificationEvent_BuildingRTSFormInput.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
         Self.spotTakenGameNotificationEvent_BuildingRTSFormInput.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
         Self.selectBuildSpotGameNotificationEvent_BuildingRTSFormInput.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
@@ -86,7 +86,7 @@ Type BuildingRTSFormInput Extends RTSFormInput
             Throw New RuntimeException.jinit_RuntimeException()
         End If
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(layerManager)
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         If Self.isDemoLocked(item) Then
             rtsPlayerLayerInterface_l.add(ErrorSound_S.getInstance())
             LockedFeatureNotificationUtil_S.getInstance().fireWithColor(geographicMapInterface.getForegroundBasicColor())
@@ -142,7 +142,7 @@ Type BuildingRTSFormInput Extends RTSFormInput
             #jl1
             While index >= 0
             Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(layerManager)
-            Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+            Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
             geographicMapCellType_l = geographicMapInterface.getCellTypeAt(GeographicMapCellPosition(occupyList.get(index)))
             Local raceTrackGeographicMapCellTypeFactory_l:RaceTrackGeographicMapCellTypeFactory = RaceTrackGeographicMapCellTypeFactory(geographicMapInterface.getGeographicMapCellTypeFactory())
             If raceTrackGeographicMapCellTypeFactory_l.isPath(geographicMapCellType_l) Then

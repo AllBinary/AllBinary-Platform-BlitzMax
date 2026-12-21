@@ -62,7 +62,7 @@ Type BuildingLayer Extends AdvancedRTSGameLayer Implements RotationAnimationInte
     Method onMovement(trackingEvent_l:TrackingEvent)
         Try
             Local layerInterface:AdvancedRTSGameLayer = AdvancedRTSGameLayer(trackingEvent_l.getLayerInterface())
-            If layerInterface.getGroupInterface()[0] <> Self.getGroupInterface()[0] Then
+            If Group(JR.agetO(layerInterface.getGroupInterface(), 0)) <> Group(JR.agetO(Self.getGroupInterface(), 0)) Then
                 layerInterface.onMovementFound(Self.trackingEvent_BuildingLayer_t)
             End If
         Catch e:Exception

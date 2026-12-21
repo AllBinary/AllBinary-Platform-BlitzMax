@@ -17,7 +17,7 @@ Type NumberStringHud Extends BasicHud Implements PaintableInterface
         Self.jinit_BasicHud(location, direction, bufferZone, basicColor_l)
         Self.prependString_NumberStringHud = prependString
         Self.PREPEND_STRING_NumberStringHud = JR.string_toCharArray(prependString)
-        Self.valueString_NumberStringHud = PrimitiveLongSingleton_S.getInstance().NUMBER_CHAR_ARRAYS[0]
+        Self.valueString_NumberStringHud = Int[](JR.agetO(PrimitiveLongSingleton_S.getInstance().NUMBER_CHAR_ARRAYS, 0))
         Self.primitiveLongUtil_NumberStringHud_t = PrimitiveLongUtil_S.createPowerOfTen(max + 1)
         Self.max_NumberStringHud = max
         Self.value_NumberStringHud = 0

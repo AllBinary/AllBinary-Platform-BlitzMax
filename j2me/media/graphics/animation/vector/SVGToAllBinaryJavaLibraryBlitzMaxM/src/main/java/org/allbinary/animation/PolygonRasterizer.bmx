@@ -72,7 +72,7 @@ Type PolygonRasterizer Extends JObject
                 If ((y1 < scanY) And (y2 >= scanY)) Or ((y2 < scanY) And (y1 >= scanY)) Then
                     If y2 <> y1 Then
                         Local interX:Int = x1 + (((scanY - y1) * (x2 - x1)) / JR.nzI((y2 - y1)))
-                        scanlineX[JR.postAddI(intersectCount, 1)] = interX
+                        JR.ptrI(scanlineX, JR.postAddI(intersectCount, 1))[0] = interX
                     End If
                 End If
                     i :+ 1

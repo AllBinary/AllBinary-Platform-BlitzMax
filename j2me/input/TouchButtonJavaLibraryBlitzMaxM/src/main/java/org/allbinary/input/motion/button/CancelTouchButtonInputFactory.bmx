@@ -22,16 +22,16 @@ Type CancelTouchButtonInputFactory Extends JObject
                 index :- 1
             Wend
         End If
-        Self.cancelInputArray_CancelTouchButtonInputFactory[basicTouchInputFactory_l.UP.getSourceId()] = basicTouchInputFactory_l.DOWN
-        Self.cancelInputArray_CancelTouchButtonInputFactory[basicTouchInputFactory_l.DOWN.getSourceId()] = basicTouchInputFactory_l.UP
-        Self.cancelInputArray_CancelTouchButtonInputFactory[basicTouchInputFactory_l.LEFT.getSourceId()] = basicTouchInputFactory_l.RIGHT
-        Self.cancelInputArray_CancelTouchButtonInputFactory[basicTouchInputFactory_l.RIGHT.getSourceId()] = basicTouchInputFactory_l.LEFT
+        JR.asetO(Self.cancelInputArray_CancelTouchButtonInputFactory, basicTouchInputFactory_l.UP.getSourceId(), basicTouchInputFactory_l.DOWN)
+        JR.asetO(Self.cancelInputArray_CancelTouchButtonInputFactory, basicTouchInputFactory_l.DOWN.getSourceId(), basicTouchInputFactory_l.UP)
+        JR.asetO(Self.cancelInputArray_CancelTouchButtonInputFactory, basicTouchInputFactory_l.LEFT.getSourceId(), basicTouchInputFactory_l.RIGHT)
+        JR.asetO(Self.cancelInputArray_CancelTouchButtonInputFactory, basicTouchInputFactory_l.RIGHT.getSourceId(), basicTouchInputFactory_l.LEFT)
         Return Self
     End Method
     
 
     Method getCancel:TouchButtonInput(touchButtonInput_l:TouchButtonInput)
-        Return Self.cancelInputArray_CancelTouchButtonInputFactory[touchButtonInput_l.getSourceId()]
+        Return TouchButtonInput(JR.agetO(Self.cancelInputArray_CancelTouchButtonInputFactory, touchButtonInput_l.getSourceId()))
     End Method
 End Type
 

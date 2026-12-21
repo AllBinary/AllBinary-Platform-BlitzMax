@@ -66,7 +66,7 @@ Type VectorBaseRotationAnimation Extends RotationAnimation Implements VectorAnim
             Local nextPointY:Int = 0
             Local nextPoint:Int[]
             Local point:Int[]
-            Local currentPointsFrame:Int[][] = Self.currentPoints_VectorBaseRotationAnimation[Self.circularIndexUtil_t.getIndex()]
+            Local currentPointsFrame:Int[][] = Int[][](JR.agetO(Self.currentPoints_VectorBaseRotationAnimation, Self.circularIndexUtil_t.getIndex()))
             Local size:Int = currentPointsFrame.Length
             Local index:Int = size - 2
             #jl1

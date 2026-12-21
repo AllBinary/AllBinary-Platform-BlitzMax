@@ -12,7 +12,7 @@ Type WorkWaypoint Extends Waypoint
     
 
     Method visit(unitLayer_l:UnitLayer)
-        If unitLayer_l.getGroupInterface()[0] <> Self.ownerLayer.getGroupInterface()[0] Then
+        If Group(JR.agetO(unitLayer_l.getGroupInterface(), 0)) <> Self.ownerLayer.getGroupInterface()[0] Then
             Return
         End If
         Local size:Int = Self.getConnectedWaypointList().size()

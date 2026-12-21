@@ -81,7 +81,7 @@ Type ImageArrayAnimation Extends IndexedAnimation
     
 
     Method paintXY(graphics_l:Graphics, x:Int, y:Int)
-        graphics_l.drawImage(Self.imageArray_ImageArrayAnimation[Self.circularIndexUtil_t.getIndex()], x, y, Self.anchor_ImageArrayAnimation)
+        graphics_l.drawImage(Image(JR.agetO(Self.imageArray_ImageArrayAnimation, Self.circularIndexUtil_t.getIndex())), x, y, Self.anchor_ImageArrayAnimation)
     End Method
 End Type
 

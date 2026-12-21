@@ -71,7 +71,7 @@ Type WeaponLayer Extends MultiPlayerGameLayer Implements TickableInterface
 
     Method setGroupInterfaces()
         Local basicGroupFactory_l:BasicGroupFactory = BasicGroupFactory_S.getInstance()
-        If Self.sourceLayerInterface_WeaponLayer.getGroupInterface()[0] = basicGroupFactory_l.ENEMY Then
+        If Group(JR.agetO(Self.sourceLayerInterface_WeaponLayer.getGroupInterface(), 0)) = basicGroupFactory_l.ENEMY Then
             Self.setGroupInterface(basicGroupFactory_l.ENEMY_ARRAY)
         Else
             Self.setGroupInterface(Self.sourceLayerInterface_WeaponLayer.getGroupInterface())

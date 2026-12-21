@@ -31,7 +31,7 @@ Type BasicRandomAI Extends BasicAI
             Self.i_random_BasicRandomAI = Self.myRandomFactory_BasicRandomAI_t.getAbsoluteNextInt(Self.inputProbability_BasicRandomAI_t.getMax())
             Local repeat_:Int = False
             Local repeatLikelyhoodIntegerArray:JInteger[] = Self.inputProbability_BasicRandomAI_t.getRepeatLikelyhoodIntegerArray()
-            If (Self.getLastKey() <> -1) And (repeatLikelyhoodIntegerArray[Self.getLastKey()].intValue() >= Self.i_random_BasicRandomAI) Then
+            If (Self.getLastKey() <> -1) And (JInteger(JR.agetO(repeatLikelyhoodIntegerArray, Self.getLastKey())).intValue() >= Self.i_random_BasicRandomAI) Then
                 repeat_ = True
             End If
             If (Not repeat_) Then

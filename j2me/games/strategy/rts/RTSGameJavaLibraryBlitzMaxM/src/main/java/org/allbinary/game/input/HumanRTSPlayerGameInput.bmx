@@ -54,7 +54,7 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
 
     Method setAllBinaryGameLayerManager(allBinaryGameLayerManager_l:AllBinaryGameLayerManager)
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(allBinaryGameLayerManager_l)
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         Self.notYoursGameNotificationEvent_HumanRTSPlayerGameInput.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
     End Method
     
@@ -199,7 +199,7 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
 
     Method updateFormForLayer(rtsLayer_l:RTSLayer)
         Local scrollSelectionForm_l:ScrollSelectionForm = rtsLayer_l.getScrollSelectionForm()
-        If (scrollSelectionForm_l <> ScrollSelectionForm_S.getNullScrollSelectionForm()) And (Self.getRtsPlayerLayerInterface().getGroupInterface()[0] = rtsLayer_l.getGroupInterface()[0]) Then
+        If (scrollSelectionForm_l <> ScrollSelectionForm_S.getNullScrollSelectionForm()) And (Self.getRtsPlayerLayerInterface().getGroupInterface()[0] = Group(JR.agetO(rtsLayer_l.getGroupInterface(), 0))) Then
             Self.updateForm(scrollSelectionForm_l, rtsLayer_l.getRTSFormInput())
             Self.getSelectedBuildingPlayerGameInput().setSelectedRTSLayer(CollidableDestroyableDamageableLayer_S.getNullInstance())
             Self.setSelectedRtsLayer(rtsLayer_l)
@@ -218,7 +218,7 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
     
 
     Method setSelectedRTSLayer(rtSLayer_l_uSL:CollidableDestroyableDamageableLayer, geographicMapCellPosition_l:GeographicMapCellPosition)
-        If (rtSLayer_l_uSL <> CollidableDestroyableDamageableLayer_S.getNullInstance()) And (Self.getRtsPlayerLayerInterface().getGroupInterface()[0] <> rtSLayer_l_uSL.getGroupInterface()[0]) Then
+        If (rtSLayer_l_uSL <> CollidableDestroyableDamageableLayer_S.getNullInstance()) And (Self.getRtsPlayerLayerInterface().getGroupInterface()[0] <> Group(JR.agetO(rtSLayer_l_uSL.getGroupInterface(), 0))) Then
             Self.getRtsPlayerLayerInterface().add(ErrorSound_S.getInstance())
             GameNotificationEventHandler_S.getInstance().fireEvent(Self.notYoursGameNotificationEvent_HumanRTSPlayerGameInput)
             Return
@@ -267,7 +267,7 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
         Local list:BasicArrayList = BasicArrayList(Self.getSelectedBuildingPlayerGameInput().getSelectedBasicArrayList())
         If list.size() > 1 Then
             Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(Self.getGameCanvas())
-            Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+            Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
             Self.multiSelectPaintable_HumanRTSPlayerGameInput_t.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
             Self.multiSelectPaintable_HumanRTSPlayerGameInput_t.update_a1(list)
             Self.getRTSLayerInfoPaintable().updateRTSLayerInfoSelection(Self.multiSelectPaintable_HumanRTSPlayerGameInput_t)

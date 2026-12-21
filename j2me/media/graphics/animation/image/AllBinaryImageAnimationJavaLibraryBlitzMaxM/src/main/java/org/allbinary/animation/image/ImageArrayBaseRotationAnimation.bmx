@@ -23,7 +23,7 @@ Type ImageArrayBaseRotationAnimation Extends RotationAnimation
         Self.jfields_ImageArrayBaseRotationAnimation()
         Self.originalImageArray_ImageArrayBaseRotationAnimation = originalImageArray
         Self.setImageArray(Self.imageModifierUtil_ImageArrayBaseRotationAnimation_t.getImageArray(originalImageArray))
-        Self.currentImage_ImageArrayBaseRotationAnimation = Self.imageArray_ImageArrayBaseRotationAnimation[Self.circularIndexUtil_t.getIndex()]
+        Self.currentImage_ImageArrayBaseRotationAnimation = Image(JR.agetO(Self.imageArray_ImageArrayBaseRotationAnimation, Self.circularIndexUtil_t.getIndex()))
         Return Self
     End Method
     

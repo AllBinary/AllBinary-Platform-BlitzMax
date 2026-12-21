@@ -26,7 +26,7 @@ Type TileLayerPositionIntoViewPositionUtil_S
 
     Function init(gameCanvasInterface:AllBinaryGameCanvas, viewPosition:TileLayerPositionIntoViewPosition)
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(gameCanvasInterface.getLayerManager())
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         Local tiledLayer:AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
         viewPosition.setTiledLayer(tiledLayer)
     End Function

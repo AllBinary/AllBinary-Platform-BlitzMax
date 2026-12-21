@@ -13,7 +13,7 @@ Type SequenceAI Extends ArrayAI
     
 
     Method processAI(allBinaryLayerManager_l:AllBinaryLayerManager)
-        Self.getArtificialIntelligenceInterface()[Self.index_SequenceAI].processAI(allBinaryLayerManager_l)
+        ArtificialIntelligenceInterface(JR.agetO(Self.getArtificialIntelligenceInterface(), Self.index_SequenceAI)).processAI(allBinaryLayerManager_l)
     End Method
     
 
@@ -38,7 +38,7 @@ Type SequenceAI Extends ArrayAI
     
 
     Method getSelectedArtificialIntelligenceInterface:ArtificialIntelligenceInterface()
-        Return Self.getArtificialIntelligenceInterface()[Self.index_SequenceAI]
+        Return ArtificialIntelligenceInterface(JR.agetO(Self.getArtificialIntelligenceInterface(), Self.index_SequenceAI))
     End Method
     
 

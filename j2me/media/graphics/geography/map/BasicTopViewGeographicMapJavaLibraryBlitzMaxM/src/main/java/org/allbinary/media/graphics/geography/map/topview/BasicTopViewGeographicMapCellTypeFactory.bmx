@@ -101,7 +101,7 @@ Type BasicTopViewGeographicMapCellTypeFactory Extends GeographicMapCellTypeFacto
     
 
     Method getEmptyType:Int()
-        Return Self.FLOOR_CELL_TYPE.getTypes()[0]
+        Return JR.ptrI(Self.FLOOR_CELL_TYPE.getTypes(), 0)[0]
     End Method
     
 

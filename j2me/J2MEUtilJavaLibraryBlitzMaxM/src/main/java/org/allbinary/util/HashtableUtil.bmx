@@ -38,7 +38,7 @@ Type HashtableUtil Extends JObject
         Local enumeration_l:Enumeration = hashtable.keys()
         #jl2
         While Self.enumerationUtil_HashtableUtil_t.hasMoreElements(enumeration_l)
-            objectArray[JR.postAddI(index, 1)] = Self.enumerationUtil_HashtableUtil_t.nextElement(enumeration_l)
+            JR.asetO(objectArray, JR.postAddI(index, 1), Self.enumerationUtil_HashtableUtil_t.nextElement(enumeration_l))
         Wend
         Return objectArray
     End Method

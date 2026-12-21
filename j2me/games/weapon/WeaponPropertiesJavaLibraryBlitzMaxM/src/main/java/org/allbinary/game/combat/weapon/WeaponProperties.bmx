@@ -80,11 +80,11 @@ Type WeaponProperties Extends SimpleWeaponProperties
         Local index:Int = 0
         Local stringArray:String[] = New String[3]
         Local stringBuffer:StringMaker = New StringMaker.jinit_StringMaker()
-        stringArray[JR.postAddI(index, 1)] = stringBuffer.append(WeaponProperties_S.jc().DAMAGE).appendint(Self.getDamage()).toString()
+        JR.asetO(stringArray, JR.postAddI(index, 1), stringBuffer.append(WeaponProperties_S.jc().DAMAGE).appendint(Self.getDamage()).toString())
         stringBuffer.delete_(0, stringBuffer.length())
-        stringArray[JR.postAddI(index, 1)] = stringBuffer.append(WeaponProperties_S.jc().RANGE).appendint(Self.getRange()).toString()
+        JR.asetO(stringArray, JR.postAddI(index, 1), stringBuffer.append(WeaponProperties_S.jc().RANGE).appendint(Self.getRange()).toString())
         stringBuffer.delete_(0, stringBuffer.length())
-        stringArray[JR.postAddI(index, 1)] = stringBuffer.append(WeaponProperties_S.jc().RELOAD).appendlong(Self.getReloadTime()).toString()
+        JR.asetO(stringArray, JR.postAddI(index, 1), stringBuffer.append(WeaponProperties_S.jc().RELOAD).appendlong(Self.getReloadTime()).toString())
         Return stringArray
     End Method
     

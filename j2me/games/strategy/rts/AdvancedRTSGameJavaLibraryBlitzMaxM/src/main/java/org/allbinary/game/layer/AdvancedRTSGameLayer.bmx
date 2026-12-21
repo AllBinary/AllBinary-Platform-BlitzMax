@@ -192,7 +192,7 @@ Type AdvancedRTSGameLayer Extends RTSLayer Implements DestroyedEventListenerInte
 
     Method getSurroundingGeographicMapCellPositionList:BasicArrayList()
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(Self.allBinaryGameLayerManagerP)
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         Self.geographicMapCellPositionAreaBase_t.update(geographicMapInterface)
         Return Self.geographicMapCellPositionAreaBase_t.getSurroundingGeographicMapCellPositionList()
     End Method

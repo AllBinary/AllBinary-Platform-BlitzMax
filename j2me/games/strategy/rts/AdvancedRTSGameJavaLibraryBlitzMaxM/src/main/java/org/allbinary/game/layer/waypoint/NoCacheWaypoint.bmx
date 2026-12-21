@@ -65,14 +65,14 @@ Type NoCacheWaypoint Extends WaypointBase Implements BuildingEventListenerInterf
             End If
         End If
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(Self.allBinaryGameLayerManagerP)
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         Local raceTrackGeographicMap_l:RaceTrackGeographicMap = RaceTrackGeographicMap(geographicMapInterface)
         Local raceTrackGeographicMapCellTypeFactory:GeographicMapCellTypeFactory = raceTrackGeographicMap_l.getGeographicMapCellTypeFactory()
         Local customMapGenerator_l:CustomMapGenerator = CustomMapGenerator(raceTrackGeographicMap_l.getCustomMapGenerator())
         customMapGenerator_l.copyMapIntoCustomMap()
         Local customMapArray:Int[][] = customMapGenerator_l.getCustomMapArray()
-        customMapArray[startGeographicMapCellPosition.getRow()][startGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getStartType()
-        customMapArray[endGeographicMapCellPosition.getRow()][endGeographicMapCellPosition.getColumn()] = raceTrackGeographicMapCellTypeFactory.getEndType()
+        JR.ptrI(Int[](JR.agetO(customMapArray, startGeographicMapCellPosition.getRow())), startGeographicMapCellPosition.getColumn())[0] = raceTrackGeographicMapCellTypeFactory.getStartType()
+        JR.ptrI(Int[](JR.agetO(customMapArray, endGeographicMapCellPosition.getRow())), endGeographicMapCellPosition.getColumn())[0] = raceTrackGeographicMapCellTypeFactory.getEndType()
         Local pathFindingInfo_l:PathFindingInfo = PathFindingInfoFactory_S.getInstance().getInstancePathFindingInfo(raceTrackGeographicMap_l, customMapArray)
         Local list:BasicArrayList = PathGenerator_S.getInstance().getInstanceNoCache(geographicMapInterface, pathFindingInfo_l, 2)
         If list.size() < 1 Then

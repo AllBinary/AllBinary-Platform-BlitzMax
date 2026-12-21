@@ -39,7 +39,7 @@ Type BasicArrayList Extends JObject
 
     Method add:Int(anyType:Object)
         Self.ensureCapacity(Self.currentIndex_BasicArrayList + 1)
-        Self.objectArray[JR.postAddI(Self.currentIndex_BasicArrayList, 1)] = anyType
+        JR.asetO(Self.objectArray, JR.postAddI(Self.currentIndex_BasicArrayList, 1), anyType)
         Return True
     End Method
     
@@ -58,7 +58,7 @@ Type BasicArrayList Extends JObject
         If numMoved > 0 Then
             JSystem_S.arraycopy(Self.objectArray, index + 1, Self.objectArray, index, numMoved)
         End If
-        Self.objectArray[JR.preAddI(Self.currentIndex_BasicArrayList, -1)] = Null
+        JR.asetO(Self.objectArray, JR.preAddI(Self.currentIndex_BasicArrayList, -1), Null)
         Return oldValue
     End Method
     
@@ -74,7 +74,7 @@ Type BasicArrayList Extends JObject
                     If numMoved > 0 Then
                         JSystem_S.arraycopy(Self.objectArray, index + 1, Self.objectArray, index, numMoved)
                     End If
-                    Self.objectArray[JR.preAddI(Self.currentIndex_BasicArrayList, -1)] = Null
+                    JR.asetO(Self.objectArray, JR.preAddI(Self.currentIndex_BasicArrayList, -1), Null)
                     Return True
                 End If
                     index :+ 1
@@ -90,7 +90,7 @@ Type BasicArrayList Extends JObject
                     If numMoved > 0 Then
                         JSystem_S.arraycopy(Self.objectArray, index + 1, Self.objectArray, index, numMoved)
                     End If
-                    Self.objectArray[JR.preAddI(Self.currentIndex_BasicArrayList, -1)] = Null
+                    JR.asetO(Self.objectArray, JR.preAddI(Self.currentIndex_BasicArrayList, -1), Null)
                     Return True
                 End If
                     index :+ 1
@@ -126,7 +126,7 @@ Type BasicArrayList Extends JObject
             Local index:Int = 0
             #jl4
             While index < listSize
-            Self.objectArray[JR.postAddI(Self.currentIndex_BasicArrayList, 1)] = list.objectArray[index]
+            JR.asetO(Self.objectArray, JR.postAddI(Self.currentIndex_BasicArrayList, 1), list.objectArray[index])
                 index :+ 1
             Wend
         End If

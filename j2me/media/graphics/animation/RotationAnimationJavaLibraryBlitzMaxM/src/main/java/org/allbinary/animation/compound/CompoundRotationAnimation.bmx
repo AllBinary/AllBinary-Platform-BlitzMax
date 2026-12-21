@@ -15,42 +15,42 @@ Type CompoundRotationAnimation Extends RotationAnimation Implements CompoundAnim
     
 
     Method setFrame(index:Int)
-        Self.animationInterfaceArray_CompoundRotationAnimation[Self.circularIndexUtil_t.getIndex()].setFrame(index)
+        RotationAnimation(JR.agetO(Self.animationInterfaceArray_CompoundRotationAnimation, Self.circularIndexUtil_t.getIndex())).setFrame(index)
     End Method
     
 
     Method getFrame:Int()
-        Return Self.animationInterfaceArray_CompoundRotationAnimation[Self.circularIndexUtil_t.getIndex()].getFrame()
+        Return RotationAnimation(JR.agetO(Self.animationInterfaceArray_CompoundRotationAnimation, Self.circularIndexUtil_t.getIndex())).getFrame()
     End Method
     
 
     Method getAnimationSize:Int()
-        Return Self.animationInterfaceArray_CompoundRotationAnimation[Self.circularIndexUtil_t.getIndex()].getAnimationSize()
+        Return RotationAnimation(JR.agetO(Self.animationInterfaceArray_CompoundRotationAnimation, Self.circularIndexUtil_t.getIndex())).getAnimationSize()
     End Method
     
 
     Method getSize:Int()
-        Return Self.animationInterfaceArray_CompoundRotationAnimation[Self.circularIndexUtil_t.getIndex()].getSize()
+        Return RotationAnimation(JR.agetO(Self.animationInterfaceArray_CompoundRotationAnimation, Self.circularIndexUtil_t.getIndex())).getSize()
     End Method
     
 
     Method previousFrame()
-        Self.animationInterfaceArray_CompoundRotationAnimation[Self.circularIndexUtil_t.getIndex()].previousFrame()
+        RotationAnimation(JR.agetO(Self.animationInterfaceArray_CompoundRotationAnimation, Self.circularIndexUtil_t.getIndex())).previousFrame()
     End Method
     
 
     Method nextFrame()
-        Self.animationInterfaceArray_CompoundRotationAnimation[Self.circularIndexUtil_t.getIndex()].nextFrame()
+        RotationAnimation(JR.agetO(Self.animationInterfaceArray_CompoundRotationAnimation, Self.circularIndexUtil_t.getIndex())).nextFrame()
     End Method
     
 
     Method previousRotation()
-        Self.animationInterfaceArray_CompoundRotationAnimation[Self.circularIndexUtil_t.getIndex()].previousRotation()
+        RotationAnimation(JR.agetO(Self.animationInterfaceArray_CompoundRotationAnimation, Self.circularIndexUtil_t.getIndex())).previousRotation()
     End Method
     
 
     Method nextRotation()
-        Self.animationInterfaceArray_CompoundRotationAnimation[Self.circularIndexUtil_t.getIndex()].nextRotation()
+        RotationAnimation(JR.agetO(Self.animationInterfaceArray_CompoundRotationAnimation, Self.circularIndexUtil_t.getIndex())).nextRotation()
     End Method
     
 
@@ -64,17 +64,17 @@ Type CompoundRotationAnimation Extends RotationAnimation Implements CompoundAnim
     
 
     Method paintXY(graphics_l:Graphics, x:Int, y:Int)
-        Self.animationInterfaceArray_CompoundRotationAnimation[Self.circularIndexUtil_t.getIndex()].paintXY(graphics_l, x, y)
+        RotationAnimation(JR.agetO(Self.animationInterfaceArray_CompoundRotationAnimation, Self.circularIndexUtil_t.getIndex())).paintXY(graphics_l, x, y)
     End Method
     
 
     Method paintThreedXYZ(graphics_l:Graphics, x:Int, y:Int, z:Int)
-        Self.animationInterfaceArray_CompoundRotationAnimation[Self.circularIndexUtil_t.getIndex()].paintThreedXYZ(graphics_l, x, y, z)
+        RotationAnimation(JR.agetO(Self.animationInterfaceArray_CompoundRotationAnimation, Self.circularIndexUtil_t.getIndex())).paintThreedXYZ(graphics_l, x, y, z)
     End Method
     
 
     Method getCurrentAnimation:IndexedAnimation()
-        Return Self.animationInterfaceArray_CompoundRotationAnimation[Self.circularIndexUtil_t.getIndex()]
+        Return RotationAnimation(JR.agetO(Self.animationInterfaceArray_CompoundRotationAnimation, Self.circularIndexUtil_t.getIndex()))
     End Method
     
 
@@ -100,12 +100,12 @@ Type CompoundRotationAnimation Extends RotationAnimation Implements CompoundAnim
     
 
     Method setFrameByDirection(direction_l:Direction)
-        Self.animationInterfaceArray_CompoundRotationAnimation[Self.circularIndexUtil_t.getIndex()].setFrameByDirection(direction_l)
+        RotationAnimation(JR.agetO(Self.animationInterfaceArray_CompoundRotationAnimation, Self.circularIndexUtil_t.getIndex())).setFrameByDirection(direction_l)
     End Method
     
 
     Method setFrameToAngle(angle_l:Angle)
-        Self.animationInterfaceArray_CompoundRotationAnimation[Self.circularIndexUtil_t.getIndex()].setFrameToAngle(angle_l)
+        RotationAnimation(JR.agetO(Self.animationInterfaceArray_CompoundRotationAnimation, Self.circularIndexUtil_t.getIndex())).setFrameToAngle(angle_l)
     End Method
     
 
@@ -115,12 +115,12 @@ Type CompoundRotationAnimation Extends RotationAnimation Implements CompoundAnim
     
 
     Method adjustFrame(angle_l:Int)
-        Self.animationInterfaceArray_CompoundRotationAnimation[Self.circularIndexUtil_t.getIndex()].adjustFrame(angle_l)
+        RotationAnimation(JR.agetO(Self.animationInterfaceArray_CompoundRotationAnimation, Self.circularIndexUtil_t.getIndex())).adjustFrame(angle_l)
     End Method
     
 
     Method getAngleInfoP:AngleInfo()
-        Return Self.animationInterfaceArray_CompoundRotationAnimation[Self.circularIndexUtil_t.getIndex()].getAngleInfoP()
+        Return RotationAnimation(JR.agetO(Self.animationInterfaceArray_CompoundRotationAnimation, Self.circularIndexUtil_t.getIndex())).getAngleInfoP()
     End Method
     
 

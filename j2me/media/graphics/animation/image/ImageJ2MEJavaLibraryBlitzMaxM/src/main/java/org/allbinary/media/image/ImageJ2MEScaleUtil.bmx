@@ -44,7 +44,7 @@ Type ImageJ2MEScaleUtil Extends JObject
                 #jl3
                 While JR.preAddI(index2, -1) >= 0
                 dx = (index2 * widthRatioFactor) Sar 3
-                scaledData[JR.postAddI(scaledIndex, -1)] = originalData[(sourceWidth * dy) + dx]
+                JR.ptrI(scaledData, JR.postAddI(scaledIndex, -1))[0] = originalData[(sourceWidth * dy) + dx]
                 Wend
             End If
             Wend

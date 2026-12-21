@@ -94,7 +94,7 @@ Type RTSLayer Extends MultiPlayerGameLayer Implements TickableInterface, GameInp
     Method setAllBinaryGameLayerManager(allBinaryGameLayerManager_l:AllBinaryGameLayerManager)
         Super.setAllBinaryGameLayerManager(allBinaryGameLayerManager_l)
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(Self.allBinaryGameLayerManagerP)
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         Local tiledLayer:AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
         Local viewPosition2:TileLayerPositionIntoViewPosition = TileLayerPositionIntoViewPosition(Self.getViewPosition())
         viewPosition2.setTiledLayer(tiledLayer)

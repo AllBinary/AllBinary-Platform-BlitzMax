@@ -46,7 +46,7 @@ Type PrimitiveLongUtil Extends JObject
             If (digit >= 0) And (digit < 10) Then
                 If (digit = 0) And (index = 0) Then
                 Else
-                    Self.charArray_PrimitiveLongUtil[JR.postAddI(index, 1)] = Self.primitiveLongSingleton_PrimitiveLongUtil_t.NUMBER_CHAR_ARRAY[digit]
+                    JR.ptrI(Self.charArray_PrimitiveLongUtil, JR.postAddI(index, 1))[0] = Self.primitiveLongSingleton_PrimitiveLongUtil_t.NUMBER_CHAR_ARRAY[digit]
                 End If
                 lastValue :+ digit * div
             End If

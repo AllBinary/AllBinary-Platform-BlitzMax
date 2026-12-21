@@ -20,7 +20,7 @@ Type BasicColorArrayIndexer Extends JObject
     
 
     Method get:BasicColor()
-        Return Self.basicColorArray_BasicColorArrayIndexer[Self.circularIndexUtil_BasicColorArrayIndexer_t.getIndex()]
+        Return BasicColor(JR.agetO(Self.basicColorArray_BasicColorArrayIndexer, Self.circularIndexUtil_BasicColorArrayIndexer_t.getIndex()))
     End Method
     
 

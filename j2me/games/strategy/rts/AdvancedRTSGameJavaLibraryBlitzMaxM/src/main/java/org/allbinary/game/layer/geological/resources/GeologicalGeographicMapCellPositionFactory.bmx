@@ -14,7 +14,7 @@ Type GeologicalGeographicMapCellPositionFactory Extends JObject Implements Geogr
 
     Method getInstance:GeographicMapCellPosition(geographicMapInterface:BasicGeographicMap, i_column:Int, i_row:Int, columns:Int, rows:Int, width:Int, height:Int)
         Local tiledLayer:AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
-        Local resources:Int = Self.resourcePerMapCellType_GeologicalGeographicMapCellPositionFactory[tiledLayer.getCell(i_column, i_row)] + MyRandomFactory_S.getInstance().getAbsoluteNextInt(1000)
+        Local resources:Int = JR.ptrI(Self.resourcePerMapCellType_GeologicalGeographicMapCellPositionFactory, tiledLayer.getCell(i_column, i_row))[0] + MyRandomFactory_S.getInstance().getAbsoluteNextInt(1000)
         Return New GeologicalGeographicMapCellPosition.jinit_GeologicalGeographicMapCellPosition(i_column, i_row, columns, rows, width, height, New GeologicalResource.jinit_GeologicalResource(resources))
     End Method
 End Type

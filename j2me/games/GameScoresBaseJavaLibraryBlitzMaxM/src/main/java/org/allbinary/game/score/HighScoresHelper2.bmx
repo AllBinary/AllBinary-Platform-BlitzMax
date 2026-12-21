@@ -42,11 +42,11 @@ Type HighScoresHelper2 Extends HighScoresHelperBase
             Return
         End If
         Self.circularIndexUtil_HighScoresHelper2_t.next_()
-        Local highScores_l:HighScores = Self.highScoresArrayP[Self.circularIndexUtil_HighScoresHelper2_t.getIndex()]
+        Local highScores_l:HighScores = HighScores(JR.agetO(Self.highScoresArrayP, Self.circularIndexUtil_HighScoresHelper2_t.getIndex()))
         Local index:Int = 0
         #jl1
         While (highScores_l.getTotal() < 1) And (index < Self.highScoresArrayP.Length)
-            highScores_l = Self.highScoresArrayP[Self.circularIndexUtil_HighScoresHelper2_t.next_()]
+            highScores_l = HighScores(JR.agetO(Self.highScoresArrayP, Self.circularIndexUtil_HighScoresHelper2_t.next_()))
             index :+ 1
         Wend
         Self.setSelectedHighScores(highScores_l)

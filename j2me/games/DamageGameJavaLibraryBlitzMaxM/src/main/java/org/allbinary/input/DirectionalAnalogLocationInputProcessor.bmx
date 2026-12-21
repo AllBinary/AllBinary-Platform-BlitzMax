@@ -54,20 +54,20 @@ Type DirectionalAnalogLocationInputProcessor Extends AnalogLocationInputProcesso
             Local leftTrigger:Int = analogLocationInput_l.getLeftTrigger()
             Local rightTrigger:Int = analogLocationInput_l.getRightTrigger()
             If x < 0 Then
-                Self.inputProcessorArray_DirectionalAnalogLocationInputProcessor[Self.leftGameKeyEvent_DirectionalAnalogLocationInputProcessor.getKey()].processAnalog(allbinaryLayerManager_l, Self.leftGameKeyEvent_DirectionalAnalogLocationInputProcessor, x)
+                GameInputProcessor(JR.agetO(Self.inputProcessorArray_DirectionalAnalogLocationInputProcessor, Self.leftGameKeyEvent_DirectionalAnalogLocationInputProcessor.getKey())).processAnalog(allbinaryLayerManager_l, Self.leftGameKeyEvent_DirectionalAnalogLocationInputProcessor, x)
             ElseIf x > 0 Then
-                Self.inputProcessorArray_DirectionalAnalogLocationInputProcessor[Self.rightGameKeyEvent_DirectionalAnalogLocationInputProcessor.getKey()].processAnalog(allbinaryLayerManager_l, Self.rightGameKeyEvent_DirectionalAnalogLocationInputProcessor, x)
+                GameInputProcessor(JR.agetO(Self.inputProcessorArray_DirectionalAnalogLocationInputProcessor, Self.rightGameKeyEvent_DirectionalAnalogLocationInputProcessor.getKey())).processAnalog(allbinaryLayerManager_l, Self.rightGameKeyEvent_DirectionalAnalogLocationInputProcessor, x)
             End If
             If y < 0 Then
-                Self.inputProcessorArray_DirectionalAnalogLocationInputProcessor[Self.downGameKeyEvent_DirectionalAnalogLocationInputProcessor.getKey()].processAnalog(allbinaryLayerManager_l, Self.downGameKeyEvent_DirectionalAnalogLocationInputProcessor, y)
+                GameInputProcessor(JR.agetO(Self.inputProcessorArray_DirectionalAnalogLocationInputProcessor, Self.downGameKeyEvent_DirectionalAnalogLocationInputProcessor.getKey())).processAnalog(allbinaryLayerManager_l, Self.downGameKeyEvent_DirectionalAnalogLocationInputProcessor, y)
             ElseIf y > 0 Then
-                Self.inputProcessorArray_DirectionalAnalogLocationInputProcessor[Self.upGameKeyEvent_DirectionalAnalogLocationInputProcessor.getKey()].processAnalog(allbinaryLayerManager_l, Self.upGameKeyEvent_DirectionalAnalogLocationInputProcessor, y)
+                GameInputProcessor(JR.agetO(Self.inputProcessorArray_DirectionalAnalogLocationInputProcessor, Self.upGameKeyEvent_DirectionalAnalogLocationInputProcessor.getKey())).processAnalog(allbinaryLayerManager_l, Self.upGameKeyEvent_DirectionalAnalogLocationInputProcessor, y)
             End If
             If leftTrigger > 0 Then
-                Self.inputProcessorArray_DirectionalAnalogLocationInputProcessor[Self.leftTriggerGameKeyEvent_DirectionalAnalogLocationInputProcessor.getKey()].processAnalog(allbinaryLayerManager_l, Self.leftTriggerGameKeyEvent_DirectionalAnalogLocationInputProcessor, leftTrigger)
+                GameInputProcessor(JR.agetO(Self.inputProcessorArray_DirectionalAnalogLocationInputProcessor, Self.leftTriggerGameKeyEvent_DirectionalAnalogLocationInputProcessor.getKey())).processAnalog(allbinaryLayerManager_l, Self.leftTriggerGameKeyEvent_DirectionalAnalogLocationInputProcessor, leftTrigger)
             End If
             If rightTrigger > 0 Then
-                Self.inputProcessorArray_DirectionalAnalogLocationInputProcessor[Self.rightTriggerGameKeyEvent_DirectionalAnalogLocationInputProcessor.getKey()].processAnalog(allbinaryLayerManager_l, Self.rightTriggerGameKeyEvent_DirectionalAnalogLocationInputProcessor, rightTrigger)
+                GameInputProcessor(JR.agetO(Self.inputProcessorArray_DirectionalAnalogLocationInputProcessor, Self.rightTriggerGameKeyEvent_DirectionalAnalogLocationInputProcessor.getKey())).processAnalog(allbinaryLayerManager_l, Self.rightTriggerGameKeyEvent_DirectionalAnalogLocationInputProcessor, rightTrigger)
             End If
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()

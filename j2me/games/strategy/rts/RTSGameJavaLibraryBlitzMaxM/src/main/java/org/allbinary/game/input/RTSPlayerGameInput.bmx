@@ -39,7 +39,7 @@ Type RTSPlayerGameInput Extends PlayerGameInput
             Self.setSelectedRtsFormInput(Self.rtsPlayerLayerInterface_RTSPlayerGameInput_t.getRTSFormInput())
         End If
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(Self.gameCanvas_RTSPlayerGameInput.getLayerManager())
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         Self.scrollPlayerGameInput_RTSPlayerGameInput = New ScrollMapPlayerGameInput.jinit_ScrollMapPlayerGameInput(geographicMapInterface, Self.inputList_RTSPlayerGameInput, playerInputId)
         Self.layerPositionFinderInterface_RTSPlayerGameInput_t = layerPositionFinderInterface_l
         Return Self
@@ -127,7 +127,7 @@ Type RTSPlayerGameInput Extends PlayerGameInput
     Method select_(motionGestureEvent_l:MotionGestureEvent)
         Local point:GPoint = motionGestureEvent_l.getCurrentPoint()
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(Self.gameCanvas_RTSPlayerGameInput.getLayerManager())
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         Local allBinaryTiledLayer_l:AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
         Local x:Int = point.getX() + allBinaryTiledLayer_l.getXP()
         Local y:Int = point.getY() + allBinaryTiledLayer_l.getYP()
@@ -157,7 +157,7 @@ Type RTSPlayerGameInput Extends PlayerGameInput
     Method paint(graphics_l:Graphics)
         Local geographicMapCellPosition_l:GeographicMapCellPosition = Self.getSelectedRtsFormInput().getSelectedGeographicCellPosition()
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(Self.gameCanvas_RTSPlayerGameInput.getLayerManager())
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         Local allBinaryTiledLayer_l:AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
         graphics_l.setColor(BasicColorFactory_S.getInstance().GREEN.intValue())
         Local list:BasicArrayList = Self.getSelectedBuildingPlayerGameInput().getPaintSelectedRTSLayersList()

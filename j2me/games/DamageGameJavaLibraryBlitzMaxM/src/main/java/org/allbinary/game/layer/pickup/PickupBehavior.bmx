@@ -65,7 +65,7 @@ Type PickupBehavior Extends JObject Implements PickupBehaviorInterface
 
     Method addAt(countedPickedUpLayerInterfaceFactoryInterface_l:CountedPickedUpLayerInterfaceFactoryInterface, partIndex:Int)
         Local collidableDestroyableDamageableLayer_l:CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer(Self.ownerLayerInterface_PickupBehavior)
-        Local countedLayerInterfaceFactory:CountedLayerInterfaceFactoryPart = CountedLayerInterfaceFactoryPart(collidableDestroyableDamageableLayer_l.getPartInterfaceArray()[partIndex])
+        Local countedLayerInterfaceFactory:CountedLayerInterfaceFactoryPart = CountedLayerInterfaceFactoryPart(PartInterface(JR.agetO(collidableDestroyableDamageableLayer_l.getPartInterfaceArray(), partIndex)))
         countedLayerInterfaceFactory.setTotal(countedLayerInterfaceFactory.getTotal() + countedPickedUpLayerInterfaceFactoryInterface_l.getTotal())
     End Method
     
@@ -80,7 +80,7 @@ Type PickupBehavior Extends JObject Implements PickupBehaviorInterface
             Local index:Int = Self.countedIndex_PickupBehavior
             #jl1
             While index < size
-            nextCountedLayerInterfaceFactory = CountedLayerInterfaceFactoryPart(collidableDestroyableDamageableLayer_l.getPartInterfaceArray()[index])
+            nextCountedLayerInterfaceFactory = CountedLayerInterfaceFactoryPart(PartInterface(JR.agetO(collidableDestroyableDamageableLayer_l.getPartInterfaceArray(), index)))
             countedPickedUpLayerInterfaceFactory_l = nextCountedLayerInterfaceFactory.getCountedPickedUpLayerInterfaceFactory()
             If 1 Then
                 Local index2:Int = pickedUpLayerTypeArray.Length
@@ -110,7 +110,7 @@ Type PickupBehavior Extends JObject Implements PickupBehaviorInterface
             Local index:Int = Self.countedIndex_PickupBehavior
             #jl3
             While index < size
-            nextCountedLayerInterfaceFactory = CountedLayerInterfaceFactoryPart(collidableDestroyableDamageableLayer_l.getPartInterfaceArray()[index])
+            nextCountedLayerInterfaceFactory = CountedLayerInterfaceFactoryPart(PartInterface(JR.agetO(collidableDestroyableDamageableLayer_l.getPartInterfaceArray(), index)))
             If nextCountedLayerInterfaceFactory.getTotal() > 0 Then
                 If currentSlot = slotIndex Then
                     Return nextCountedLayerInterfaceFactory

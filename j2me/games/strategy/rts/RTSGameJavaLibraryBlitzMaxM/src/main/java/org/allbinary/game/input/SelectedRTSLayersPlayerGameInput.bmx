@@ -43,7 +43,7 @@ Type SelectedRTSLayersPlayerGameInput Extends PlayerGameInput
 
     Method setAllBinaryGameLayerManager(allBinaryGameLayerManager_l:AllBinaryGameLayerManager)
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(allBinaryGameLayerManager_l)
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         Self.upgradeGameNotificationEvent_SelectedRTSLayersPlayerGameInput.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
         Self.noMoneyGameNotificationEvent_SelectedRTSLayersPlayerGameInput.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
         Self.downgradeGameNotificationEvent_SelectedRTSLayersPlayerGameInput.setBasicColorP(geographicMapInterface.getForegroundBasicColor())

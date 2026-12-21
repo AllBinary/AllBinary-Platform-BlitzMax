@@ -19,7 +19,7 @@ Type BaseCircularPool Extends JObject
     
 
     Method getNextInstance:Object()
-        Local anyType:Object = Self.OBJECT_ARRAY[Self.circularIndexUtil_t.getIndex()]
+        Local anyType:Object = JR.agetO(Self.OBJECT_ARRAY, Self.circularIndexUtil_t.getIndex())
         Self.circularIndexUtil_t.next_()
         Return anyType
     End Method

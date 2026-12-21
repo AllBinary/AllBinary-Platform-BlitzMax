@@ -13,8 +13,8 @@ Type EarlySoundsFactory Extends BaseSoundsFactory
     Method getSoundInterfaceArray:Sound[]()
         Local soundInterfaceArray:Sound[] = New Sound[2]
         Local index:Int = 0
-        soundInterfaceArray[JR.postAddI(index, 1)] = SelectSound_S.getInstance()
-        soundInterfaceArray[JR.postAddI(index, 1)] = ErrorSound_S.getInstance()
+        JR.asetO(soundInterfaceArray, JR.postAddI(index, 1), SelectSound_S.getInstance())
+        JR.asetO(soundInterfaceArray, JR.postAddI(index, 1), ErrorSound_S.getInstance())
         Return soundInterfaceArray
     End Method
 End Type

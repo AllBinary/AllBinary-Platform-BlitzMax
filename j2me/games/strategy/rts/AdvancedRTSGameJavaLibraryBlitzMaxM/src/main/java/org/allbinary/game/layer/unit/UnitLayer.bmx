@@ -112,7 +112,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
     Method construct(rtsPlayerLayerInterface_l:RTSPlayerLayerInterface)
         Super.construct(rtsPlayerLayerInterface_l)
         TrackingEventHandler_S.getInstance().addListenerInterface(Self)
-        WaypointEventHandlerFactory_S.getInstance(Self.getGroupInterface()[0]).addListenerInterface(Self.getUnitWaypointBehavior())
+        WaypointEventHandlerFactory_S.getInstance(Group(JR.agetO(Self.getGroupInterface(), 0))).addListenerInterface(Self.getUnitWaypointBehavior())
         BuildingEventHandler_S.getInstance().addListenerInterface(Self)
         Self.getUnitWaypointBehavior().setCurrentPathGeographicMapCellPosition(Self.getCurrentGeographicMapCellPosition())
         Self.updateSensorGeographicMapCellPositionList()
@@ -127,7 +127,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
             Self.sensorGeographicMapCellPositionList_UnitLayer.add(currentGeographicMapCellPosition)
             Local sensorRange:Int = Self.weaponRange_UnitLayer * UnitLayer_S.jc().SENSOR_RANGE_MULTIPLIER
             Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(Self.allBinaryGameLayerManagerP)
-            Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+            Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
             Local tiledLayer:AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
             Local totalCells:Int = (sensorRange / JR.nzI(tiledLayer.getCellHeight())) / 2
             Local geographicMapCellPositionFactory:BasicGeographicMapCellPositionFactory = geographicMapInterface.getGeographicMapCellPositionFactory()
@@ -239,7 +239,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
     Method onMovement(trackingEvent_l:TrackingEvent)
         Try
             Local layerInterface:AdvancedRTSGameLayer = AdvancedRTSGameLayer(trackingEvent_l.getLayerInterface())
-            If layerInterface.getGroupInterface()[0] <> Self.getGroupInterface()[0] Then
+            If Group(JR.agetO(layerInterface.getGroupInterface(), 0)) <> Group(JR.agetO(Self.getGroupInterface(), 0)) Then
                 Self.getUnitWaypointBehavior().getPossibleTargetList().add(layerInterface)
                 layerInterface.onMovementFound(Self.getTrackingEvent())
             End If
@@ -251,14 +251,14 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
 
     Method onMovementFound(trackingEvent_l:TrackingEvent)
         Local layerInterface:AdvancedRTSGameLayer = AdvancedRTSGameLayer(trackingEvent_l.getLayerInterface())
-        If layerInterface.getGroupInterface()[0] <> Self.getGroupInterface()[0] Then
+        If Group(JR.agetO(layerInterface.getGroupInterface(), 0)) <> Group(JR.agetO(Self.getGroupInterface(), 0)) Then
             Self.getUnitWaypointBehavior().getPossibleTargetList().add(layerInterface)
         End If
     End Method
     
 
     Method initRangeHack()
-        Local basicWeaponPart_l:BasicWeaponPart = BasicWeaponPart(Self.getPartInterfaceArray()[0])
+        Local basicWeaponPart_l:BasicWeaponPart = BasicWeaponPart(PartInterface(JR.agetO(Self.getPartInterfaceArray(), 0)))
         Local weaponProperties_l:WeaponProperties = basicWeaponPart_l.getWeaponProperties()
         Self.weaponRange_UnitLayer = weaponProperties_l.getRange()
         Self.initRangeAnimation = AdjustedCircleAnimation_S.createW(Self.weaponRange_UnitLayer, Self.weaponRange_UnitLayer, Self.getWidth(), Self.basicColorFactory_UnitLayer_t.GREEN)
@@ -304,7 +304,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
 
     Method getCurrentGeographicMapCellPosition:GeographicMapCellPosition()
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(Self.allBinaryGameLayerManagerP)
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         Local geographicMapCellPosition_l:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(Self.x + Self.getHalfWidth(), Self.y + Self.getHalfHeight())
         Local raceTrackGeographicMap_l:RaceTrackGeographicMap = RaceTrackGeographicMap(geographicMapInterface)
         If (Not raceTrackGeographicMap_l.isValid(geographicMapCellPosition_l)) Then
@@ -392,7 +392,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
         Local angleInfo_l:AngleInfo = Self.rotationAnimationInterfaceP.getAngleInfoP()
         Local angle:Int = Int((angleInfo_l.getAngle() + Self.slightAngle))
         Self.hashtable_t.put(SmallIntegerSingletonFactory_S.getInstance().getAt(1), SmallIntegerSingletonFactory_S.getInstance().getAt(Int(AngleFactory_S.getInstance().getAt(angle).getValue())))
-        Local salvoInterface_l:SalvoInterface = SalvoInterface(Self.getPartInterfaceArray()[0])
+        Local salvoInterface_l:SalvoInterface = SalvoInterface(PartInterface(JR.agetO(Self.getPartInterfaceArray(), 0)))
         salvoInterface_l.process(layerManager, JR.toShort(Int(angle)), JR.toShort(Int(90)))
     End Method
     
@@ -579,7 +579,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
             If (velocityXScaled <> 0:Long) Or (velocityYScaled <> 0:Long) Then
                 Self.getUnitWaypointBehavior().setMoving(True)
                 Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(Self.allBinaryGameLayerManagerP)
-                Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+                Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
                 Self.layerPartialCellPositionsUtil_UnitLayer_t.getAllDXY(geographicMapInterface, Self, Int(velocityXScaled), Int(velocityYScaled), UnitLayer_S.getPartialpositionlist())
                 Local cellPosition:GeographicMapCellPosition = GeographicMapCellPosition(DropCellPositionHistory_S.getInstance().getCellPositionWithDrop(UnitLayer_S.getPartialpositionlist()))
                 If cellPosition = Self.cellPositionFactory_UnitLayer_t.NONE Then
@@ -664,7 +664,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
         Self.logUtil_t.putF(Self.commonStrings_t.START, Self, "setDestroyed")
         Super.setDestroyed(destroyed)
         If Self.isDestroyed() Then
-            WaypointEventHandlerFactory_S.getInstance(Self.getGroupInterface()[0]).removeListener(Self.getUnitWaypointBehavior())
+            WaypointEventHandlerFactory_S.getInstance(Group(JR.agetO(Self.getGroupInterface(), 0))).removeListener(Self.getUnitWaypointBehavior())
             TrackingEventHandler_S.getInstance().removeListener(Self)
             BuildingEventHandler_S.getInstance().removeListener(Self)
             If (Not Self.getHealthInterface().isAlive()) Then

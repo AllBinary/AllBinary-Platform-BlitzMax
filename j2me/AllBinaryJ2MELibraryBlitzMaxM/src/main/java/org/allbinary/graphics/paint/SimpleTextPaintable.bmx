@@ -42,7 +42,7 @@ Type SimpleTextPaintable Extends Paintable Implements UpdateMyFontInterface
 
     Method paint(graphics_l:Graphics)
         Self.myFontProcessor_SimpleTextPaintable_t.process(graphics_l)
-        Local width:Int = Self.displayInfoSingleton_SimpleTextPaintable_t.getLast()[Self.displayInfoSingleton_SimpleTextPaintable_t.WIDTH]
+        Local width:Int = JR.ptrI(Self.displayInfoSingleton_SimpleTextPaintable_t.getLast(), Self.displayInfoSingleton_SimpleTextPaintable_t.WIDTH)[0]
         graphics_l.setColor(Self.getBasicColorP().intValue())
         graphics_l.drawString(Self.text_SimpleTextPaintable, (width Sar 1) - Self.topScoresWidth_SimpleTextPaintable, Self.fontHeight_SimpleTextPaintable, Self.anchor_SimpleTextPaintable)
     End Method

@@ -22,7 +22,7 @@ Type CompositeRTSFormInput Extends RTSFormInput
     Method setAllBinaryGameLayerManager(allBinaryGameLayerManager_l:AllBinaryGameLayerManager)
         Super.setAllBinaryGameLayerManager(allBinaryGameLayerManager_l)
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(allBinaryGameLayerManager_l)
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         Local size:Int = Self.rtsFormInputArray_CompositeRTSFormInput.Length
         If 1 Then
             Local index:Int = 0

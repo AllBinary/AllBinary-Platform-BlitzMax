@@ -23,7 +23,7 @@ Type PathFindingNodeCostInfoFactory Extends PathFindingNodeCostInfoFactoryBase
         If pathFindingNodeCostInfo_l = Null Then
             pathFindingNodeCostInfo_l = New PathFindingNodeCostInfo.jinit_PathFindingNodeCostInfo(costFromStart, costToEnd)
             pathFindingNodeCostInfo_l.setCalculatedTotalCost()
-            Self.pathFindingNodeCostInfoAdjacencyList_PathFindingNodeCostInfoFactory[geographicMapCellPosition_l.getId()][goingToGeographicMapCellPosition.getId()] = pathFindingNodeCostInfo_l
+            JR.asetO(PathFindingNodeCostInfo[](JR.agetO(Self.pathFindingNodeCostInfoAdjacencyList_PathFindingNodeCostInfoFactory, geographicMapCellPosition_l.getId())), goingToGeographicMapCellPosition.getId(), pathFindingNodeCostInfo_l)
         Else
             pathFindingNodeCostInfo_l.setCostFromStart(costFromStart)
             pathFindingNodeCostInfo_l.setCostToEnd(costToEnd)
@@ -34,7 +34,7 @@ Type PathFindingNodeCostInfoFactory Extends PathFindingNodeCostInfoFactoryBase
     
 
     Method getInstance:PathFindingNodeCostInfo(goingToFromGeographicMapCellPosition:GeographicMapCellPosition, geographicMapCellPosition_l:GeographicMapCellPosition)
-        Return Self.pathFindingNodeCostInfoAdjacencyList_PathFindingNodeCostInfoFactory[geographicMapCellPosition_l.getId()][goingToFromGeographicMapCellPosition.getId()]
+        Return PathFindingNodeCostInfo(JR.agetO(PathFindingNodeCostInfo[](JR.agetO(Self.pathFindingNodeCostInfoAdjacencyList_PathFindingNodeCostInfoFactory, geographicMapCellPosition_l.getId())), goingToFromGeographicMapCellPosition.getId()))
     End Method
     
 

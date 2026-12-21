@@ -69,11 +69,11 @@ Type PathParser_S
         Local idx:Int = 0
         #jl2
         While idx < tokens.Length
-            Local tok:String = tokens[JR.postAddI(idx, 1)]
+            Local tok:String = String(JR.agetO(tokens, JR.postAddI(idx, 1)))
             Local cmd:Int = (tok)[0]
             If (cmd = Asc("M")) Or (cmd = Asc("m")) Then
-                Local x:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(tokens[JR.postAddI(idx, 1)]))
-                Local y:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(tokens[JR.postAddI(idx, 1)]))
+                Local x:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(String(JR.agetO(tokens, JR.postAddI(idx, 1)))))
+                Local y:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(String(JR.agetO(tokens, JR.postAddI(idx, 1)))))
                 If cmd = Asc("m") Then
                     x :+ curX
                     y :+ curY
@@ -86,8 +86,8 @@ Type PathParser_S
                 outY[count[0]] = curY
                 count[0] :+ 1
             ElseIf (cmd = Asc("L")) Or (cmd = Asc("l")) Then
-                Local x:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(tokens[JR.postAddI(idx, 1)]))
-                Local y:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(tokens[JR.postAddI(idx, 1)]))
+                Local x:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(String(JR.agetO(tokens, JR.postAddI(idx, 1)))))
+                Local y:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(String(JR.agetO(tokens, JR.postAddI(idx, 1)))))
                 If cmd = Asc("l") Then
                     x :+ curX
                     y :+ curY
@@ -98,7 +98,7 @@ Type PathParser_S
                 outY[count[0]] = curY
                 count[0] :+ 1
             ElseIf (cmd = Asc("V")) Or (cmd = Asc("v")) Then
-                Local y:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(tokens[JR.postAddI(idx, 1)]))
+                Local y:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(String(JR.agetO(tokens, JR.postAddI(idx, 1)))))
                 If cmd = Asc("v") Then
                     y :+ curY
                 End If
@@ -107,12 +107,12 @@ Type PathParser_S
                 outY[count[0]] = curY
                 count[0] :+ 1
             ElseIf (cmd = Asc("C")) Or (cmd = Asc("c")) Then
-                Local x1:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(tokens[JR.postAddI(idx, 1)]))
-                Local y1:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(tokens[JR.postAddI(idx, 1)]))
-                Local x2:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(tokens[JR.postAddI(idx, 1)]))
-                Local y2:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(tokens[JR.postAddI(idx, 1)]))
-                Local x3:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(tokens[JR.postAddI(idx, 1)]))
-                Local y3:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(tokens[JR.postAddI(idx, 1)]))
+                Local x1:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(String(JR.agetO(tokens, JR.postAddI(idx, 1)))))
+                Local y1:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(String(JR.agetO(tokens, JR.postAddI(idx, 1)))))
+                Local x2:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(String(JR.agetO(tokens, JR.postAddI(idx, 1)))))
+                Local y2:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(String(JR.agetO(tokens, JR.postAddI(idx, 1)))))
+                Local x3:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(String(JR.agetO(tokens, JR.postAddI(idx, 1)))))
+                Local y3:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(String(JR.agetO(tokens, JR.postAddI(idx, 1)))))
                 If cmd = Asc("c") Then
                     x1 :+ curX
                     y1 :+ curY
@@ -134,8 +134,8 @@ Type PathParser_S
             #jl3
             While (idx < tokens.Length) And (Not PathParser_S.isCommand(tokens[idx]))
                 If (((cmd = Asc("M")) Or (cmd = Asc("m"))) Or (cmd = Asc("L"))) Or (cmd = Asc("l")) Then
-                    Local x:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(tokens[JR.postAddI(idx, 1)]))
-                    Local y:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(tokens[JR.postAddI(idx, 1)]))
+                    Local x:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(String(JR.agetO(tokens, JR.postAddI(idx, 1)))))
+                    Local y:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(String(JR.agetO(tokens, JR.postAddI(idx, 1)))))
                     If (cmd = Asc("m")) Or (cmd = Asc("l")) Then
                         x :+ curX
                         y :+ curY
@@ -146,7 +146,7 @@ Type PathParser_S
                     outY[count[0]] = curY
                     count[0] :+ 1
                 ElseIf (cmd = Asc("V")) Or (cmd = Asc("v")) Then
-                    Local y:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(tokens[JR.postAddI(idx, 1)]))
+                    Local y:Int = fixedPoint_l.toFixed(JDouble_S.parseDouble(String(JR.agetO(tokens, JR.postAddI(idx, 1)))))
                     If cmd = Asc("v") Then
                         y :+ curY
                     End If

@@ -24,7 +24,7 @@ Type CollidableWeaponBehavior Extends CollidableDestroyableDamageableBehavior
 
     Method isCollision:Int(ownerLayer:CollidableCompositeLayer, collisionLayer:CollidableCompositeLayer)
         If Self.collisionHelper_t.isCollidable(collisionLayer) Then
-            If ownerLayer.getGroupInterface()[0] <> collisionLayer.getGroupInterface()[0] Then
+            If Group(JR.agetO(ownerLayer.getGroupInterface(), 0)) <> Group(JR.agetO(collisionLayer.getGroupInterface(), 0)) Then
                 Return Super.isCollision(ownerLayer, collisionLayer)
             End If
         End If
@@ -41,7 +41,7 @@ Type CollidableWeaponBehavior Extends CollidableDestroyableDamageableBehavior
     Method isCollisionInterface:Int(ownerLayer:CollidableCompositeLayer, collidableInterfaceCompositeInterface_l:CollidableInterfaceCompositeInterface)
         If Self.collisionHelper_t.isCollidable(CollidableCompositeLayer(collidableInterfaceCompositeInterface_l)) Then
             Local layerInterface:AllBinaryLayer = AllBinaryLayer(collidableInterfaceCompositeInterface_l)
-            If ownerLayer.getGroupInterface()[0] <> layerInterface.getGroupInterface()[0] Then
+            If Group(JR.agetO(ownerLayer.getGroupInterface(), 0)) <> Group(JR.agetO(layerInterface.getGroupInterface(), 0)) Then
                 If Self.layerCollisionUtil_t.isCollision(ownerLayer, layerInterface) Then
                     Return True
                 End If

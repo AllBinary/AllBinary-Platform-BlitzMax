@@ -54,7 +54,7 @@ Type WeaponLayerArrayLayerCircularStaticPool Extends JObject
     
 
     Method getInstanceArray:WeaponLayer[](size:Int)
-        Local weaponLayerArray:WeaponLayer[] = Self.getWeaponLayerArrays(size)[Self.circularIndexUtil_WeaponLayerArrayLayerCircularStaticPool_t.getIndex()]
+        Local weaponLayerArray:WeaponLayer[] = WeaponLayer[](JR.agetO(Self.getWeaponLayerArrays(size), Self.circularIndexUtil_WeaponLayerArrayLayerCircularStaticPool_t.getIndex()))
         Self.circularIndexUtil_WeaponLayerArrayLayerCircularStaticPool_t.next_()
         Return weaponLayerArray
     End Method

@@ -16,7 +16,7 @@ Type LeftToRightImageAnimation Extends ImageSegmentAnimation
         Self.jinit_ImageSegmentAnimation(image_l, sequenceArray, animationBehavior_l)
         Self.jfields_LeftToRightImageAnimation()
         Self.currentWidth_LeftToRightImageAnimation = 0
-        If Self.getSequence()[0] = -1 Then
+        If JR.ptrI(Self.getSequence(), 0)[0] = -1 Then
             Self.setFrame(Self.getSize() - 1)
         End If
         Return Self
@@ -24,7 +24,7 @@ Type LeftToRightImageAnimation Extends ImageSegmentAnimation
     
 
     Method nextFrame()
-        If Self.getSequence()[0] = -1 Then
+        If JR.ptrI(Self.getSequence(), 0)[0] = -1 Then
             Super.previousFrame()
         Else
             Super.nextFrame()
@@ -34,7 +34,7 @@ Type LeftToRightImageAnimation Extends ImageSegmentAnimation
     
 
     Method previousFrame()
-        If Self.getSequence()[0] = -1 Then
+        If JR.ptrI(Self.getSequence(), 0)[0] = -1 Then
             Super.nextFrame()
         Else
             Super.previousFrame()

@@ -42,7 +42,7 @@ Type SpriteIndexedAnimation Extends IndexedAnimation Implements ColorCompositeIn
 
     Method getBasicColorP:BasicColor()
         If Self.basicColorArray_SpriteIndexedAnimation.Length < Self.getFrame() Then
-            Return Self.basicColorArray_SpriteIndexedAnimation[Self.getFrame()]
+            Return BasicColor(JR.agetO(Self.basicColorArray_SpriteIndexedAnimation, Self.getFrame()))
         Else
             Return BasicColorFactory_S.getInstance().WHITE
         End If

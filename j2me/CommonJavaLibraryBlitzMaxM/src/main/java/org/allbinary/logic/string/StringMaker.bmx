@@ -24,7 +24,7 @@ Type StringMaker Extends JObject
 
     Method appendchar:StringMaker(c:Int)
         Self.ensureCapacity(Self.currentLength_StringMaker + 1)
-        Self.charArray_StringMaker[JR.postAddI(Self.currentLength_StringMaker, 1)] = c
+        JR.ptrI(Self.charArray_StringMaker, JR.postAddI(Self.currentLength_StringMaker, 1))[0] = c
         Return Self
     End Method
     
@@ -35,7 +35,7 @@ Type StringMaker Extends JObject
             Local index:Int = start
             #jl1
             While index < end_
-            Self.charArray_StringMaker[JR.postAddI(Self.currentLength_StringMaker, 1)] = charArray[index]
+            JR.ptrI(Self.charArray_StringMaker, JR.postAddI(Self.currentLength_StringMaker, 1))[0] = charArray[index]
                 index :+ 1
             Wend
         End If
@@ -76,17 +76,17 @@ Type StringMaker Extends JObject
     Method appendboolean:StringMaker(bool:Int)
         If bool Then
             Self.ensureCapacity(Self.currentLength_StringMaker + 4)
-            Self.charArray_StringMaker[JR.postAddI(Self.currentLength_StringMaker, 1)] = Asc("t")
-            Self.charArray_StringMaker[JR.postAddI(Self.currentLength_StringMaker, 1)] = Asc("r")
-            Self.charArray_StringMaker[JR.postAddI(Self.currentLength_StringMaker, 1)] = Asc("u")
-            Self.charArray_StringMaker[JR.postAddI(Self.currentLength_StringMaker, 1)] = Asc("e")
+            JR.ptrI(Self.charArray_StringMaker, JR.postAddI(Self.currentLength_StringMaker, 1))[0] = Asc("t")
+            JR.ptrI(Self.charArray_StringMaker, JR.postAddI(Self.currentLength_StringMaker, 1))[0] = Asc("r")
+            JR.ptrI(Self.charArray_StringMaker, JR.postAddI(Self.currentLength_StringMaker, 1))[0] = Asc("u")
+            JR.ptrI(Self.charArray_StringMaker, JR.postAddI(Self.currentLength_StringMaker, 1))[0] = Asc("e")
         Else
             Self.ensureCapacity(Self.currentLength_StringMaker + 5)
-            Self.charArray_StringMaker[JR.postAddI(Self.currentLength_StringMaker, 1)] = Asc("f")
-            Self.charArray_StringMaker[JR.postAddI(Self.currentLength_StringMaker, 1)] = Asc("a")
-            Self.charArray_StringMaker[JR.postAddI(Self.currentLength_StringMaker, 1)] = Asc("l")
-            Self.charArray_StringMaker[JR.postAddI(Self.currentLength_StringMaker, 1)] = Asc("s")
-            Self.charArray_StringMaker[JR.postAddI(Self.currentLength_StringMaker, 1)] = Asc("e")
+            JR.ptrI(Self.charArray_StringMaker, JR.postAddI(Self.currentLength_StringMaker, 1))[0] = Asc("f")
+            JR.ptrI(Self.charArray_StringMaker, JR.postAddI(Self.currentLength_StringMaker, 1))[0] = Asc("a")
+            JR.ptrI(Self.charArray_StringMaker, JR.postAddI(Self.currentLength_StringMaker, 1))[0] = Asc("l")
+            JR.ptrI(Self.charArray_StringMaker, JR.postAddI(Self.currentLength_StringMaker, 1))[0] = Asc("s")
+            JR.ptrI(Self.charArray_StringMaker, JR.postAddI(Self.currentLength_StringMaker, 1))[0] = Asc("e")
         End If
         Return Self
     End Method

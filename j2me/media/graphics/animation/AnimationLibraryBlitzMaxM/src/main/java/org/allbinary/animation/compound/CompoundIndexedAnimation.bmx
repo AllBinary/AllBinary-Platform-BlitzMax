@@ -16,25 +16,25 @@ Type CompoundIndexedAnimation Extends IndexedAnimation Implements CompoundAnimat
     
 
     Method setFrame(index:Int)
-        Local indexedAnimation_l:IndexedAnimation = IndexedAnimation(Self.animationInterfaceArray_CompoundIndexedAnimation[Self.circularIndexUtil_CompoundIndexedAnimation_t.getIndex()])
+        Local indexedAnimation_l:IndexedAnimation = IndexedAnimation(Animation(JR.agetO(Self.animationInterfaceArray_CompoundIndexedAnimation, Self.circularIndexUtil_CompoundIndexedAnimation_t.getIndex())))
         indexedAnimation_l.setFrame(index)
     End Method
     
 
     Method getFrame:Int()
-        Local indexedAnimation_l:IndexedAnimation = IndexedAnimation(Self.animationInterfaceArray_CompoundIndexedAnimation[Self.circularIndexUtil_CompoundIndexedAnimation_t.getIndex()])
+        Local indexedAnimation_l:IndexedAnimation = IndexedAnimation(Animation(JR.agetO(Self.animationInterfaceArray_CompoundIndexedAnimation, Self.circularIndexUtil_CompoundIndexedAnimation_t.getIndex())))
         Return indexedAnimation_l.getFrame()
     End Method
     
 
     Method getSize:Int()
-        Local indexedAnimation_l:IndexedAnimation = IndexedAnimation(Self.animationInterfaceArray_CompoundIndexedAnimation[Self.circularIndexUtil_CompoundIndexedAnimation_t.getIndex()])
+        Local indexedAnimation_l:IndexedAnimation = IndexedAnimation(Animation(JR.agetO(Self.animationInterfaceArray_CompoundIndexedAnimation, Self.circularIndexUtil_CompoundIndexedAnimation_t.getIndex())))
         Return indexedAnimation_l.getSize()
     End Method
     
 
     Method previousFrame()
-        Local indexedAnimation_l:IndexedAnimation = IndexedAnimation(Self.animationInterfaceArray_CompoundIndexedAnimation[Self.circularIndexUtil_CompoundIndexedAnimation_t.getIndex()])
+        Local indexedAnimation_l:IndexedAnimation = IndexedAnimation(Animation(JR.agetO(Self.animationInterfaceArray_CompoundIndexedAnimation, Self.circularIndexUtil_CompoundIndexedAnimation_t.getIndex())))
         indexedAnimation_l.previousFrame()
     End Method
     
@@ -49,22 +49,22 @@ Type CompoundIndexedAnimation Extends IndexedAnimation Implements CompoundAnimat
     
 
     Method nextFrame()
-        Self.animationInterfaceArray_CompoundIndexedAnimation[Self.circularIndexUtil_CompoundIndexedAnimation_t.getIndex()].nextFrame()
+        Animation(JR.agetO(Self.animationInterfaceArray_CompoundIndexedAnimation, Self.circularIndexUtil_CompoundIndexedAnimation_t.getIndex())).nextFrame()
     End Method
     
 
     Method paintXY(graphics_l:Graphics, x:Int, y:Int)
-        Self.animationInterfaceArray_CompoundIndexedAnimation[Self.circularIndexUtil_CompoundIndexedAnimation_t.getIndex()].paintXY(graphics_l, x, y)
+        Animation(JR.agetO(Self.animationInterfaceArray_CompoundIndexedAnimation, Self.circularIndexUtil_CompoundIndexedAnimation_t.getIndex())).paintXY(graphics_l, x, y)
     End Method
     
 
     Method paintThreedXYZ(graphics_l:Graphics, x:Int, y:Int, z:Int)
-        Self.animationInterfaceArray_CompoundIndexedAnimation[Self.circularIndexUtil_CompoundIndexedAnimation_t.getIndex()].paintThreedXYZ(graphics_l, x, y, z)
+        Animation(JR.agetO(Self.animationInterfaceArray_CompoundIndexedAnimation, Self.circularIndexUtil_CompoundIndexedAnimation_t.getIndex())).paintThreedXYZ(graphics_l, x, y, z)
     End Method
     
 
     Method getCurrentAnimation:IndexedAnimation()
-        Return IndexedAnimation(Self.animationInterfaceArray_CompoundIndexedAnimation[Self.circularIndexUtil_CompoundIndexedAnimation_t.getIndex()])
+        Return IndexedAnimation(Animation(JR.agetO(Self.animationInterfaceArray_CompoundIndexedAnimation, Self.circularIndexUtil_CompoundIndexedAnimation_t.getIndex())))
     End Method
     
 

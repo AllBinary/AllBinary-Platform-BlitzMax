@@ -19,7 +19,7 @@ Type CollidableDestroyableDamageableBehavior Extends CollidableBaseBehavior
     
 
     Method isCollision:Int(ownerLayer:CollidableCompositeLayer, collisionLayer:CollidableCompositeLayer)
-        If ownerLayer.getGroupInterface()[0] <> collisionLayer.getGroupInterface()[0] Then
+        If Group(JR.agetO(ownerLayer.getGroupInterface(), 0)) <> Group(JR.agetO(collisionLayer.getGroupInterface(), 0)) Then
             Return Super.isCollision(ownerLayer, collisionLayer)
         End If
         Return False

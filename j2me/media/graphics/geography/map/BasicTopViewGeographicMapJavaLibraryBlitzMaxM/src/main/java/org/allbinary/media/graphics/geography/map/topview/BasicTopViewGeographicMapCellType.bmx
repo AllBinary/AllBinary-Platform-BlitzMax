@@ -26,7 +26,7 @@ Type BasicTopViewGeographicMapCellType Extends JObject
             While index < size
             typeAsInteger = (JInteger(types.get(index)))
             type_ = typeAsInteger.intValue()
-            If GeographicMapCellTypeFactory_S.getInstance().getGeographicMapCellTypeArray()[type_] = Null Then
+            If GeographicMapCellType(JR.agetO(GeographicMapCellTypeFactory_S.getInstance().getGeographicMapCellTypeArray(), type_)) = Null Then
                 New RaceTrackGeographicMapCellType.jinit_RaceTrackGeographicMapCellType(name, type_, cost, 0)
             Else
             End If

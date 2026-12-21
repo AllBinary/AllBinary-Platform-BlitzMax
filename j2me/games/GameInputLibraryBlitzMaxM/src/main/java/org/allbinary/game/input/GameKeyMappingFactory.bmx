@@ -48,7 +48,7 @@ Type GameKeyMappingFactory Extends JObject
     
 
     Method setGameKey(gameKey_l:GameKey)
-        Self.intKeyToGameKey_GameKeyMappingFactory[gameKey_l.getId()] = gameKey_l
+        JR.asetO(Self.intKeyToGameKey_GameKeyMappingFactory, gameKey_l.getId(), gameKey_l)
     End Method
 End Type
 

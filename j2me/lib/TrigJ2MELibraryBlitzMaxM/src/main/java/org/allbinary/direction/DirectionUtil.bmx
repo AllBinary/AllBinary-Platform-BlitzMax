@@ -17,25 +17,25 @@ Type DirectionUtil Extends JObject
         Self.jfields_DirectionUtil()
         Local angleFactory_l:AngleFactory = AngleFactory_S.getInstance()
         Local directionFactory_l:DirectionFactory = DirectionFactory_S.getInstance()
-        Self.directionArray_DirectionUtil[directionFactory_l.LEFT.getValue()] = angleFactory_l.LEFT
-        Self.directionArray_DirectionUtil[directionFactory_l.RIGHT.getValue()] = angleFactory_l.RIGHT
-        Self.directionArray_DirectionUtil[directionFactory_l.UP.getValue()] = angleFactory_l.UP
-        Self.directionArray_DirectionUtil[directionFactory_l.DOWN.getValue()] = angleFactory_l.DOWN
-        Self.directionArray2_DirectionUtil[directionFactory_l.LEFT.getValue()] = angleFactory_l.LEFT
-        Self.directionArray2_DirectionUtil[directionFactory_l.RIGHT.getValue()] = angleFactory_l.RIGHT
-        Self.directionArray2_DirectionUtil[directionFactory_l.UP.getValue()] = angleFactory_l.UP
-        Self.directionArray2_DirectionUtil[directionFactory_l.DOWN.getValue()] = angleFactory_l.DOWN
+        JR.asetO(Self.directionArray_DirectionUtil, directionFactory_l.LEFT.getValue(), angleFactory_l.LEFT)
+        JR.asetO(Self.directionArray_DirectionUtil, directionFactory_l.RIGHT.getValue(), angleFactory_l.RIGHT)
+        JR.asetO(Self.directionArray_DirectionUtil, directionFactory_l.UP.getValue(), angleFactory_l.UP)
+        JR.asetO(Self.directionArray_DirectionUtil, directionFactory_l.DOWN.getValue(), angleFactory_l.DOWN)
+        JR.asetO(Self.directionArray2_DirectionUtil, directionFactory_l.LEFT.getValue(), angleFactory_l.LEFT)
+        JR.asetO(Self.directionArray2_DirectionUtil, directionFactory_l.RIGHT.getValue(), angleFactory_l.RIGHT)
+        JR.asetO(Self.directionArray2_DirectionUtil, directionFactory_l.UP.getValue(), angleFactory_l.UP)
+        JR.asetO(Self.directionArray2_DirectionUtil, directionFactory_l.DOWN.getValue(), angleFactory_l.DOWN)
         Return Self
     End Method
     
 
     Method getAngle:Angle(direction_l:Direction)
-        Return Self.directionArray2_DirectionUtil[direction_l.getValue()]
+        Return Angle(JR.agetO(Self.directionArray2_DirectionUtil, direction_l.getValue()))
     End Method
     
 
     Method getFrameAngle:Angle(direction_l:Direction)
-        Return Self.directionArray_DirectionUtil[direction_l.getValue()]
+        Return Angle(JR.agetO(Self.directionArray_DirectionUtil, direction_l.getValue()))
     End Method
 End Type
 

@@ -39,7 +39,7 @@ Type WaypointRTSFormInput Extends RTSFormInput
     Method setAllBinaryGameLayerManager(allBinaryGameLayerManager_l:AllBinaryGameLayerManager)
         Super.setAllBinaryGameLayerManager(allBinaryGameLayerManager_l)
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(allBinaryGameLayerManager_l)
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         Self.dragToSpotGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
         Self.spotTakenGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
         Self.buildingCollisionGameNotificationEvent.setBasicColorP(geographicMapInterface.getForegroundBasicColor())
@@ -54,7 +54,7 @@ Type WaypointRTSFormInput Extends RTSFormInput
         If Self.isStickyItemSelected() Or (associatedRtsLayer = CollidableDestroyableDamageableLayer_S.getNullInstance()) Then
             If Self.isStickyItemSelected() And (associatedRtsLayer = CollidableDestroyableDamageableLayer_S.getNullInstance()) Then
                 Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(layerManager)
-                Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+                Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
                 Local allBinaryTiledLayer_l:AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
                 Local x:Int = point.getX() + allBinaryTiledLayer_l.getXP()
                 Local y:Int = point.getY() + allBinaryTiledLayer_l.getYP()
@@ -82,7 +82,7 @@ Type WaypointRTSFormInput Extends RTSFormInput
             Local rtsLayer_l:RTSLayer = RTSLayer(Self.newUnconstructedRTSLayerInterfaceArray[itemIndex])
             rtsLayer_l.setPosition(cellPoint.getX(), cellPoint.getY(), rtsLayer_l.getZP())
             Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(rtsLayer_l.allBinaryGameLayerManagerP)
-            Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+            Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
             rtsLayer_l.geographicMapCellPositionAreaBase_t.update(geographicMapInterface)
         End If
         Self.attemptBuild(rtsPlayerLayerInterface_l, layerManager, RTSLayer(Self.newUnconstructedRTSLayerInterfaceArray[itemIndex]), itemIndex)
@@ -115,7 +115,7 @@ Type WaypointRTSFormInput Extends RTSFormInput
             Return False
         End If
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(layerManager)
-        Local geographicMapInterface:BasicGeographicMap = geographicMapCompositeInterface_l.getGeographicMapInterface()[0]
+        Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
         Local raceTrackGeographicMapCellTypeFactory_l:RaceTrackGeographicMapCellTypeFactory = RaceTrackGeographicMapCellTypeFactory(geographicMapInterface.getGeographicMapCellTypeFactory())
         Local geographicMapCellType_l:GeographicMapCellType
         If 1 Then
@@ -181,7 +181,7 @@ Type WaypointRTSFormInput Extends RTSFormInput
             PrimaryWaypointHelper_S.getInstance().setWaypointLayer(layerInterface)
         End If
         Self.WAYPOINT_EVENT_WaypointRTSFormInput.setRtsLayer(layerInterface)
-        WaypointEventHandlerFactory_S.getInstance(layerInterface.getGroupInterface()[0]).fireEvent(Self.WAYPOINT_EVENT_WaypointRTSFormInput)
+        WaypointEventHandlerFactory_S.getInstance(Group(JR.agetO(layerInterface.getGroupInterface(), 0))).fireEvent(Self.WAYPOINT_EVENT_WaypointRTSFormInput)
     End Method
 End Type
 
