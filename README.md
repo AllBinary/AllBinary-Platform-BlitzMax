@@ -31,12 +31,4 @@ Use the instructions from https://github.com/AllBinary/AllBinary-Platform
 ## Language Honors
 
 <a href="https://github.com/AllBinary/LanguageCreators/blob/main/MarkSibly_BlitzMax.png"><img src="https://raw.githubusercontent.com/AllBinary/LanguageCreators/main/MarkSibly_BlitzMax.png" width="400" alt="Mark Sibly — BlitzMax"></a>
-
-<details>
-<summary>Sources and image credits for BlitzMax (cropped for the cards)</summary>
-
-- Mark Sibly · [Biography](https://www.legacy.com/nz/obituaries/nzherald-nz/name/mark-sibly-obituary?id=57014447)
-- [Mark Sibly](https://forum.ziyuesinicization.site/d/147)
-
-</details>
 <!-- /polyglot-cards -->
