@@ -37,7 +37,7 @@ Type NullRotationAnimation_S
     
 
     Function createQuarter:NullRotationAnimation(animationBehavior_l:AnimationBehavior)
-        Return New NullRotationAnimation.jinit_NullRotationAnimation(AngleInfo_S.getInstance(AngleFactory_S.getInstance().QUARTER_TOTAL_ANGLE), CircularIndexUtil_S.createInstance(4), animationBehavior_l)
+        Local jhaN67970:AngleInfo = AngleInfo_S.getInstance(AngleFactory_S.getInstance().QUARTER_TOTAL_ANGLE); Return New NullRotationAnimation.jinit_NullRotationAnimation(jhaN67970, CircularIndexUtil_S.createInstance(4), animationBehavior_l)
     End Function
 End Type
 

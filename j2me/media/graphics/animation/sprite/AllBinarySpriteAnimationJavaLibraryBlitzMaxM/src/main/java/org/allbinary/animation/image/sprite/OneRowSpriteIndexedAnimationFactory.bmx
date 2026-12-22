@@ -33,9 +33,9 @@ Type OneRowSpriteIndexedAnimationFactory Extends BaseImageAnimationFactory
     Method getInstance:Animation(instanceId:Int)
         Local sprite_l:Sprite = Self.animationFactorySpriteScaleUtil_OneRowSpriteIndexedAnimationFactory_t.createImage(Self.getImage(), Self.animationFactoryInitializationVisitor_t.width, Self.animationFactoryInitializationVisitor_t.height, Self.scaleProperties_t.scaleWidth, Self.scaleProperties_t.scaleHeight)
         If (Self.animationFactoryInitializationVisitor_t.dx <> 0) Or (Self.animationFactoryInitializationVisitor_t.dy <> 0) Then
-            Return New AdjustedSpriteIndexedAnimation.jinit_AdjustedSpriteIndexedAnimation(sprite_l, Self.getImage(), BasicColorUtil_S.getInstance().ZERO_ARRAY, Self.animationFactoryInitializationVisitor_t.dx, Self.animationFactoryInitializationVisitor_t.dy, Self.animationBehaviorFactory_t.getOrCreateInstance())
+            Local jhaN75562:Image = Self.getImage(); Local jhaN75573:BasicColor[] = BasicColorUtil_S.getInstance().ZERO_ARRAY; Return New AdjustedSpriteIndexedAnimation.jinit_AdjustedSpriteIndexedAnimation(sprite_l, jhaN75562, jhaN75573, Self.animationFactoryInitializationVisitor_t.dx, Self.animationFactoryInitializationVisitor_t.dy, Self.animationBehaviorFactory_t.getOrCreateInstance())
         Else
-            Return New SpriteIndexedAnimation.jinit_SpriteIndexedAnimation(sprite_l, Self.getImage(), BasicColorUtil_S.getInstance().ZERO_ARRAY, Self.animationBehaviorFactory_t.getOrCreateInstance())
+            Local jhaN75474:Image = Self.getImage(); Local jhaN75485:BasicColor[] = BasicColorUtil_S.getInstance().ZERO_ARRAY; Return New SpriteIndexedAnimation.jinit_SpriteIndexedAnimation(sprite_l, jhaN75474, jhaN75485, Self.animationBehaviorFactory_t.getOrCreateInstance())
         End If
         Return Null
     End Method
@@ -57,14 +57,14 @@ Type OneRowSpriteIndexedAnimationFactory_S
     
 
     Function createFactoryDX:OneRowSpriteIndexedAnimationFactory(image_l:Image, dx:Int, animationBehaviorFactory_l:AnimationBehaviorFactory)
-        Local oneRowSpriteIndexedAnimationFactory_l:OneRowSpriteIndexedAnimationFactory = New OneRowSpriteIndexedAnimationFactory.jinit_OneRowSpriteIndexedAnimationFactory(image_l, PrimitiveIntUtil_S.getArrayInstance(), image_l.getHeight(), image_l.getHeight(), 0, 0, animationBehaviorFactory_l)
+        Local jhaN73689:Int[] = PrimitiveIntUtil_S.getArrayInstance(); Local jhaN73705:Int = image_l.getHeight(); Local oneRowSpriteIndexedAnimationFactory_l:OneRowSpriteIndexedAnimationFactory = New OneRowSpriteIndexedAnimationFactory.jinit_OneRowSpriteIndexedAnimationFactory(image_l, jhaN73689, jhaN73705, image_l.getHeight(), 0, 0, animationBehaviorFactory_l)
         oneRowSpriteIndexedAnimationFactory_l.initW(dx)
         Return oneRowSpriteIndexedAnimationFactory_l
     End Function
     
 
     Function createFactoryDXY:OneRowSpriteIndexedAnimationFactory(image_l:Image, dx:Int, dy:Int, animationBehaviorFactory_l:AnimationBehaviorFactory)
-        Local oneRowSpriteIndexedAnimationFactory_l:OneRowSpriteIndexedAnimationFactory = New OneRowSpriteIndexedAnimationFactory.jinit_OneRowSpriteIndexedAnimationFactory(image_l, PrimitiveIntUtil_S.getArrayInstance(), image_l.getHeight(), image_l.getHeight(), 0, 0, animationBehaviorFactory_l)
+        Local jhaN73969:Int[] = PrimitiveIntUtil_S.getArrayInstance(); Local jhaN73985:Int = image_l.getHeight(); Local oneRowSpriteIndexedAnimationFactory_l:OneRowSpriteIndexedAnimationFactory = New OneRowSpriteIndexedAnimationFactory.jinit_OneRowSpriteIndexedAnimationFactory(image_l, jhaN73969, jhaN73985, image_l.getHeight(), 0, 0, animationBehaviorFactory_l)
         oneRowSpriteIndexedAnimationFactory_l.init(dx, dy)
         Return oneRowSpriteIndexedAnimationFactory_l
     End Function
@@ -76,7 +76,7 @@ Type OneRowSpriteIndexedAnimationFactory_S
     
 
     Function createFactory:OneRowSpriteIndexedAnimationFactory(image_l:Image, animationBehaviorFactory_l:AnimationBehaviorFactory)
-        Return New OneRowSpriteIndexedAnimationFactory.jinit_OneRowSpriteIndexedAnimationFactory(image_l, PrimitiveIntUtil_S.getArrayInstance(), image_l.getHeight(), image_l.getHeight(), 0, 0, animationBehaviorFactory_l)
+        Local jhaN74485:Int[] = PrimitiveIntUtil_S.getArrayInstance(); Local jhaN74501:Int = image_l.getHeight(); Return New OneRowSpriteIndexedAnimationFactory.jinit_OneRowSpriteIndexedAnimationFactory(image_l, jhaN74485, jhaN74501, image_l.getHeight(), 0, 0, animationBehaviorFactory_l)
     End Function
 End Type
 

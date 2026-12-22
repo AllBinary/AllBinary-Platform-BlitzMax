@@ -22,7 +22,7 @@ Type VectorRotationGenerator Extends JObject
     
 
     Method getInstance:Int[][][](vectorRotationInfo:VectorInfo)
-        Return Self.getInstanceFrames(vectorRotationInfo.getWidth(), vectorRotationInfo.getHeight(), vectorRotationInfo.getPoints(), vectorRotationInfo.getTotalFrames())
+        Local jhaN68849:Int = vectorRotationInfo.getWidth(); Local jhaN68865:Int = vectorRotationInfo.getHeight(); Local jhaN68881:Int[][] = vectorRotationInfo.getPoints(); Return Self.getInstanceFrames(jhaN68849, jhaN68865, jhaN68881, vectorRotationInfo.getTotalFrames())
     End Method
     
 

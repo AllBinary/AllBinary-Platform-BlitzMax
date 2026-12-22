@@ -31,7 +31,7 @@ Type PopupMenuInputProcessor Extends BasicMenuInputProcessor
 
     Method processInput:Int(key:Int)
         If key = Canvas_S.jc().KEY_STAR Then
-            Local gameCanvas:AllBinaryGameCanvas = AllBinaryGameCanvas(Self.getCanvas())
+            Local gameCanvas:AllBinaryGameCanvas = jcast_PopupMenuInputProcessor_allbinarygamecanvas(Self.getCanvas())
             gameCanvas.toggleMenu()
             Return 1
         End If
@@ -95,9 +95,9 @@ Type PopupMenuInputProcessor Extends BasicMenuInputProcessor
         If motionGestureInput_l = touchMotionGestureFactory_l.RELEASED Then
             Local point:GPoint = motionGestureEvent_l.getCurrentPoint()
             Local rectPoint:GPoint = Self.rectangle_PopupMenuInputProcessor_t.getPoint()
-            If Self.rectangleCollisionUtil_PopupMenuInputProcessor_t.isInside(rectPoint.getX(), rectPoint.getY(), Self.rectangle_PopupMenuInputProcessor_t.getMaxX() + 20, Self.rectangle_PopupMenuInputProcessor_t.getMaxY(), point.getX(), point.getY()) Then
+            Local jhaN84051:Int = rectPoint.getX(); Local jhaN84067:Int = rectPoint.getY(); Local jhaN84083:Int = Self.rectangle_PopupMenuInputProcessor_t.getMaxX() + 20; Local jhaN84115:Int = Self.rectangle_PopupMenuInputProcessor_t.getMaxY(); Local jhaN84134:Int = point.getX(); If Self.rectangleCollisionUtil_PopupMenuInputProcessor_t.isInside(jhaN84051, jhaN84067, jhaN84083, jhaN84115, jhaN84134, point.getY()) Then
                 If Self.clickTimeHelper_PopupMenuInputProcessor.isTimeTNT() Then
-                    Local gameCanvas:AllBinaryGameCanvas = AllBinaryGameCanvas(Self.getCanvas())
+                    Local gameCanvas:AllBinaryGameCanvas = jcast_PopupMenuInputProcessor_allbinarygamecanvas(Self.getCanvas())
                     gameCanvas.toggleMenu()
                 End If
             End If
@@ -119,4 +119,8 @@ Type PopupMenuInputProcessor_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_PopupMenuInputProcessor_allbinarygamecanvas:AllBinaryGameCanvas(o:Object)
+    Return AllBinaryGameCanvas(o)
+End Function
 

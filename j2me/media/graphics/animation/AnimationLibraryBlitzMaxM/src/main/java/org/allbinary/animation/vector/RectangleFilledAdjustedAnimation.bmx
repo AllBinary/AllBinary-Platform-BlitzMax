@@ -21,7 +21,7 @@ Type RectangleFilledAdjustedAnimation Extends RectangleFilledAnimation
     
 
     Method paintXY(graphics_l:Graphics, x:Int, y:Int)
-        Self.basicSetColorUtil.setBasicColorP3(graphics_l, Self.getBasicColorP(), Self.getColor())
+        Local jhaN67691:BasicColor = Self.getBasicColorP(); Self.basicSetColorUtil.setBasicColorP3(graphics_l, jhaN67691, Self.getColor())
         Super.paintXY(graphics_l, x + Self.offsetX_RectangleFilledAdjustedAnimation, y + Self.offsetY_RectangleFilledAdjustedAnimation)
     End Method
     

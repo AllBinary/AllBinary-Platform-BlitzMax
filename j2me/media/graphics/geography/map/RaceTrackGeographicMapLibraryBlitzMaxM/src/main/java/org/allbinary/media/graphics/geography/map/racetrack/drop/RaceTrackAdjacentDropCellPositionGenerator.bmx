@@ -34,7 +34,7 @@ Type RaceTrackAdjacentDropCellPositionGenerator Extends RaceTrackDropCellPositio
         Self.surroundingCellPositions_RaceTrackAdjacentDropCellPositionGenerator[2] = geographicMapCellPositionFactory.getAt(column - 1, row)
         Self.surroundingCellPositions_RaceTrackAdjacentDropCellPositionGenerator[3] = geographicMapCellPositionFactory.getAt(column + 1, row)
         Local baseRaceTrackGeographicMap_l:BaseRaceTrackGeographicMap = BaseRaceTrackGeographicMap(Self.raceTrackGeographicMap)
-        Local raceTrackGeographicMapCellTypeFactory_l:RaceTrackGeographicMapCellTypeFactory = RaceTrackGeographicMapCellTypeFactory(baseRaceTrackGeographicMap_l.getGeographicMapCellTypeFactory())
+        Local raceTrackGeographicMapCellTypeFactory_l:RaceTrackGeographicMapCellTypeFactory = jcast_RaceTrackAdjacentDropCellPositionGenerator_racetrackgeographicmapcelltypefactory(baseRaceTrackGeographicMap_l.getGeographicMapCellTypeFactory())
         Local geographicMapCellPosition_l:GeographicMapCellPosition
         Local raceTrackGeographicMapCellType_l:RaceTrackGeographicMapCellType
         If 1 Then
@@ -61,7 +61,7 @@ Type RaceTrackAdjacentDropCellPositionGenerator Extends RaceTrackDropCellPositio
 
     Method drop(allBinaryLayerManager_l:AllBinaryLayerManager, index:Int)
         Local geographicMapCellPosition_l:GeographicMapCellPosition = GeographicMapCellPosition(Self.list_t.get(index))
-        Local randomGeographicMapCellPosition:GeographicMapCellPosition = Self.getFirstNonRoadAdjacentCellPosition(geographicMapCellPosition_l.getColumn(), geographicMapCellPosition_l.getRow())
+        Local jhaN76369:Int = geographicMapCellPosition_l.getColumn(); Local randomGeographicMapCellPosition:GeographicMapCellPosition = Self.getFirstNonRoadAdjacentCellPosition(jhaN76369, geographicMapCellPosition_l.getRow())
         If randomGeographicMapCellPosition = Null Then
             Return
         End If
@@ -122,4 +122,8 @@ Type RaceTrackAdjacentDropCellPositionGenerator_S
         Return RaceTrackAdjacentDropCellPositionGenerator_S.jc().SINGLETON
     End Function
 End Type
+
+Function jcast_RaceTrackAdjacentDropCellPositionGenerator_racetrackgeographicmapcelltypefactory:RaceTrackGeographicMapCellTypeFactory(o:Object)
+    Return RaceTrackGeographicMapCellTypeFactory(o)
+End Function
 

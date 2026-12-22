@@ -41,7 +41,7 @@ Type LurchAI Extends BasicAI
         ElseIf Self.currentRelativeAngle = 180 Then
             x :- Self.currentSpeed_LurchAI
         End If
-        ownerLayerInterface.setPosition(x, ownerLayerInterface.getYP(), ownerLayerInterface.getZP())
+        Local jhaN77656:Int = ownerLayerInterface.getYP(); ownerLayerInterface.setPosition(x, jhaN77656, ownerLayerInterface.getZP())
         If Self.currentRelativeAngle = 0 Then
             Super.processKeyAI(Canvas_S.jc().KEY_NUM0)
         ElseIf Self.currentRelativeAngle = 180 Then
@@ -74,7 +74,7 @@ Type LurchAI Extends BasicAI
         Else
             y :+ ownerLayerInterface.getHeight() + 1
         End If
-        ownerLayerInterface.setPosition(ownerLayerInterface.getXP(), y, ownerLayerInterface.getZP())
+        Local jhaN78343:Int = ownerLayerInterface.getXP(); ownerLayerInterface.setPosition(jhaN78343, y, ownerLayerInterface.getZP())
     End Method
 End Type
 

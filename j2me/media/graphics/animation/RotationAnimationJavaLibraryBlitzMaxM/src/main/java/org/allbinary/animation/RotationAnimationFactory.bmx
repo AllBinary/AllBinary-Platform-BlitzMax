@@ -15,12 +15,12 @@ Type RotationAnimationFactory Extends JObject Implements AnimationInterfaceFacto
     
 
     Method getInstance:Animation(instanceId:Int)
-        Return NullRotationAnimation_S.createTotalAngle(AngleInfo_S.getInstance(Self.angleIncrement_RotationAnimationFactory), Self.totalAngle_RotationAnimationFactory, AnimationBehavior_S.getInstance())
+        Local jhaN68597:AngleInfo = AngleInfo_S.getInstance(Self.angleIncrement_RotationAnimationFactory); Return NullRotationAnimation_S.createTotalAngle(jhaN68597, Self.totalAngle_RotationAnimationFactory, AnimationBehavior_S.getInstance())
     End Method
     
 
     Method getInstanceAnimation:Animation(animationInterface:Animation)
-        Return NullRotationAnimation_S.createTotalAngle(AngleInfo_S.getInstance(Self.angleIncrement_RotationAnimationFactory), Self.totalAngle_RotationAnimationFactory, AnimationBehavior_S.getInstance())
+        Local jhaN68752:AngleInfo = AngleInfo_S.getInstance(Self.angleIncrement_RotationAnimationFactory); Return NullRotationAnimation_S.createTotalAngle(jhaN68752, Self.totalAngle_RotationAnimationFactory, AnimationBehavior_S.getInstance())
     End Method
     
 

@@ -28,7 +28,7 @@ Type ProgressCanvasFactory_S
 
     Function getInstance:ProgressCanvas()
         If ProgressCanvasFactory_S.jc().PROGRESS_FORM_SCREEN = NullUtil_S.getInstance().NULL_OBJECT Then
-            ProgressCanvasFactory_S.jc().PROGRESS_FORM_SCREEN = New ProgressCanvas.jinit_ProgressCanvas(StringUtil_S.getInstance().EMPTY_STRING, BasicColorFactory_S.getInstance().BLACK, BasicColorFactory_S.getInstance().WHITE)
+            Local jhaN78922:String = StringUtil_S.getInstance().EMPTY_STRING; Local jhaN78946:BasicColor = BasicColorFactory_S.getInstance().BLACK; ProgressCanvasFactory_S.jc().PROGRESS_FORM_SCREEN = New ProgressCanvas.jinit_ProgressCanvas(jhaN78922, jhaN78946, BasicColorFactory_S.getInstance().WHITE)
         End If
         Return ProgressCanvas(ProgressCanvasFactory_S.jc().PROGRESS_FORM_SCREEN)
     End Function

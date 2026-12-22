@@ -25,7 +25,7 @@ Type ConstantVelocityNotifyViewChangeMovement Extends Movement
     Method init(speedBasicDecimal:BasicDecimal, angle:Int, otherAngle:Int)
         Self.speedBasicDecimal_ConstantVelocityNotifyViewChangeMovement = speedBasicDecimal
         Local angleFactory_l:AngleFactory = AngleFactory_S.getInstance()
-        Self.basicVelocityProperties_t.setVelocityWithBigDecimal(speedBasicDecimal, angleFactory_l.getAt(angle), angleFactory_l.getAt(otherAngle))
+        Local jhaN70217:Angle = angleFactory_l.getAt(angle); Self.basicVelocityProperties_t.setVelocityWithBigDecimal(speedBasicDecimal, jhaN70217, angleFactory_l.getAt(otherAngle))
     End Method
     
 

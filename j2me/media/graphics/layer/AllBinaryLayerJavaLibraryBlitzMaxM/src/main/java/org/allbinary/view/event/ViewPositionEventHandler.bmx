@@ -44,7 +44,7 @@ Type ViewPositionEventHandler Extends BasicEventHandler
             While JR.preAddI(index, -1) >= 0
             Try
                 Local layerInterface:AllBinaryLayer = AllBinaryLayer(Self.list_ViewPositionEventHandler_t.objectArray[index])
-                layerInterface.onChangeEvent(ViewPositionEvent(eventObject))
+                layerInterface.onChangeEvent(jcast_ViewPositionEventHandler_viewpositionevent(eventObject))
             Catch e:Exception
                 Self.logUtil_t.put(Self.commonStrings_t.EXCEPTION_t, Self, EventStrings_S.getInstance().FIRE_EVENT, e)
             End Try
@@ -56,7 +56,7 @@ Type ViewPositionEventHandler Extends BasicEventHandler
 
     Method process(eventObject:AllBinaryEventObject, eventListenerInterface_l:EventListenerInterface)
         Local viewPositionEventListenerInterface_l:ViewPositionEventListenerInterface = (ViewPositionEventListenerInterface(eventListenerInterface_l))
-        viewPositionEventListenerInterface_l.onChangeEvent(ViewPositionEvent(eventObject))
+        viewPositionEventListenerInterface_l.onChangeEvent(jcast_ViewPositionEventHandler_viewpositionevent(eventObject))
     End Method
 End Type
 
@@ -81,4 +81,8 @@ Type ViewPositionEventHandler_S
         Return ViewPositionEventHandler_S.jc().SINGLETON
     End Function
 End Type
+
+Function jcast_ViewPositionEventHandler_viewpositionevent:ViewPositionEvent(o:Object)
+    Return ViewPositionEvent(o)
+End Function
 

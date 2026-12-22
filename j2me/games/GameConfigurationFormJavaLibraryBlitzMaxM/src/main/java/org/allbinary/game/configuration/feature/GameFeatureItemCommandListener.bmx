@@ -22,7 +22,7 @@ Type GameFeatureItemCommandListener Extends JObject Implements ItemCommandListen
     Method commandAction(command_l:Command, item_l:Item)
         Try
             Local itemLabel:String = item_l.getLabel()
-            Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(CommonLabels_S.getInstance().ITEM_LABEL).append(itemLabel).toString(), Self, MidletStrings_S.getInstance().COMMAND_ACTION)
+            Local jhaN77865:String = New StringMaker.jinit_StringMaker().append(CommonLabels_S.getInstance().ITEM_LABEL).append(itemLabel).toString(); Self.logUtil_t.putF(jhaN77865, Self, MidletStrings_S.getInstance().COMMAND_ACTION)
             If (GameConfigurationGauge(item_l) <> Null) Then
                 GameConfigurationUtil_S.getInstance().change(Self.gameOptionsForm_GameFeatureItemCommandListener_t, GameConfigurationGauge(item_l))
             End If

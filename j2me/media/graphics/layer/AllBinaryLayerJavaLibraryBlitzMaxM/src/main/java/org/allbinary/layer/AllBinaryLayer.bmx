@@ -23,7 +23,7 @@ Type AllBinaryLayer Extends ABLayer Implements LayerInterface
         localName = New StringMaker.jinit_StringMaker().append(name).append(CommonSeps_S.getInstance().COLON).append(JInteger_S.toHexString(TsUtil_S.getInstance().hashCode(Self))).toString()
         Self.name_AllBinaryLayer = localName
         Local point:GPoint = rectangle_l.getPoint()
-        Self.setPosition(point.getX(), point.getY(), point.getZ())
+        Local jhaN72165:Int = point.getX(); Local jhaN72181:Int = point.getY(); Self.setPosition(jhaN72165, jhaN72181, point.getZ())
         Self.setHalfWidth((Self.getWidth() Sar 1))
         Self.setHalfHeight((Self.getHeight() Sar 1))
         Self.viewPosition_AllBinaryLayer = viewPosition
@@ -87,6 +87,10 @@ Type AllBinaryLayer Extends ABLayer Implements LayerInterface
     
 
     Method paintThreed(graphics_l:Graphics)
+    End Method
+    
+
+    Method release_()
     End Method
     
 

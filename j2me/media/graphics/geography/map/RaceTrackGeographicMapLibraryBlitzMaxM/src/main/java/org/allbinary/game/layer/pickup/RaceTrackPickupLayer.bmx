@@ -21,7 +21,7 @@ Type RaceTrackPickupLayer Extends PickupLayer
     Method setTiledLayer(tiledLayer:AllBinaryTiledLayer)
         Local viewPosition:TileLayerPositionIntoViewPosition = TileLayerPositionIntoViewPosition(Self.getViewPosition())
         viewPosition.setTiledLayer(tiledLayer)
-        Self.viewPositionEventHandler_RaceTrackPickupLayer_t.addListener(AllBinaryLayer(Self))
+        Self.viewPositionEventHandler_RaceTrackPickupLayer_t.addListener(jcast_RaceTrackPickupLayer_allbinarylayer(Self))
     End Method
     
 
@@ -49,4 +49,8 @@ Type RaceTrackPickupLayer_S
         Self.NAME = "RaceTrackPickupLayer"
     End Method
 End Type
+
+Function jcast_RaceTrackPickupLayer_allbinarylayer:AllBinaryLayer(o:Object)
+    Return AllBinaryLayer(o)
+End Function
 

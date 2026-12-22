@@ -48,7 +48,7 @@ Type TouchButton Extends Paintable
             Local x:Int = Self.rawRectangle.getWidth() * Self.cellPosition_t.getColumn()
             Local y:Int = Self.rawRectangle.getHeight() * Self.cellPosition_t.getRow()
             Local pointFactory_l:PointFactory = PointFactory_S.getInstance()
-            Self.rectangle_t = New Rectangle.jinit_Rectangle(pointFactory_l.createXY(x + Self.xBorder, y + Self.yBorder), Self.rawRectangle.getWidth(), Self.rawRectangle.getHeight())
+            Local jhaN70946:GPoint = pointFactory_l.createXY(x + Self.xBorder, y + Self.yBorder); Local jhaN71013:Int = Self.rawRectangle.getWidth(); Self.rectangle_t = New Rectangle.jinit_Rectangle(jhaN70946, jhaN71013, Self.rawRectangle.getHeight())
             Local point:GPoint = Self.rectangle_t.getPoint()
             Self.animationX = point.getX()
             Self.animationY = point.getY()

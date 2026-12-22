@@ -32,7 +32,7 @@ Type AdjustedCircleAnimation Extends CircleAnimation
     
 
     Method paintXY(graphics_l:Graphics, x:Int, y:Int)
-        Self.basicSetColorUtil.setBasicColorP3(graphics_l, Self.getBasicColorP(), Self.getColor())
+        Local jhaN68531:BasicColor = Self.getBasicColorP(); Self.basicSetColorUtil.setBasicColorP3(graphics_l, jhaN68531, Self.getColor())
         graphics_l.drawArc(x + Self.xAdjustment_AdjustedCircleAnimation, y + Self.yAdjustment_AdjustedCircleAnimation, Self.width, Self.height, 0, Self.TOTAL_ANGLE)
     End Method
 End Type

@@ -53,7 +53,7 @@ Type TextAnimation Extends IndexedAnimation Implements UpdateMyFontInterface
     
 
     Method paintXYNoUpdate(graphics_l:Graphics, x:Int, y:Int)
-        Self.basicSetColorUtil.setBasicColorP3(graphics_l, Self.getBasicColorP(), Self.getColor())
+        Local jhaN77414:BasicColor = Self.getBasicColorP(); Self.basicSetColorUtil.setBasicColorP3(graphics_l, jhaN77414, Self.getColor())
         Local size:Int = Self.textArrayP.Length
         If 1 Then
             Local index:Int = 0

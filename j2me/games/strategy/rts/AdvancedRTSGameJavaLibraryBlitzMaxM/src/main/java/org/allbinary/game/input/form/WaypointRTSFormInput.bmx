@@ -26,12 +26,12 @@ Type WaypointRTSFormInput Extends RTSFormInput
         Self.isPrimaryWaypointCreator_WaypointRTSFormInput = isPrimaryWaypointCreator
         Local smallIntegerSingletonFactory_l:SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_S.getInstance()
         Local basicColorFactory_l:BasicColorFactory = BasicColorFactory_S.getInstance()
-        Self.dragToSpotGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().DRAG_TO_SPOT, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
-        Self.spotTakenGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().SPOT_TAKEN, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
-        Self.buildingCollisionGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().BUILDING_COLLISION, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
-        Self.roadCollisionGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().ROAD_COLLISION, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
-        Self.newWaypointGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().NEW_WAYPOINT, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
-        Self.noMoneyGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().NO_MONEY, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
+        Local jhaN89897:String = RTSGameStrings_S.getInstance().DRAG_TO_SPOT; Local jhaN89921:JInteger = smallIntegerSingletonFactory_l.getAt(2); Self.dragToSpotGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, jhaN89897, jhaN89921, basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
+        Local jhaN90022:String = RTSGameStrings_S.getInstance().SPOT_TAKEN; Local jhaN90046:JInteger = smallIntegerSingletonFactory_l.getAt(2); Self.spotTakenGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, jhaN90022, jhaN90046, basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
+        Local jhaN90147:String = RTSGameStrings_S.getInstance().BUILDING_COLLISION; Local jhaN90171:JInteger = smallIntegerSingletonFactory_l.getAt(2); Self.buildingCollisionGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, jhaN90147, jhaN90171, basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
+        Local jhaN90272:String = RTSGameStrings_S.getInstance().ROAD_COLLISION; Local jhaN90296:JInteger = smallIntegerSingletonFactory_l.getAt(2); Self.roadCollisionGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, jhaN90272, jhaN90296, basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
+        Local jhaN90397:String = RTSGameStrings_S.getInstance().NEW_WAYPOINT; Local jhaN90421:JInteger = smallIntegerSingletonFactory_l.getAt(2); Self.newWaypointGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, jhaN90397, jhaN90421, basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
+        Local jhaN90522:String = RTSGameStrings_S.getInstance().NO_MONEY; Local jhaN90546:JInteger = smallIntegerSingletonFactory_l.getAt(2); Self.noMoneyGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, jhaN90522, jhaN90546, basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
         Return Self
     End Method
     
@@ -79,13 +79,13 @@ Type WaypointRTSFormInput Extends RTSFormInput
             Self.newUnconstructedRTSLayerInterfaceArray[itemIndex] = Self.getInstance(layerManager, Self.getSelectedStickyItem(), geographicMapCellPosition_l)
         Else
             Local cellPoint:GPoint = geographicMapCellPosition_l.getPoint()
-            Local rtsLayer_l:RTSLayer = RTSLayer(Self.newUnconstructedRTSLayerInterfaceArray[itemIndex])
-            rtsLayer_l.setPosition(cellPoint.getX(), cellPoint.getY(), rtsLayer_l.getZP())
+            Local rtsLayer_l:RTSLayer = jcast_WaypointRTSFormInput_rtslayer(Self.newUnconstructedRTSLayerInterfaceArray[itemIndex])
+            Local jhaN92219:Int = cellPoint.getX(); Local jhaN92235:Int = cellPoint.getY(); rtsLayer_l.setPosition(jhaN92219, jhaN92235, rtsLayer_l.getZP())
             Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(rtsLayer_l.allBinaryGameLayerManagerP)
             Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
             rtsLayer_l.geographicMapCellPositionAreaBase_t.update(geographicMapInterface)
         End If
-        Self.attemptBuild(rtsPlayerLayerInterface_l, layerManager, RTSLayer(Self.newUnconstructedRTSLayerInterfaceArray[itemIndex]), itemIndex)
+        Self.attemptBuild(rtsPlayerLayerInterface_l, layerManager, jcast_WaypointRTSFormInput_rtslayer(Self.newUnconstructedRTSLayerInterfaceArray[itemIndex]), itemIndex)
     End Method
     
 
@@ -94,7 +94,7 @@ Type WaypointRTSFormInput Extends RTSFormInput
         Self.setSelectedStickyItem(item)
         Self.setSelectedStickyItemIndex(index)
         Self.setStickyItemSelected(True)
-        Self.stickyAssociatedRtsLayer_WaypointRTSFormInput = RTSLayer(associatedRtsLayer)
+        Self.stickyAssociatedRtsLayer_WaypointRTSFormInput = jcast_WaypointRTSFormInput_rtslayer(associatedRtsLayer)
         Self.getHashtable().put(ABLayer_S.jc().ID, associatedRtsLayer)
     End Method
     
@@ -147,8 +147,8 @@ Type WaypointRTSFormInput Extends RTSFormInput
             Self.newUnconstructedRTSLayerInterfaceArray[itemIndex] = CollidableDestroyableDamageableLayer_S.getNullInstance()
             capital_l.removeMoney(cost)
             WaypointCellPositionHistory_S.getInstance().addList(list, layerInterface)
-            Local geographicMapCellPosition_l:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(layerInterface.getXP(), layerInterface.getYP())
-            Local waypointLayer_l:WaypointLayer = WaypointLayer(layerInterface)
+            Local jhaN94731:Int = layerInterface.getXP(); Local geographicMapCellPosition_l:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXY(jhaN94731, layerInterface.getYP())
+            Local waypointLayer_l:WaypointLayer = jcast_WaypointRTSFormInput_waypointlayer(layerInterface)
             Self.addWayPoint(waypointLayer_l)
             Local rtsPlayerGameInput_l:RTSPlayerGameInput = RTSPlayerGameInput(rtsPlayerLayerInterface_l.getPlayerGameInput())
             rtsPlayerGameInput_l.setSelectedRTSLayer(layerInterface, geographicMapCellPosition_l)
@@ -199,4 +199,12 @@ Type WaypointRTSFormInput_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_WaypointRTSFormInput_rtslayer:RTSLayer(o:Object)
+    Return RTSLayer(o)
+End Function
+
+Function jcast_WaypointRTSFormInput_waypointlayer:WaypointLayer(o:Object)
+    Return WaypointLayer(o)
+End Function
 

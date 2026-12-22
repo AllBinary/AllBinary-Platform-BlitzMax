@@ -24,7 +24,7 @@ Type BoundBounceAI Extends BasicAI
 
     Method paint(graphics_l:Graphics)
         Local rectange:Rectangle = Self.layerBounds_BoundBounceAI_t.getRectangleP()
-        graphics_l.drawRect(rectange.getPoint().getX(), rectange.getPoint().getY(), rectange.getWidth(), rectange.getHeight())
+        Local jhaN71403:Int = rectange.getPoint().getX(); Local jhaN71427:Int = rectange.getPoint().getY(); Local jhaN71451:Int = rectange.getWidth(); graphics_l.drawRect(jhaN71403, jhaN71427, jhaN71451, rectange.getHeight())
     End Method
     
 

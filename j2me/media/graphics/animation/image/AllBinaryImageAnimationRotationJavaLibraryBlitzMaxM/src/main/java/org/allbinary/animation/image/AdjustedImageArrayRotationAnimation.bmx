@@ -62,12 +62,12 @@ Type AdjustedImageArrayRotationAnimation_S
 
     Function createAdjustedImageArrayRotationAnimationInfo:AdjustedImageArrayRotationAnimation(anyType:Object, animationBehavior_l:AnimationBehavior)
         Local imageRotationAnimationInfo:ImageArrayRotationAnimationInfo = ImageArrayRotationAnimationInfo(anyType)
-        Return New AdjustedImageArrayRotationAnimation.jinit_AdjustedImageArrayRotationAnimation(imageRotationAnimationInfo.getImageArray(), imageRotationAnimationInfo.getAngleInfoP(), imageRotationAnimationInfo.getTotalAngle(), imageRotationAnimationInfo.getDx(), imageRotationAnimationInfo.getDy(), animationBehavior_l)
+        Local jhaN72649:Image[] = imageRotationAnimationInfo.getImageArray(); Local jhaN72665:AngleInfo = imageRotationAnimationInfo.getAngleInfoP(); Local jhaN72681:Int = imageRotationAnimationInfo.getTotalAngle(); Local jhaN72697:Int = imageRotationAnimationInfo.getDx(); Return New AdjustedImageArrayRotationAnimation.jinit_AdjustedImageArrayRotationAnimation(jhaN72649, jhaN72665, jhaN72681, jhaN72697, imageRotationAnimationInfo.getDy(), animationBehavior_l)
     End Function
     
 
     Function createAnimation_a4:AdjustedImageArrayRotationAnimation(imageArray:Image[], angleInfo_l:AngleInfo, totalAngle:Int, animationBehavior_l:AnimationBehavior)
-        Return New AdjustedImageArrayRotationAnimation.jinit_AdjustedImageArrayRotationAnimation(imageArray, angleInfo_l, totalAngle, -(imageArray[0].getWidth() Sar 2), -(imageArray[0].getHeight() Sar 2), animationBehavior_l)
+        Local jhaN72881:Int = -(imageArray[0].getWidth() Sar 2); Return New AdjustedImageArrayRotationAnimation.jinit_AdjustedImageArrayRotationAnimation(imageArray, angleInfo_l, totalAngle, jhaN72881, -(imageArray[0].getHeight() Sar 2), animationBehavior_l)
     End Function
 End Type
 

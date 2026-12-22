@@ -25,7 +25,7 @@ Type GameInitializationUtil Extends JObject
                 Self.initGame(abeClientInformation, canvas, gameInitializationInterfaceFactoryInterface)
             ElseIf features_l.isFeature(mainFeatureFactory_l.LOAD_ONDEMAND) Then
                 Local resourceLoadingLevelFactory_l:ResourceLoadingLevelFactory = ResourceLoadingLevelFactory_S.getInstance()
-                gameInitializationInterface_l.init(abeClientInformation, canvas.getCustomCommandListener(), resourceLoadingLevelFactory_l.LOAD_EARLY.getLevel())
+                Local jhaN76323:CommandListener = canvas.getCustomCommandListener(); gameInitializationInterface_l.init(abeClientInformation, jhaN76323, resourceLoadingLevelFactory_l.LOAD_EARLY.getLevel())
                 Self.EVENT.setResourceLoadingLevel(resourceLoadingLevelFactory_l.LOAD_EARLY)
             Else
                 Throw New Exception.jinit_Exception("No Loading Feature Available")
@@ -39,7 +39,7 @@ Type GameInitializationUtil Extends JObject
         If ChangedGameFeatureListener_S.getInstance().isChangedFeature(MainFeatureFactory_S.getInstance().STATIC) Then
             Local gameInitializationInterface_l:GameInitializationInterface = gameInitializationInterfaceFactoryInterface.getInstance()
             Local resourceLoadingLevelFactory_l:ResourceLoadingLevelFactory = ResourceLoadingLevelFactory_S.getInstance()
-            gameInitializationInterface_l.init(abeClientInformation, canvas.getCustomCommandListener(), resourceLoadingLevelFactory_l.LOAD_ALL.getLevel())
+            Local jhaN76798:CommandListener = canvas.getCustomCommandListener(); gameInitializationInterface_l.init(abeClientInformation, jhaN76798, resourceLoadingLevelFactory_l.LOAD_ALL.getLevel())
             Self.EVENT.setResourceLoadingLevel(resourceLoadingLevelFactory_l.LOAD_ALL)
             GameInitializedEventHandler_S.getInstance().fireEvent(Self.EVENT)
             ChangedGameFeatureListener_S.getInstance().remove(MainFeatureFactory_S.getInstance().STATIC)

@@ -39,7 +39,7 @@ Type BasicGraphicsPipeline Extends JObject
             While index < size
             secondPoint = GPoint(Self.pointBasicArrayList.objectArray[index])
             If secondPoint.getX() <> 1000 Then
-                newBasicArrayList.add(pointFactory_l.createXY(secondPoint.getX() + x, secondPoint.getY() + y))
+                Local jhaN67369:Int = secondPoint.getX() + x; newBasicArrayList.add(pointFactory_l.createXY(jhaN67369, secondPoint.getY() + y))
             Else
                 newBasicArrayList.add(secondPoint)
             End If

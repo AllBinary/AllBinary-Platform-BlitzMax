@@ -39,14 +39,14 @@ Type BasicTouchButtonCellPositionFactory Extends JObject
         Self.logUtil_t.putF(Self.commonStrings_BasicTouchButtonCellPositionFactory_t.START, Self, Self.commonStrings_BasicTouchButtonCellPositionFactory_t.CONSTRUCTOR_t)
         Local touchButtonLocationHelper_l:TouchButtonLocationHelper = New TouchButtonLocationHelper.jinit_TouchButtonLocationHelper()
         Local cellPositionFactory_l:CellPositionFactory = CellPositionFactory_S.getInstance()
-        cellPositionFactory_l.init(touchButtonLocationHelper_l.getTotalColumns(), touchButtonLocationHelper_l.getTotalRows())
+        Local jhaN68613:Int = touchButtonLocationHelper_l.getTotalColumns(); cellPositionFactory_l.init(jhaN68613, touchButtonLocationHelper_l.getTotalRows())
         Self.TOP_LEFT = cellPositionFactory_l.getInstanceColRow(0, 0)
         Self.TOP_RIGHT = cellPositionFactory_l.getInstanceColRow(touchButtonLocationHelper_l.getTotalColumns() - 1, 0)
         Self.BOTTOM_LEFT = cellPositionFactory_l.getInstanceColRow(0, touchButtonLocationHelper_l.getTotalRows() - 1)
-        Self.BOTTOM_RIGHT = cellPositionFactory_l.getInstanceColRow(touchButtonLocationHelper_l.getTotalColumns() - 1, touchButtonLocationHelper_l.getTotalRows() - 1)
-        Self.BOTTOM_SECOND_FROM_RIGHT = cellPositionFactory_l.getInstanceColRow(touchButtonLocationHelper_l.getTotalColumns() - 2, touchButtonLocationHelper_l.getTotalRows() - 1)
-        Self.SECOND_FROM_BOTTOM_RIGHT = cellPositionFactory_l.getInstanceColRow(touchButtonLocationHelper_l.getTotalColumns() - 1, touchButtonLocationHelper_l.getTotalRows() - 2)
-        Self.SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT = cellPositionFactory_l.getInstanceColRow(touchButtonLocationHelper_l.getTotalColumns() - 2, touchButtonLocationHelper_l.getTotalRows() - 2)
+        Local jhaN68866:Int = touchButtonLocationHelper_l.getTotalColumns() - 1; Self.BOTTOM_RIGHT = cellPositionFactory_l.getInstanceColRow(jhaN68866, touchButtonLocationHelper_l.getTotalRows() - 1)
+        Local jhaN68955:Int = touchButtonLocationHelper_l.getTotalColumns() - 2; Self.BOTTOM_SECOND_FROM_RIGHT = cellPositionFactory_l.getInstanceColRow(jhaN68955, touchButtonLocationHelper_l.getTotalRows() - 1)
+        Local jhaN69044:Int = touchButtonLocationHelper_l.getTotalColumns() - 1; Self.SECOND_FROM_BOTTOM_RIGHT = cellPositionFactory_l.getInstanceColRow(jhaN69044, touchButtonLocationHelper_l.getTotalRows() - 2)
+        Local jhaN69133:Int = touchButtonLocationHelper_l.getTotalColumns() - 2; Self.SECOND_FROM_BOTTOM_SECOND_FROM_RIGHT = cellPositionFactory_l.getInstanceColRow(jhaN69133, touchButtonLocationHelper_l.getTotalRows() - 2)
         Self.BOTTOM_SECOND_FROM_LEFT = cellPositionFactory_l.getInstanceColRow(1, touchButtonLocationHelper_l.getTotalRows() - 1)
         Self.SECOND_FROM_BOTTOM_LEFT = cellPositionFactory_l.getInstanceColRow(0, touchButtonLocationHelper_l.getTotalRows() - 2)
         Self.SECOND_FROM_BOTTOM_SECOND_FROM_LEFT = cellPositionFactory_l.getInstanceColRow(1, touchButtonLocationHelper_l.getTotalRows() - 2)
@@ -58,8 +58,8 @@ Type BasicTouchButtonCellPositionFactory Extends JObject
             Self.SECOND_FROM_TOP_RIGHT = cellPositionFactory_l.NONE
         End If
         If touchButtonLocationHelper_l.getTotalRows() >= 4 Then
-            Self.THIRD_FROM_BOTTOM_RIGHT = cellPositionFactory_l.getInstanceColRow(touchButtonLocationHelper_l.getTotalColumns() - 1, touchButtonLocationHelper_l.getTotalRows() - 3)
-            Self.FOURTH_FROM_BOTTOM_RIGHT = cellPositionFactory_l.getInstanceColRow(touchButtonLocationHelper_l.getTotalColumns() - 1, touchButtonLocationHelper_l.getTotalRows() - 4)
+            Local jhaN69804:Int = touchButtonLocationHelper_l.getTotalColumns() - 1; Self.THIRD_FROM_BOTTOM_RIGHT = cellPositionFactory_l.getInstanceColRow(jhaN69804, touchButtonLocationHelper_l.getTotalRows() - 3)
+            Local jhaN69893:Int = touchButtonLocationHelper_l.getTotalColumns() - 1; Self.FOURTH_FROM_BOTTOM_RIGHT = cellPositionFactory_l.getInstanceColRow(jhaN69893, touchButtonLocationHelper_l.getTotalRows() - 4)
             Self.THIRD_FROM_BOTTOM_LEFT = cellPositionFactory_l.getInstanceColRow(0, touchButtonLocationHelper_l.getTotalRows() - 3)
         Else
             Self.THIRD_FROM_BOTTOM_RIGHT = cellPositionFactory_l.NONE
@@ -67,10 +67,10 @@ Type BasicTouchButtonCellPositionFactory Extends JObject
             Self.THIRD_FROM_BOTTOM_LEFT = cellPositionFactory_l.NONE
         End If
         If touchButtonLocationHelper_l.getTotalColumns() >= 4 Then
-            Self.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT = cellPositionFactory_l.getInstanceColRow(touchButtonLocationHelper_l.getTotalColumns() - 3, touchButtonLocationHelper_l.getTotalRows() - 2)
-            Self.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT = cellPositionFactory_l.getInstanceColRow(touchButtonLocationHelper_l.getTotalColumns() - 4, touchButtonLocationHelper_l.getTotalRows() - 2)
-            Self.BOTTOM_THIRD_FROM_RIGHT = cellPositionFactory_l.getInstanceColRow(touchButtonLocationHelper_l.getTotalColumns() - 3, touchButtonLocationHelper_l.getTotalRows() - 1)
-            Self.BOTTOM_FOURTH_FROM_RIGHT = cellPositionFactory_l.getInstanceColRow(touchButtonLocationHelper_l.getTotalColumns() - 4, touchButtonLocationHelper_l.getTotalRows() - 1)
+            Local jhaN70309:Int = touchButtonLocationHelper_l.getTotalColumns() - 3; Self.SECOND_FROM_BOTTOM_THIRD_FROM_RIGHT = cellPositionFactory_l.getInstanceColRow(jhaN70309, touchButtonLocationHelper_l.getTotalRows() - 2)
+            Local jhaN70398:Int = touchButtonLocationHelper_l.getTotalColumns() - 4; Self.SECOND_FROM_BOTTOM_FOURTH_FROM_RIGHT = cellPositionFactory_l.getInstanceColRow(jhaN70398, touchButtonLocationHelper_l.getTotalRows() - 2)
+            Local jhaN70487:Int = touchButtonLocationHelper_l.getTotalColumns() - 3; Self.BOTTOM_THIRD_FROM_RIGHT = cellPositionFactory_l.getInstanceColRow(jhaN70487, touchButtonLocationHelper_l.getTotalRows() - 1)
+            Local jhaN70576:Int = touchButtonLocationHelper_l.getTotalColumns() - 4; Self.BOTTOM_FOURTH_FROM_RIGHT = cellPositionFactory_l.getInstanceColRow(jhaN70576, touchButtonLocationHelper_l.getTotalRows() - 1)
             Self.TOP_SECOND_FROM_LEFT = cellPositionFactory_l.getInstanceColRow(1, 0)
             Self.TOP_SECOND_FROM_RIGHT = cellPositionFactory_l.getInstanceColRow(touchButtonLocationHelper_l.getTotalColumns() - 2, 0)
         Else

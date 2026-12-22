@@ -28,7 +28,7 @@ Type CircleAnimation Extends Animation Implements ColorCompositeInterface
     
 
     Method paintXY(graphics_l:Graphics, x:Int, y:Int)
-        Self.basicSetColorUtil.setBasicColorP3(graphics_l, Self.getBasicColorP(), Self.getColor())
+        Local jhaN67923:BasicColor = Self.getBasicColorP(); Self.basicSetColorUtil.setBasicColorP3(graphics_l, jhaN67923, Self.getColor())
         graphics_l.drawArc(x, y, Self.width, Self.height, 0, Self.TOTAL_ANGLE)
     End Method
     

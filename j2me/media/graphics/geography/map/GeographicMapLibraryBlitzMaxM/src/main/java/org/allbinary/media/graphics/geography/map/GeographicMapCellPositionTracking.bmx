@@ -36,7 +36,7 @@ Type GeographicMapCellPositionTracking Extends JObject
         If Object(gameCanvasInterface) <> Object(SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION) Then
             Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(gameCanvasInterface.getLayerManager())
             Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
-            Self.newGeographicMapCellPosition_GeographicMapCellPositionTracking = geographicMapInterface.getCellPositionAtXY(layer.getXP() + layer.getHalfWidth(), layer.getYP() + layer.getHalfHeight())
+            Local jhaN70915:Int = layer.getXP() + layer.getHalfWidth(); Self.newGeographicMapCellPosition_GeographicMapCellPositionTracking = geographicMapInterface.getCellPositionAtXY(jhaN70915, layer.getYP() + layer.getHalfHeight())
             If Self.newGeographicMapCellPosition_GeographicMapCellPositionTracking <> Self.currentGeographicMapCellPosition_GeographicMapCellPositionTracking Then
                 Self.currentGeographicMapCellPosition_GeographicMapCellPositionTracking = Self.newGeographicMapCellPosition_GeographicMapCellPositionTracking
                 Return True

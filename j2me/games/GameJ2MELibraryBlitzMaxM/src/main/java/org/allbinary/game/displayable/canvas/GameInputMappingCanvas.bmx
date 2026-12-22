@@ -120,7 +120,7 @@ Type GameInputMappingCanvas Extends GameCommandCanvas Implements InputMappingInt
         stringBuffer.append(" Input: ")
         stringBuffer.append(Self.stringUtil_t.toString(Self.selectedInput_GameInputMappingCanvas))
         Self.logUtil_t.putF(stringBuffer.toString(), Self, "gameActionCrud")
-        If Self.selectedInput_GameInputMappingCanvas = Self.NONE_GameInputMappingCanvas Then
+        If Object(Self.selectedInput_GameInputMappingCanvas) = Object(Self.NONE_GameInputMappingCanvas) Then
             Local list:BasicArrayList = BasicArrayList(Self.inputMapping_GameInputMappingCanvas.getInputMapping().getMappedInput(Self.selectedGameKey_GameInputMappingCanvas))
             Local isInputAlreadyMappedToSelectedAction:Int = list.contains(input_l)
             If isInputAlreadyMappedToSelectedAction Then

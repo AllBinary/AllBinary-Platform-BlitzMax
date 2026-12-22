@@ -49,7 +49,7 @@ Type TouchButtonsMappingPaintable Extends Paintable
                 Local rowIndex:Int = totalRows - 1
                 #jl2
                 While rowIndex >= 0
-                Self.paintableTable_TouchButtonsMappingPaintable[index][rowIndex] = TouchButton_S.createButton(BasicTouchInputFactory_S.getInstance().NONE, TouchButtonBlankResource_S.getInstance(), commonButtons_l.NORMAL_BUTTON, cellPositionFactory_l.getInstanceColRow(index, rowIndex), Self.touchButtonLocationHelper_TouchButtonsMappingPaintable_t.getColumnsRemainderHalf(), Self.touchButtonLocationHelper_TouchButtonsMappingPaintable_t.getRowsRemainderHalf())
+                Local jhaN70487:TouchButtonInput = BasicTouchInputFactory_S.getInstance().NONE; Local jhaN70511:TouchButtonResource = TouchButtonBlankResource_S.getInstance(); Local jhaN70543:CellPosition = cellPositionFactory_l.getInstanceColRow(index, rowIndex); Local jhaN70578:Int = Self.touchButtonLocationHelper_TouchButtonsMappingPaintable_t.getColumnsRemainderHalf(); Self.paintableTable_TouchButtonsMappingPaintable[index][rowIndex] = TouchButton_S.createButton(jhaN70487, jhaN70511, commonButtons_l.NORMAL_BUTTON, jhaN70543, jhaN70578, Self.touchButtonLocationHelper_TouchButtonsMappingPaintable_t.getRowsRemainderHalf())
                     rowIndex :- 1
                 Wend
             End If

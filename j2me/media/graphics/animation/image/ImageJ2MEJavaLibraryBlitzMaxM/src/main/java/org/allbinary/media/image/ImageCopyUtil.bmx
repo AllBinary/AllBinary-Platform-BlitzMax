@@ -39,7 +39,7 @@ Type ImageCopyUtil Extends JObject
             Self.logUtil_t.put(Self.NO_COPY_ImageCopyUtil, Self, Self.commonStrings_ImageCopyUtil_t.CONSTRUCTOR_t, New Exception.jinit_Exception())
             Return originalImage
         End If
-        Local image_l:Image = Self.imageCreationUtil_ImageCopyUtil_t.createImageWH(originalImage.getWidth(), originalImage.getHeight())
+        Local jhaN73588:Int = originalImage.getWidth(); Local image_l:Image = Self.imageCreationUtil_ImageCopyUtil_t.createImageWH(jhaN73588, originalImage.getHeight())
         If image_l.isMutable() Then
             image_l.getGraphics().drawImage(originalImage, 0, 0, Self.anchor_ImageCopyUtil)
             Return image_l

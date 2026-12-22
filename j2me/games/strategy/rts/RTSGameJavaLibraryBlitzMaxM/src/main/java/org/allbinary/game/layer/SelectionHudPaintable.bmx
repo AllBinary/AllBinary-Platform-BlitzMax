@@ -136,7 +136,7 @@ Type SelectionHudPaintable Extends InitUpdatePaintable Implements UpdateMyFontIn
     Method paint(graphics_l:Graphics)
         Self.myFontProcessor_t.process(graphics_l)
         graphics_l.setColor(Self.backgroundColor_SelectionHudPaintable)
-        graphics_l.drawRect(Self.getX(), Self.y, Self.getWidth(), Self.getHeight())
+        Local jhaN73069:Int = Self.getX(); Local jhaN73091:Int = Self.getWidth(); graphics_l.drawRect(jhaN73069, Self.y, jhaN73091, Self.getHeight())
         graphics_l.setColor(Self.getColor())
         graphics_l.drawString(Self.getName(), Self.textX, Self.y, 0)
     End Method

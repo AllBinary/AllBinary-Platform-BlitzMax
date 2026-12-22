@@ -33,9 +33,9 @@ Type SpriteIndexedAnimationFactory Extends BaseImageAnimationFactory Implements 
     Method getInstance:Animation(instanceId:Int)
         Local sprite_l:Sprite = Self.animationFactorySpriteScaleUtil_SpriteIndexedAnimationFactory_t.createImage(Self.getImage(), Self.animationFactoryInitializationVisitor_t.width, Self.animationFactoryInitializationVisitor_t.height, Self.scaleProperties_t.scaleWidth, Self.scaleProperties_t.scaleHeight)
         If (Self.animationFactoryInitializationVisitor_t.dx <> 0) Or (Self.animationFactoryInitializationVisitor_t.dy <> 0) Then
-            Return New AdjustedSpriteIndexedAnimation.jinit_AdjustedSpriteIndexedAnimation(sprite_l, Self.getImage(), Self.basicColorArray_SpriteIndexedAnimationFactory, Self.animationFactoryInitializationVisitor_t.dx, Self.animationFactoryInitializationVisitor_t.dy, Self.animationBehaviorFactory_t.getOrCreateInstance())
+            Local jhaN75571:Image = Self.getImage(); Return New AdjustedSpriteIndexedAnimation.jinit_AdjustedSpriteIndexedAnimation(sprite_l, jhaN75571, Self.basicColorArray_SpriteIndexedAnimationFactory, Self.animationFactoryInitializationVisitor_t.dx, Self.animationFactoryInitializationVisitor_t.dy, Self.animationBehaviorFactory_t.getOrCreateInstance())
         Else
-            Return New SpriteIndexedAnimation.jinit_SpriteIndexedAnimation(sprite_l, Self.getImage(), Self.basicColorArray_SpriteIndexedAnimationFactory, Self.animationBehaviorFactory_t.getOrCreateInstance())
+            Local jhaN75496:Image = Self.getImage(); Return New SpriteIndexedAnimation.jinit_SpriteIndexedAnimation(sprite_l, jhaN75496, Self.basicColorArray_SpriteIndexedAnimationFactory, Self.animationBehaviorFactory_t.getOrCreateInstance())
         End If
         Return Null
     End Method
@@ -74,7 +74,7 @@ Type SpriteIndexedAnimationFactory_S
     
 
     Function createWH:SpriteIndexedAnimationFactory(image_l:Image, width:Int, height:Int, animationBehaviorFactory_l:AnimationBehaviorFactory)
-        Return New SpriteIndexedAnimationFactory.jinit_SpriteIndexedAnimationFactory(image_l, BasicColorUtil_S.getInstance().ZERO_ARRAY, PrimitiveIntUtil_S.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory_l)
+        Local jhaN74412:BasicColor[] = BasicColorUtil_S.getInstance().ZERO_ARRAY; Return New SpriteIndexedAnimationFactory.jinit_SpriteIndexedAnimationFactory(image_l, jhaN74412, PrimitiveIntUtil_S.getArrayInstance(), width, height, 0, 0, animationBehaviorFactory_l)
     End Function
 End Type
 

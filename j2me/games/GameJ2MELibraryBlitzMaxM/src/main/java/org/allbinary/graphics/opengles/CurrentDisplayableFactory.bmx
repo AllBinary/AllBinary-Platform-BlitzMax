@@ -105,7 +105,7 @@ Type CurrentDisplayableFactory Extends JObject
             ElseIf J2MEUtil_S.isHTML() Then
                 PreLogUtil_S.put(stringMaker_l.append(commonSeps_l.SPACE).append(GraphicsStrings_S.getInstance().HTML).append(commonSeps_l.SPACE).append(Self.RUNNABLE_CurrentDisplayableFactory_u8_t).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(Self.runnable_CurrentDisplayableFactory_u0_t)).toString(), Self, Self.commonStrings_CurrentDisplayableFactory_t.UPDATE)
                 Self.setUsedRunnable(Self.runnable_CurrentDisplayableFactory_u0_t)
-            ElseIf ((DemoCanvas(Self.openGlReadydisplayable_CurrentDisplayableFactory) <> Null) Or (AllBinaryGameCanvas(Self.openGlReadydisplayable_CurrentDisplayableFactory) <> Null)) Or features_l.isDefault(OpenGLFeatureFactory_S.getInstance().OPENGL) Then
+            ElseIf ((jcast_CurrentDisplayableFactory_democanvas(Self.openGlReadydisplayable_CurrentDisplayableFactory) <> Null) Or (jcast_CurrentDisplayableFactory_allbinarygamecanvas(Self.openGlReadydisplayable_CurrentDisplayableFactory) <> Null)) Or features_l.isDefault(OpenGLFeatureFactory_S.getInstance().OPENGL) Then
                 PreLogUtil_S.put(stringMaker_l.append(commonSeps_l.SPACE).append(OpenGLFeatureFactory_S.getInstance().OPENGL.toString()).append(commonSeps_l.SPACE).append(Self.RUNNABLE_CurrentDisplayableFactory_u8_t).append(Self.stringUtil_CurrentDisplayableFactory_t.toString(Self.runnable_CurrentDisplayableFactory_u0_t)).toString(), Self, Self.commonStrings_CurrentDisplayableFactory_t.UPDATE)
                 Self.setUsedRunnable(Self.runnable_CurrentDisplayableFactory_u0_t)
             Else
@@ -153,4 +153,12 @@ Type CurrentDisplayableFactory_S
         Return CurrentDisplayableFactory_S.jc().instance
     End Function
 End Type
+
+Function jcast_CurrentDisplayableFactory_democanvas:DemoCanvas(o:Object)
+    Return DemoCanvas(o)
+End Function
+
+Function jcast_CurrentDisplayableFactory_allbinarygamecanvas:AllBinaryGameCanvas(o:Object)
+    Return AllBinaryGameCanvas(o)
+End Function
 

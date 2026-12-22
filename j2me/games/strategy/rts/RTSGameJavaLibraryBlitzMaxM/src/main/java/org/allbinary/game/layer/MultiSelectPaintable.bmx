@@ -57,7 +57,7 @@ Type MultiSelectPaintable Extends SelectionHudPaintable
             Local index:Int = Self.rootNameList_MultiSelectPaintable.size() - 1
             #jl2
             While index >= 0
-            Local rootName:String = String(Self.rootNameList_MultiSelectPaintable.get(index))
+            Local rootName:String = jcast_MultiSelectPaintable_string(Self.rootNameList_MultiSelectPaintable.get(index))
             stringBuffer.append(rootName)
             If index <> 0 Then
                 stringBuffer.append(COMMA_SEP)
@@ -76,7 +76,7 @@ Type MultiSelectPaintable Extends SelectionHudPaintable
 
     Method paint(graphics_l:Graphics)
         graphics_l.setColor(Self.backgroundColor_MultiSelectPaintable)
-        graphics_l.drawRect(Self.getX(), Self.y, Self.getWidth(), Self.getHeight())
+        Local jhaN78672:Int = Self.getX(); Local jhaN78694:Int = Self.getWidth(); graphics_l.drawRect(jhaN78672, Self.y, jhaN78694, Self.getHeight())
         graphics_l.setColor(Self.getColor())
         graphics_l.drawString(Self.TOTAL_MultiSelectPaintable, Self.textX, Self.y, 0)
         graphics_l.drawChars(Self.totalCharArray_MultiSelectPaintable, 0, Self.getPrimitiveLongUtil().getCurrentTotalDigits(), Self.textX + Self.totalWidth_MultiSelectPaintable, Self.y, 0)
@@ -98,4 +98,8 @@ Type MultiSelectPaintable_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_MultiSelectPaintable_string:String(o:Object)
+    Return String(o)
+End Function
 

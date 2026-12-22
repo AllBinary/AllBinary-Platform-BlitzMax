@@ -62,7 +62,7 @@ Type CustomGPoint_S
     
 
     Function getInstance:CustomGPoint(point:GPoint)
-        Return New CustomGPoint.jinit_CustomGPoint(point.getX(), point.getY(), point.getZ())
+        Local jhaN66111:Int = point.getX(); Local jhaN66127:Int = point.getY(); Return New CustomGPoint.jinit_CustomGPoint(jhaN66111, jhaN66127, point.getZ())
     End Function
     
 

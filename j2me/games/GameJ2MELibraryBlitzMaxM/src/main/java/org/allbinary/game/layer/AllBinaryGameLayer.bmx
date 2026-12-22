@@ -79,7 +79,7 @@ Type AllBinaryGameLayer Extends AllBinaryLayer Implements ViewPositionEventListe
         Local viewX:Int = viewPosition.getX()
         Local viewY:Int = viewPosition.getY()
         Self.basicSetColorUtil.setBasicColorP(graphics_l, Self.RED)
-        graphics_l.drawRect(viewX, viewY, Self.getWidth(), Self.getHeight())
+        Local jhaN73315:Int = Self.getWidth(); graphics_l.drawRect(viewX, viewY, jhaN73315, Self.getHeight())
     End Method
     
 

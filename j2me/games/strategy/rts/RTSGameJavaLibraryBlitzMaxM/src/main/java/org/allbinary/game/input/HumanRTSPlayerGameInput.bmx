@@ -46,7 +46,7 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
         Self.jfields_HumanRTSPlayerGameInput()
         Self.touchButtonsBuilderFactory_HumanRTSPlayerGameInput_t = touchButtonsBuilderFactory_l
         Local basicColorFactory_l:BasicColorFactory = BasicColorFactory_S.getInstance()
-        Self.notYoursGameNotificationEvent_HumanRTSPlayerGameInput = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().NOT_YOURS, SmallIntegerSingletonFactory_S.getInstance().getAt(2), basicColorFactory_l.PINK, BooleanFactory_S.getInstance().FALSE_)
+        Local jhaN98412:String = RTSGameStrings_S.getInstance().NOT_YOURS; Local jhaN98436:JInteger = SmallIntegerSingletonFactory_S.getInstance().getAt(2); Self.notYoursGameNotificationEvent_HumanRTSPlayerGameInput = New GameNotificationEvent.jinit_GameNotificationEvent(Self, jhaN98412, jhaN98436, basicColorFactory_l.PINK, BooleanFactory_S.getInstance().FALSE_)
         BasicMotionGesturesHandler_S.getInstance().addListenerInterface(Self)
         Return Self
     End Method
@@ -66,17 +66,17 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
         If motionGestureInput_l = Self.PRESSED_HumanRTSPlayerGameInput Then
             Local point:GPoint = motionGestureEvent_l.getCurrentPoint()
             If Self.getRtsPlayerLayerInterface().getCurrentScrollSelectionForm().isInForm(point) Then
-                Self.isDragging_HumanRTSPlayerGameInput = rtsFormInput_l.processSticky(Self.getSelectedRtsLayer(), Self.getRtsPlayerLayerInterface(), layerManager, point)
+                Local jhaN99876:CollidableDestroyableDamageableLayer = Self.getSelectedRtsLayer(); Self.isDragging_HumanRTSPlayerGameInput = rtsFormInput_l.processSticky(jhaN99876, Self.getRtsPlayerLayerInterface(), layerManager, point)
             End If
         ElseIf motionGestureInput_l = Self.RELEASED_HumanRTSPlayerGameInput Then
             Local point:GPoint = motionGestureEvent_l.getCurrentPoint()
             If Self.getRtsPlayerLayerInterface().getCurrentScrollSelectionForm().isInForm(point) Then
-                rtsFormInput_l.processAtPoint(Self.getSelectedRtsLayer(), Self.getRtsPlayerLayerInterface(), layerManager, point)
+                Local jhaN99587:CollidableDestroyableDamageableLayer = Self.getSelectedRtsLayer(); rtsFormInput_l.processAtPoint(jhaN99587, Self.getRtsPlayerLayerInterface(), layerManager, point)
             ElseIf rtsFormInput_l.isStickyItemSelected() Then
                 Local previousRtsFormInput:RTSFormInput = rtsFormInput_l
                 Self.select_(motionGestureEvent_l)
                 Self.getSelectedBuildingPlayerGameInput().selectAllPreselected()
-                previousRtsFormInput.processAtPoint(Self.getSelectedRtsLayer(), Self.getRtsPlayerLayerInterface(), layerManager, point)
+                Local jhaN99495:CollidableDestroyableDamageableLayer = Self.getSelectedRtsLayer(); previousRtsFormInput.processAtPoint(jhaN99495, Self.getRtsPlayerLayerInterface(), layerManager, point)
                 Self.getSelectedBuildingPlayerGameInput().deselectAllPreselected()
             Else
                 Self.select_(motionGestureEvent_l)
@@ -130,7 +130,7 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
             stringBuffer.append(Self.SPACE)
             stringBuffer.appendint((viewPosition.getY() + rtsLayer_l.getHalfHeight()))
             Self.logUtil_t.putF(stringBuffer.toString(), Self, Self.METHOD__t)
-            If Self.rectangleCollisionUtil_HumanRTSPlayerGameInput_t.isInside(rectX1, rectY1, rectX2, rectY2, viewPosition.getX() + rtsLayer_l.getHalfWidth(), viewPosition.getY() + rtsLayer_l.getHalfHeight()) Then
+            Local jhaN101669:Int = viewPosition.getX() + rtsLayer_l.getHalfWidth(); If Self.rectangleCollisionUtil_HumanRTSPlayerGameInput_t.isInside(rectX1, rectY1, rectX2, rectY2, jhaN101669, viewPosition.getY() + rtsLayer_l.getHalfHeight()) Then
                 Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(Self.ADDING).append(rtsLayer_l.getName()).toString(), Self, Self.METHOD__t)
                 rtsLayer_l.select_()
                 Self.getSelectedBuildingPlayerGameInput().addSelectedRTSLayer(rtsLayer_l)
@@ -142,7 +142,7 @@ Type HumanRTSPlayerGameInput Extends RTSPlayerGameInput Implements BaseMotionGes
         If gameLayer <> CollidableDestroyableDamageableLayer_S.getNullInstance() Then
             Local lastRTSLayer:RTSLayer = RTSLayer(gameLayer)
             If lastRTSLayer.getScrollSelectionForm() <> ScrollSelectionForm_S.getNullScrollSelectionForm() Then
-                Self.updateForm(lastRTSLayer.getScrollSelectionForm(), lastRTSLayer.getRTSFormInput())
+                Local jhaN102207:ScrollSelectionForm = lastRTSLayer.getScrollSelectionForm(); Self.updateForm(jhaN102207, lastRTSLayer.getRTSFormInput())
                 Self.setSelectedRtsLayer(lastRTSLayer)
             End If
         End If

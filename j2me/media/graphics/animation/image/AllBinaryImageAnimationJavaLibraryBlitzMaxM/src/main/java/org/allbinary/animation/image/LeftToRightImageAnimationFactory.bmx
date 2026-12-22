@@ -15,9 +15,9 @@ Type LeftToRightImageAnimationFactory Extends BaseImageAnimationFactory
         Local scaledImage:Image = Image(Self.animationFactoryImageScaleUtil_t.createImage(Self.getImage(), Self.animationFactoryInitializationVisitor_t.width, Self.animationFactoryInitializationVisitor_t.height, Self.scaleProperties_t.scaleWidth, Self.scaleProperties_t.scaleHeight))
         If (Self.animationFactoryInitializationVisitor_t.dx <> 0) Or (Self.animationFactoryInitializationVisitor_t.dy <> 0) Then
             Self.animationFactoryImageScaleUtil_t.processAdjust(Self)
-            Return New AdjustedLeftToRightImageAnimation.jinit_AdjustedLeftToRightImageAnimation(scaledImage, Self.getSequenceArray(), Self.animationFactoryInitializationVisitor_t.dx, Self.animationFactoryInitializationVisitor_t.dy, Self.animationBehaviorFactory_t.getOrCreateInstance())
+            Local jhaN72480:Int[] = Self.getSequenceArray(); Return New AdjustedLeftToRightImageAnimation.jinit_AdjustedLeftToRightImageAnimation(scaledImage, jhaN72480, Self.animationFactoryInitializationVisitor_t.dx, Self.animationFactoryInitializationVisitor_t.dy, Self.animationBehaviorFactory_t.getOrCreateInstance())
         Else
-            Return New LeftToRightImageAnimation.jinit_LeftToRightImageAnimation(scaledImage, Self.getSequenceArray(), Self.animationBehaviorFactory_t.getOrCreateInstance())
+            Local jhaN72387:Int[] = Self.getSequenceArray(); Return New LeftToRightImageAnimation.jinit_LeftToRightImageAnimation(scaledImage, jhaN72387, Self.animationBehaviorFactory_t.getOrCreateInstance())
         End If
         Return Null
     End Method

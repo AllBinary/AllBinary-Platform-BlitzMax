@@ -27,13 +27,13 @@ Type BasicGeographicMap Extends SimpleGeographicMap Implements GeographicMapInte
     Method getCellPosition:GeographicMapCellPosition(direction:Int, oldGeographicMapCellPosition:GeographicMapCellPosition)
         Select direction
         Case 0
-                Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(oldGeographicMapCellPosition.getColumn() - 1, oldGeographicMapCellPosition.getRow())
+                Local jhaN69902:Int = oldGeographicMapCellPosition.getColumn() - 1; Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(jhaN69902, oldGeographicMapCellPosition.getRow())
         Case 1
-                Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(oldGeographicMapCellPosition.getColumn() + 1, oldGeographicMapCellPosition.getRow())
+                Local jhaN69985:Int = oldGeographicMapCellPosition.getColumn() + 1; Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(jhaN69985, oldGeographicMapCellPosition.getRow())
         Case 2
-                Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() - 1)
+                Local jhaN70068:Int = oldGeographicMapCellPosition.getColumn(); Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(jhaN70068, oldGeographicMapCellPosition.getRow() - 1)
         Case 3
-                Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() + 1)
+                Local jhaN70151:Int = oldGeographicMapCellPosition.getColumn(); Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(jhaN70151, oldGeographicMapCellPosition.getRow() + 1)
         Default
                 Throw New Exception.jinit_Exception("Only Four Directions")
         End Select
@@ -45,58 +45,58 @@ Type BasicGeographicMap Extends SimpleGeographicMap Implements GeographicMapInte
         Select direction
         Case 0
                 If (oldGeographicMapCellPosition.getColumn() - 1) >= 0 Then
-                    Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(oldGeographicMapCellPosition.getColumn() - 1, oldGeographicMapCellPosition.getRow())
+                    Local jhaN70442:Int = oldGeographicMapCellPosition.getColumn() - 1; Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(jhaN70442, oldGeographicMapCellPosition.getRow())
                 Else
                     Return SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION
                 End If
                 If (oldGeographicMapCellPosition.getColumn() + 1) < Self.getAllBinaryTiledLayer().getColumns() Then
-                    Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(oldGeographicMapCellPosition.getColumn() + 1, oldGeographicMapCellPosition.getRow())
+                    Local jhaN70612:Int = oldGeographicMapCellPosition.getColumn() + 1; Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(jhaN70612, oldGeographicMapCellPosition.getRow())
                 Else
                     Return SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION
                 End If
                 If (oldGeographicMapCellPosition.getRow() - 1) >= 0 Then
-                    Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() - 1)
+                    Local jhaN70767:Int = oldGeographicMapCellPosition.getColumn(); Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(jhaN70767, oldGeographicMapCellPosition.getRow() - 1)
                 Else
                     Return SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION
                 End If
                 If (oldGeographicMapCellPosition.getRow() + 1) < Self.getAllBinaryTiledLayer().getRows() Then
-                    Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() + 1)
+                    Local jhaN70937:Int = oldGeographicMapCellPosition.getColumn(); Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(jhaN70937, oldGeographicMapCellPosition.getRow() + 1)
                 Else
                     Return SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION
                 End If
                 Return SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION
         Case 1
                 If (oldGeographicMapCellPosition.getColumn() + 1) < Self.getAllBinaryTiledLayer().getColumns() Then
-                    Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(oldGeographicMapCellPosition.getColumn() + 1, oldGeographicMapCellPosition.getRow())
+                    Local jhaN70612:Int = oldGeographicMapCellPosition.getColumn() + 1; Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(jhaN70612, oldGeographicMapCellPosition.getRow())
                 Else
                     Return SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION
                 End If
                 If (oldGeographicMapCellPosition.getRow() - 1) >= 0 Then
-                    Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() - 1)
+                    Local jhaN70767:Int = oldGeographicMapCellPosition.getColumn(); Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(jhaN70767, oldGeographicMapCellPosition.getRow() - 1)
                 Else
                     Return SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION
                 End If
                 If (oldGeographicMapCellPosition.getRow() + 1) < Self.getAllBinaryTiledLayer().getRows() Then
-                    Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() + 1)
+                    Local jhaN70937:Int = oldGeographicMapCellPosition.getColumn(); Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(jhaN70937, oldGeographicMapCellPosition.getRow() + 1)
                 Else
                     Return SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION
                 End If
                 Return SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION
         Case 2
                 If (oldGeographicMapCellPosition.getRow() - 1) >= 0 Then
-                    Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() - 1)
+                    Local jhaN70767:Int = oldGeographicMapCellPosition.getColumn(); Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(jhaN70767, oldGeographicMapCellPosition.getRow() - 1)
                 Else
                     Return SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION
                 End If
                 If (oldGeographicMapCellPosition.getRow() + 1) < Self.getAllBinaryTiledLayer().getRows() Then
-                    Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() + 1)
+                    Local jhaN70937:Int = oldGeographicMapCellPosition.getColumn(); Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(jhaN70937, oldGeographicMapCellPosition.getRow() + 1)
                 Else
                     Return SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION
                 End If
                 Return SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION
         Case 3
                 If (oldGeographicMapCellPosition.getRow() + 1) < Self.getAllBinaryTiledLayer().getRows() Then
-                    Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(oldGeographicMapCellPosition.getColumn(), oldGeographicMapCellPosition.getRow() + 1)
+                    Local jhaN70937:Int = oldGeographicMapCellPosition.getColumn(); Return Self.geographicMapCellPositionFactory_BasicGeographicMap.getAt(jhaN70937, oldGeographicMapCellPosition.getRow() + 1)
                 Else
                     Return SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION
                 End If

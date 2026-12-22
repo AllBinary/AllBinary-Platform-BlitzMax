@@ -26,7 +26,7 @@ Type AssignWaypointsUtil Extends JObject
                 Local index:Int = list.size() - 1
                 #jl1
                 While index >= 0
-                Local ownedWaypointLayer:RTSLayer = RTSLayer(list.get(index))
+                Local ownedWaypointLayer:RTSLayer = jcast_AssignWaypointsUtil_rtslayer(list.get(index))
                 Self.WAYPOINT_EVENT_AssignWaypointsUtil.setRtsLayer(ownedWaypointLayer)
                 unitWaypointBehavior_l.onWaypointEvent(Self.WAYPOINT_EVENT_AssignWaypointsUtil)
                     index :- 1
@@ -65,4 +65,8 @@ Type AssignWaypointsUtil_S
         Return AssignWaypointsUtil_S.jc().instance
     End Function
 End Type
+
+Function jcast_AssignWaypointsUtil_rtslayer:RTSLayer(o:Object)
+    Return RTSLayer(o)
+End Function
 

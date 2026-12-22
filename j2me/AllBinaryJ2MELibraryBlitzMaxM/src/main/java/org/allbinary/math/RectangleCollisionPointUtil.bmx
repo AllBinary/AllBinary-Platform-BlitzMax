@@ -33,7 +33,7 @@ Type RectangleCollisionPointUtil_S
             #jl1
             While JR.preAddI(index, -1) >= 0
             point = GPoint(list.objectArray[index])
-            If (Not rectangleCollisionUtil_l.isInside(rectX1, rectY1, rectX2, rectY2, point.getX(), point.getY())) Then
+            Local jhaN66609:Int = point.getX(); If (Not rectangleCollisionUtil_l.isInside(rectX1, rectY1, rectX2, rectY2, jhaN66609, point.getY())) Then
                 Return False
             End If
             Wend
@@ -50,7 +50,7 @@ Type RectangleCollisionPointUtil_S
             #jl2
             While JR.preAddI(index, -1) >= 0
             point = GPoint(list.objectArray[index])
-            If (Not rectangleCollisionUtil_l.isInside(rectX1, rectY1, rectX2, rectY2, point.getX() * xCellSize, point.getY() * yCellSize)) Then
+            Local jhaN67031:Int = point.getX() * xCellSize; If (Not rectangleCollisionUtil_l.isInside(rectX1, rectY1, rectX2, rectY2, jhaN67031, point.getY() * yCellSize)) Then
                 Return False
             End If
             Wend

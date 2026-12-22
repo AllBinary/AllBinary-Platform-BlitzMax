@@ -46,7 +46,7 @@ Type BottomToTopImageAnimation Extends ImageSegmentAnimation
     
 
     Method paintXY(graphics_l:Graphics, x:Int, y:Int)
-        graphics_l.drawRegion(Self.getImage(), Self.getStartX(), Self.startHeight_BottomToTopImageAnimation, Self.getDrawWidth(), Self.currentHeight_BottomToTopImageAnimation, Sprite_S.jc().TRANS_NONE, x, y + Self.startHeight_BottomToTopImageAnimation, Self.anchor_BottomToTopImageAnimation)
+        Local jhaN73525:Image = Self.getImage(); Local jhaN73536:Int = Self.getStartX(); graphics_l.drawRegion(jhaN73525, jhaN73536, Self.startHeight_BottomToTopImageAnimation, Self.getDrawWidth(), Self.currentHeight_BottomToTopImageAnimation, Sprite_S.jc().TRANS_NONE, x, y + Self.startHeight_BottomToTopImageAnimation, Self.anchor_BottomToTopImageAnimation)
     End Method
 End Type
 

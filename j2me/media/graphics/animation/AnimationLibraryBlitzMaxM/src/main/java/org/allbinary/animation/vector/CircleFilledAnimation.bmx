@@ -21,7 +21,7 @@ Type CircleFilledAnimation Extends Animation Implements ColorCompositeInterface
     
 
     Method paintXY(graphics_l:Graphics, x:Int, y:Int)
-        Self.basicSetColorUtil.setBasicColorP3(graphics_l, Self.getBasicColorP(), Self.getColor())
+        Local jhaN67563:BasicColor = Self.getBasicColorP(); Self.basicSetColorUtil.setBasicColorP3(graphics_l, jhaN67563, Self.getColor())
         graphics_l.fillRect(x, y, Self.width_CircleFilledAnimation, Self.height_CircleFilledAnimation)
     End Method
     

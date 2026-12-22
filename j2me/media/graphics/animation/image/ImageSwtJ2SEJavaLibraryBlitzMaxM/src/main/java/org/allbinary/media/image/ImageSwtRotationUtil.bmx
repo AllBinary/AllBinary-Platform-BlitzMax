@@ -102,7 +102,7 @@ Type ImageSwtRotationUtil Extends JObject
             End If
             nextBufferedImage = bufferedImageArray[index]
             imageData_l = nextBufferedImage.getImageData()
-            gc_l.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, imageData_l.width * columnIndex, imageData_l.height * rowIndex, imageData_l.width, imageData_l.height)
+            Local jhaN77932:Int = bufferedImage.getBounds().width; gc_l.drawImage(bufferedImage, 0, 0, jhaN77932, bufferedImage.getBounds().height, imageData_l.width * columnIndex, imageData_l.height * rowIndex, imageData_l.width, imageData_l.height)
             columnIndex :+ 1
                 index :+ 1
             Wend

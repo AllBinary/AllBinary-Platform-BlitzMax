@@ -72,6 +72,17 @@
 
             <optional>true</optional>
         </dependency>
+        <!-- BlitzMax integration s5: OpenGLESJavaLibraryBlitzMax's OpenGLUtil uses OpenGLImageCache, which its optional
+             ImageCacheOpenGLESJavaLibraryBlitzMax provides (optional dependencies are not transitive) -->
+        <dependency>
+            <groupId>org.allbinary</groupId>
+            <artifactId>ImageCacheOpenGLESJavaLibraryBlitzMax</artifactId>
+            <!-- AllBinary Platform Version Start -->
+            <version>1.0.0-SNAPSHOT</version>
+            <!-- AllBinary Platform Version End -->
+
+            <optional>true</optional>
+        </dependency>
         <dependency>
             <groupId>org.allbinary</groupId>
             <artifactId>OpenGLESNullImageJavaLibraryBlitzMax</artifactId>

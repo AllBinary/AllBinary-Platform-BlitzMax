@@ -53,7 +53,7 @@ Type VisibleCellPositionsSingleton Extends JObject Implements BuildingEventListe
     
 
     Method onMoveEvent(scrollMapEvent_l:ScrollMapEvent)
-        Self.move(scrollMapEvent_l.getDx(), scrollMapEvent_l.getDy())
+        Local jhaN71005:Int = scrollMapEvent_l.getDx(); Self.move(jhaN71005, scrollMapEvent_l.getDy())
     End Method
     
 

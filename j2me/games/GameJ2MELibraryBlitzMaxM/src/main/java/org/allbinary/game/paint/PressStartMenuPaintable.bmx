@@ -60,7 +60,7 @@ Type PressStartMenuPaintable Extends Paintable Implements UpdateMyFontInterface
         End If
         If Self.isFlash() Then
             Self.myFontProcessor_PressStartMenuPaintable_t.process(graphics_l)
-            graphics_l.drawString(Self.startString_PressStartMenuPaintable, Self.displayInfo_PressStartMenuPaintable.getLastHalfWidth() - Self.beginWidth_PressStartMenuPaintable, Self.displayInfo_PressStartMenuPaintable.getLastHeight() - Self.line_PressStartMenuPaintable, Self.anchor_PressStartMenuPaintable)
+            Local jhaN70850:Int = Self.displayInfo_PressStartMenuPaintable.getLastHalfWidth() - Self.beginWidth_PressStartMenuPaintable; graphics_l.drawString(Self.startString_PressStartMenuPaintable, jhaN70850, Self.displayInfo_PressStartMenuPaintable.getLastHeight() - Self.line_PressStartMenuPaintable, Self.anchor_PressStartMenuPaintable)
         End If
     End Method
     

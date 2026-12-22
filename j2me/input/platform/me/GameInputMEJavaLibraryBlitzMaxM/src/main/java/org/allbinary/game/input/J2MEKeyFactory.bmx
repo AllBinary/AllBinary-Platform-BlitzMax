@@ -31,7 +31,7 @@ Type J2MEKeyFactory Extends JObject
     
 
     Method isSubmission:Int(input_l:Input)
-        If input_l = Self.gameKeyFactory_J2MEKeyFactory_t.FIRE Then
+        If Object(input_l) = Object(Self.gameKeyFactory_J2MEKeyFactory_t.FIRE) Then
             Return True
         End If
         Return False
@@ -39,7 +39,7 @@ Type J2MEKeyFactory Extends JObject
     
 
     Method isDelete:Int(input_l:Input)
-        If input_l = Self.gameKeyFactory_J2MEKeyFactory_t.GAME_D Then
+        If Object(input_l) = Object(Self.gameKeyFactory_J2MEKeyFactory_t.GAME_D) Then
             Return True
         End If
         Return False
@@ -52,7 +52,7 @@ Type J2MEKeyFactory Extends JObject
     
 
     Method isUp:Int(input_l:Input)
-        If input_l = Self.gameKeyFactory_J2MEKeyFactory_t.UP Then
+        If Object(input_l) = Object(Self.gameKeyFactory_J2MEKeyFactory_t.UP) Then
             Return True
         End If
         Return False
@@ -60,7 +60,7 @@ Type J2MEKeyFactory Extends JObject
     
 
     Method isDown:Int(input_l:Input)
-        If input_l = Self.gameKeyFactory_J2MEKeyFactory_t.DOWN Then
+        If Object(input_l) = Object(Self.gameKeyFactory_J2MEKeyFactory_t.DOWN) Then
             Return True
         End If
         Return False
@@ -68,7 +68,7 @@ Type J2MEKeyFactory Extends JObject
     
 
     Method isLeft:Int(input_l:Input)
-        If input_l = Self.gameKeyFactory_J2MEKeyFactory_t.LEFT Then
+        If Object(input_l) = Object(Self.gameKeyFactory_J2MEKeyFactory_t.LEFT) Then
             Return True
         End If
         Return False
@@ -76,7 +76,7 @@ Type J2MEKeyFactory Extends JObject
     
 
     Method isRight:Int(input_l:Input)
-        If input_l = Self.gameKeyFactory_J2MEKeyFactory_t.RIGHT Then
+        If Object(input_l) = Object(Self.gameKeyFactory_J2MEKeyFactory_t.RIGHT) Then
             Return True
         End If
         Return False
@@ -84,7 +84,7 @@ Type J2MEKeyFactory Extends JObject
     
 
     Method isEnter:Int(input_l:Input)
-        If input_l = Self.gameKeyFactory_J2MEKeyFactory_t.FIRE Then
+        If Object(input_l) = Object(Self.gameKeyFactory_J2MEKeyFactory_t.FIRE) Then
             Return True
         End If
         Return False

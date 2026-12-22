@@ -29,7 +29,7 @@ Type LayerInterfaceFactory Extends JObject
         Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
         Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(Self.HASHTABLE_LABEL_LayerInterfaceFactory).append(StringUtil_S.getInstance().toString(hashtable)).toString(), Self, commonStrings_l.GET_INSTANCE)
         Local typeInteger:JInteger = JInteger(hashtable.get(ABLayer_S.jc().ID))
-        Local layerInterfaceFactoryInterface_l:LayerInterfaceFactoryInterface = LayerInterfaceFactoryInterface(Self.list_LayerInterfaceFactory_t.objectArray[typeInteger.intValue() - 1])
+        Local layerInterfaceFactoryInterface_l:LayerInterfaceFactoryInterface = LayerInterfaceFactoryInterface(JR.agetO(Self.list_LayerInterfaceFactory_t.objectArray, typeInteger.intValue() - 1))
         Return layerInterfaceFactoryInterface_l.getNextInstance(hashtable, x, y, z)
     End Method
     

@@ -42,7 +42,7 @@ Type OpenGLUtil Extends JObject
         Try
             If (Not Self.created_OpenGLUtil) Then
                 Self.created_OpenGLUtil = True
-                PreLogUtil_S.put(CommonLabels_S.getInstance().START_LABEL + OpenGLCapabilities_S.getInstance().toString(), Self, Self.renderStrings_OpenGLUtil.ON_SURFACE_CREATED)
+                Local jhaN87524:String = CommonLabels_S.getInstance().START_LABEL; PreLogUtil_S.put(jhaN87524 + OpenGLCapabilities_S.getInstance().toString(), Self, Self.renderStrings_OpenGLUtil.ON_SURFACE_CREATED)
             End If
         Catch e:Exception
             Self.logUtil_t.put(Self.commonStrings_OpenGLUtil_t.EXCEPTION_t, Self, Self.renderStrings_OpenGLUtil.ON_SURFACE_CREATED, e)

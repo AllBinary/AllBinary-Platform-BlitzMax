@@ -29,7 +29,7 @@ Type SensorGameUpdateProcessor Extends JObject
     
 
     Method isAnySensor:Int()
-        If Self.inputSensor_SensorGameUpdateProcessor = NoAllBinarySensor_S.getInstance() Then
+        If Object(Self.inputSensor_SensorGameUpdateProcessor) = Object(NoAllBinarySensor_S.getInstance()) Then
             Return False
         Else
             Return True

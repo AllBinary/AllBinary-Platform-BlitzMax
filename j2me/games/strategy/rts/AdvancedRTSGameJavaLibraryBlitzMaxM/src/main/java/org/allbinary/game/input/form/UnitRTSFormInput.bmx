@@ -11,8 +11,8 @@ Type UnitRTSFormInput Extends RTSFormInput
         Self.jinit_RTSFormInput(groupInterface)
         Local smallIntegerSingletonFactory_l:SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_S.getInstance()
         Local basicColorFactory_l:BasicColorFactory = BasicColorFactory_S.getInstance()
-        Self.noMoneyGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().NO_MONEY, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
-        Self.newUnitGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().NEW_UNIT, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
+        Local jhaN86915:String = RTSGameStrings_S.getInstance().NO_MONEY; Local jhaN86939:JInteger = smallIntegerSingletonFactory_l.getAt(2); Self.noMoneyGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, jhaN86915, jhaN86939, basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
+        Local jhaN87040:String = RTSGameStrings_S.getInstance().NEW_UNIT; Local jhaN87064:JInteger = smallIntegerSingletonFactory_l.getAt(2); Self.newUnitGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, jhaN87040, jhaN87064, basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
         Self.getHashtable().put(WorkWaypoint_S.jc().ID, smallIntegerSingletonFactory_l.getAt(50))
         Return Self
     End Method
@@ -29,7 +29,7 @@ Type UnitRTSFormInput Extends RTSFormInput
 
     Method processGameSpecific(associatedRtsLayer:CollidableDestroyableDamageableLayer, rtsPlayerLayerInterface_l:RTSPlayerLayerInterface, layerManager:AllBinaryLayerManager, item:ABCustomItem, itemIndex:Int)
         Super.process(layerManager)
-        Local associatedRtsLayer2:RTSLayer = RTSLayer(associatedRtsLayer)
+        Local associatedRtsLayer2:RTSLayer = jcast_UnitRTSFormInput_rtslayer(associatedRtsLayer)
         Local geographicMapCellPositionArea:GeographicMapCellPositionAreaBase = associatedRtsLayer2.geographicMapCellPositionAreaBase_t
         Local geographicMapCellPosition_l:GeographicMapCellPosition = geographicMapCellPositionArea.getNextSurroundingGeographicMapCellPosition()
         Self.getHashtable().put(ABLayer_S.jc().ID, associatedRtsLayer)
@@ -38,16 +38,16 @@ Type UnitRTSFormInput Extends RTSFormInput
             Self.newUnconstructedRTSLayerInterfaceArray[itemIndex] = Self.getInstance(layerManager, item, geographicMapCellPosition_l)
         Else
             Local selectedCellPoint:GPoint = geographicMapCellPosition_l.getPoint()
-            Local positionedLayer:RTSLayer = RTSLayer(Self.newUnconstructedRTSLayerInterfaceArray[itemIndex])
-            positionedLayer.setPosition(selectedCellPoint.getX(), selectedCellPoint.getY(), positionedLayer.getZP())
+            Local positionedLayer:RTSLayer = jcast_UnitRTSFormInput_rtslayer(Self.newUnconstructedRTSLayerInterfaceArray[itemIndex])
+            Local jhaN88042:Int = selectedCellPoint.getX(); Local jhaN88058:Int = selectedCellPoint.getY(); positionedLayer.setPosition(jhaN88042, jhaN88058, positionedLayer.getZP())
             Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(positionedLayer.allBinaryGameLayerManagerP)
             Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
             positionedLayer.geographicMapCellPositionAreaBase_t.update(geographicMapInterface)
         End If
         Local cellPoint:GPoint = geographicMapCellPosition_l.getMidPoint()
-        Local rtsLayer_l:RTSLayer = RTSLayer(Self.newUnconstructedRTSLayerInterfaceArray[itemIndex])
-        rtsLayer_l.setPosition(cellPoint.getX() - rtsLayer_l.getHalfWidth(), cellPoint.getY() - rtsLayer_l.getHalfHeight(), rtsLayer_l.getZP())
-        Self.attemptBuild(associatedRtsLayer2, rtsPlayerLayerInterface_l, layerManager, RTSLayer(rtsLayer_l), itemIndex)
+        Local rtsLayer_l:RTSLayer = jcast_UnitRTSFormInput_rtslayer(Self.newUnconstructedRTSLayerInterfaceArray[itemIndex])
+        Local jhaN88475:Int = cellPoint.getX() - rtsLayer_l.getHalfWidth(); Local jhaN88512:Int = cellPoint.getY() - rtsLayer_l.getHalfHeight(); rtsLayer_l.setPosition(jhaN88475, jhaN88512, rtsLayer_l.getZP())
+        Self.attemptBuild(associatedRtsLayer2, rtsPlayerLayerInterface_l, layerManager, jcast_UnitRTSFormInput_rtslayer(rtsLayer_l), itemIndex)
     End Method
     
 
@@ -100,4 +100,8 @@ Type UnitRTSFormInput_S
         Self.DECAL_ID = SmallIntegerSingletonFactory_S.getInstance().getAt(23)
     End Method
 End Type
+
+Function jcast_UnitRTSFormInput_rtslayer:RTSLayer(o:Object)
+    Return RTSLayer(o)
+End Function
 

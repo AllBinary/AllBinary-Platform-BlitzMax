@@ -268,7 +268,7 @@ Type GeographicMapCellHistory Extends JObject Implements UpdateMyFontInterface
                 geographicMapCellPosition_l = GeographicMapCellPosition(Self.list_GeographicMapCellHistory_t.get(index))
                 isCellVisitedBoolean = JBoolean(localVisitedList.get(index))
                 If (Not isCellVisitedBoolean.booleanValue()) Then
-                    Self.paintNotVisitedRelativeToPoint(graphics_l, geographicMapInterface.getAllBinaryTiledLayer(), geographicMapCellPosition_l.getPoint())
+                    Local jhaN78541:AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer(); Self.paintNotVisitedRelativeToPoint(graphics_l, jhaN78541, geographicMapCellPosition_l.getPoint())
                 End If
                 Wend
             End If

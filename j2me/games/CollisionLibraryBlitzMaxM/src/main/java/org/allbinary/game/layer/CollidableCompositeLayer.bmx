@@ -76,7 +76,7 @@ Type CollidableCompositeLayer_S
 
     Function getNullInstance:CollidableCompositeLayer()
         If CollidableCompositeLayer_S.jc().NULL_COLLIDABLE_COMPOSITE_LAYER = NullUtil_S.getInstance().NULL_OBJECT Then
-            CollidableCompositeLayer_S.jc().NULL_COLLIDABLE_COMPOSITE_LAYER = New CollidableCompositeLayer.jinit_CollidableCompositeLayer(StringUtil_S.getInstance().EMPTY_STRING, RectangleFactory_S.jc().SINGLETON, ViewPositionBase_S.jc().NULL_VIEW_POSITION, CollidableNeverCollideBehaviorFactory_S.getInstance())
+            Local jhaN70509:String = StringUtil_S.getInstance().EMPTY_STRING; CollidableCompositeLayer_S.jc().NULL_COLLIDABLE_COMPOSITE_LAYER = New CollidableCompositeLayer.jinit_CollidableCompositeLayer(jhaN70509, RectangleFactory_S.jc().SINGLETON, ViewPositionBase_S.jc().NULL_VIEW_POSITION, CollidableNeverCollideBehaviorFactory_S.getInstance())
         End If
         Return CollidableCompositeLayer(CollidableCompositeLayer_S.jc().NULL_COLLIDABLE_COMPOSITE_LAYER)
     End Function

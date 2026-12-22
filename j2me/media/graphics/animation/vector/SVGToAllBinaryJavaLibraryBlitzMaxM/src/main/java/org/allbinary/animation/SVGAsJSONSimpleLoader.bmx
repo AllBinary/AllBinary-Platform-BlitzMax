@@ -118,8 +118,8 @@ Type SVGAsJSONSimpleLoader Extends JObject
     
 
     Method addLine(pointVector:BasicArrayList, line:JSONObject)
-        Self.addPoint(pointVector, Self.readInt(line, Self.KEY_X1_SVGAsJSONSimpleLoader), Self.readInt(line, Self.KEY_Y1_SVGAsJSONSimpleLoader))
-        Self.addPoint(pointVector, Self.readInt(line, Self.KEY_X2_SVGAsJSONSimpleLoader), Self.readInt(line, Self.KEY_Y2_SVGAsJSONSimpleLoader))
+        Local jhaN72728:Int = Self.readInt(line, Self.KEY_X1_SVGAsJSONSimpleLoader); Self.addPoint(pointVector, jhaN72728, Self.readInt(line, Self.KEY_Y1_SVGAsJSONSimpleLoader))
+        Local jhaN72814:Int = Self.readInt(line, Self.KEY_X2_SVGAsJSONSimpleLoader); Self.addPoint(pointVector, jhaN72814, Self.readInt(line, Self.KEY_Y2_SVGAsJSONSimpleLoader))
         Self.addSeparator(pointVector)
     End Method
     

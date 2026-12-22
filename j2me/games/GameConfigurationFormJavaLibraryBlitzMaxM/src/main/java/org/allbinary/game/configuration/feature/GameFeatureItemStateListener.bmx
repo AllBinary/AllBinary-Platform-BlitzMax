@@ -34,12 +34,12 @@ Type GameFeatureItemStateListener Extends JObject Implements ItemStateListener
             Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(CommonLabels_S.getInstance().ITEM_LABEL).append(itemLabel).toString(), Self, "itemStateChanged")
             If (GameConfigurationGauge(item_l) <> Null) Then
                 GameConfigurationUtil_S.getInstance().change(Self.gameOptionsForm_GameFeatureItemStateListener_t, GameConfigurationGauge(item_l))
-            ElseIf (ChoiceGroup(item_l) <> Null) Then
+            ElseIf (jcast_GameFeatureItemStateListener_choicegroup(item_l) <> Null) Then
                 Local gameFeatureUtil_l:GameFeatureUtil = GameFeatureUtil_S.getInstance()
                 If gameFeatureUtil_l.isExclusive(itemLabel) Then
-                    gameFeatureUtil_l.updateExclusiveForChoiceGroup(ChoiceGroup(item_l))
+                    gameFeatureUtil_l.updateExclusiveForChoiceGroup(jcast_GameFeatureItemStateListener_choicegroup(item_l))
                 Else
-                    gameFeatureUtil_l.updateMultiple(ChoiceGroup(item_l))
+                    gameFeatureUtil_l.updateMultiple(jcast_GameFeatureItemStateListener_choicegroup(item_l))
                 End If
             End If
         Catch e:Exception
@@ -72,4 +72,8 @@ Type GameFeatureItemStateListener_S
         End If
     End Function
 End Type
+
+Function jcast_GameFeatureItemStateListener_choicegroup:ChoiceGroup(o:Object)
+    Return ChoiceGroup(o)
+End Function
 

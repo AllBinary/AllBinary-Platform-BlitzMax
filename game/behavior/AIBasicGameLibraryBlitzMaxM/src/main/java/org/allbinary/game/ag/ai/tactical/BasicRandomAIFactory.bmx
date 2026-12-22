@@ -10,11 +10,11 @@ Type BasicRandomAIFactory Extends JObject Implements ArtificialIntelligenceInter
     
 
     Method getInstance:ArtificialIntelligenceInterface(hashtable:ABHashtable, ownerLayerInterface:AllBinaryLayer, gameInput_l:GameInput)
-        Local visitor_l:Visitor = Visitor(hashtable.get(BasicAI_S.jc().AI_VISITOR))
+        Local visitor_l:Visitor = jcast_BasicRandomAIFactory_visitor(hashtable.get(BasicAI_S.jc().AI_VISITOR))
         If visitor_l = Null Then
             Throw New Exception.jinit_Exception("No Visitor Provided")
         End If
-        Local inputProbability_l:InputProbability = InputProbability(hashtable.get(InputProbability_S.jc().INPUT_PROBABILITY))
+        Local inputProbability_l:InputProbability = jcast_BasicRandomAIFactory_inputprobability(hashtable.get(InputProbability_S.jc().INPUT_PROBABILITY))
         Return New BasicRandomAI.jinit_BasicRandomAI(ownerLayerInterface, gameInput_l, inputProbability_l, visitor_l)
     End Method
 End Type
@@ -33,4 +33,12 @@ Type BasicRandomAIFactory_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_BasicRandomAIFactory_visitor:Visitor(o:Object)
+    Return Visitor(o)
+End Function
+
+Function jcast_BasicRandomAIFactory_inputprobability:InputProbability(o:Object)
+    Return InputProbability(o)
+End Function
 

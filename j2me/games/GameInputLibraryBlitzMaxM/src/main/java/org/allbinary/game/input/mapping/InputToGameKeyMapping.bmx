@@ -51,7 +51,7 @@ Type InputToGameKeyMapping Extends InputMapping
             #jl2
             While index >= 0
             Local input_l:Input = inputToGameKeyMapping_l.getInstance(index)
-            If input_l <> Self.gameKeyFactory_InputToGameKeyMapping_t.NONE Then
+            If Object(input_l) <> Object(Self.gameKeyFactory_InputToGameKeyMapping_t.NONE) Then
                 Self.addAll(input_l, inputToGameKeyMapping_l.getMappedInput(input_l))
             End If
                 index :- 1
@@ -128,7 +128,7 @@ Type InputToGameKeyMapping Extends InputMapping
                 Self.platformToGameKeyMapping_InputToGameKeyMapping[key] = gameKey_l
             End If
         Else
-            PreLogUtil_S.putOE(New StringMaker.jinit_StringMaker().append(gameKey_l.toString()).append(CommonSeps_S.getInstance().COLON_SEP).appendint(key).toString(), Self, Self.commonStrings_t.INIT, New Exception.jinit_Exception())
+            Local jhaN77765:String = New StringMaker.jinit_StringMaker().append(gameKey_l.toString()).append(CommonSeps_S.getInstance().COLON_SEP).appendint(key).toString(); PreLogUtil_S.putOE(jhaN77765, Self, Self.commonStrings_t.INIT, New Exception.jinit_Exception())
         End If
     End Method
     

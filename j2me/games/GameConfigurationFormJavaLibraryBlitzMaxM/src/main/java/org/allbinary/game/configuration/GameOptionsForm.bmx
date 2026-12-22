@@ -58,7 +58,7 @@ Type GameOptionsForm Extends CommandForm
             #jl1
             While index < size
             gameConfigurationTextInput_l = GameConfigurationTextInput(hashtable.get(objectArray[index]))
-            textField_l = New TextField.jinit_TextField(gameConfigurationTextInput_l.getLabel(), gameConfigurationTextInput_l.getText(), 30, TextField_S.jc().ANY)
+            Local jhaN82998:String = gameConfigurationTextInput_l.getLabel(); textField_l = New TextField.jinit_TextField(jhaN82998, gameConfigurationTextInput_l.getText(), 30, TextField_S.jc().ANY)
             Self.meUtil_GameOptionsForm.appendItem(Self, textField_l)
                 index :+ 1
             Wend
@@ -120,7 +120,7 @@ Type GameOptionsForm Extends CommandForm
         GameConfigurationUtil_S.getInstance().updateCompetitionValue()
         Local hashtable:ABHashtable = StdUtil_S.getInstance().createHashtable()
         Local SCALE_l:GameConfiguration = GameConfigurationCentral_S.getInstance().SCALE
-        hashtable.put(SCALE_l.getName(), JInteger_S.toString(SCALE_l.getValue().intValue()))
+        Local jhaN84713:String = SCALE_l.getName(); hashtable.put(jhaN84713, JInteger_S.toString(SCALE_l.getValue().intValue()))
         Local keyValuePersistance_l:KeyValuePersistance = GameConfigurationPersistanceSingleton_S.getInstance()
         keyValuePersistance_l.clear()
         keyValuePersistance_l.loadAll(abeClientInformation)

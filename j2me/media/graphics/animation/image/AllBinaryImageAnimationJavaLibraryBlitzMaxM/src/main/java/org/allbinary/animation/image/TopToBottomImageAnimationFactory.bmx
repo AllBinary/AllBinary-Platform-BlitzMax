@@ -13,7 +13,7 @@ Type TopToBottomImageAnimationFactory Extends BaseImageAnimationFactory
 
     Method getInstance:Animation(instanceId:Int)
         Local scaledImage:Image = Image(Self.animationFactoryImageScaleUtil_t.createImage(Self.getImage(), Self.animationFactoryInitializationVisitor_t.width, Self.animationFactoryInitializationVisitor_t.height, Self.scaleProperties_t.scaleWidth, Self.scaleProperties_t.scaleHeight))
-        Return New TopToBottomImageAnimation.jinit_TopToBottomImageAnimation(scaledImage, Self.getSequenceArray(), Self.animationBehaviorFactory_t.getOrCreateInstance())
+        Local jhaN72225:Int[] = Self.getSequenceArray(); Return New TopToBottomImageAnimation.jinit_TopToBottomImageAnimation(scaledImage, jhaN72225, Self.animationBehaviorFactory_t.getOrCreateInstance())
     End Method
 End Type
 

@@ -49,7 +49,7 @@ Type OpenGLESGL11ExtImage Extends OpenGLESImage
         gl_l.glEnable(GL10_S.jc().GL_TEXTURE_2D)
         gl_l.glBindTexture(GL10_S.jc().GL_TEXTURE_2D, Self.openGLESImageProperties_t.textureID)
         Local gl11Ext_l:GL11Ext = GL11Ext(gl_l)
-        gl11Ext_l.glDrawTexfOES(Float(x), Float((Self.a_OpenGLESGL11ExtImage - y)), Float(z), Float(Self.getWidth()), Float(Self.getHeight()))
+        Local jhaN77034:Float = Float(Self.getWidth()); gl11Ext_l.glDrawTexfOES(Float(x), Float((Self.a_OpenGLESGL11ExtImage - y)), Float(z), jhaN77034, Float(Self.getHeight()))
         gl_l.glDisable(GL10_S.jc().GL_TEXTURE_2D)
     End Method
 End Type

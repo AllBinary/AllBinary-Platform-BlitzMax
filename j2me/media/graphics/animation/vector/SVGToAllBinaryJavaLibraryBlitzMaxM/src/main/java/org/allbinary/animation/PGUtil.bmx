@@ -16,7 +16,7 @@ Type PGUtil Extends JObject
             Local i:Int = 1
             #jl1
             While i <= steps
-            Local t:Int = fixedPoint_l.div(fixedPoint_l.toFixed(Double(i)), fixedPoint_l.toFixed(steps))
+            Local jhaN65888:Int = fixedPoint_l.toFixed(Double(i)); Local t:Int = fixedPoint_l.div(jhaN65888, fixedPoint_l.toFixed(steps))
             Local mt:Int = fixedPoint_l.ONE - t
             Local mt3:Int = fixedPoint_l.mul(fixedPoint_l.mul(mt, mt), mt)
             Local mt2t3:Int = 3 * fixedPoint_l.mul(fixedPoint_l.mul(mt, mt), t)

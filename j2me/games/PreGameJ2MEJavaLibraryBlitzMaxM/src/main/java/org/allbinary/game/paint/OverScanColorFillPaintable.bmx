@@ -13,7 +13,7 @@ Type OverScanColorFillPaintable Extends ColorFillPaintable
 
     Method paint(graphics_l:Graphics)
         graphics_l.setColor(Self.colorP)
-        graphics_l.fillRect(-graphics_l.getClipX(), -graphics_l.getClipY(), Self.displayInfoSingleton_t.getLastWidth() + (graphics_l.getClipX() * 2), Self.displayInfoSingleton_t.getLastHeight() + (graphics_l.getClipY() * 2))
+        Local jhaN67420:Int = -graphics_l.getClipX(); Local jhaN67441:Int = -graphics_l.getClipY(); Local jhaN67462:Int = Self.displayInfoSingleton_t.getLastWidth() + (graphics_l.getClipX() * 2); graphics_l.fillRect(jhaN67420, jhaN67441, jhaN67462, Self.displayInfoSingleton_t.getLastHeight() + (graphics_l.getClipY() * 2))
     End Method
 End Type
 

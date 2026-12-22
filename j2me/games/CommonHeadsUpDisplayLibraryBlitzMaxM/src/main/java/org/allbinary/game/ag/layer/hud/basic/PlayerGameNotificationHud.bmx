@@ -120,7 +120,7 @@ Type PlayerGameNotificationHud Extends GameNotificationHud Implements UpdateMyFo
             iTime = 500
         End If
         Self.timeDelayHelper_PlayerGameNotificationHud_t.delay = iTime
-        Self.setBasicColorP(BasicColor(Self.gameNotification_PlayerGameNotificationHud_t.colorList.removeAt(0)))
+        Self.setBasicColorP(jcast_PlayerGameNotificationHud_basiccolor(Self.gameNotification_PlayerGameNotificationHud_t.colorList.removeAt(0)))
     End Method
     
 
@@ -138,7 +138,7 @@ Type PlayerGameNotificationHud Extends GameNotificationHud Implements UpdateMyFo
         Self.point_PlayerGameNotificationHud.setY(Self.getY())
         Local time:JInteger = JInteger(Self.permanentGameNotification_PlayerGameNotificationHud.timeList.objectArray[index])
         Self.timeDelayHelper_PlayerGameNotificationHud_t.delay = time.intValue() * 1000
-        Self.setBasicColorP(BasicColor(Self.permanentGameNotification_PlayerGameNotificationHud.colorList.objectArray[index]))
+        Self.setBasicColorP(jcast_PlayerGameNotificationHud_basiccolor(Self.permanentGameNotification_PlayerGameNotificationHud.colorList.objectArray[index]))
         Self.circularIndexUtil_PlayerGameNotificationHud_t.next_()
     End Method
     
@@ -172,5 +172,9 @@ End Type
 
 Function jcast_PlayerGameNotificationHud_string:String(o:Object)
     Return String(o)
+End Function
+
+Function jcast_PlayerGameNotificationHud_basiccolor:BasicColor(o:Object)
+    Return BasicColor(o)
 End Function
 

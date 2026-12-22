@@ -60,7 +60,7 @@ Type TouchButtonRecognizer Extends JObject
                 touchButton_l = TouchButton(list.objectArray[index])
                 rectangle_l = touchButton_l.getRectangle()
                 point = rectangle_l.getPoint()
-                If Self.rectangleCollisionUtil_TouchButtonRecognizer_t.isInside(point.getX(), point.getY(), rectangle_l.getMaxX(), rectangle_l.getMaxY(), x, y) Then
+                Local jhaN71097:Int = point.getX(); Local jhaN71113:Int = point.getY(); Local jhaN71129:Int = rectangle_l.getMaxX(); If Self.rectangleCollisionUtil_TouchButtonRecognizer_t.isInside(jhaN71097, jhaN71113, jhaN71129, rectangle_l.getMaxY(), x, y) Then
                     touchButtonInput_l = touchButton_l.getTouchButtonInput()
                     Self.processRelease(touchButtonInput_l, deviceId)
                     Return True
@@ -87,7 +87,7 @@ Type TouchButtonRecognizer Extends JObject
             touchButton_l = TouchButton(list.objectArray[index])
             rectangle_l = touchButton_l.getRectangle()
             point = rectangle_l.getPoint()
-            If Self.rectangleCollisionUtil_TouchButtonRecognizer_t.isInside(point.getX(), point.getY(), rectangle_l.getMaxX(), rectangle_l.getMaxY(), x, y) Then
+            Local jhaN71895:Int = point.getX(); Local jhaN71911:Int = point.getY(); Local jhaN71927:Int = rectangle_l.getMaxX(); If Self.rectangleCollisionUtil_TouchButtonRecognizer_t.isInside(jhaN71895, jhaN71911, jhaN71927, rectangle_l.getMaxY(), x, y) Then
                 touchButtonInput_l = touchButton_l.getTouchButtonInput()
                 If (Not Self.currentlyPressedTouchButtonSingleton_t.contains(touchButtonInput_l)) Then
                     Self.releaseHelper_TouchButtonRecognizer_t.release_(touchButtonInput_l, deviceId)

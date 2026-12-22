@@ -10,7 +10,7 @@ Type ScreenRelationalUtil Extends JObject
     
 
     Method getScaleImage:Float(image_l:Image)
-        Return Self.getScaleWH(image_l.getWidth(), image_l.getHeight())
+        Local jhaN71487:Int = image_l.getWidth(); Return Self.getScaleWH(jhaN71487, image_l.getHeight())
     End Method
     
 

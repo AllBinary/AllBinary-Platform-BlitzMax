@@ -26,7 +26,7 @@ Type DemoRunnable Extends JObject Implements Runnable
     Method run()
         Try
             Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(CommonLabels_S.getInstance().START_LABEL).append("GameCanvasRunnableInterface").toString(), Self, Self.commonStrings_t.RUN)
-            Self.demoGameMidlet_DemoRunnable_t.commandAction(MyCommandsFactory_S.getInstance().SET_DISPLAYABLE, ProgressCanvasFactory_S.getInstance())
+            Local jhaN77502:Command = MyCommandsFactory_S.getInstance().SET_DISPLAYABLE; Self.demoGameMidlet_DemoRunnable_t.commandAction(jhaN77502, ProgressCanvasFactory_S.getInstance())
             Self.demoGameMidlet_DemoRunnable_t.setGameCanvasRunnableInterface(Self.demoGameMidlet_DemoRunnable_t.createDemoGameCanvasRunnableInterface())
             Self.demoGameMidlet_DemoRunnable_t.demoSetup()
             DemoGameMidletEventHandler_S.getInstance().fireEvent(Self.startDemoGameMidletEvent_DemoRunnable)

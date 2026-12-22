@@ -71,7 +71,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
             Self.damageFloaters_UnitLayer_t = New DamageFloaters.jinit_DamageFloaters()
         End If
         If Features_S.getInstance().isFeature(GameFeatureFactory_S.getInstance().HEALTH_BARS) Then
-            Self.healthBar_UnitLayer = New HealthBar.jinit_HealthBar(Self, Self.getHealthInterface(), New HealthBarTwodAnimation.jinit_HealthBarTwodAnimation(AllBinaryLayer(Self), BasicHudFactory_S.getInstance().BOTTOMLEFT), -1)
+            Local jhaN103049:Health = Self.getHealthInterface(); Self.healthBar_UnitLayer = New HealthBar.jinit_HealthBar(Self, jhaN103049, New HealthBarTwodAnimation.jinit_HealthBarTwodAnimation(jcast_UnitLayer_allbinarylayer(Self), BasicHudFactory_S.getInstance().BOTTOMLEFT), -1)
         Else
             Self.healthBar_UnitLayer = NullPaintable_S.getInstance()
         End If
@@ -298,7 +298,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
 
     Method teleportTo(geographicMapCellPosition_l:GeographicMapCellPosition)
         Local point:GPoint = geographicMapCellPosition_l.getMidPoint()
-        Self.setPosition(point.getX() - Self.getHalfWidth(), point.getY() - Self.getHalfHeight(), Self.z)
+        Local jhaN110035:Int = point.getX() - Self.getHalfWidth(); Self.setPosition(jhaN110035, point.getY() - Self.getHalfHeight(), Self.z)
     End Method
     
 
@@ -391,7 +391,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
     Method fireAll(layerManager:AllBinaryLayerManager)
         Local angleInfo_l:AngleInfo = Self.rotationAnimationInterfaceP.getAngleInfoP()
         Local angle:Int = Int((angleInfo_l.getAngle() + Self.slightAngle))
-        Self.hashtable_t.put(SmallIntegerSingletonFactory_S.getInstance().getAt(1), SmallIntegerSingletonFactory_S.getInstance().getAt(Int(AngleFactory_S.getInstance().getAt(angle).getValue())))
+        Local jhaN112474:JInteger = SmallIntegerSingletonFactory_S.getInstance().getAt(1); Self.hashtable_t.put(jhaN112474, SmallIntegerSingletonFactory_S.getInstance().getAt(Int(AngleFactory_S.getInstance().getAt(angle).getValue())))
         Local salvoInterface_l:SalvoInterface = SalvoInterface(PartInterface(JR.agetO(Self.getPartInterfaceArray(), 0)))
         salvoInterface_l.process(layerManager, JR.toShort(Int(angle)), JR.toShort(Int(90)))
     End Method
@@ -417,7 +417,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
     
 
     Method trackTo(reason:String)
-        Local waypointBehaviorBase_l:WaypointBehaviorBase = WaypointBehaviorBase(Self.waypointBehaviorBase)
+        Local waypointBehaviorBase_l:WaypointBehaviorBase = jcast_UnitLayer_waypointbehaviorbase(Self.waypointBehaviorBase)
         Local nextUnvisitedPathGeographicMapCellPosition:GeographicMapCellPosition = waypointBehaviorBase_l.getNextUnvisitedPathGeographicMapCellPosition()
         Local point:GPoint = nextUnvisitedPathGeographicMapCellPosition.getMidPoint()
         Local dx:Int = (Self.getXP() + Self.getHalfWidth()) - point.getX()
@@ -434,7 +434,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
     
 
     Method turnTo:Int(dx:Int, dy:Int, targetAngle:Int)
-        Local waypointBehaviorBase_l:WaypointBehaviorBase = WaypointBehaviorBase(Self.waypointBehaviorBase)
+        Local waypointBehaviorBase_l:WaypointBehaviorBase = jcast_UnitLayer_waypointbehaviorbase(Self.waypointBehaviorBase)
         Local nextUnvisitedPathGeographicMapCellPosition:GeographicMapCellPosition = waypointBehaviorBase_l.getNextUnvisitedPathGeographicMapCellPosition()
         Local evading:Int = False
         If Self.getUnitWaypointBehavior().getSensorAction() = SensorActionFactory_S.getInstance().EVADE Then
@@ -503,7 +503,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
     
 
     Method handleDeltalX(dx:Int, dy:Int)
-        Local waypointBehaviorBase_l:WaypointBehaviorBase = WaypointBehaviorBase(Self.waypointBehaviorBase)
+        Local waypointBehaviorBase_l:WaypointBehaviorBase = jcast_UnitLayer_waypointbehaviorbase(Self.waypointBehaviorBase)
         Local nextUnvisitedPathGeographicMapCellPosition:GeographicMapCellPosition = waypointBehaviorBase_l.getNextUnvisitedPathGeographicMapCellPosition()
         If dx > 0 Then
             Self.movementAngle_UnitLayer = Self.angleFactory_UnitLayer_t.LEFT
@@ -517,7 +517,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
     
 
     Method handleDeltalY(dx:Int, dy:Int)
-        Local waypointBehaviorBase_l:WaypointBehaviorBase = WaypointBehaviorBase(Self.waypointBehaviorBase)
+        Local waypointBehaviorBase_l:WaypointBehaviorBase = jcast_UnitLayer_waypointbehaviorbase(Self.waypointBehaviorBase)
         Local nextUnvisitedPathGeographicMapCellPosition:GeographicMapCellPosition = waypointBehaviorBase_l.getNextUnvisitedPathGeographicMapCellPosition()
         If dy > 0 Then
             Self.movementAngle_UnitLayer = Self.angleFactory_UnitLayer_t.UP
@@ -582,7 +582,7 @@ Type UnitLayer Extends AdvancedRTSGameLayer Implements BuildingEventListenerInte
                 Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
                 Self.layerPartialCellPositionsUtil_UnitLayer_t.getAllDXY(geographicMapInterface, Self, Int(velocityXScaled), Int(velocityYScaled), UnitLayer_S.getPartialpositionlist())
                 Local cellPosition:GeographicMapCellPosition = GeographicMapCellPosition(DropCellPositionHistory_S.getInstance().getCellPositionWithDrop(UnitLayer_S.getPartialpositionlist()))
-                If cellPosition = Self.cellPositionFactory_UnitLayer_t.NONE Then
+                If Object(cellPosition) = Object(Self.cellPositionFactory_UnitLayer_t.NONE) Then
                     Local tiledLayer:AllBinaryTiledLayer = geographicMapInterface.getAllBinaryTiledLayer()
                     Local tiledLayerUtil_l:TiledLayerUtil = TiledLayerUtil_S.getInstance()
                     Local x:Int = Self.x + Int(velocityXScaled)
@@ -795,4 +795,12 @@ Type UnitLayer_S
         Return UnitLayer_S.jc().partialPositionList
     End Function
 End Type
+
+Function jcast_UnitLayer_allbinarylayer:AllBinaryLayer(o:Object)
+    Return AllBinaryLayer(o)
+End Function
+
+Function jcast_UnitLayer_waypointbehaviorbase:WaypointBehaviorBase(o:Object)
+    Return WaypointBehaviorBase(o)
+End Function
 

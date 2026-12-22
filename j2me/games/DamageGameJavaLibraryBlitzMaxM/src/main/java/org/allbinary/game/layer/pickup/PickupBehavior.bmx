@@ -151,7 +151,11 @@ Type PickupBehavior_S
         If PickupBehavior_S.jc().NULL_PICKUP_BEHAVIOR = NullUtil_S.getInstance().NULL_OBJECT Then
             PickupBehavior_S.jc().NULL_PICKUP_BEHAVIOR = New PickupBehavior.jinit_PickupBehavior(CollidableCompositeLayer_S.getNullInstance(), 0)
         End If
-        Return PickupBehavior(PickupBehavior_S.jc().NULL_PICKUP_BEHAVIOR)
+        Return jcast_PickupBehavior_pickupbehavior(PickupBehavior_S.jc().NULL_PICKUP_BEHAVIOR)
     End Function
 End Type
+
+Function jcast_PickupBehavior_pickupbehavior:PickupBehavior(o:Object)
+    Return PickupBehavior(o)
+End Function
 

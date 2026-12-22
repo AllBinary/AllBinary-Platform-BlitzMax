@@ -11,10 +11,10 @@ Type LayerPartialCellPositionsUtil Extends JObject
 
     Method getAll:BasicArrayList(geographicMapInterface:BasicGeographicMap, layerInterface:AllBinaryLayer, reusableList:BasicArrayList)
         reusableList.clear()
-        Local topLeftGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP(), layerInterface.getYP())
-        Local topRightGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + layerInterface.getWidth(), layerInterface.getYP())
-        Local bottomLeftGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP(), layerInterface.getYP() + layerInterface.getHeight())
-        Local bottomRightGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + layerInterface.getWidth(), layerInterface.getYP() + layerInterface.getHeight())
+        Local jhaN70088:Int = layerInterface.getXP(); Local topLeftGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(jhaN70088, layerInterface.getYP())
+        Local jhaN70166:Int = layerInterface.getXP() + layerInterface.getWidth(); Local topRightGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(jhaN70166, layerInterface.getYP())
+        Local jhaN70265:Int = layerInterface.getXP(); Local bottomLeftGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(jhaN70265, layerInterface.getYP() + layerInterface.getHeight())
+        Local jhaN70364:Int = layerInterface.getXP() + layerInterface.getWidth(); Local bottomRightGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(jhaN70364, layerInterface.getYP() + layerInterface.getHeight())
         If topLeftGeographicMapCellPosition <> SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION Then
             reusableList.add(topLeftGeographicMapCellPosition)
         End If
@@ -33,10 +33,10 @@ Type LayerPartialCellPositionsUtil Extends JObject
 
     Method getAllDXY:BasicArrayList(geographicMapInterface:BasicGeographicMap, layerInterface:AllBinaryLayer, dx:Int, dy:Int, reusableList:BasicArrayList)
         reusableList.clear()
-        Local topLeftGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + dx, layerInterface.getYP() + dy)
-        Local topRightGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow((layerInterface.getXP() + layerInterface.getWidth()) + dx, layerInterface.getYP() + dy)
-        Local bottomLeftGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(layerInterface.getXP() + dx, (layerInterface.getYP() + layerInterface.getHeight()) + dy)
-        Local bottomRightGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow((layerInterface.getXP() + layerInterface.getWidth()) + dx, (layerInterface.getYP() + layerInterface.getHeight()) + dy)
+        Local jhaN71003:Int = layerInterface.getXP() + dx; Local topLeftGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(jhaN71003, layerInterface.getYP() + dy)
+        Local jhaN71107:Int = (layerInterface.getXP() + layerInterface.getWidth()) + dx; Local topRightGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(jhaN71107, layerInterface.getYP() + dy)
+        Local jhaN71232:Int = layerInterface.getXP() + dx; Local bottomLeftGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(jhaN71232, (layerInterface.getYP() + layerInterface.getHeight()) + dy)
+        Local jhaN71357:Int = (layerInterface.getXP() + layerInterface.getWidth()) + dx; Local bottomRightGeographicMapCellPosition:GeographicMapCellPosition = geographicMapInterface.getCellPositionAtXYNoThrow(jhaN71357, (layerInterface.getYP() + layerInterface.getHeight()) + dy)
         If topLeftGeographicMapCellPosition <> SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION Then
             reusableList.add(topLeftGeographicMapCellPosition)
         End If

@@ -28,7 +28,7 @@ Type GameLayerUtil_S
     Function isOnScreen:Int(layer:AllBinaryLayer)
         Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton_S.getInstance()
         Local viewPosition:ViewPositionBase = layer.getViewPosition()
-        Return GameLayerUtil_S.isInside(viewPosition.getX(), viewPosition.getY(), viewPosition.getX2(), viewPosition.getY2(), 0, 0, displayInfo.getLastWidth(), displayInfo.getLastHeight())
+        Local jhaN69452:Int = viewPosition.getX(); Local jhaN69468:Int = viewPosition.getY(); Local jhaN69484:Int = viewPosition.getX2(); Local jhaN69500:Int = viewPosition.getY2(); Local jhaN69524:Int = displayInfo.getLastWidth(); Return GameLayerUtil_S.isInside(jhaN69452, jhaN69468, jhaN69484, jhaN69500, 0, 0, jhaN69524, displayInfo.getLastHeight())
     End Function
     
 

@@ -30,7 +30,7 @@ Type RTSScrollSelectionFormFactory_S
         Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton_S.getInstance()
         Local menuX:Int = CommonButtons_S.getInstance().STANDARD_BUTTON_SIZE + touchButtonLocationHelper_l.getColumnsRemainderHalf()
         Local width:Int = displayInfo.getLastWidth() - (menuX * 2)
-        Local menuRectangle:Rectangle = New Rectangle.jinit_Rectangle(PointFactory_S.getInstance().createXY(menuX, 16), width, CommonButtons_S.getInstance().STANDARD_BUTTON_SIZE)
+        Local jhaN74340:GPoint = PointFactory_S.getInstance().createXY(menuX, 16); Local menuRectangle:Rectangle = New Rectangle.jinit_Rectangle(jhaN74340, width, CommonButtons_S.getInstance().STANDARD_BUTTON_SIZE)
         Return MultipleScrollSelectionHorizontalForm_S.createForm_a7(formLabel, items, menuRectangle, FormTypeFactory_S.getInstance().HORIZONTAL_FORM, 0, basicColorFactory_l.BLACK, basicColorFactory_l.WHITE)
     End Function
 End Type

@@ -24,8 +24,8 @@ Type BuildingScrollTouchButtonsBuilder Extends BaseTouchInput
             Local touchButtonLocationHelper_l:TouchButtonLocationHelper = New TouchButtonLocationHelper.jinit_TouchButtonLocationHelper()
             Local commonButtons_l:CommonButtons = CommonButtons_S.getInstance()
             Local basicTouchButtonCellPositionFactory_l:BasicTouchButtonCellPositionFactory = New BasicTouchButtonCellPositionFactory.jinit_BasicTouchButtonCellPositionFactory()
-            Local LEFT:TouchButton = TouchButton_S.createButton(BasicTouchInputFactory_S.getInstance().LEFT, TouchButtonStrafeLeftResource_S.getInstance(), commonButtons_l.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_l.TOP_LEFT, touchButtonLocationHelper_l.getColumnsRemainderHalf(), touchButtonLocationHelper_l.getRowsRemainderHalf())
-            Local RIGHT:TouchButton = TouchButton_S.createButton(BasicTouchInputFactory_S.getInstance().RIGHT, TouchButtonStrafeRightResource_S.getInstance(), commonButtons_l.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_l.TOP_RIGHT, touchButtonLocationHelper_l.getColumnsRemainderHalf(), touchButtonLocationHelper_l.getRowsRemainderHalf())
+            Local jhaN69509:TouchButtonInput = BasicTouchInputFactory_S.getInstance().LEFT; Local jhaN69533:TouchButtonResource = TouchButtonStrafeLeftResource_S.getInstance(); Local jhaN69581:Int = touchButtonLocationHelper_l.getColumnsRemainderHalf(); Local LEFT:TouchButton = TouchButton_S.createButton(jhaN69509, jhaN69533, commonButtons_l.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_l.TOP_LEFT, jhaN69581, touchButtonLocationHelper_l.getRowsRemainderHalf())
+            Local jhaN69663:TouchButtonInput = BasicTouchInputFactory_S.getInstance().RIGHT; Local jhaN69687:TouchButtonResource = TouchButtonStrafeRightResource_S.getInstance(); Local jhaN69735:Int = touchButtonLocationHelper_l.getColumnsRemainderHalf(); Local RIGHT:TouchButton = TouchButton_S.createButton(jhaN69663, jhaN69687, commonButtons_l.NORMAL_BUTTON, basicTouchButtonCellPositionFactory_l.TOP_RIGHT, jhaN69735, touchButtonLocationHelper_l.getRowsRemainderHalf())
             list.add(LEFT)
             list.add(RIGHT)
             Return list

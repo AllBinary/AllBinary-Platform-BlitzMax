@@ -99,7 +99,7 @@ Type AdvancedRTSGameLayer Extends RTSLayer Implements DestroyedEventListenerInte
     
 
     Method shouldAddWaypointFromBuilding:Int()
-        If Self.parentLayer_AdvancedRTSGameLayer <> NullPathFindingLayer_S.jc().NULL_PATH_FINDING_LAYER Then
+        If Object(Self.parentLayer_AdvancedRTSGameLayer) <> Object(NullPathFindingLayer_S.jc().NULL_PATH_FINDING_LAYER) Then
             Local parentAdvancedRTSGameLayer:AdvancedRTSGameLayer = AdvancedRTSGameLayer(Self.parentLayer_AdvancedRTSGameLayer)
             If parentAdvancedRTSGameLayer.getType() <> 1 Then
                 Return True
@@ -246,7 +246,7 @@ Type AdvancedRTSGameLayer_S
     Function createSimulated:AdvancedRTSGameLayer()
         Local nullAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = NullAnimationFactory_S.getFactoryInstance()
         Local nullIndexedAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = NullIndexedAnimationFactory_S.getFactoryInstance()
-        Return New AdvancedRTSGameLayer.jinit_AdvancedRTSGameLayer(RemoteInfo_S.jc().REMOTE_INFO, NullPathFindingLayer_S.jc().NULL_PATH_FINDING_LAYER, AdvancedRTSProperties_S.createPropertiesSimulated(), GroupFactory_S.getInstance().NULL_GROUP_ARRAY, StringUtil_S.getInstance().EMPTY_STRING, StringUtil_S.getInstance().EMPTY_STRING, Health_S.jc().NULL_HEALTH, NullRTSFormInputFactory_S.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory_S.getFactoryInstance(), RectangleFactory_S.jc().SINGLETON, 0, 0, New TileLayerPositionIntoViewPosition.jinit_TileLayerPositionIntoViewPosition())
+        Local jhaN93210:AdvancedRTSProperties = AdvancedRTSProperties_S.createPropertiesSimulated(); Local jhaN93226:Group[] = GroupFactory_S.getInstance().NULL_GROUP_ARRAY; Local jhaN93250:String = StringUtil_S.getInstance().EMPTY_STRING; Local jhaN93274:String = StringUtil_S.getInstance().EMPTY_STRING; Local jhaN93314:RTSFormInput = NullRTSFormInputFactory_S.getInstance(); Local jhaN93370:NullIndexedAnimationFactory = NullIndexedAnimationFactory_S.getFactoryInstance(); Return New AdvancedRTSGameLayer.jinit_AdvancedRTSGameLayer(RemoteInfo_S.jc().REMOTE_INFO, NullPathFindingLayer_S.jc().NULL_PATH_FINDING_LAYER, jhaN93210, jhaN93226, jhaN93250, jhaN93274, Health_S.jc().NULL_HEALTH, jhaN93314, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, jhaN93370, RectangleFactory_S.jc().SINGLETON, 0, 0, New TileLayerPositionIntoViewPosition.jinit_TileLayerPositionIntoViewPosition())
     End Function
 End Type
 

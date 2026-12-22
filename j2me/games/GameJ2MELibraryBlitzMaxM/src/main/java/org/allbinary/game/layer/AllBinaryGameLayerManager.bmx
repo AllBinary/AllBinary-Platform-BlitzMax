@@ -114,7 +114,7 @@ Type AllBinaryGameLayerManager_S
 
     Function getNullInstance:AllBinaryGameLayerManager()
         If AllBinaryGameLayerManager_S.jc().NULL_ALLBINARY_LAYER_MANAGER = NullUtil_S.getInstance().NULL_OBJECT Then
-            AllBinaryGameLayerManager_S.jc().NULL_ALLBINARY_LAYER_MANAGER = New AllBinaryGameLayerManager.jinit_AllBinaryGameLayerManager(BasicColorFactory_S.getInstance().BLACK, BasicColorFactory_S.getInstance().WHITE, GameInfo_S.jc().NONE)
+            Local jhaN70027:BasicColor = BasicColorFactory_S.getInstance().BLACK; AllBinaryGameLayerManager_S.jc().NULL_ALLBINARY_LAYER_MANAGER = New AllBinaryGameLayerManager.jinit_AllBinaryGameLayerManager(jhaN70027, BasicColorFactory_S.getInstance().WHITE, GameInfo_S.jc().NONE)
         End If
         Return AllBinaryGameLayerManager(AllBinaryGameLayerManager_S.jc().NULL_ALLBINARY_LAYER_MANAGER)
     End Function

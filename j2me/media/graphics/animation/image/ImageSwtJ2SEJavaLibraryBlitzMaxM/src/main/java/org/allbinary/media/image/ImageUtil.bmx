@@ -133,7 +133,7 @@ Type ImageUtil Extends JObject
         gc_l.setTransform(affineTransform)
         gc_l.setAntialias(SwtSWT_S.jc().ON)
         gc_l.setInterpolation(SwtSWT_S.jc().HIGH)
-        gc_l.drawImage(bufferedImage, 0, 0, bufferedImage.getBounds().width, bufferedImage.getBounds().height, 0, 0, newWidth, newHeight)
+        Local jhaN99791:Int = bufferedImage.getBounds().width; gc_l.drawImage(bufferedImage, 0, 0, jhaN99791, bufferedImage.getBounds().height, 0, 0, newWidth, newHeight)
         gc_l.dispose()
         Return newBufferedImage
     End Method
@@ -208,7 +208,7 @@ Type ImageUtil_j1 Extends JObject Implements SwtPaintListener
                 affineTransform.translate(Self.dx, Self.dy)
                 gc_l.setAntialias(SwtSWT_S.jc().ON)
                 gc_l.setInterpolation(SwtSWT_S.jc().HIGH)
-                gc_l.drawImage(Self.image_l, 0, 0, Self.image_l.getBounds().width, Self.image_l.getBounds().height, 0, 0, Self.width, Self.height)
+                Local jhaN100425:Int = Self.image_l.getBounds().width; gc_l.drawImage(Self.image_l, 0, 0, jhaN100425, Self.image_l.getBounds().height, 0, 0, Self.width, Self.height)
             End Method
 End Type
 

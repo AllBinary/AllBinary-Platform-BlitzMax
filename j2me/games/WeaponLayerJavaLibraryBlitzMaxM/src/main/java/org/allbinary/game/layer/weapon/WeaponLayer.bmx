@@ -191,13 +191,13 @@ Type WeaponLayer Extends MultiPlayerGameLayer Implements TickableInterface
 
     Method paint(graphics_l:Graphics)
         Local viewPosition:ViewPositionBase = Self.getViewPosition()
-        Self.animationInterface_WeaponLayer.paintXY(graphics_l, viewPosition.getX() - Self.getHalfWidth(), viewPosition.getY() - Self.getHalfHeight())
+        Local jhaN78357:Int = viewPosition.getX() - Self.getHalfWidth(); Self.animationInterface_WeaponLayer.paintXY(graphics_l, jhaN78357, viewPosition.getY() - Self.getHalfHeight())
     End Method
     
 
     Method paintThreed(graphics_l:Graphics)
         Local viewPosition:ViewPositionBase = Self.getViewPosition()
-        Self.animationInterface_WeaponLayer.paintThreedXYZ(graphics_l, viewPosition.getX() - Self.getHalfWidth(), viewPosition.getY() - Self.getHalfHeight(), viewPosition.getZ() - Self.getHalfDepth())
+        Local jhaN78560:Int = viewPosition.getX() - Self.getHalfWidth(); Local jhaN78592:Int = viewPosition.getY() - Self.getHalfHeight(); Self.animationInterface_WeaponLayer.paintThreedXYZ(graphics_l, jhaN78560, jhaN78592, viewPosition.getZ() - Self.getHalfDepth())
     End Method
     
 

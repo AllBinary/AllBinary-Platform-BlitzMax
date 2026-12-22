@@ -24,7 +24,7 @@ Type CustomTextBoxIndexedAnimationFactory Extends JObject Implements AnimationIn
 
     Method getInstance:Animation(instanceId:Int)
         Local abToGBUtil_l:ABToGBUtil = ABToGBUtil_S.getInstance()
-        Local abCanvas:AllBinaryGameCanvas = AllBinaryGameCanvas(abToGBUtil_l.abCanvas)
+        Local abCanvas:AllBinaryGameCanvas = jcast_CustomTextBoxIndexedAnimationFactory_allbinarygamecanvas(abToGBUtil_l.abCanvas)
         Local font_l:Font = Font_S.getFont(Font_S.jc().FACE_SYSTEM, Font_S.jc().STYLE_PLAIN, Self.scaleProperties_t.scaleHeight)
         Local customTextBox_l:CustomTextBox = New CustomTextBox2.jinit_CustomTextBox2(abCanvas.getCustomCommandListener(), StringUtil_S.getInstance().EMPTY_STRING, StringUtil_S.getInstance().EMPTY_STRING, Self.maxLength_CustomTextBoxIndexedAnimationFactory, TextField_S.jc().ANY, font_l, abCanvas.getLayerManager().getBackgroundBasicColor(), abCanvas.getLayerManager().getForegroundBasicColor())
         Return New CustomTextBoxIndexedAnimation.jinit_CustomTextBoxIndexedAnimation(customTextBox_l)
@@ -54,4 +54,8 @@ Type CustomTextBoxIndexedAnimationFactory_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_CustomTextBoxIndexedAnimationFactory_allbinarygamecanvas:AllBinaryGameCanvas(o:Object)
+    Return AllBinaryGameCanvas(o)
+End Function
 

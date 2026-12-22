@@ -28,7 +28,7 @@ Type CellPosition Extends V
     
 
     Method toString:String()
-        Return CellPosition_S.toStringColRow(Self.getColumn(), Self.getRow())
+        Local jhaN66731:Int = Self.getColumn(); Return CellPosition_S.toStringColRow(jhaN66731, Self.getRow())
     End Method
     
 
@@ -53,7 +53,7 @@ Type CellPosition_S
     
 
     Function toStringCellPosition:String(basicGeographicMapCellPosition:CellPosition)
-        Return CellPosition_S.toStringColRow(basicGeographicMapCellPosition.getColumn(), basicGeographicMapCellPosition.getRow())
+        Local jhaN66810:Int = basicGeographicMapCellPosition.getColumn(); Return CellPosition_S.toStringColRow(jhaN66810, basicGeographicMapCellPosition.getRow())
     End Function
     
 

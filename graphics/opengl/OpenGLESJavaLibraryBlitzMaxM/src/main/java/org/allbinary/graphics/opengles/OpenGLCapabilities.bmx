@@ -97,7 +97,7 @@ Type OpenGLCapabilities Extends JObject
                     If startIndex >= 0 Then
                         Self.glShaderVersionString_OpenGLCapabilities = (Self.glShaderVersionString_OpenGLCapabilities)[startIndex + 1..]
                     End If
-                    Self.shaderVersion = JInteger_S.parseInt((Self.glShaderVersionString_OpenGLCapabilities).Replace(CommonSeps_S.getInstance().PERIOD, StringUtil_S.getInstance().EMPTY_STRING))
+                    Local jhaN75969:String = CommonSeps_S.getInstance().PERIOD; Self.shaderVersion = JInteger_S.parseInt((Self.glShaderVersionString_OpenGLCapabilities).Replace(jhaN75969, StringUtil_S.getInstance().EMPTY_STRING))
                 End If
             Catch e:Exception
                 Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()

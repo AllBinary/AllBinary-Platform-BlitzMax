@@ -42,7 +42,7 @@ Type HorizontalScreenPatrolAI Extends BasicAI
             Local currentOwnerLayerX:Int = layerInterface.getXP()
             If currentOwnerLayerX < -layerInterface.getWidth() Then
                 Local y:Int = MyRandomFactory_S.getInstance().getAbsoluteNextIntAllowZero(50)
-                layerInterface.setPosition((Self.displayInfoSingleton_HorizontalScreenPatrolAI_t.getLastWidth() + layerInterface.getWidth()) + 50, y, layerInterface.getZP())
+                Local jhaN80401:Int = (Self.displayInfoSingleton_HorizontalScreenPatrolAI_t.getLastWidth() + layerInterface.getWidth()) + 50; layerInterface.setPosition(jhaN80401, y, layerInterface.getZP())
                 Self.firedIndex_HorizontalScreenPatrolAI = 0
                 Self.firingX_HorizontalScreenPatrolAI = Self.displayInfoSingleton_HorizontalScreenPatrolAI_t.getLastHalfWidth() + MyRandomFactory_S.getInstance().getNextInt(Self.displayInfoSingleton_HorizontalScreenPatrolAI_t.getLastHalfWidth())
                 Self.secondaryPlayerQueue_HorizontalScreenPatrolAI.add(Self.sound_HorizontalScreenPatrolAI_t)

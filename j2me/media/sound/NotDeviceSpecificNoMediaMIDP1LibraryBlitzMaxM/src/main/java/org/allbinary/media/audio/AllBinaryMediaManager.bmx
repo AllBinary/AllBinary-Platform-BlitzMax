@@ -61,7 +61,7 @@ Type AllBinaryMediaManager_S
         Local logUtil_l:LogUtil = LogUtil_S.getInstance()
         Local commonString:CommonStrings = CommonStrings_S.getInstance()
         logUtil_l.putF(commonString.START, AllBinaryMediaManager_S.jc().THIS, "creatPlayer(InputStream)")
-        Return Player(NoPlayer_S.jc().NO_PLAYER)
+        Return jcast_AllBinaryMediaManager_player(NoPlayer_S.jc().NO_PLAYER)
     End Function
     
 
@@ -69,7 +69,7 @@ Type AllBinaryMediaManager_S
         Local logUtil_l:LogUtil = LogUtil_S.getInstance()
         Local commonString:CommonStrings = CommonStrings_S.getInstance()
         logUtil_l.putF(commonString.START, AllBinaryMediaManager_S.jc().THIS, "creatPlayer(locator)")
-        Return Player(NoPlayer_S.jc().NO_PLAYER)
+        Return jcast_AllBinaryMediaManager_player(NoPlayer_S.jc().NO_PLAYER)
     End Function
     
 
@@ -86,4 +86,8 @@ Type AllBinaryMediaManager_S
         Return StringUtil_S.getInstance().getArrayInstance()
     End Function
 End Type
+
+Function jcast_AllBinaryMediaManager_player:Player(o:Object)
+    Return Player(o)
+End Function
 

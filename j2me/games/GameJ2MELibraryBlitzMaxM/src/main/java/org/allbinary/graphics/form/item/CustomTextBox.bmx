@@ -71,7 +71,7 @@ Type CustomTextBox Extends GameCommandCanvas Implements RawKeyEventListener
 
     Method paint(graphics_l:Graphics)
         graphics_l.setColor(Self.backgroundColor)
-        graphics_l.fillRect(0, 0, Self.displayInfo.getLastWidth(), Self.displayInfo.getLastHeight())
+        Local jhaN85264:Int = Self.displayInfo.getLastWidth(); graphics_l.fillRect(0, 0, jhaN85264, Self.displayInfo.getLastHeight())
         graphics_l.setColor(Self.foregroundColor)
         If (Not J2MEUtil_S.isJ2ME()) Then
             graphics_l.drawString(Self.getTitle(), 8, 1, 0)

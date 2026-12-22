@@ -25,10 +25,10 @@ Type ScrollOverAtEndAI Extends BasicAI
             ownerLayerInterface.setPosition(x, 0, ownerLayerInterface.getZP())
         End If
         If x < -width Then
-            ownerLayerInterface.setPosition(displayInfo.getLastWidth() - width, y, ownerLayerInterface.getZP())
+            Local jhaN71301:Int = displayInfo.getLastWidth() - width; ownerLayerInterface.setPosition(jhaN71301, y, ownerLayerInterface.getZP())
         End If
         If y < -height Then
-            ownerLayerInterface.setPosition(x, displayInfo.getLastHeight() - height, ownerLayerInterface.getZP())
+            Local jhaN71422:Int = displayInfo.getLastHeight() - height; ownerLayerInterface.setPosition(x, jhaN71422, ownerLayerInterface.getZP())
         End If
     End Method
 End Type

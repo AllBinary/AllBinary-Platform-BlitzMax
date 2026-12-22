@@ -34,7 +34,7 @@ Type MultipleScrollSelectionHorizontalForm Extends ScrollSelectionForm Implement
 
     Method fillRect(graphics_l:Graphics)
         graphics_l.setColor(Self.backgroundColor_MultipleScrollSelectionHorizontalForm)
-        graphics_l.fillRect(Self.x, Self.y, Self.rectangle_t.getWidth(), Self.rectangle_t.getHeight())
+        Local jhaN76044:Int = Self.rectangle_t.getWidth(); graphics_l.fillRect(Self.x, Self.y, jhaN76044, Self.rectangle_t.getHeight())
     End Method
     
 

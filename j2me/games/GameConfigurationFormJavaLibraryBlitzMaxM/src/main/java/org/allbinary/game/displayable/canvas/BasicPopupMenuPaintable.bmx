@@ -31,7 +31,7 @@ Type BasicPopupMenuPaintable Extends Paintable Implements UpdateMyFontInterface
         If J2MEUtil_S.isJ2ME() Or J2MEUtil_S.isHTML() Then
             Self.animationInterface_BasicPopupMenuPaintable = Animation(NullAnimationFactory_S.getFactoryInstance().getInstance(0))
         Else
-            Self.animationInterface_BasicPopupMenuPaintable = New RectangleFilledAnimation.jinit_RectangleFilledAnimation(Self.rectangle_BasicPopupMenuPaintable_t.getWidth(), Self.rectangle_BasicPopupMenuPaintable_t.getHeight(), BasicColorFactory_S.getInstance().TRANSPARENT_GREY)
+            Local jhaN77690:Int = Self.rectangle_BasicPopupMenuPaintable_t.getWidth(); Local jhaN77709:Int = Self.rectangle_BasicPopupMenuPaintable_t.getHeight(); Self.animationInterface_BasicPopupMenuPaintable = New RectangleFilledAnimation.jinit_RectangleFilledAnimation(jhaN77690, jhaN77709, BasicColorFactory_S.getInstance().TRANSPARENT_GREY)
         End If
         Self.init(rectangle_l)
         Return Self

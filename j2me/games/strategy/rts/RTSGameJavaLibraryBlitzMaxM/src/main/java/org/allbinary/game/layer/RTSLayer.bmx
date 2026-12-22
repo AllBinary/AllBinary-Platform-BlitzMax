@@ -108,7 +108,7 @@ Type RTSLayer Extends MultiPlayerGameLayer Implements TickableInterface, GameInp
     
 
     Method construct(rtsPlayerLayerInterface_l:RTSPlayerLayerInterface)
-        ViewPositionEventHandler_S.getInstance().addListener(AllBinaryLayer(Self))
+        ViewPositionEventHandler_S.getInstance().addListener(jcast_RTSLayer_allbinarylayer(Self))
         Self.animationInterface_RTSLayer = Self.buildAnimationInterface_RTSLayer
         Self.hackVerticleBuild_RTSLayer = 0
     End Method
@@ -303,7 +303,7 @@ Type RTSLayer Extends MultiPlayerGameLayer Implements TickableInterface, GameInp
     
 
     Method setTarget(targetGameLayer:PathFindingLayerInterface)
-        Local anotherTargetDistance:Int = Self.layerDistanceUtil_RTSLayer_t.getDistance(AllBinaryLayer(Self), AllBinaryLayer(targetGameLayer))
+        Local anotherTargetDistance:Int = Self.layerDistanceUtil_RTSLayer_t.getDistance(jcast_RTSLayer_allbinarylayer(Self), jcast_RTSLayer_allbinarylayer(targetGameLayer))
         Local waypointBehaviorBase_l:WaypointBehaviorBase = Self.getWaypointBehavior()
         waypointBehaviorBase_l.setTargetWithDistance(PathFindingLayerInterface(targetGameLayer), anotherTargetDistance)
     End Method
@@ -539,7 +539,7 @@ Type RTSLayer_S
     Function createSimulatedInstance:RTSLayer(remoteInfo_l:RemoteInfo)
         Local nullAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = NullAnimationFactory_S.getFactoryInstance()
         Local nullIndexedAnimationInterfaceFactoryInterface:AnimationInterfaceFactoryInterface = NullIndexedAnimationFactory_S.getFactoryInstance()
-        Return New RTSLayer.jinit_RTSLayer(RemoteInfo_S.jc().REMOTE_INFO, GroupFactory_S.getInstance().NULL_GROUP_ARRAY, StringUtil_S.getInstance().EMPTY_STRING, StringUtil_S.getInstance().EMPTY_STRING, Health_S.jc().NULL_HEALTH, NullRTSFormInputFactory_S.getInstance(), nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, NullIndexedAnimationFactory_S.getFactoryInstance(), RectangleFactory_S.jc().SINGLETON, 0, 0, New TileLayerPositionIntoViewPosition.jinit_TileLayerPositionIntoViewPosition())
+        Local jhaN86564:Group[] = GroupFactory_S.getInstance().NULL_GROUP_ARRAY; Local jhaN86588:String = StringUtil_S.getInstance().EMPTY_STRING; Local jhaN86612:String = StringUtil_S.getInstance().EMPTY_STRING; Local jhaN86652:RTSFormInput = NullRTSFormInputFactory_S.getInstance(); Local jhaN86708:NullIndexedAnimationFactory = NullIndexedAnimationFactory_S.getFactoryInstance(); Return New RTSLayer.jinit_RTSLayer(RemoteInfo_S.jc().REMOTE_INFO, jhaN86564, jhaN86588, jhaN86612, Health_S.jc().NULL_HEALTH, jhaN86652, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullAnimationInterfaceFactoryInterface, nullIndexedAnimationInterfaceFactoryInterface, jhaN86708, RectangleFactory_S.jc().SINGLETON, 0, 0, New TileLayerPositionIntoViewPosition.jinit_TileLayerPositionIntoViewPosition())
     End Function
     
 
@@ -560,4 +560,8 @@ Type RTSLayer_S
         Return False
     End Function
 End Type
+
+Function jcast_RTSLayer_allbinarylayer:AllBinaryLayer(o:Object)
+    Return AllBinaryLayer(o)
+End Function
 

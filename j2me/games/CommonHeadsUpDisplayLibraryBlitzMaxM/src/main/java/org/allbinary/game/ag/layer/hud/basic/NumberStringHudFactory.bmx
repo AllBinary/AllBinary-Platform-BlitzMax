@@ -18,7 +18,7 @@ Type NumberStringHudFactory Extends JObject
 
     Method createHud:NumberStringHud()
         Try
-            Return New NumberStringHud.jinit_NumberStringHud(StringUtil_S.getInstance().EMPTY_STRING, 9, BasicHudFactory_S.getInstance().ABSOLUTE, 1, 0, BasicColorFactory_S.getInstance().NULL_COLOR)
+            Local jhaN69492:String = StringUtil_S.getInstance().EMPTY_STRING; Local jhaN69520:Int = BasicHudFactory_S.getInstance().ABSOLUTE; Return New NumberStringHud.jinit_NumberStringHud(jhaN69492, 9, jhaN69520, 1, 0, BasicColorFactory_S.getInstance().NULL_COLOR)
         Catch e:Exception
             Local logUtil_l:LogUtil = LogUtil_S.getInstance()
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
@@ -47,7 +47,7 @@ Type NumberStringHudFactory_S
     
 
     Function getInstance:NumberStringHudFactory()
-        If NumberStringHudFactory_S.jc().instance = NullUtil_S.getInstance() Then
+        If Object(NumberStringHudFactory_S.jc().instance) = Object(NullUtil_S.getInstance()) Then
             NumberStringHudFactory_S.jc().instance = New NumberStringHudFactory.jinit_NumberStringHudFactory()
         End If
         Return NumberStringHudFactory(NumberStringHudFactory_S.jc().instance)

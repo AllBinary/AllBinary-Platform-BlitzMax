@@ -31,7 +31,7 @@ Type FileWrapperUtil_S
                 Local index:Int = files.Length - 1
                 #jl1
                 While index >= 0
-                abFileArray[index] = New AbFile.jinit_AbFile(File(files[index]))
+                abFileArray[index] = New AbFile.jinit_AbFile(jcast_FileWrapperUtil_file(files[index]))
                     index :- 1
                 Wend
             End If
@@ -54,4 +54,8 @@ Type FileWrapperUtil_S
         Return Null
     End Function
 End Type
+
+Function jcast_FileWrapperUtil_file:File(o:Object)
+    Return File(o)
+End Function
 

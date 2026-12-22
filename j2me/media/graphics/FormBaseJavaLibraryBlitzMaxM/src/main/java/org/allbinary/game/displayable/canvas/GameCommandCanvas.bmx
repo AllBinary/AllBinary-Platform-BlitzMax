@@ -110,7 +110,7 @@ Type GameCommandCanvas Extends MyCanvas Implements MenuListener, DisplayChangeEv
     Method createForm:ScrollSelectionForm()
         Local items:ABCustomItem[] = New CommandTextItemArrayFactory.jinit_CommandTextItemArrayFactory(New AllCommandsVisitor.jinit_AllCommandsVisitor()).getInstance(Self.getCommandStack(), Self.backgroundBasicColor, Self.foregroundBasicColor)
         Local rectangle_l:Rectangle = Self.createRectangle(items.Length)
-        Return CommandCurrentSelectionFormFactory_S.getInstance(StringUtil_S.getInstance().EMPTY_STRING, items, rectangle_l, FormTypeFactory_S.getInstance().VERTICAL_CENTER_FORM, 15, False, Self.backgroundBasicColor, Self.foregroundBasicColor)
+        Local jhaN88687:String = StringUtil_S.getInstance().EMPTY_STRING; Return CommandCurrentSelectionFormFactory_S.getInstance(jhaN88687, items, rectangle_l, FormTypeFactory_S.getInstance().VERTICAL_CENTER_FORM, 15, False, Self.backgroundBasicColor, Self.foregroundBasicColor)
     End Method
     
 
@@ -118,7 +118,7 @@ Type GameCommandCanvas Extends MyCanvas Implements MenuListener, DisplayChangeEv
         Local height:Int = size * Self.fontHeight
         Local startY:Int = ((Self.displayInfo.getLastHeight() * 2) / 3) - height
         Local pointFactory_l:PointFactory = PointFactory_S.getInstance()
-        Local rectangle_l:Rectangle = New Rectangle.jinit_Rectangle(pointFactory_l.createXY(30, startY), Self.displayInfo.getLastWidth() - 30, startY)
+        Local jhaN89048:GPoint = pointFactory_l.createXY(30, startY); Local rectangle_l:Rectangle = New Rectangle.jinit_Rectangle(jhaN89048, Self.displayInfo.getLastWidth() - 30, startY)
         Return rectangle_l
     End Method
     

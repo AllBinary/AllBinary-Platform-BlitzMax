@@ -233,7 +233,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
         Local rectangle_l:Rectangle = Self.formUtil_t.createFormRectangle()
         Self.menuForm_AllBinaryGameCanvas.init(rectangle_l, formType_l)
         If Self.currentTouchInputFactory_AllBinaryGameCanvas <> NoButtonsTouchInputFactory_S.getInstance() Then
-            Self.touchButtonFactory_t.toggle(Self.isPaused(), Self.currentTouchInputFactory_AllBinaryGameCanvas.getList())
+            Local jhaN110063:Int = Self.isPaused(); Self.touchButtonFactory_t.toggle(jhaN110063, Self.currentTouchInputFactory_AllBinaryGameCanvas.getList())
         End If
         Self.myFontProcessor_AllBinaryGameCanvas_t = Self.updateMyFontProcessor_AllBinaryGameCanvas
     End Method
@@ -253,11 +253,11 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
     
 
     Method initPopupMenu()
-        If Self.popupMenuInputProcessor_AllBinaryGameCanvas = NoMenuInputProcessor_S.getInstance() Then
+        If Object(Self.popupMenuInputProcessor_AllBinaryGameCanvas) = Object(NoMenuInputProcessor_S.getInstance()) Then
             Local features_l:Features = Features_S.getInstance()
             Local popupMenuRectangle:Rectangle = Self.myFormUtil_t.getPopupMenuRectangle()
             If features_l.isFeature(Self.touchFeatureFactory_t.TOUCH_ENABLED) Then
-                Self.setOpenMenuPaintable(New BasicPopupMenuPaintable.jinit_BasicPopupMenuPaintable(popupMenuRectangle, Self.gameLayerManager.getBackgroundBasicColor(), Self.gameLayerManager.getForegroundBasicColor()))
+                Local jhaN110659:BasicColor = Self.gameLayerManager.getBackgroundBasicColor(); Self.setOpenMenuPaintable(New BasicPopupMenuPaintable.jinit_BasicPopupMenuPaintable(popupMenuRectangle, jhaN110659, Self.gameLayerManager.getForegroundBasicColor()))
                 Self.setPopupMenuInputProcessor(New PopupMenuInputProcessor.jinit_PopupMenuInputProcessor(New BasicArrayListD.jinit_BasicArrayListD(), -1, Self, popupMenuRectangle))
             End If
         Else
@@ -279,13 +279,13 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
         Local formType_l:FormType = FormTypeFactory_S.getInstance().getFormType()
         Local gameLimitedCommandTextItemArrayFactory_l:GameLimitedCommandTextItemArrayFactory = GameLimitedCommandTextItemArrayFactory_S.getInstance()
         Local commandTextItemArrayFactory_l:CommandTextItemArrayFactory = gameLimitedCommandTextItemArrayFactory_l.getCommandTextItemArrayFactory()
-        Local items:ABCustomItem[] = commandTextItemArrayFactory_l.getInstance(Self.getCommandStack(), Self.gameLayerManager.getBackgroundBasicColor(), Self.gameLayerManager.getForegroundBasicColor())
+        Local jhaN111189:ABStack = Self.getCommandStack(); Local jhaN111200:BasicColor = Self.gameLayerManager.getBackgroundBasicColor(); Local items:ABCustomItem[] = commandTextItemArrayFactory_l.getInstance(jhaN111189, jhaN111200, Self.gameLayerManager.getForegroundBasicColor())
         Local rectangle_l:Rectangle = Self.formUtil_t.createFormRectangle()
-        Self.setMenuForm(CommandCurrentSelectionFormFactory_S.getInstance(StringUtil_S.getInstance().EMPTY_STRING, items, rectangle_l, formType_l, 25, False, Self.gameLayerManager.getBackgroundBasicColor(), Self.gameLayerManager.getForegroundBasicColor()))
+        Local jhaN111346:String = StringUtil_S.getInstance().EMPTY_STRING; Local jhaN111402:BasicColor = Self.gameLayerManager.getBackgroundBasicColor(); Self.setMenuForm(CommandCurrentSelectionFormFactory_S.getInstance(jhaN111346, items, rectangle_l, formType_l, 25, False, jhaN111402, Self.gameLayerManager.getForegroundBasicColor()))
         Local scrollSelectionForm_l:ScrollSelectionForm = Self.getMenuForm()
         Local features_l:Features = Features_S.getInstance()
         If features_l.isFeature(Self.touchFeatureFactory_t.TOUCH_ENABLED) Then
-            Self.mainMenuInputProcessor_AllBinaryGameCanvas = New PopupCommandFormInputProcessor.jinit_PopupCommandFormInputProcessor(New BasicArrayListD.jinit_BasicArrayListD(), -1, Self, scrollSelectionForm_l, jcast_AllBinaryGameCanvas_popupmenuinputprocessor(Self.getPopupMenuInputProcessor()))
+            Local jhaN111624:BasicArrayListD = New BasicArrayListD.jinit_BasicArrayListD(); Self.mainMenuInputProcessor_AllBinaryGameCanvas = New PopupCommandFormInputProcessor.jinit_PopupCommandFormInputProcessor(jhaN111624, -1, Self, scrollSelectionForm_l, jcast_AllBinaryGameCanvas_popupmenuinputprocessor(Self.getPopupMenuInputProcessor()))
         Else
         End If
         Self.setMenuInputProcessor(Self.getPopupMenuInputProcessor())
@@ -311,7 +311,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
         scrollSelectionForm_l.deleteAll()
         Local gameLimitedCommandTextItemArrayFactory_l:GameLimitedCommandTextItemArrayFactory = GameLimitedCommandTextItemArrayFactory_S.getInstance()
         Local commandTextItemArrayFactory_l:CommandTextItemArrayFactory = gameLimitedCommandTextItemArrayFactory_l.getCommandTextItemArrayFactory()
-        Local items:ABCustomItem[] = commandTextItemArrayFactory_l.getInstance(Self.getCommandStack(), Self.gameLayerManager.getBackgroundBasicColor(), Self.gameLayerManager.getForegroundBasicColor())
+        Local jhaN112214:ABStack = Self.getCommandStack(); Local jhaN112225:BasicColor = Self.gameLayerManager.getBackgroundBasicColor(); Local items:ABCustomItem[] = commandTextItemArrayFactory_l.getInstance(jhaN112214, jhaN112225, Self.gameLayerManager.getForegroundBasicColor())
         Local size:Int = items.Length
         If 1 Then
             Local index:Int = 0
@@ -331,7 +331,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
         Self.gameBehavior_AllBinaryGameCanvas.pause(Self)
         Self.closeMenu()
         Super.pause()
-        Self.touchButtonFactory_t.toggle(Self.isPaused(), BasicArrayListUtil_S.getInstance().getImmutableInstance())
+        Local jhaN112721:Int = Self.isPaused(); Self.touchButtonFactory_t.toggle(jhaN112721, BasicArrayListUtil_S.getInstance().getImmutableInstance())
         Self.tsUtil_t.gc()
     End Method
     
@@ -341,7 +341,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
         Self.closeMenu()
         Self.tsUtil_t.gc()
         Super.unPause()
-        Self.touchButtonFactory_t.toggle(Self.isPaused(), BasicArrayListUtil_S.getInstance().getImmutableInstance())
+        Local jhaN112969:Int = Self.isPaused(); Self.touchButtonFactory_t.toggle(jhaN112969, BasicArrayListUtil_S.getInstance().getImmutableInstance())
         Self.gameBehavior_AllBinaryGameCanvas.unPause(Self)
     End Method
     
@@ -523,7 +523,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
         If nextTouchInput <> Self.currentTouchInputFactory_AllBinaryGameCanvas Then
             Self.currentTouchInputFactory_AllBinaryGameCanvas = nextTouchInput
             PreLogUtil_S.put(Self.currentTouchInputFactory_AllBinaryGameCanvas.toString(), Self, Self.gameInputStrings_t.UDPATE_CURRENT_TOUCH_INPUT_FACTORY)
-            Self.touchButtonFactory_t.toggle(Self.isPaused(), Self.currentTouchInputFactory_AllBinaryGameCanvas.getList())
+            Local jhaN117245:Int = Self.isPaused(); Self.touchButtonFactory_t.toggle(jhaN117245, Self.currentTouchInputFactory_AllBinaryGameCanvas.getList())
         End If
     End Method
     
@@ -582,12 +582,12 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
         Try
             Local itemLabel:String = item_l.getLabel()
             Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(Self.commonLabels_t.ITEM_LABEL).append(itemLabel).toString(), Self, "itemStateChanged")
-            If (ChoiceGroup(item_l) <> Null) Then
+            If (jcast_AllBinaryGameCanvas_choicegroup(item_l) <> Null) Then
                 Local gameFeatureUtil_l:GameFeatureUtil = GameFeatureUtil_S.getInstance()
                 If gameFeatureUtil_l.isExclusive(itemLabel) Then
-                    gameFeatureUtil_l.updateExclusiveForChoiceGroup(ChoiceGroup(item_l))
+                    gameFeatureUtil_l.updateExclusiveForChoiceGroup(jcast_AllBinaryGameCanvas_choicegroup(item_l))
                 Else
-                    gameFeatureUtil_l.updateMultiple(ChoiceGroup(item_l))
+                    gameFeatureUtil_l.updateMultiple(jcast_AllBinaryGameCanvas_choicegroup(item_l))
                 End If
             End If
             Self.sensorGameUpdateProcessor_AllBinaryGameCanvas_t.process(Self.gameLayerManager)
@@ -867,7 +867,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
     Method getCurrentStateHashtable:ABHashtable()
         Local hashtable:ABHashtable = Self.stdUtil_t.createHashtable()
         Local level:Int = Self.gameLayerManager.getGameInfo().getCurrentLevel()
-        hashtable.put(GameInfo_S.jc().LEVEL_NAME, JInteger_S.toString(level))
+        Local jhaN125388:String = GameInfo_S.jc().LEVEL_NAME; hashtable.put(jhaN125388, JInteger_S.toString(level))
         Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("End: ").append(Self.stringUtil_t.toString(hashtable)).toString(), Self, "getCurrentStateHashtable")
         Return hashtable
     End Method
@@ -1126,7 +1126,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
 
     Method createHighScore:HighScore(score:Long)
         Local gameInfo_l:GameInfo = Self.gameLayerManager.getGameInfo()
-        Return New HighScore.jinit_HighScore(0, "NONE", New GameInfo.jinit_GameInfo(gameInfo_l.getGameType(), gameInfo_l.getGameMode(), PlayerTypesFactory_S.getInstance().PLAYER_TYPE_ONE, 0, 0), score)
+        Local jhaN131274:GameType = gameInfo_l.getGameType(); Local jhaN131290:GameMode = gameInfo_l.getGameMode(); Return New HighScore.jinit_HighScore(0, "NONE", New GameInfo.jinit_GameInfo(jhaN131274, jhaN131290, PlayerTypesFactory_S.getInstance().PLAYER_TYPE_ONE, 0, 0), score)
     End Method
     
 
@@ -1137,7 +1137,7 @@ Type AllBinaryGameCanvas Extends RunnableCanvas Implements AllBinaryGameCanvasIn
 
     Method setHighScore2(abeClientInformation:AbeClientInformationInterface, name:String, score:Long, autoSubmit:Int, isLast:Int)
         Local highScore_l:HighScore = Self.createHighScore(score)
-        Local textBox:HighScoreTextBox = New HighScoreTextBox.jinit_HighScoreTextBox(Self.highScoresFactoryInterface_AllBinaryGameCanvas_t, Self.highScoresHelper, abeClientInformation, Self.gameLayerManager.getGameInfo(), Self.getCustomCommandListener(), name, highScore_l, Self.gameLayerManager.getBackgroundBasicColor(), Self.gameLayerManager.getForegroundBasicColor())
+        Local jhaN131738:GameInfo = Self.gameLayerManager.getGameInfo(); Local jhaN131757:CommandListener = Self.getCustomCommandListener(); Local jhaN131784:BasicColor = Self.gameLayerManager.getBackgroundBasicColor(); Local textBox:HighScoreTextBox = New HighScoreTextBox.jinit_HighScoreTextBox(Self.highScoresFactoryInterface_AllBinaryGameCanvas_t, Self.highScoresHelper, abeClientInformation, jhaN131738, jhaN131757, name, highScore_l, jhaN131784, Self.gameLayerManager.getForegroundBasicColor())
         If isLast Then
             Self.getCustomCommandListener().commandAction(GameCommandsFactory_S.getInstance().SET_MENU_DISPLAYABLE, textBox)
         End If
@@ -1490,5 +1490,9 @@ End Type
 
 Function jcast_AllBinaryGameCanvas_popupmenuinputprocessor:PopupMenuInputProcessor(o:Object)
     Return PopupMenuInputProcessor(o)
+End Function
+
+Function jcast_AllBinaryGameCanvas_choicegroup:ChoiceGroup(o:Object)
+    Return ChoiceGroup(o)
 End Function
 

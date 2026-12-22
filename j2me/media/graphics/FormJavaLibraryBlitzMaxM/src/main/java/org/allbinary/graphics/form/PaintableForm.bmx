@@ -58,7 +58,7 @@ Type PaintableForm_S
 
     Function getNullPaintableForm:PaintableForm()
         If PaintableForm_S.jc().NULL_PAINTABLE_FORM = NullUtil_S.getInstance().NULL_OBJECT Then
-            PaintableForm_S.jc().NULL_PAINTABLE_FORM = New PaintableForm.jinit_PaintableForm(StringUtil_S.getInstance().EMPTY_STRING, New ABCustomItem[0], BasicColorFactory_S.getInstance().BLACK, BasicColorFactory_S.getInstance().WHITE)
+            Local jhaN72799:String = StringUtil_S.getInstance().EMPTY_STRING; Local jhaN72846:BasicColor = BasicColorFactory_S.getInstance().BLACK; PaintableForm_S.jc().NULL_PAINTABLE_FORM = New PaintableForm.jinit_PaintableForm(jhaN72799, New ABCustomItem[0], jhaN72846, BasicColorFactory_S.getInstance().WHITE)
         End If
         Return PaintableForm(PaintableForm_S.jc().NULL_PAINTABLE_FORM)
     End Function

@@ -24,7 +24,7 @@ Type VectorRotationAnimationInterfaceFactory Extends JObject Implements Animatio
     
 
     Method getInstance:Animation(instanceId:Int)
-        Return New VectorRotationAnimation.jinit_VectorRotationAnimation(Self.currentPoints_VectorRotationAnimationInterfaceFactory, Self.getBasicColorP(), Self.animationBehaviorFactory_t.getOrCreateInstance())
+        Local jhaN68643:BasicColor = Self.getBasicColorP(); Return New VectorRotationAnimation.jinit_VectorRotationAnimation(Self.currentPoints_VectorRotationAnimationInterfaceFactory, jhaN68643, Self.animationBehaviorFactory_t.getOrCreateInstance())
     End Method
     
 

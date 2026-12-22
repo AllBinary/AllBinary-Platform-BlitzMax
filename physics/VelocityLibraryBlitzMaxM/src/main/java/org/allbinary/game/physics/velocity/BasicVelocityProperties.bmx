@@ -90,12 +90,12 @@ Type BasicVelocityProperties Extends JObject Implements BasicVelocityInterface
     
 
     Method setVelocity(magnitude:Long, angle_l:Angle, otherAngle:Angle)
-        Self.setVelocityi(magnitude, angle_l.getValue(), otherAngle.getValue())
+        Local jhaN70141:Int = angle_l.getValue(); Self.setVelocityi(magnitude, jhaN70141, otherAngle.getValue())
     End Method
     
 
     Method addVelocity(magnitude:Long, angle_l:Angle, otherAngle:Angle)
-        Self.addVelocityi(magnitude, angle_l.getValue(), otherAngle.getValue())
+        Local jhaN70322:Int = angle_l.getValue(); Self.addVelocityi(magnitude, jhaN70322, otherAngle.getValue())
     End Method
     
 

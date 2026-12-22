@@ -246,6 +246,7 @@ Type DiveAndDirectionalTrackingAI Extends BasicAI Implements TrackingEventListen
         If Self.getOwnerLayerInterface() = destroyedEvent_l.getLayerInterface() Then
             TrackingEventHandler_S.getInstance().removeListener(Self)
             DestroyedEventHandler_S.getInstance().removeListener(Self)
+            Self.list_DiveAndDirectionalTrackingAI_t.clear()
         End If
     End Method
     

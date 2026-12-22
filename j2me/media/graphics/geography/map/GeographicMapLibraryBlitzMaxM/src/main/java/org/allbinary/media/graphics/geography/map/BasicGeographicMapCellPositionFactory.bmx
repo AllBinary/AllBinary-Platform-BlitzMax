@@ -90,7 +90,7 @@ Type BasicGeographicMapCellPositionFactory Extends JObject
     
 
     Method getInstance:GeographicMapCellPosition(anotherMapGeographicMapCellPosition:GeographicMapCellPosition)
-        Return Self.getAt(anotherMapGeographicMapCellPosition.getColumn(), anotherMapGeographicMapCellPosition.getRow())
+        Local jhaN71838:Int = anotherMapGeographicMapCellPosition.getColumn(); Return Self.getAt(jhaN71838, anotherMapGeographicMapCellPosition.getRow())
     End Method
     
 

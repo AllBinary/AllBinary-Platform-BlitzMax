@@ -26,7 +26,7 @@ Type BasicConstantVelocityMovement Extends Movement Implements VelocityInterface
     Method init(speedBasicDecimal:BasicDecimal, angle:Int, otherAngle:Int)
         Self.speedBasicDecimal_BasicConstantVelocityMovement = speedBasicDecimal
         Local angleFactory_l:AngleFactory = AngleFactory_S.getInstance()
-        Self.velocityProperties_BasicConstantVelocityMovement.setVelocityWithBigDecimal(speedBasicDecimal, angleFactory_l.getAt(angle), angleFactory_l.getAt(otherAngle))
+        Local jhaN70346:Angle = angleFactory_l.getAt(angle); Self.velocityProperties_BasicConstantVelocityMovement.setVelocityWithBigDecimal(speedBasicDecimal, jhaN70346, angleFactory_l.getAt(otherAngle))
     End Method
     
 
@@ -40,7 +40,7 @@ Type BasicConstantVelocityMovement Extends Movement Implements VelocityInterface
     
 
     Method process(layer:AllBinaryGameLayer)
-        layer.moveDXYZ(Self.velocityProperties_BasicConstantVelocityMovement.getVelocityXBasicDecimalP().getScaled(), Self.velocityProperties_BasicConstantVelocityMovement.getVelocityYBasicDecimalP().getScaled(), Self.velocityProperties_BasicConstantVelocityMovement.getVelocityZBasicDecimalP().getScaled())
+        Local jhaN70936:Int = Self.velocityProperties_BasicConstantVelocityMovement.getVelocityXBasicDecimalP().getScaled(); Local jhaN70963:Int = Self.velocityProperties_BasicConstantVelocityMovement.getVelocityYBasicDecimalP().getScaled(); layer.moveDXYZ(jhaN70936, jhaN70963, Self.velocityProperties_BasicConstantVelocityMovement.getVelocityZBasicDecimalP().getScaled())
     End Method
     
 

@@ -46,7 +46,7 @@ Type RightToLeftImageAnimation Extends ImageSegmentAnimation
     
 
     Method paintXY(graphics_l:Graphics, x:Int, y:Int)
-        graphics_l.drawRegion(Self.getImage(), Self.startWidth_RightToLeftImageAnimation, Self.getStartY(), Self.currentWidth_RightToLeftImageAnimation, Self.getDrawHeight(), Sprite_S.jc().TRANS_NONE, x + Self.startWidth_RightToLeftImageAnimation, y, Self.anchor_RightToLeftImageAnimation)
+        Local jhaN73532:Image = Self.getImage(); Local jhaN73554:Int = Self.getStartY(); graphics_l.drawRegion(jhaN73532, Self.startWidth_RightToLeftImageAnimation, jhaN73554, Self.currentWidth_RightToLeftImageAnimation, Self.getDrawHeight(), Sprite_S.jc().TRANS_NONE, x + Self.startWidth_RightToLeftImageAnimation, y, Self.anchor_RightToLeftImageAnimation)
     End Method
 End Type
 

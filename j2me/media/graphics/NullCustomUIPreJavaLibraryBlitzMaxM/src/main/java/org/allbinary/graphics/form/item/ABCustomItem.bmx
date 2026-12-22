@@ -87,7 +87,7 @@ Type ABCustomItem_S
 
     Function getNullInstance:ABCustomItem()
         If ABCustomItem_S.jc().NULL_CUSTOM_ITEM = NullUtil_S.getInstance().NULL_OBJECT Then
-            ABCustomItem_S.jc().NULL_CUSTOM_ITEM = New ABCustomItem.jinit_ABCustomItem(StringUtil_S.getInstance().EMPTY_STRING, BasicColorFactory_S.getInstance().BLACK, BasicColorFactory_S.getInstance().WHITE)
+            Local jhaN76088:String = StringUtil_S.getInstance().EMPTY_STRING; Local jhaN76112:BasicColor = BasicColorFactory_S.getInstance().BLACK; ABCustomItem_S.jc().NULL_CUSTOM_ITEM = New ABCustomItem.jinit_ABCustomItem(jhaN76088, jhaN76112, BasicColorFactory_S.getInstance().WHITE)
         End If
         Return ABCustomItem(ABCustomItem_S.jc().NULL_CUSTOM_ITEM)
     End Function

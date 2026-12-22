@@ -51,7 +51,7 @@ Type BasicHud Extends JObject Implements UpdateMyFontInterface
 
     Method updateMeasurement(graphics_l:Graphics)
         Try
-            Self.hudGraphicsPosition_BasicHud_t = Self.getHudGraphicsPositionWH(Self.displayInfo_BasicHud.getLastWidth(), Self.displayInfo_BasicHud.getLastHeight(), Self.updateMaxWidth, Self.updateMaxHeight)
+            Local jhaN71507:Int = Self.displayInfo_BasicHud.getLastWidth(); Self.hudGraphicsPosition_BasicHud_t = Self.getHudGraphicsPositionWH(jhaN71507, Self.displayInfo_BasicHud.getLastHeight(), Self.updateMaxWidth, Self.updateMaxHeight)
             Self.x_BasicHud = Self.hudGraphicsPosition_BasicHud_t.getPoint().getX()
             Self.setY(Self.hudGraphicsPosition_BasicHud_t.getPoint().getY())
         Catch e:Exception
@@ -193,16 +193,16 @@ Type BasicHud Extends JObject Implements UpdateMyFontInterface
     Method paintSSO(graphics_l:Graphics, string__l:String, string2:String, offset:Int)
         Self.myFontProcessor_t.process(graphics_l)
         Self.basicSetColorUtil.setBasicColorP(graphics_l, Self.getBasicColorP())
-        graphics_l.drawString(string__l, Self.x_BasicHud, Self.getY(), Self.hudGraphicsPosition_BasicHud_t.getAnchor())
-        graphics_l.drawString(string2, Self.x_BasicHud + offset, Self.getY(), Self.hudGraphicsPosition_BasicHud_t.getAnchor())
+        Local jhaN74763:Int = Self.getY(); graphics_l.drawString(string__l, Self.x_BasicHud, jhaN74763, Self.hudGraphicsPosition_BasicHud_t.getAnchor())
+        Local jhaN74856:Int = Self.getY(); graphics_l.drawString(string2, Self.x_BasicHud + offset, jhaN74856, Self.hudGraphicsPosition_BasicHud_t.getAnchor())
     End Method
     
 
     Method paintSSOO(graphics_l:Graphics, string__l:String, string2:String, offset:Int, offset2:Int)
         Self.myFontProcessor_t.process(graphics_l)
         graphics_l.setColor(Self.getColor())
-        graphics_l.drawString(string__l, Self.x_BasicHud + offset, Self.getY(), Self.hudGraphicsPosition_BasicHud_t.getAnchor())
-        graphics_l.drawString(string2, Self.x_BasicHud + offset2, Self.getY(), Self.hudGraphicsPosition_BasicHud_t.getAnchor())
+        Local jhaN75137:Int = Self.getY(); graphics_l.drawString(string__l, Self.x_BasicHud + offset, jhaN75137, Self.hudGraphicsPosition_BasicHud_t.getAnchor())
+        Local jhaN75230:Int = Self.getY(); graphics_l.drawString(string2, Self.x_BasicHud + offset2, jhaN75230, Self.hudGraphicsPosition_BasicHud_t.getAnchor())
     End Method
     
 

@@ -34,9 +34,9 @@ Type SelectedRTSLayersPlayerGameInput Extends PlayerGameInput
         Self.selectRTSLayerVisitorInterface_SelectedRTSLayersPlayerGameInput = selectRTSLayerVisitorFactoryInterface_l.create(Self)
         Local smallIntegerSingletonFactory_l:SmallIntegerSingletonFactory = SmallIntegerSingletonFactory_S.getInstance()
         Local basicColorFactory_l:BasicColorFactory = BasicColorFactory_S.getInstance()
-        Self.upgradeGameNotificationEvent_SelectedRTSLayersPlayerGameInput = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().UPGRADE, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.PINK, BooleanFactory_S.getInstance().FALSE_)
-        Self.noMoneyGameNotificationEvent_SelectedRTSLayersPlayerGameInput = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().NO_MONEY, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.PINK, BooleanFactory_S.getInstance().FALSE_)
-        Self.downgradeGameNotificationEvent_SelectedRTSLayersPlayerGameInput = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().DOWNGRADE, smallIntegerSingletonFactory_l.getAt(2), basicColorFactory_l.PINK, BooleanFactory_S.getInstance().FALSE_)
+        Local jhaN90086:String = RTSGameStrings_S.getInstance().UPGRADE; Local jhaN90110:JInteger = smallIntegerSingletonFactory_l.getAt(2); Self.upgradeGameNotificationEvent_SelectedRTSLayersPlayerGameInput = New GameNotificationEvent.jinit_GameNotificationEvent(Self, jhaN90086, jhaN90110, basicColorFactory_l.PINK, BooleanFactory_S.getInstance().FALSE_)
+        Local jhaN90211:String = RTSGameStrings_S.getInstance().NO_MONEY; Local jhaN90235:JInteger = smallIntegerSingletonFactory_l.getAt(2); Self.noMoneyGameNotificationEvent_SelectedRTSLayersPlayerGameInput = New GameNotificationEvent.jinit_GameNotificationEvent(Self, jhaN90211, jhaN90235, basicColorFactory_l.PINK, BooleanFactory_S.getInstance().FALSE_)
+        Local jhaN90336:String = RTSGameStrings_S.getInstance().DOWNGRADE; Local jhaN90360:JInteger = smallIntegerSingletonFactory_l.getAt(2); Self.downgradeGameNotificationEvent_SelectedRTSLayersPlayerGameInput = New GameNotificationEvent.jinit_GameNotificationEvent(Self, jhaN90336, jhaN90360, basicColorFactory_l.PINK, BooleanFactory_S.getInstance().FALSE_)
         Return Self
     End Method
     

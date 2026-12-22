@@ -47,7 +47,7 @@ Type PathFinder Extends GeographicPathFinderBase
                 While row < sizeY
                 Local geographicMapCellType_l:GeographicMapCellType = geographicMapInterface.getCellTypeAt(basicGeographicMapCellPositionFactory_l.getAt(column, row))
                 Local raceTrackGeographicMapCellType_l:RaceTrackGeographicMapCellType = RaceTrackGeographicMapCellType(geographicMapCellType_l)
-                node = New PathFindingNodeCost.jinit_PathFindingNodeCost(NullUtil_S.getInstance().NULL_OBJECT, basicGeographicMapCellPositionFactory_l.getAt(column, row), New PathFindingNodeCostInfo.jinit_PathFindingNodeCostInfo(Long(raceTrackGeographicMapCellType_l.getTravelCost()), Long(-1)))
+                Local jhaN72017:Object = NullUtil_S.getInstance().NULL_OBJECT; Local jhaN72041:GeographicMapCellPosition = basicGeographicMapCellPositionFactory_l.getAt(column, row); node = New PathFindingNodeCost.jinit_PathFindingNodeCost(jhaN72017, jhaN72041, New PathFindingNodeCostInfo.jinit_PathFindingNodeCostInfo(Long(raceTrackGeographicMapCellType_l.getTravelCost()), Long(-1)))
                 Self.costArray_PathFinder[column][row] = node
                     row :+ 1
                 Wend
@@ -60,7 +60,7 @@ Type PathFinder Extends GeographicPathFinderBase
 
     Method searchTotalPath:BasicArrayList(startPathFindingNodeList:BasicArrayList, endPathFindingNodeList:BasicArrayList, totalPaths:Int)
         Try
-            Return Self.search(PathFindingNode(startPathFindingNodeList.get(0)), PathFindingNode(endPathFindingNodeList.get(0)))
+            Local jhaN72406:PathFindingNode = PathFindingNode(startPathFindingNodeList.get(0)); Return Self.search(jhaN72406, PathFindingNode(endPathFindingNodeList.get(0)))
         Catch e:Exception
             Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             Self.logUtil_t.put(commonStrings_l.EXCEPTION_t, Self, "search", e)
@@ -74,9 +74,9 @@ Type PathFinder Extends GeographicPathFinderBase
         If multipassState_l.step_ = 0 Then
             multipassState_l.step_ :+ 1
         ElseIf multipassState_l.step_ = 1 Then
-            Self.searchStart(PathFindingNode(startPathFindingNodeList.get(0)), PathFindingNode(endPathFindingNodeList.get(0)), multipassState_l)
+            Local jhaN72967:PathFindingNode = PathFindingNode(startPathFindingNodeList.get(0)); Self.searchStart(jhaN72967, PathFindingNode(endPathFindingNodeList.get(0)), multipassState_l)
         ElseIf multipassState_l.step_ = 2 Then
-            Return Self.searchN(PathFindingNode(startPathFindingNodeList.get(0)), PathFindingNode(endPathFindingNodeList.get(0)), multipassState_l)
+            Local jhaN72859:PathFindingNode = PathFindingNode(startPathFindingNodeList.get(0)); Return Self.searchN(jhaN72859, PathFindingNode(endPathFindingNodeList.get(0)), multipassState_l)
         End If
         Return Self.basicArrayListUtil_PathFinder_t.getImmutableInstance()
     End Method

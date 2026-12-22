@@ -30,7 +30,7 @@ Type ThreadFactoryUtil Extends JObject
         Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
         If J2MEUtil_S.isHTML() Then
             If (type_ = DemoCanvas_S.jc().TYPE_) Or (type_ = AllBinaryGameCanvas_S.jc().TYPE_) Then
-                Local demoGameSingleThreadStartRunnable:RunnableCanvasSingleThreadStartRunnable = New RunnableCanvasSingleThreadStartRunnable.jinit_RunnableCanvasSingleThreadStartRunnable(RunnableCanvas(runnable_l))
+                Local demoGameSingleThreadStartRunnable:RunnableCanvasSingleThreadStartRunnable = New RunnableCanvasSingleThreadStartRunnable.jinit_RunnableCanvasSingleThreadStartRunnable(jcast_ThreadFactoryUtil_runnablecanvas(runnable_l))
                 PreLogUtil_S.put(New StringMaker.jinit_StringMaker().append("Using Pseudo Thread for DemoCanvas/AllBinaryGameCanvas under PlayN/HTML5: ").append(StringUtil_S.getInstance().toString(runnable_l)).toString(), Self, commonStrings_l.CONSTRUCTOR_t)
                 Local primaryThreadPool_l:ThreadPool = PrimaryThreadPool_S.getInstance()
                 primaryThreadPool_l.runTask(demoGameSingleThreadStartRunnable)
@@ -72,4 +72,8 @@ Type ThreadFactoryUtil_S
         Return ThreadFactoryUtil_S.jc().instance
     End Function
 End Type
+
+Function jcast_ThreadFactoryUtil_runnablecanvas:RunnableCanvas(o:Object)
+    Return RunnableCanvas(o)
+End Function
 

@@ -149,7 +149,7 @@ Type ScrollSelectionForm Extends PaintableForm
             width = item.getMinimumWidth()
             height = item.getMinimumHeight()
             diffX = Self.formTypeItemIndexDx_ScrollSelectionForm.getDx(index, item, dx, dy)
-            If Self.rectangleCollisionUtil_ScrollSelectionForm_t.isInside(diffX, dy - Self.halfBorder, (diffX + width) + Self.border, ((dy + height) + Self.halfBorder) + 1, point.getX(), point.getY()) Then
+            Local jhaN86058:Int = point.getX(); If Self.rectangleCollisionUtil_ScrollSelectionForm_t.isInside(diffX, dy - Self.halfBorder, (diffX + width) + Self.border, ((dy + height) + Self.halfBorder) + 1, jhaN86058, point.getY()) Then
                 stringBuffer.delete_(0, stringBuffer.length())
                 stringBuffer.append(commonLabels_l.ITEM_LABEL)
                 stringBuffer.append(item.getLabel())
@@ -215,7 +215,7 @@ Type ScrollSelectionForm Extends PaintableForm
     
 
     Method isInForm:Int(point:GPoint)
-        If Self.rectangleCollisionUtil_ScrollSelectionForm_t.isInside(Self.x, Self.y - Self.halfBorder, Self.rectangle_t.getMaxX() + Self.border, Self.rectangle_t.getMaxY() + Self.border, point.getX(), point.getY()) Then
+        Local jhaN87826:Int = Self.rectangle_t.getMaxX() + Self.border; Local jhaN87861:Int = Self.rectangle_t.getMaxY() + Self.border; Local jhaN87896:Int = point.getX(); If Self.rectangleCollisionUtil_ScrollSelectionForm_t.isInside(Self.x, Self.y - Self.halfBorder, jhaN87826, jhaN87861, jhaN87896, point.getY()) Then
             Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append(StringUtil_S.getInstance().toString(point)).append(ScrollSelectionForm_S.jc().INSIDE_FORM).toString(), Self, ScrollSelectionForm_S.jc().IS_IN_FORM)
             Return True
         End If
@@ -313,17 +313,21 @@ Type ScrollSelectionForm_S
 
     Function getNullScrollSelectionForm:ScrollSelectionForm()
         If ScrollSelectionForm_S.jc().NULL_SCROLL_SELECTION_FORM = NullUtil_S.getInstance().NULL_OBJECT Then
-            ScrollSelectionForm_S.jc().NULL_SCROLL_SELECTION_FORM = ScrollSelectionForm_S.createForm(StringUtil_S.getInstance().EMPTY_STRING, New ABCustomItem[0], ItemPaintableFactory_S.getInstance(), 0, BasicColorFactory_S.getInstance().BLACK, BasicColorFactory_S.getInstance().WHITE)
+            Local jhaN81449:String = StringUtil_S.getInstance().EMPTY_STRING; Local jhaN81496:ItemPaintableFactory = ItemPaintableFactory_S.getInstance(); Local jhaN81516:BasicColor = BasicColorFactory_S.getInstance().BLACK; ScrollSelectionForm_S.jc().NULL_SCROLL_SELECTION_FORM = ScrollSelectionForm_S.createForm(jhaN81449, New ABCustomItem[0], jhaN81496, 0, jhaN81516, BasicColorFactory_S.getInstance().WHITE)
         End If
-        Return ScrollSelectionForm(ScrollSelectionForm_S.jc().NULL_SCROLL_SELECTION_FORM)
+        Return jcast_ScrollSelectionForm_scrollselectionform(ScrollSelectionForm_S.jc().NULL_SCROLL_SELECTION_FORM)
     End Function
     
 
     Function getNullScrollSelectionFormHorizontal:ScrollSelectionForm()
         If ScrollSelectionForm_S.jc().NULL_SCROLL_SELECTION_HORIZONTAL_FORM = NullUtil_S.getInstance().NULL_OBJECT Then
-            ScrollSelectionForm_S.jc().NULL_SCROLL_SELECTION_HORIZONTAL_FORM = ScrollSelectionForm_S.createForm(StringUtil_S.getInstance().EMPTY_STRING, New ABCustomItem[0], ItemPaintableFactory_S.getInstance(), 0, BasicColorFactory_S.getInstance().BLACK, BasicColorFactory_S.getInstance().WHITE)
+            Local jhaN81788:String = StringUtil_S.getInstance().EMPTY_STRING; Local jhaN81835:ItemPaintableFactory = ItemPaintableFactory_S.getInstance(); Local jhaN81855:BasicColor = BasicColorFactory_S.getInstance().BLACK; ScrollSelectionForm_S.jc().NULL_SCROLL_SELECTION_HORIZONTAL_FORM = ScrollSelectionForm_S.createForm(jhaN81788, New ABCustomItem[0], jhaN81835, 0, jhaN81855, BasicColorFactory_S.getInstance().WHITE)
         End If
-        Return ScrollSelectionForm(ScrollSelectionForm_S.jc().NULL_SCROLL_SELECTION_HORIZONTAL_FORM)
+        Return jcast_ScrollSelectionForm_scrollselectionform(ScrollSelectionForm_S.jc().NULL_SCROLL_SELECTION_HORIZONTAL_FORM)
     End Function
 End Type
+
+Function jcast_ScrollSelectionForm_scrollselectionform:ScrollSelectionForm(o:Object)
+    Return ScrollSelectionForm(o)
+End Function
 

@@ -108,7 +108,7 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
 
     Method pauseAppBackground(background:Int)
         Self.logUtil_t.putF(Self.commonStrings_t.START, Self, Self.PAUSE_APP_BACKGROUND_GameMidlet)
-        If Self.allbinaryGameCanvasRunnableInterface_GameMidlet <> NullGameCanvasRunnable_S.jc().NULL_GAME_CANVAS_RUNNABLE Then
+        If Object(Self.allbinaryGameCanvasRunnableInterface_GameMidlet) <> Object(NullGameCanvasRunnable_S.jc().NULL_GAME_CANVAS_RUNNABLE) Then
             Self.allbinaryGameCanvasRunnableInterface_GameMidlet.pause()
         Else
             Self.logUtil_t.putF("<<<<<< Null", Self, Self.PAUSE_APP_BACKGROUND_GameMidlet)
@@ -277,14 +277,14 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
                 Self.setDisplay(displayable_l)
             ElseIf command_l = gameCommandsFactory_l.START_TRACE Then
                 Self.debugInterface_GameMidlet_t.start()
-                Local gameCanvas:AllBinaryGameCanvas = AllBinaryGameCanvas(allbinaryGameCanvasRunnableInterface)
+                Local gameCanvas:AllBinaryGameCanvas = jcast_GameMidlet_allbinarygamecanvas(allbinaryGameCanvasRunnableInterface)
                 gameCanvas.addCommand(gameCommandsFactory_l.STOP_TRACE)
                 gameCanvas.removeCommand(gameCommandsFactory_l.START_TRACE)
             ElseIf command_l = gameCommandsFactory_l.STOP_TRACE Then
                 Self.pauseAppBackground(False)
                 Self.debugInterface_GameMidlet_t.stop()
                 Self.unPauseAppBackground(False)
-                Local gameCanvas:AllBinaryGameCanvas = AllBinaryGameCanvas(allbinaryGameCanvasRunnableInterface)
+                Local gameCanvas:AllBinaryGameCanvas = jcast_GameMidlet_allbinarygamecanvas(allbinaryGameCanvasRunnableInterface)
                 gameCanvas.addCommand(gameCommandsFactory_l.START_TRACE)
                 gameCanvas.removeCommand(gameCommandsFactory_l.STOP_TRACE)
             ElseIf command_l = gameCommandsFactory_l.DEFAULT_OPTIONS Then
@@ -301,8 +301,8 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
                 Self.commandAction(gameCommandsFactory_l.SET_MENU_DISPLAYABLE, Self.getInputMappingInstructionsCanvas())
             ElseIf HighScoreCommandsFactory_S.getInstance().isHighScoreCommand(command_l) Then
                 Local tempDisplayable:Displayable = displayable_l
-                If (HighScoresCanvas(tempDisplayable) <> Null) Then
-                    Local highScoresCanvas_l:HighScoresCanvas = HighScoresCanvas(tempDisplayable)
+                If (jcast_GameMidlet_highscorescanvas(tempDisplayable) <> Null) Then
+                    Local highScoresCanvas_l:HighScoresCanvas = jcast_GameMidlet_highscorescanvas(tempDisplayable)
                     highScoresCanvas_l.updateCommand(command_l)
                 End If
             ElseIf command_l = HighScoreCommands_S.getInstance().DISPLAY Then
@@ -328,7 +328,7 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
                 progressCanvas_l.addNormalPortion(50, "In Game Options")
                 Local layerManager:AllBinaryGameLayerManager = Self.createGameLayerManager()
                 Local inGameOptionsFormFactory_l:InGameOptionsFormFactory = InGameOptionsFormFactory_S.getInstance()
-                inGameOptionsFormFactory_l.init(Self, New InGameFeatures.jinit_InGameFeatures(), "Options In Game", layerManager.getBackgroundBasicColor(), layerManager.getForegroundBasicColor())
+                Local jhaN109872:InGameFeatures = New InGameFeatures.jinit_InGameFeatures(); Local jhaN109888:BasicColor = layerManager.getBackgroundBasicColor(); inGameOptionsFormFactory_l.init(Self, jhaN109872, "Options In Game", jhaN109888, layerManager.getForegroundBasicColor())
                 Local inGameOptionsForm_l:CommandForm = inGameOptionsFormFactory_l.get()
                 inGameOptionsForm_l.setItemStateListener(allbinaryGameCanvasRunnableInterface)
                 Self.commandAction(gameCommandsFactory_l.SET_MENU_DISPLAYABLE, inGameOptionsForm_l)
@@ -364,7 +364,7 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
                 keyValuePersistance_l.loadAll(Self.abeClientInformation)
                 If Self.getLoadGameForm() = CommandForm_S.getNullCommandForm() Then
                     Local layerManager:AllBinaryGameLayerManager = Self.createGameLayerManager()
-                    Self.setLoadGameForm(New LoadGameForm.jinit_LoadGameForm(Self, "Load Game", layerManager.getBackgroundBasicColor(), layerManager.getForegroundBasicColor()))
+                    Local jhaN108701:BasicColor = layerManager.getBackgroundBasicColor(); Self.setLoadGameForm(New LoadGameForm.jinit_LoadGameForm(Self, "Load Game", jhaN108701, layerManager.getForegroundBasicColor()))
                 Else
                     Self.getLoadGameForm().update()
                 End If
@@ -434,8 +434,8 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
         Local mainFeatureFactory_l:MainFeatureFactory = MainFeatureFactory_S.getInstance()
         Local isFullScreen:Int = Self.features_t.isFeature(mainFeatureFactory_l.FULL_SCREEN)
         Local displayable_l:Displayable = Displayable(Self.getDisplay().getCurrent())
-        If (Canvas(displayable_l) <> Null) Then
-            Local canvas_l:Canvas = Canvas(displayable_l)
+        If (jcast_GameMidlet_canvas(displayable_l) <> Null) Then
+            Local canvas_l:Canvas = jcast_GameMidlet_canvas(displayable_l)
             canvas_l.setFullScreenMode(isFullScreen)
         End If
     End Method
@@ -452,12 +452,12 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
     
 
     Method getInputMappingCanvas:MyCanvas()
-        Return New GameInputMappingCanvas.jinit_GameInputMappingCanvas(Self.abeClientInformation, Self, Self.createGameLayerManager(), Self.getHelpPaintable())
+        Local jhaN113954:AllBinaryGameLayerManager = Self.createGameLayerManager(); Return New GameInputMappingCanvas.jinit_GameInputMappingCanvas(Self.abeClientInformation, Self, jhaN113954, Self.getHelpPaintable())
     End Method
     
 
     Method getAboutCanvas:MyCanvas()
-        Return New BasicPaintablesCanvas.jinit_BasicPaintablesCanvas(Self, CanvasStrings_S.getInstance().ABOUT, Self.createGameLayerManager(), AboutPaintableFactory_S.getInstance().paintableArray)
+        Local jhaN114043:String = CanvasStrings_S.getInstance().ABOUT; Local jhaN114067:AllBinaryGameLayerManager = Self.createGameLayerManager(); Return New BasicPaintablesCanvas.jinit_BasicPaintablesCanvas(Self, jhaN114043, jhaN114067, AboutPaintableFactory_S.getInstance().paintableArray)
     End Method
     
 
@@ -514,7 +514,7 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
     
 
     Method createGameLayerManager:AllBinaryGameLayerManager()
-        Local gameInfo_l:GameInfo = New GameInfo.jinit_GameInfo(GameTypeFactory_S.getInstance().SINGLE_PLAYER, GameMode_S.jc().SERVER, PlayerTypesFactory_S.getInstance().PLAYER_TYPE_ONE, 1, 1)
+        Local jhaN115538:GameType = GameTypeFactory_S.getInstance().SINGLE_PLAYER; Local gameInfo_l:GameInfo = New GameInfo.jinit_GameInfo(jhaN115538, GameMode_S.jc().SERVER, PlayerTypesFactory_S.getInstance().PLAYER_TYPE_ONE, 1, 1)
         Return New AllBinaryGameLayerManager.jinit_AllBinaryGameLayerManager(Self.basicColorFactory_t.BLACK, Self.basicColorFactory_t.WHITE, gameInfo_l)
     End Method
     
@@ -535,7 +535,7 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
     Method getCurrentStateHashtable:ABHashtable()
         Self.logUtil_t.putF(Self.commonStrings_t.START, Self, "getCurrentStateHashtable")
         Local hashtable:ABHashtable = StdUtil_S.getInstance().createHashtable()
-        If Self.allbinaryGameCanvasRunnableInterface_GameMidlet <> NullGameCanvasRunnable_S.jc().NULL_GAME_CANVAS_RUNNABLE Then
+        If Object(Self.allbinaryGameCanvasRunnableInterface_GameMidlet) <> Object(NullGameCanvasRunnable_S.jc().NULL_GAME_CANVAS_RUNNABLE) Then
             Local currentHashtable:ABHashtable = Self.allbinaryGameCanvasRunnableInterface_GameMidlet.getCurrentStateHashtable()
             Local enumeration_l:Enumeration = currentHashtable.keys()
             Local key:Object
@@ -574,8 +574,8 @@ Type GameMidlet Extends ProgressMidlet Implements CommandListener
             Return False
         End If
         Local displayable_l:Displayable = Displayable(Self.getDisplay().getCurrent())
-        If (DemoCanvas(displayable_l) <> Null) Then
-            Local demoCanvas_l:DemoCanvas = DemoCanvas(displayable_l)
+        If (jcast_GameMidlet_democanvas(displayable_l) <> Null) Then
+            Local demoCanvas_l:DemoCanvas = jcast_GameMidlet_democanvas(displayable_l)
             If demoCanvas_l.isDemoLoading() Then
                 Return True
             End If
@@ -603,7 +603,23 @@ Function jcast_GameMidlet_loadgameform:LoadGameForm(o:Object)
     Return LoadGameForm(o)
 End Function
 
+Function jcast_GameMidlet_highscorescanvas:HighScoresCanvas(o:Object)
+    Return HighScoresCanvas(o)
+End Function
+
+Function jcast_GameMidlet_allbinarygamecanvas:AllBinaryGameCanvas(o:Object)
+    Return AllBinaryGameCanvas(o)
+End Function
+
 Function jcast_GameMidlet_displayable:Displayable(o:Object)
     Return Displayable(o)
+End Function
+
+Function jcast_GameMidlet_canvas:Canvas(o:Object)
+    Return Canvas(o)
+End Function
+
+Function jcast_GameMidlet_democanvas:DemoCanvas(o:Object)
+    Return DemoCanvas(o)
 End Function
 

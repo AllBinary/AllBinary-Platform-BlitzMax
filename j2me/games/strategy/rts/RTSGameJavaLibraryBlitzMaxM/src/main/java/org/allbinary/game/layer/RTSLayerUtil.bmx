@@ -27,7 +27,7 @@ Type RTSLayerUtil Extends JObject
         ElseIf lastLevel < currentLevel Then
             reloadTime = reloadTime - 50:Long
         End If
-        Local newWeaponProperties:WeaponProperties = New WeaponProperties.jinit_WeaponProperties(reloadTime, weaponProperties_l.getTargetingTime(), weaponProperties_l.getSpeed().getUnscaled(), (weaponProperties_l.getDamage() / JR.nzI(lastLevel)) * currentLevel, weaponProperties_l.getDissipation())
+        Local jhaN80466:Long = weaponProperties_l.getTargetingTime(); Local jhaN80482:Long = weaponProperties_l.getSpeed().getUnscaled(); Local jhaN80510:Int = (weaponProperties_l.getDamage() / JR.nzI(lastLevel)) * currentLevel; Local newWeaponProperties:WeaponProperties = New WeaponProperties.jinit_WeaponProperties(reloadTime, jhaN80466, jhaN80482, jhaN80510, weaponProperties_l.getDissipation())
         Return newWeaponProperties
     End Method
     
@@ -42,7 +42,7 @@ Type RTSLayerUtil Extends JObject
             #jl1
             While JR.preAddI(index, -1) >= 0
             partInterface_l = BasicWeaponPart(partInterfaceArray[index])
-            partInterface_l.setWeaponProperties(Self.createWeaponProperties(partInterface_l.getWeaponProperties(), rtsLayer_l.getLevel(), rtsLayer_l.getLevel() + 1))
+            Local jhaN80964:WeaponProperties = partInterface_l.getWeaponProperties(); Local jhaN80980:Int = rtsLayer_l.getLevel(); partInterface_l.setWeaponProperties(Self.createWeaponProperties(jhaN80964, jhaN80980, rtsLayer_l.getLevel() + 1))
             Wend
         End If
         rtsLayer_l.select_()
@@ -59,7 +59,7 @@ Type RTSLayerUtil Extends JObject
             #jl2
             While JR.preAddI(index, -1) >= 0
             partInterface_l = BasicWeaponPart(partInterfaceArray[index])
-            partInterface_l.setWeaponProperties(Self.createWeaponProperties(partInterface_l.getWeaponProperties(), rtsLayer_l.getLevel(), rtsLayer_l.getLevel() - 1))
+            Local jhaN81418:WeaponProperties = partInterface_l.getWeaponProperties(); Local jhaN81434:Int = rtsLayer_l.getLevel(); partInterface_l.setWeaponProperties(Self.createWeaponProperties(jhaN81418, jhaN81434, rtsLayer_l.getLevel() - 1))
             Wend
         End If
         rtsLayer_l.select_()
@@ -112,7 +112,7 @@ Type RTSLayerUtil Extends JObject
             While index >= 0
             partInterface_l = BasicWeaponPart(partInterfaceArray[index])
             weaponProperties_l = partInterface_l.getWeaponProperties()
-            downgradeWeaponCost = Self.getWeaponPropertiesCost(Self.createWeaponProperties(weaponProperties_l, rtsLayer_l.getLevel() - 1, rtsLayer_l.getLevel()))
+            Local jhaN82846:Int = rtsLayer_l.getLevel() - 1; downgradeWeaponCost = Self.getWeaponPropertiesCost(Self.createWeaponProperties(weaponProperties_l, jhaN82846, rtsLayer_l.getLevel()))
             currentWeaponCost = Self.getWeaponPropertiesCost(weaponProperties_l)
             downgradeCost :+ (currentWeaponCost - downgradeWeaponCost)
                 index :- 1
@@ -138,7 +138,7 @@ Type RTSLayerUtil Extends JObject
             While index >= 0
             partInterface_l = BasicWeaponPart(partInterfaceArray[index])
             weaponProperties_l = partInterface_l.getWeaponProperties()
-            upgradedWeaponCost = Self.getWeaponPropertiesCost(Self.createWeaponProperties(weaponProperties_l, rtsLayer_l.getLevel() + 1, rtsLayer_l.getLevel()))
+            Local jhaN83609:Int = rtsLayer_l.getLevel() + 1; upgradedWeaponCost = Self.getWeaponPropertiesCost(Self.createWeaponProperties(weaponProperties_l, jhaN83609, rtsLayer_l.getLevel()))
             currentWeaponCost = Self.getWeaponPropertiesCost(weaponProperties_l)
             upgradeCost :+ (upgradedWeaponCost - currentWeaponCost)
                 index :- 1
@@ -169,7 +169,7 @@ Type RTSLayerUtil Extends JObject
         Local layerManager:FakeLayerManager = New FakeLayerManager.jinit_FakeLayerManager(GameInfo_S.jc().NONE)
         layerManager.setGeographicMapInterface([BasicGeographicMap(baseRaceTrackGeographicMap_l)])
         hashtable.put(AllBinaryGameLayerManager_S.jc().ID, layerManager)
-        hashtable.put(DirectionFactory_S.getInstance().NAME, DirectionFactory_S.getInstance().LEFT)
+        Local jhaN84510:String = DirectionFactory_S.getInstance().NAME; hashtable.put(jhaN84510, DirectionFactory_S.getInstance().LEFT)
         hashtable.put(Self.groupCommonFactory_RTSLayerUtil_t.ID, BasicGroupFactory_S.getInstance().NONE_ARRAY)
         Return hashtable
     End Method

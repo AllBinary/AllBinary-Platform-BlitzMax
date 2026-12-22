@@ -18,9 +18,9 @@ Type ImageRotationAnimationFactory Extends BaseImageAnimationFactory
     Method getInstance:Animation(instanceId:Int)
         If (Self.animationFactoryInitializationVisitor_t.dx <> 0) Or (Self.animationFactoryInitializationVisitor_t.dy <> 0) Then
             Self.animationFactoryImageScaleUtil_t.processAdjust(Self)
-            Return New AdjustedImageBaseRotationAnimation.jinit_AdjustedImageBaseRotationAnimation(Self.getImage(), AngleInfo_S.getInstance(Self.angleIncrement), AngleFactory_S.getInstance().TOTAL_ANGLE, Self.animationFactoryInitializationVisitor_t.dx, Self.animationFactoryInitializationVisitor_t.dy, Self.animationBehaviorFactory_t.getOrCreateInstance())
+            Local jhaN73290:Image = Self.getImage(); Local jhaN73301:AngleInfo = AngleInfo_S.getInstance(Self.angleIncrement); Local jhaN73331:Int = AngleFactory_S.getInstance().TOTAL_ANGLE; Return New AdjustedImageBaseRotationAnimation.jinit_AdjustedImageBaseRotationAnimation(jhaN73290, jhaN73301, jhaN73331, Self.animationFactoryInitializationVisitor_t.dx, Self.animationFactoryInitializationVisitor_t.dy, Self.animationBehaviorFactory_t.getOrCreateInstance())
         Else
-            Return New ImageBaseRotationAnimation.jinit_ImageBaseRotationAnimation(Self.getImage(), AngleInfo_S.getInstance(Self.angleIncrement), AngleFactory_S.getInstance().TOTAL_ANGLE, Self.animationBehaviorFactory_t.getOrCreateInstance())
+            Local jhaN73151:Image = Self.getImage(); Local jhaN73162:AngleInfo = AngleInfo_S.getInstance(Self.angleIncrement); Local jhaN73192:Int = AngleFactory_S.getInstance().TOTAL_ANGLE; Return New ImageBaseRotationAnimation.jinit_ImageBaseRotationAnimation(jhaN73151, jhaN73162, jhaN73192, Self.animationBehaviorFactory_t.getOrCreateInstance())
         End If
         Return Null
     End Method

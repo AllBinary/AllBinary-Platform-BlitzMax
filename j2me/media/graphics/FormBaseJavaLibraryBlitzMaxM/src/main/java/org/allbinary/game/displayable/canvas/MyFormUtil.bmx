@@ -29,9 +29,9 @@ Type MyFormUtil Extends JObject
         Local width:Int = MyFontProcessor_S.defaultStringWidth(font_l, TOTAL_CHAR_WIDTH)
         Local pointFactory_l:PointFactory = PointFactory_S.getInstance()
         If displayInfo.getLastHeight() < 320 Then
-            Self.popupMenuRectangle_MyFormUtil = New Rectangle.jinit_Rectangle(pointFactory_l.createXY(0, 25), width, (font_l.getHeight() * 4) + 2)
+            Local jhaN77774:GPoint = pointFactory_l.createXY(0, 25); Self.popupMenuRectangle_MyFormUtil = New Rectangle.jinit_Rectangle(jhaN77774, width, (font_l.getHeight() * 4) + 2)
         Else
-            Self.popupMenuRectangle_MyFormUtil = New Rectangle.jinit_Rectangle(pointFactory_l.createXY(0, displayInfo.getLastHalfHeight() - 70), width, (font_l.getHeight() * 5))
+            Local jhaN77647:GPoint = pointFactory_l.createXY(0, displayInfo.getLastHalfHeight() - 70); Self.popupMenuRectangle_MyFormUtil = New Rectangle.jinit_Rectangle(jhaN77647, width, (font_l.getHeight() * 5))
         End If
     End Method
     

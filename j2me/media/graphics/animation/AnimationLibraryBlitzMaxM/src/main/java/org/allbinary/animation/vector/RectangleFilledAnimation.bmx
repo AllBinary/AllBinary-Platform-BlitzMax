@@ -21,7 +21,7 @@ Type RectangleFilledAnimation Extends Animation Implements ColorCompositeInterfa
     
 
     Method paintXY(graphics_l:Graphics, x:Int, y:Int)
-        Self.basicSetColorUtil.setBasicColorP3(graphics_l, Self.getBasicColorP(), Self.getColor())
+        Local jhaN67571:BasicColor = Self.getBasicColorP(); Self.basicSetColorUtil.setBasicColorP3(graphics_l, jhaN67571, Self.getColor())
         graphics_l.fillRect(x, y, Self.widthP, Self.heightP)
     End Method
     

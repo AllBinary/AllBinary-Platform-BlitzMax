@@ -25,7 +25,7 @@ Type RectangleAdjustedAnimation Extends Animation Implements ColorCompositeInter
     
 
     Method paintXY(graphics_l:Graphics, x:Int, y:Int)
-        Self.basicSetColorUtil.setBasicColorP3(graphics_l, Self.getBasicColorP(), Self.getColor())
+        Local jhaN67706:BasicColor = Self.getBasicColorP(); Self.basicSetColorUtil.setBasicColorP3(graphics_l, jhaN67706, Self.getColor())
         graphics_l.drawRect(x + Self.offsetX_RectangleAdjustedAnimation, y + Self.offsetY_RectangleAdjustedAnimation, Self.width_RectangleAdjustedAnimation, Self.height_RectangleAdjustedAnimation)
     End Method
     

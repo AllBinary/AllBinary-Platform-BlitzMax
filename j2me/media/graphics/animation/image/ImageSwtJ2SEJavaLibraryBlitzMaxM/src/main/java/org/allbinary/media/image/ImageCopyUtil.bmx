@@ -97,7 +97,7 @@ Type ImageCopyUtil Extends JObject
                 Local imageData_l:SwtImageData = imageData2.scaledTo(width, height)
                 image_l = New MicroemuSwtMutableImage.jinit_MicroemuSwtMutableImage(MicroemuSwtDeviceComponent_S.createImage(imageData_l))
             Else
-                image_l = New MicroemuSwtMutableImage.jinit_MicroemuSwtMutableImage(originalMutableImage.getName(), New MicroemuPostLoadSwtMutableImageProcessor.jinit_MicroemuPostLoadSwtMutableImageProcessor(originalMutableImage))
+                Local jhaN86193:String = originalMutableImage.getName(); image_l = New MicroemuSwtMutableImage.jinit_MicroemuSwtMutableImage(jhaN86193, New MicroemuPostLoadSwtMutableImageProcessor.jinit_MicroemuPostLoadSwtMutableImageProcessor(originalMutableImage))
             End If
         Else
             Local originalImmutableImage:MicroemuSwtImmutableImage = MicroemuSwtImmutableImage(originalImage2)
@@ -105,13 +105,13 @@ Type ImageCopyUtil Extends JObject
                 Local imageData2:SwtImageData = SwtImageData(originalImmutableImage.image_t.getImageData())
                 If (width > 0) And (height > 0) Then
                     Local imageData_l:SwtImageData = imageData2.scaledTo(width, height)
-                    image_l = New MicroemuSwtImmutableImage.jinit_MicroemuSwtImmutableImage(originalImage.getName(), MicroemuSwtDeviceComponent_S.createImage(imageData_l))
+                    Local jhaN86015:String = originalImage.getName(); image_l = New MicroemuSwtImmutableImage.jinit_MicroemuSwtImmutableImage(jhaN86015, MicroemuSwtDeviceComponent_S.createImage(imageData_l))
                 Else
                     Self.logUtil_t.putF(Self.UNABLE_ImageCopyUtil, Self, Self.commonStrings_ImageCopyUtil_t.CONSTRUCTOR_t)
-                    image_l = New MicroemuSwtImmutableImage.jinit_MicroemuSwtImmutableImage(originalImmutableImage.getName(), New MicroemuPostLoadSwtImmutableImageProcessor.jinit_MicroemuPostLoadSwtImmutableImageProcessor(originalImmutableImage))
+                    Local jhaN85868:String = originalImmutableImage.getName(); image_l = New MicroemuSwtImmutableImage.jinit_MicroemuSwtImmutableImage(jhaN85868, New MicroemuPostLoadSwtImmutableImageProcessor.jinit_MicroemuPostLoadSwtImmutableImageProcessor(originalImmutableImage))
                 End If
             Else
-                image_l = New MicroemuSwtImmutableImage.jinit_MicroemuSwtImmutableImage(originalImmutableImage.getName(), New MicroemuPostLoadSwtImmutableImageProcessor.jinit_MicroemuPostLoadSwtImmutableImageProcessor(originalImmutableImage))
+                Local jhaN85629:String = originalImmutableImage.getName(); image_l = New MicroemuSwtImmutableImage.jinit_MicroemuSwtImmutableImage(jhaN85629, New MicroemuPostLoadSwtImmutableImageProcessor.jinit_MicroemuPostLoadSwtImmutableImageProcessor(originalImmutableImage))
             End If
         End If
         image_l = SwtOpenGLESImageBridge_S.addImage(Self.openGLUtil_ImageCopyUtil_t, image_l)
@@ -183,16 +183,16 @@ Type ImageCopyUtil Extends JObject
                     Local imageData_l:SwtImageData = imageData2.scaledTo(width, height)
                     image_l = New MicroemuSwtMutableImage.jinit_MicroemuSwtMutableImage(MicroemuSwtDeviceComponent_S.createImage(imageData_l))
                 Else
-                    image_l = New MicroemuSwtMutableImage.jinit_MicroemuSwtMutableImage(originalMutableImage.getName(), New MicroemuPostLoadSwtMutableImageProcessor.jinit_MicroemuPostLoadSwtMutableImageProcessor(originalMutableImage))
+                    Local jhaN87483:String = originalMutableImage.getName(); image_l = New MicroemuSwtMutableImage.jinit_MicroemuSwtMutableImage(jhaN87483, New MicroemuPostLoadSwtMutableImageProcessor.jinit_MicroemuPostLoadSwtMutableImageProcessor(originalMutableImage))
                 End If
             Else
                 Local originalImmutableImage:MicroemuSwtImmutableImage = MicroemuSwtImmutableImage(originalImage2)
                 If originalImmutableImage.getImage() <> Null Then
                     Local imageData2:SwtImageData = SwtImageData(originalImmutableImage.image_t.getImageData())
                     Local imageData_l:SwtImageData = imageData2.scaledTo(width, height)
-                    image_l = New MicroemuSwtImmutableImage.jinit_MicroemuSwtImmutableImage(originalImage.getName(), MicroemuSwtDeviceComponent_S.createImage(imageData_l))
+                    Local jhaN87312:String = originalImage.getName(); image_l = New MicroemuSwtImmutableImage.jinit_MicroemuSwtImmutableImage(jhaN87312, MicroemuSwtDeviceComponent_S.createImage(imageData_l))
                 Else
-                    image_l = New MicroemuSwtImmutableImage.jinit_MicroemuSwtImmutableImage(originalImmutableImage.getName(), New MicroemuPostLoadSwtImmutableImageProcessor.jinit_MicroemuPostLoadSwtImmutableImageProcessor(originalImmutableImage))
+                    Local jhaN87103:String = originalImmutableImage.getName(); image_l = New MicroemuSwtImmutableImage.jinit_MicroemuSwtImmutableImage(jhaN87103, New MicroemuPostLoadSwtImmutableImageProcessor.jinit_MicroemuPostLoadSwtImmutableImageProcessor(originalImmutableImage))
                 End If
             End If
             image_l = SwtOpenGLESImageBridge_S.addImage(Self.openGLUtil_ImageCopyUtil_t, image_l)

@@ -29,7 +29,7 @@ Type FeaturedAnimationInterfaceFactoryInterfaceFactory Extends FeaturedResourceF
             If featureInterface.isFeature() Then
                 Local rectangle_l:Rectangle = Rectangle(featureInterface.getRectangle(resource))
                 If rectangle_l <> RectangleFactory_S.jc().SINGLETON Then
-                    Return New Rectangle.jinit_Rectangle(pointFactory_l.createXY(x, y), ((rectangle_l.getWidth() * scale) Sar 1), ((rectangle_l.getHeight() * scale) Sar 1))
+                    Local jhaN69422:GPoint = pointFactory_l.createXY(x, y); Local jhaN69457:Int = ((rectangle_l.getWidth() * scale) Sar 1); Return New Rectangle.jinit_Rectangle(jhaN69422, jhaN69457, ((rectangle_l.getHeight() * scale) Sar 1))
                 End If
             End If
                 index :+ 1

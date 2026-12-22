@@ -10,7 +10,7 @@ Type LinePathAnimation Extends JObject
     
 
     Method paint(graphics_l:Graphics, point:GPoint, nextPoint:GPoint, tiledLayer:ABLayer)
-        graphics_l.drawLine(nextPoint.getX(), nextPoint.getY(), point.getX(), point.getY())
+        Local jhaN67898:Int = nextPoint.getX(); Local jhaN67914:Int = nextPoint.getY(); Local jhaN67930:Int = point.getX(); graphics_l.drawLine(jhaN67898, jhaN67914, jhaN67930, point.getY())
     End Method
 End Type
 

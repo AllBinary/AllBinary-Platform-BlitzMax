@@ -23,11 +23,11 @@ Type StopAtEdgeAI Extends BasicAI
         Local height:Int = ownerLayerInterface.getHeight()
         Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton_S.getInstance()
         If (x2 + velocityProperties.getVelocityXBasicDecimalP().getScaled()) > displayInfo.getLastWidth() Then
-            ownerLayerInterface.setPosition(displayInfo.getLastWidth() - width, y, ownerLayerInterface.getZP())
+            Local jhaN71948:Int = displayInfo.getLastWidth() - width; ownerLayerInterface.setPosition(jhaN71948, y, ownerLayerInterface.getZP())
             velocityProperties.getVelocityYBasicDecimalP().setint(0)
         End If
         If (y2 + velocityProperties.getVelocityYBasicDecimalP().getScaled()) > displayInfo.getLastHeight() Then
-            ownerLayerInterface.setPosition(x, displayInfo.getLastHeight() - height, ownerLayerInterface.getZP())
+            Local jhaN72140:Int = displayInfo.getLastHeight() - height; ownerLayerInterface.setPosition(x, jhaN72140, ownerLayerInterface.getZP())
             velocityProperties.getVelocityXBasicDecimalP().setint(0)
         End If
         If (x + velocityProperties.getVelocityXBasicDecimalP().getScaled()) < 0 Then

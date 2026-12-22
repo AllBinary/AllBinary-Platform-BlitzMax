@@ -37,7 +37,7 @@ Type HorizontaRotationManeuverAI Extends BasicAI Implements ArtificialIntelligen
         Local rotationAnimationInterfaceCompositeInterface_l:RotationAnimationInterfaceCompositeInterface = RotationAnimationInterfaceCompositeInterface(Self.getOwnerLayerInterface())
         rotationAnimationInterfaceCompositeInterface_l.setFrame(angleIncrementInfo_l.RIGHT_FRAME.intValue())
         Local allbinaryLayer_l:AllBinaryLayer = Self.getOwnerLayerInterface()
-        allbinaryLayer_l.setPosition(allbinaryLayer_l.getXP(), 1, allbinaryLayer_l.getZP())
+        Local jhaN79846:Int = allbinaryLayer_l.getXP(); allbinaryLayer_l.setPosition(jhaN79846, 1, allbinaryLayer_l.getZP())
     End Method
     
 
@@ -102,7 +102,7 @@ Type HorizontaRotationManeuverAI Extends BasicAI Implements ArtificialIntelligen
         Else
             y :+ ownerLayerInterface.getHeight() + 1
         End If
-        ownerLayerInterface.setPosition(ownerLayerInterface.getXP(), y, ownerLayerInterface.getZP())
+        Local jhaN81877:Int = ownerLayerInterface.getXP(); ownerLayerInterface.setPosition(jhaN81877, y, ownerLayerInterface.getZP())
     End Method
     
 

@@ -36,7 +36,7 @@ Type BuildingPropertiesFactory Extends JObject
     Method getHealthBar:Paintable(buildingLayer_l:BuildingLayer)
         Local healthBar_l:Paintable = NullPaintable_S.getInstance()
         If Features_S.getInstance().isFeature(GameFeatureFactory_S.getInstance().HEALTH_BARS) Then
-            healthBar_l = New HealthBar.jinit_HealthBar(buildingLayer_l, buildingLayer_l.getHealthInterface(), New HealthBarTwodAnimation.jinit_HealthBarTwodAnimation(AllBinaryLayer(buildingLayer_l), BasicHudFactory_S.getInstance().BOTTOMLEFT), -1)
+            Local jhaN78401:Health = buildingLayer_l.getHealthInterface(); healthBar_l = New HealthBar.jinit_HealthBar(buildingLayer_l, jhaN78401, New HealthBarTwodAnimation.jinit_HealthBarTwodAnimation(jcast_BuildingPropertiesFactory_allbinarylayer(buildingLayer_l), BasicHudFactory_S.getInstance().BOTTOMLEFT), -1)
         End If
         Return healthBar_l
     End Method
@@ -73,4 +73,8 @@ Type BuildingPropertiesFactory_S
         Return BuildingPropertiesFactory_S.jc().instance
     End Function
 End Type
+
+Function jcast_BuildingPropertiesFactory_allbinarylayer:AllBinaryLayer(o:Object)
+    Return AllBinaryLayer(o)
+End Function
 

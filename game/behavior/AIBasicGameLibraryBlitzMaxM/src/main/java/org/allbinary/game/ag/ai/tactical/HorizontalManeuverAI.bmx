@@ -37,7 +37,7 @@ Type HorizontalManeuverAI Extends BasicAI
         ElseIf Self.currentRelativeAngle = 180 Then
             x :- Self.currentSpeed_HorizontalManeuverAI
         End If
-        ownerLayerInterface.setPosition(x, ownerLayerInterface.getYP(), ownerLayerInterface.getZP())
+        Local jhaN77584:Int = ownerLayerInterface.getYP(); ownerLayerInterface.setPosition(x, jhaN77584, ownerLayerInterface.getZP())
         If Self.currentRelativeAngle = 0 Then
             Super.processKeyAI(Canvas_S.jc().KEY_NUM0)
         ElseIf Self.currentRelativeAngle = 180 Then
@@ -70,7 +70,7 @@ Type HorizontalManeuverAI Extends BasicAI
         Else
             y :+ ownerLayerInterface.getHeight() + 1
         End If
-        ownerLayerInterface.setPosition(ownerLayerInterface.getXP(), y, ownerLayerInterface.getZP())
+        Local jhaN78275:Int = ownerLayerInterface.getXP(); ownerLayerInterface.setPosition(jhaN78275, y, ownerLayerInterface.getZP())
     End Method
 End Type
 

@@ -12,7 +12,7 @@ Type CenterStaticViewPositionFactory Extends JObject
 
     Method getInstance:ViewPositionBase(z:Int)
         Local displayInfoSingleton_l:DisplayInfoSingleton = DisplayInfoSingleton_S.getInstance()
-        Return New StaticViewPosition.jinit_StaticViewPosition((displayInfoSingleton_l.getLastWidth() Sar 1), (displayInfoSingleton_l.getLastHeight() Sar 1), z)
+        Local jhaN68161:Int = (displayInfoSingleton_l.getLastWidth() Sar 1); Return New StaticViewPosition.jinit_StaticViewPosition(jhaN68161, (displayInfoSingleton_l.getLastHeight() Sar 1), z)
     End Method
 End Type
 

@@ -182,7 +182,7 @@ Type ProgressCanvas Extends RunnableCanvas Implements PaintableInterface, Update
     Method paint2(graphics_l:Graphics)
         Self.myFontProcessor_ProgressCanvas_t.process(graphics_l)
         graphics_l.setColor(Self.backgroundBasicColor_ProgressCanvas.intValue())
-        graphics_l.fillRect(0, 0, Self.displayInfo.getLastWidth(), Self.displayInfo.getLastHeight())
+        Local jhaN86843:Int = Self.displayInfo.getLastWidth(); graphics_l.fillRect(0, 0, jhaN86843, Self.displayInfo.getLastHeight())
         Self.gauge.paintXY(graphics_l, 0, 0)
         Self.hasPainted = True
     End Method

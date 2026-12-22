@@ -8,7 +8,7 @@ Type PlayerGameInputGameLayer Extends AllBinaryGameLayer Implements PlayerGameIn
 
     Method jinit_PlayerGameInputGameLayer:PlayerGameInputGameLayer(playerInputId:Int)
         Self.jinit_AllBinaryGameLayer(StringUtil_S.getInstance().EMPTY_STRING, New Rectangle.jinit_Rectangle(PointFactory_S.getInstance().ZERO_ZERO, 0, 0), New StaticViewPosition.jinit_StaticViewPosition(0, 0, 0))
-        Self.playerGameInput_PlayerGameInputGameLayer_t = New PlayerGameInput.jinit_PlayerGameInput(Self.getGameKeyEventList(), New BasicArrayListD.jinit_BasicArrayListD(), playerInputId)
+        Local jhaN72037:BasicArrayList = Self.getGameKeyEventList(); Self.playerGameInput_PlayerGameInputGameLayer_t = New PlayerGameInput.jinit_PlayerGameInput(jhaN72037, New BasicArrayListD.jinit_BasicArrayListD(), playerInputId)
         Local canvasStrings_l:CanvasStrings = CanvasStrings_S.getInstance()
         Self.logUtil_t.putF("Danger Danger Danger: Should Not Be Called Except For Testing Input", Self, canvasStrings_l.PAINT)
         Return Self

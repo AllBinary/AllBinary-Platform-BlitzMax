@@ -33,7 +33,7 @@ Type LicenseInitInfoUtil Extends JObject
 
     Method write(initData:LicenseInitInfo)
         If Self.filePath_LicenseInitInfoUtil = Self.stringUtil_LicenseInitInfoUtil_t.EMPTY_STRING Then
-            Self.filePath_LicenseInitInfoUtil = URLGLOBALS_S.getMainPath() + PATH_GLOBALS_S.getInstance().INIT_PATH
+            Local jhaN71233:String = URLGLOBALS_S.getMainPath(); Self.filePath_LicenseInitInfoUtil = jhaN71233 + PATH_GLOBALS_S.getInstance().INIT_PATH
         End If
         Try
             Local tsUtil_l:TsUtil = TsUtil_S.getInstance()
@@ -68,7 +68,7 @@ Type LicenseInitInfoUtil Extends JObject
     Method readAgain:LicenseInitInfo(initializeCounter:Int)
         Local METHOD_NAME:String = "readAgain"
         If Self.filePath_LicenseInitInfoUtil = Self.stringUtil_LicenseInitInfoUtil_t.EMPTY_STRING Then
-            Self.filePath_LicenseInitInfoUtil = URLGLOBALS_S.getMainPath() + PATH_GLOBALS_S.getInstance().INIT_PATH
+            Local jhaN72290:String = URLGLOBALS_S.getMainPath(); Self.filePath_LicenseInitInfoUtil = jhaN72290 + PATH_GLOBALS_S.getInstance().INIT_PATH
         End If
         Try
             Self.logUtil_t.putF("LicenseInitInfo File: " + Self.INITFILENAME, Self, METHOD_NAME)

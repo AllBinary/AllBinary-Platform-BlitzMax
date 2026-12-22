@@ -34,8 +34,8 @@ Type RTSPlayerGameInput Extends PlayerGameInput
         Self.inputList_RTSPlayerGameInput = inputList
         Self.towerInfoPaintable_RTSPlayerGameInput = towerInfoPaintable
         Self.rtsPlayerLayerInterface_RTSPlayerGameInput_t = rtsPlayerLayerInterface_l
-        Self.selectedRTSLayerPlayerGameInput_RTSPlayerGameInput = New SelectedRTSLayersPlayerGameInput.jinit_SelectedRTSLayersPlayerGameInput(Self.getRTSLayerInfoPaintable(), Self.getRtsPlayerLayerInterface(), Self.inputList_RTSPlayerGameInput, playerInputId, selectRTSLayerVisitorFactoryInterface_l)
-        If Self.rtsPlayerLayerInterface_RTSPlayerGameInput_t <> NullRTSLayer_S.jc().NULL_RTS_LAYER Then
+        Local jhaN95897:RTSLayerInfoPaintable = Self.getRTSLayerInfoPaintable(); Self.selectedRTSLayerPlayerGameInput_RTSPlayerGameInput = New SelectedRTSLayersPlayerGameInput.jinit_SelectedRTSLayersPlayerGameInput(jhaN95897, Self.getRtsPlayerLayerInterface(), Self.inputList_RTSPlayerGameInput, playerInputId, selectRTSLayerVisitorFactoryInterface_l)
+        If Object(Self.rtsPlayerLayerInterface_RTSPlayerGameInput_t) <> Object(NullRTSLayer_S.jc().NULL_RTS_LAYER) Then
             Self.setSelectedRtsFormInput(Self.rtsPlayerLayerInterface_RTSPlayerGameInput_t.getRTSFormInput())
         End If
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(Self.gameCanvas_RTSPlayerGameInput.getLayerManager())
@@ -138,7 +138,7 @@ Type RTSPlayerGameInput Extends PlayerGameInput
             If layer = AllBinaryLayer_S.jc().NULL_ALLBINARY_LAYER Then
                 layer = CollidableDestroyableDamageableLayer_S.getNullInstance()
             Else
-                geographicMapCellPosition_l = geographicMapInterface.getCellPositionAtXY(layer.getXP(), layer.getYP())
+                Local jhaN99451:Int = layer.getXP(); geographicMapCellPosition_l = geographicMapInterface.getCellPositionAtXY(jhaN99451, layer.getYP())
             End If
             Local foundRTSLayer:CollidableDestroyableDamageableLayer = CollidableDestroyableDamageableLayer(layer)
             Self.setSelectedRTSLayer(foundRTSLayer, geographicMapCellPosition_l)
@@ -171,7 +171,7 @@ Type RTSPlayerGameInput Extends PlayerGameInput
                 Local rtsLayer_l:RTSLayer = RTSLayer(list.get(index))
                 width = rtsLayer_l.getWidth()
                 height = rtsLayer_l.getHeight()
-                graphics_l.drawRect(rtsLayer_l.getXP() - allBinaryTiledLayer_l.getXP(), rtsLayer_l.getYP() - allBinaryTiledLayer_l.getYP(), width, height)
+                Local jhaN100635:Int = rtsLayer_l.getXP() - allBinaryTiledLayer_l.getXP(); graphics_l.drawRect(jhaN100635, rtsLayer_l.getYP() - allBinaryTiledLayer_l.getYP(), width, height)
                     index :- 1
                 Wend
             End If
@@ -179,7 +179,7 @@ Type RTSPlayerGameInput Extends PlayerGameInput
             Local point:GPoint = geographicMapCellPosition_l.getPoint()
             width = allBinaryTiledLayer_l.getCellWidth()
             height = allBinaryTiledLayer_l.getCellHeight()
-            graphics_l.drawRect(point.getX() - allBinaryTiledLayer_l.getXP(), point.getY() - allBinaryTiledLayer_l.getYP(), width, height)
+            Local jhaN100374:Int = point.getX() - allBinaryTiledLayer_l.getXP(); graphics_l.drawRect(jhaN100374, point.getY() - allBinaryTiledLayer_l.getYP(), width, height)
         End If
     End Method
     

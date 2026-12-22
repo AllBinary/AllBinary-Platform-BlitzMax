@@ -47,7 +47,7 @@ Type LineAnimation Extends Animation Implements ColorCompositeInterface, Positio
 
     Method paintXY(graphics_l:Graphics, x:Int, y:Int)
         Local currentLine:Int[][] = Self.line_LineAnimation
-        Self.basicSetColorUtil.setBasicColorP3(graphics_l, Self.getBasicColorP(), Self.getColor())
+        Local jhaN68608:BasicColor = Self.getBasicColorP(); Self.basicSetColorUtil.setBasicColorP3(graphics_l, jhaN68608, Self.getColor())
         graphics_l.drawLine(currentLine[0][0], currentLine[0][1], currentLine[1][0], currentLine[1][1])
     End Method
     

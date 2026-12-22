@@ -111,9 +111,9 @@ Type Waypoint Extends WaypointBase Implements BuildingEventListenerInterface
         End If
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(Self.allBinaryGameLayerManagerP)
         Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
-        Local raceTrackGeographicMap_l:RaceTrackGeographicMap = RaceTrackGeographicMap(geographicMapInterface)
+        Local raceTrackGeographicMap_l:RaceTrackGeographicMap = jcast_Waypoint_racetrackgeographicmap(geographicMapInterface)
         Local raceTrackGeographicMapCellTypeFactory:GeographicMapCellTypeFactory = raceTrackGeographicMap_l.getGeographicMapCellTypeFactory()
-        Local customMapGenerator_l:CustomMapGenerator = CustomMapGenerator(raceTrackGeographicMap_l.getCustomMapGenerator())
+        Local customMapGenerator_l:CustomMapGenerator = jcast_Waypoint_custommapgenerator(raceTrackGeographicMap_l.getCustomMapGenerator())
         customMapGenerator_l.copyMapIntoCustomMap()
         Local customMapArray:Int[][] = customMapGenerator_l.getCustomMapArray()
         JR.ptrI(Int[](JR.agetO(customMapArray, startGeographicMapCellPosition.getRow())), startGeographicMapCellPosition.getColumn())[0] = raceTrackGeographicMapCellTypeFactory.getStartType()
@@ -204,4 +204,12 @@ Type Waypoint_S
         Return result
     End Function
 End Type
+
+Function jcast_Waypoint_racetrackgeographicmap:RaceTrackGeographicMap(o:Object)
+    Return RaceTrackGeographicMap(o)
+End Function
+
+Function jcast_Waypoint_custommapgenerator:CustomMapGenerator(o:Object)
+    Return CustomMapGenerator(o)
+End Function
 

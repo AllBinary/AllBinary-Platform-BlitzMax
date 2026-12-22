@@ -47,7 +47,7 @@ Type GPoint Extends JObject
     
 
     Method toString:String()
-        Return GPoint_S.toStringStatic(Self.getX(), Self.getY(), Self.getZ())
+        Local jhaN67159:Int = Self.getX(); Local jhaN67170:Int = Self.getY(); Return GPoint_S.toStringStatic(jhaN67159, jhaN67170, Self.getZ())
     End Method
 End Type
 
@@ -69,7 +69,7 @@ Type GPoint_S
     
 
     Function getInstance:GPoint(point:GPoint)
-        Return New GPoint.jinit_GPoint(point.getX(), point.getY(), point.getZ())
+        Local jhaN66430:Int = point.getX(); Local jhaN66446:Int = point.getY(); Return New GPoint.jinit_GPoint(jhaN66430, jhaN66446, point.getZ())
     End Function
     
 

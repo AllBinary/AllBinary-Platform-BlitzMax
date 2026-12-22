@@ -20,7 +20,7 @@ Type DemoCanvasBasicStartInputProcessor Extends BasicMenuInputProcessor
             #jl1
             While index < size
             gameKeyEvent_l = GameKeyEvent(list.objectArray[index])
-            Self.logUtil_t.putF(New StringMaker.jinit_StringMaker().append("Start GameKey: ").append(StringUtil_S.getInstance().toString(gameKeyEvent_l)).toString(), Self, GameInputStrings_S.getInstance().PROCESS_INPUT)
+            Local jhaN76916:String = New StringMaker.jinit_StringMaker().append("Start GameKey: ").append(StringUtil_S.getInstance().toString(gameKeyEvent_l)).toString(); Self.logUtil_t.putF(jhaN76916, Self, GameInputStrings_S.getInstance().PROCESS_INPUT)
                 index :+ 1
             Wend
         End If

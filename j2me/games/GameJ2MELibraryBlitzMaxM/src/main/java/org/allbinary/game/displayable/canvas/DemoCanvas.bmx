@@ -207,7 +207,7 @@ Type DemoCanvas Extends RunnableCanvas Implements GameCanvasRunnableInterface, M
         Local rectangle2:Rectangle = Self.formUtil_t.createFormRectangle()
         scrollSelectionForm_l.init(rectangle2, formType2)
         If Self.getMenuForm() <> ScrollSelectionFormNoneFactory_S.getInstance() Then
-            Self.setMenuInputProcessor(New CommandFormInputProcessor.jinit_CommandFormInputProcessor(New BasicArrayListD.jinit_BasicArrayListD(), -1, Self, Self.getMenuForm()))
+            Local jhaN107549:BasicArrayListD = New BasicArrayListD.jinit_BasicArrayListD(); Self.setMenuInputProcessor(New CommandFormInputProcessor.jinit_CommandFormInputProcessor(jhaN107549, -1, Self, Self.getMenuForm()))
         End If
         Self.open()
     End Method
@@ -429,7 +429,7 @@ Type DemoCanvas Extends RunnableCanvas Implements GameCanvasRunnableInterface, M
         PreLogUtil_S.put(Self.commonStrings_t.START, Self, "create")
         Self.highScoresPaintable_DemoCanvas = NullPaintable_S.getInstance()
         Local randomLevel:Int = Self.getNextRandom()
-        Self.gameCanvas_DemoCanvas = AllBinaryGameCanvas(Self.createRunnable(randomLevel))
+        Self.gameCanvas_DemoCanvas = jcast_DemoCanvas_allbinarygamecanvas(Self.createRunnable(randomLevel))
         Self.basicColor_DemoCanvas_t = BasicColor(Self.gameCanvas_DemoCanvas.getLayerManager().getForegroundBasicColor())
         Self.getRealHighScoresPaintable().setBasicColorP(Self.basicColor_DemoCanvas_t)
         Self.gameCanvas_DemoCanvas.setGameCanvasStartListener(Self)
@@ -472,14 +472,14 @@ Type DemoCanvas Extends RunnableCanvas Implements GameCanvasRunnableInterface, M
                 Self.timeDelayHelper_DemoCanvas_t.setStartTimeTNT()
             End If
             Local demoGameMidlet_l:DemoGameMidlet = DemoGameMidlet(Self.getCustomCommandListener())
-            If (Self.gameCanvas_DemoCanvas <> NullGameCanvas_S.getInstance()) And Self.gameCanvas_DemoCanvas.isGameOver() Then
+            If (Object(Self.gameCanvas_DemoCanvas) <> Object(NullGameCanvas_S.getInstance())) And Self.gameCanvas_DemoCanvas.isGameOver() Then
                 Self.stopGameDemo()
                 Local randomLevel:Int = Self.getNextRandom()
                 Local gameInfo_l:GameInfo = GameInfo(Self.gameCanvas_DemoCanvas.getLayerManager().getGameInfo())
                 gameInfo_l.setCurrentLevel(randomLevel)
                 Self.gameCanvas_DemoCanvas.setGameOver(False)
                 Self.start()
-            ElseIf (Self.gameCanvas_DemoCanvas = NullGameCanvas_S.getInstance()) And demoGameMidlet_l.isReady() Then
+            ElseIf (Object(Self.gameCanvas_DemoCanvas) = Object(NullGameCanvas_S.getInstance())) And demoGameMidlet_l.isReady() Then
                 If (Not Self.demoGameRunnable_DemoCanvas.isRunning()) Then
                     Self.startDemoGame()
                     Self.demoGameRunnable_DemoCanvas.setRunning(True)
@@ -498,7 +498,7 @@ Type DemoCanvas Extends RunnableCanvas Implements GameCanvasRunnableInterface, M
     
 
     Method stopGameDemo()
-        If Self.gameCanvas_DemoCanvas <> NullGameCanvas_S.getInstance() Then
+        If Object(Self.gameCanvas_DemoCanvas) <> Object(NullGameCanvas_S.getInstance()) Then
             Self.logUtil_t.putF("Set Running False", Self, "stopGameDemo")
             Self.gameCanvas_DemoCanvas.setRunning(False)
         End If
@@ -510,7 +510,7 @@ Type DemoCanvas Extends RunnableCanvas Implements GameCanvasRunnableInterface, M
         Local METHOD_NAME:String = "showGamePaintable"
         PreLogUtil_S.put(Self.commonStrings_t.START, Self, METHOD_NAME)
         Local isDefault:Int = J2MEUtil_S.isHTML()
-        If ((Self.gameCanvas_DemoCanvas <> NullGameCanvas_S.getInstance()) And ((Self.gameCanvas_DemoCanvas.isRunning() Or isDefault) Or SWTUtil_S.jc().isSWT)) And (Not (Self.gameCanvas_DemoCanvas.getType() = NullGameCanvas_S.jc().TYPE_)) Then
+        If ((Object(Self.gameCanvas_DemoCanvas) <> Object(NullGameCanvas_S.getInstance())) And ((Self.gameCanvas_DemoCanvas.isRunning() Or isDefault) Or SWTUtil_S.jc().isSWT)) And (Not (Self.gameCanvas_DemoCanvas.getType() = NullGameCanvas_S.jc().TYPE_)) Then
             Self.gameRunnable_t = Self.gameCanvas_DemoCanvas.gameRunnable
             PreLogUtil_S.put("Showing Game", Self, METHOD_NAME)
             Self.setPaintableInterface(Self.gameCanvas_DemoCanvas)
@@ -560,7 +560,7 @@ Type DemoCanvas Extends RunnableCanvas Implements GameCanvasRunnableInterface, M
             Self.updateDemoState()
             If features_l.isDefault(openGLFeatureFactory_l.OPENGL_AS_GAME_THREAD) Then
                 #jl2
-                While (Self.gameCanvas_DemoCanvas = NullGameCanvas_S.getInstance()) Or (Not Self.gameCanvas_DemoCanvas.isInitialized())
+                While (Object(Self.gameCanvas_DemoCanvas) = Object(NullGameCanvas_S.getInstance())) Or (Not Self.gameCanvas_DemoCanvas.isInitialized())
                     Self.loopTimeHelper.setStartTimeTNT()
                     Self.processGame()
                     Self.processLoopSleep()
@@ -825,4 +825,8 @@ Type DemoCanvas_S
         Self.TYPE_ = 3
     End Method
 End Type
+
+Function jcast_DemoCanvas_allbinarygamecanvas:AllBinaryGameCanvas(o:Object)
+    Return AllBinaryGameCanvas(o)
+End Function
 

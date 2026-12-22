@@ -74,8 +74,8 @@ Type GameFeatureFormUtil Extends JObject
             Local item_l:Item = form.get(index)
             If (GameConfigurationGauge(item_l) <> Null) Then
                 GameConfigurationUtil_S.getInstance().setDefault(GameConfigurationGauge(item_l))
-            ElseIf (ChoiceGroup(item_l) <> Null) Then
-                GameFeatureUtil_S.getInstance().setDefault(ChoiceGroup(item_l))
+            ElseIf (jcast_GameFeatureFormUtil_choicegroup(item_l) <> Null) Then
+                GameFeatureUtil_S.getInstance().setDefault(jcast_GameFeatureFormUtil_choicegroup(item_l))
             End If
                 index :+ 1
             Wend
@@ -104,4 +104,8 @@ Type GameFeatureFormUtil_S
         Return GameFeatureFormUtil_S.jc().instance
     End Function
 End Type
+
+Function jcast_GameFeatureFormUtil_choicegroup:ChoiceGroup(o:Object)
+    Return ChoiceGroup(o)
+End Function
 

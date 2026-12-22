@@ -14,7 +14,7 @@ Type BasicProjectileWeaponPart Extends BasicWeaponPart
     
 
     Method processScore(allbinaryLayerManager_l:AllBinaryLayerManager, angle:Int, otherAngle:Int, weaponProperties_l:WeaponProperties, scoreableInterface_l:ScoreableInterface)
-        Local weaponLayer_l:WeaponLayer = Self.weaponLayerCircularStaticPool_BasicProjectileWeaponPart.getInstanceWeaponLayer(Self.getOwnerLayerInterface(), Self.relativeRelationship_t.getX(), Self.relativeRelationship_t.getY(), Self.relativeRelationship_t.getZ(), angle, otherAngle, weaponProperties_l, scoreableInterface_l)
+        Local jhaN73644:AllBinaryLayer = Self.getOwnerLayerInterface(); Local jhaN73655:Int = Self.relativeRelationship_t.getX(); Local jhaN73674:Int = Self.relativeRelationship_t.getY(); Local weaponLayer_l:WeaponLayer = Self.weaponLayerCircularStaticPool_BasicProjectileWeaponPart.getInstanceWeaponLayer(jhaN73644, jhaN73655, jhaN73674, Self.relativeRelationship_t.getZ(), angle, otherAngle, weaponProperties_l, scoreableInterface_l)
         allbinaryLayerManager_l.append(weaponLayer_l)
     End Method
 End Type

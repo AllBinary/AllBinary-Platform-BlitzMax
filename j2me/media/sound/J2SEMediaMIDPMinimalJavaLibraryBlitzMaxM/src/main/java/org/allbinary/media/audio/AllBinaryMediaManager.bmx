@@ -61,7 +61,7 @@ Type AllBinaryMediaManager_S
 
     Function createPlayer:Player(resource:String)
         If ((resource <> Null) And (Manager_S.jc().TONE_DEVICE_LOCATOR <> Null)) And (resource).StartsWith(Manager_S.jc().TONE_DEVICE_LOCATOR) Then
-            Return AllBinaryMediaManager_S.createPlayerFromInputStream(New ByteArrayInputStream.jinit_ByteArrayInputStream(NullUtil_S.getInstance().NULL_BYTE_ARRAY), AudioContentTypeDataFactory_S.getInstance().MIME_AUDIO_TONE.getName())
+            Local jhaN77518:ByteArrayInputStream = New ByteArrayInputStream.jinit_ByteArrayInputStream(NullUtil_S.getInstance().NULL_BYTE_ARRAY); Return AllBinaryMediaManager_S.createPlayerFromInputStream(jhaN77518, AudioContentTypeDataFactory_S.getInstance().MIME_AUDIO_TONE.getName())
         ElseIf Features_S.getInstance().isFeature(GameFeatureFactory_S.getInstance().SOUND) Then
             Try
                 Local inputStream_l:InputStream = ResourceUtil_S.getInstance().getResourceAsStream(resource)

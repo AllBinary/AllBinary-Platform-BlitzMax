@@ -48,7 +48,7 @@ Type FeaturedResourceRelativeRelationshipFactory Extends FeaturedResourceFactory
             #jl2
             While index < size
             Local relativeRelationship_l:RelativeRelationship = RelativeRelationship(list.objectArray[index])
-            newList.add(New RelativeLayerRelationship.jinit_RelativeLayerRelationship(layer, pointFactory_l.createXY(relativeRelationship_l.getX(), relativeRelationship_l.getY()), BasicArrayListUtil_S.getInstance().getImmutableInstance()))
+            Local jhaN70642:Int = relativeRelationship_l.getX(); Local jhaN70625:GPoint = pointFactory_l.createXY(jhaN70642, relativeRelationship_l.getY()); newList.add(New RelativeLayerRelationship.jinit_RelativeLayerRelationship(layer, jhaN70625, BasicArrayListUtil_S.getInstance().getImmutableInstance()))
                 index :+ 1
             Wend
         End If

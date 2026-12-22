@@ -31,7 +31,7 @@ Type ArcedMultiBeamWeaponPart Extends BasicWeaponPart
             Local index:Int = 0
             #jl1
             While index < Self.total_ArcedMultiBeamWeaponPart
-            weaponLayer_l = Self.weaponLayerCircularStaticPool_ArcedMultiBeamWeaponPart.getInstanceWeaponLayer(Self.getOwnerLayerInterface(), Self.relativeRelationship_t.getX(), Self.relativeRelationship_t.getY(), 0, (minAngle + increment), otherAngle, weaponProperties_l, scoreableInterface_l)
+            Local jhaN73948:AllBinaryLayer = Self.getOwnerLayerInterface(); Local jhaN73959:Int = Self.relativeRelationship_t.getX(); weaponLayer_l = Self.weaponLayerCircularStaticPool_ArcedMultiBeamWeaponPart.getInstanceWeaponLayer(jhaN73948, jhaN73959, Self.relativeRelationship_t.getY(), 0, (minAngle + increment), otherAngle, weaponProperties_l, scoreableInterface_l)
             allbinaryLayerManager_l.append(weaponLayer_l)
             next_ :+ increment
                 index :+ 1

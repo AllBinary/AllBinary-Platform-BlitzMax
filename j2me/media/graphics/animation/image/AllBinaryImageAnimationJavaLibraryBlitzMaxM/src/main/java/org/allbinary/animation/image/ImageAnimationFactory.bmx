@@ -41,7 +41,7 @@ Type ImageAnimationFactory_S
     
 
     Function createFactory:ImageAnimationFactory(image_l:Image)
-        Return New ImageAnimationFactory.jinit_ImageAnimationFactory(image_l, image_l.getWidth(), image_l.getHeight(), 0, 0, AnimationBehaviorFactory_S.getInstance())
+        Local jhaN72508:Int = image_l.getWidth(); Local jhaN72524:Int = image_l.getHeight(); Return New ImageAnimationFactory.jinit_ImageAnimationFactory(image_l, jhaN72508, jhaN72524, 0, 0, AnimationBehaviorFactory_S.getInstance())
     End Function
 End Type
 

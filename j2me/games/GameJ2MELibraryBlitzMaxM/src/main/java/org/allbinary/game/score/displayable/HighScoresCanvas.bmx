@@ -71,7 +71,7 @@ Type HighScoresCanvas Extends GameCommandCanvas Implements HighScoresResultsList
     Method paint(graphics_l:Graphics)
         Self.colorFillPaintable.paint(graphics_l)
         Self.paintable_HighScoresCanvas_t.paint(graphics_l)
-        If Self.waitPaintable_HighScoresCanvas <> Self.paintable_HighScoresCanvas_t Then
+        If Object(Self.waitPaintable_HighScoresCanvas) <> Object(Self.paintable_HighScoresCanvas_t) Then
             Self.highScoresCanvasInputProcessor_HighScoresCanvas_t.paint(graphics_l)
         End If
         Super.paint(graphics_l)

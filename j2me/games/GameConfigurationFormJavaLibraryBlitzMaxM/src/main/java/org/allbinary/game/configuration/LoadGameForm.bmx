@@ -76,7 +76,7 @@ Type LoadGameForm Extends CommandForm
 
     Method getSelectedId:Int()
         If Self.areChoices_LoadGameForm Then
-            Local choiceGroup_l:ChoiceGroup = ChoiceGroup(Self.get(0))
+            Local choiceGroup_l:ChoiceGroup = jcast_LoadGameForm_choicegroup(Self.get(0))
             Return choiceGroup_l.getSelectedIndex()
         Else
             Return -1
@@ -87,7 +87,7 @@ Type LoadGameForm Extends CommandForm
 
     Method getSelectedText:Int()
         If Self.areChoices_LoadGameForm Then
-            Local choiceGroup_l:ChoiceGroup = ChoiceGroup(Self.get(0))
+            Local choiceGroup_l:ChoiceGroup = jcast_LoadGameForm_choicegroup(Self.get(0))
             Local value:Int = JInteger_S.valueOf(choiceGroup_l.getString(choiceGroup_l.getSelectedIndex())).intValue()
             Return value
         Else
@@ -111,4 +111,8 @@ Type LoadGameForm_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_LoadGameForm_choicegroup:ChoiceGroup(o:Object)
+    Return ChoiceGroup(o)
+End Function
 

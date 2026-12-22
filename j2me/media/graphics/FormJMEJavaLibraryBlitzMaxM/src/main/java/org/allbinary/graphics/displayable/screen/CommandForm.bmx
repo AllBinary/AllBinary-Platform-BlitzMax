@@ -91,7 +91,7 @@ Type CommandForm_S
 
     Function getNullCommandForm:CommandForm()
         If CommandForm_S.jc().NULL_COMMAND_FORM = NullUtil_S.getInstance().NULL_OBJECT Then
-            CommandForm_S.jc().NULL_COMMAND_FORM = New CommandForm.jinit_CommandForm(NullCommandListener_S.jc().NULL_COMMAND_LISTENER, StringUtil_S.getInstance().EMPTY_STRING, BasicColorFactory_S.getInstance().BLACK, BasicColorFactory_S.getInstance().WHITE)
+            Local jhaN77512:String = StringUtil_S.getInstance().EMPTY_STRING; Local jhaN77536:BasicColor = BasicColorFactory_S.getInstance().BLACK; CommandForm_S.jc().NULL_COMMAND_FORM = New CommandForm.jinit_CommandForm(NullCommandListener_S.jc().NULL_COMMAND_LISTENER, jhaN77512, jhaN77536, BasicColorFactory_S.getInstance().WHITE)
         End If
         Return CommandForm(CommandForm_S.jc().NULL_COMMAND_FORM)
     End Function

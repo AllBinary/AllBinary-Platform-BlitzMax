@@ -88,7 +88,7 @@ Type TrueTypeFontUtil Extends TrueTypeFontUtilBase
         End If
         imageData_l.transparentPixel = imageData_l.getPixel(0, 0)
         imageLoader_l.data = [SwtImageData(imageData_l)]
-        imageLoader_l.save(CommonSeps_S.getInstance().PERIOD + CanvasStrings_S.getInstance().FONT_ATLAS, SwtSWT_S.jc().IMAGE_PNG)
+        Local jhaN82369:String = CommonSeps_S.getInstance().PERIOD; imageLoader_l.save(jhaN82369 + CanvasStrings_S.getInstance().FONT_ATLAS, SwtSWT_S.jc().IMAGE_PNG)
     End Method
     
 

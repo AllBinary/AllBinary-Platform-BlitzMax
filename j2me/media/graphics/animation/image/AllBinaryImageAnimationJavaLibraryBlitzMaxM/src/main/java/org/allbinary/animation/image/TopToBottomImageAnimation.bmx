@@ -55,7 +55,7 @@ Type TopToBottomImageAnimation Extends ImageSegmentAnimation
     
 
     Method paintXY(graphics_l:Graphics, x:Int, y:Int)
-        graphics_l.drawRegion(Self.getImage(), Self.getStartX(), Self.getStartY(), Self.getDrawWidth(), Self.currentHeight_TopToBottomImageAnimation, Sprite_S.jc().TRANS_NONE, x, y, Self.anchor_TopToBottomImageAnimation)
+        Local jhaN73611:Image = Self.getImage(); Local jhaN73622:Int = Self.getStartX(); Local jhaN73633:Int = Self.getStartY(); graphics_l.drawRegion(jhaN73611, jhaN73622, jhaN73633, Self.getDrawWidth(), Self.currentHeight_TopToBottomImageAnimation, Sprite_S.jc().TRANS_NONE, x, y, Self.anchor_TopToBottomImageAnimation)
     End Method
 End Type
 

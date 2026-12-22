@@ -9,14 +9,14 @@ Type PathFindingInfoFactory Extends BasePathFindingInfoFactory
 
     Method jinit_PathFindingInfoFactory:PathFindingInfoFactory()
         Self.jinit_BasePathFindingInfoFactory()
-        Self.pathFindingInfo_PathFindingInfoFactory_t = New PathFindingInfo.jinit_PathFindingInfo(New PathFindingNodeCostInfoFactory.jinit_PathFindingNodeCostInfoFactory(PathFindingInfoFactory_S.jc().MAX), New BasicArrayListS.jinit_BasicArrayListS(1), New BasicArrayListS.jinit_BasicArrayListS(1))
+        Local jhaN70887:PathFindingNodeCostInfoFactory = New PathFindingNodeCostInfoFactory.jinit_PathFindingNodeCostInfoFactory(PathFindingInfoFactory_S.jc().MAX); Local jhaN70918:BasicArrayListS = New BasicArrayListS.jinit_BasicArrayListS(1); Self.pathFindingInfo_PathFindingInfoFactory_t = New PathFindingInfo.jinit_PathFindingInfo(jhaN70887, jhaN70918, New BasicArrayListS.jinit_BasicArrayListS(1))
         Self.pathFinder_PathFindingInfoFactory_t = New PathFinder.jinit_PathFinder()
         Return Self
     End Method
     
 
     Method getInstancePathFindingInfo:PathFindingInfo(geographicMapInterface:BasicGeographicMap, mapArray:Int[][])
-        Local pathFindingInfo_l:PathFindingInfo = New PathFindingInfo.jinit_PathFindingInfo(Self.pathFindingInfo_PathFindingInfoFactory_t.getPathFindingNodeCostInfoFactoryInterface(), New BasicArrayListS.jinit_BasicArrayListS(1), New BasicArrayListS.jinit_BasicArrayListS(1))
+        Local jhaN71049:PathFindingNodeCostInfoFactoryBase = Self.pathFindingInfo_PathFindingInfoFactory_t.getPathFindingNodeCostInfoFactoryInterface(); Local jhaN71068:BasicArrayListS = New BasicArrayListS.jinit_BasicArrayListS(1); Local pathFindingInfo_l:PathFindingInfo = New PathFindingInfo.jinit_PathFindingInfo(jhaN71049, jhaN71068, New BasicArrayListS.jinit_BasicArrayListS(1))
         RaceTrackRoadsGeographicMapCellHistoryFactory_S.getInstance().init()
         Self.init(geographicMapInterface, pathFindingInfo_l, mapArray)
         Self.pathFinder_PathFindingInfoFactory_t.init(geographicMapInterface)

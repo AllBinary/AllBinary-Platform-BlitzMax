@@ -87,19 +87,19 @@ Type GameDifficultyOptions Extends CommandForm
     
 
     Method setSelectedId(id:Int)
-        Local choiceGroup_l:ChoiceGroup = ChoiceGroup(Self.get(0))
+        Local choiceGroup_l:ChoiceGroup = jcast_GameDifficultyOptions_choicegroup(Self.get(0))
         choiceGroup_l.setSelectedIndex(id, True)
     End Method
     
 
     Method getSelectedId:Int()
-        Local choiceGroup_l:ChoiceGroup = ChoiceGroup(Self.get(0))
+        Local choiceGroup_l:ChoiceGroup = jcast_GameDifficultyOptions_choicegroup(Self.get(0))
         Return choiceGroup_l.getSelectedIndex()
     End Method
     
 
     Method getSelectedText:Int()
-        Local choiceGroup_l:ChoiceGroup = ChoiceGroup(Self.get(0))
+        Local choiceGroup_l:ChoiceGroup = jcast_GameDifficultyOptions_choicegroup(Self.get(0))
         Local value:Int = JInteger_S.valueOf(choiceGroup_l.getString(choiceGroup_l.getSelectedIndex())).intValue()
         Return value
     End Method
@@ -119,4 +119,8 @@ Type GameDifficultyOptions_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_GameDifficultyOptions_choicegroup:ChoiceGroup(o:Object)
+    Return ChoiceGroup(o)
+End Function
 

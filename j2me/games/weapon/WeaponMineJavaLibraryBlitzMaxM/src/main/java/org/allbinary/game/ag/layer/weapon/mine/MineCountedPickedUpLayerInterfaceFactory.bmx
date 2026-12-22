@@ -30,7 +30,7 @@ Type MineCountedPickedUpLayerInterfaceFactory Extends CountedPickedUpLayerInterf
     Method getNextInstance:AllBinaryLayer(hashtable:ABHashtable, x:Int, y:Int, z:Int)
         Local sourceLayerInterface:AllBinaryLayer = AllBinaryLayer(hashtable.get(Self.smallIntegerSingletonFactory_MineCountedPickedUpLayerInterfaceFactory_t.getAt(0)))
         Local angle:JInteger = JInteger(hashtable.get(Self.smallIntegerSingletonFactory_MineCountedPickedUpLayerInterfaceFactory_t.getAt(1)))
-        Local scoreableInterface_l:ScoreableInterface = ScoreableInterface(sourceLayerInterface)
+        Local scoreableInterface_l:ScoreableInterface = jcast_MineCountedPickedUpLayerInterfaceFactory_scoreableinterface(sourceLayerInterface)
         Return Self.weaponLayerCircularStaticPool_MineCountedPickedUpLayerInterfaceFactory.getInstanceWeaponLayer(sourceLayerInterface, x, y, z, angle.intValue(), 0, Self.weaponProperties_MineCountedPickedUpLayerInterfaceFactory_t, scoreableInterface_l)
     End Method
 End Type
@@ -61,4 +61,8 @@ Type MineCountedPickedUpLayerInterfaceFactory_S
         Return MineCountedPickedUpLayerInterfaceFactory_S.jc().pickedUpLayerInterfaceFactoryInterface_t
     End Function
 End Type
+
+Function jcast_MineCountedPickedUpLayerInterfaceFactory_scoreableinterface:ScoreableInterface(o:Object)
+    Return ScoreableInterface(o)
+End Function
 

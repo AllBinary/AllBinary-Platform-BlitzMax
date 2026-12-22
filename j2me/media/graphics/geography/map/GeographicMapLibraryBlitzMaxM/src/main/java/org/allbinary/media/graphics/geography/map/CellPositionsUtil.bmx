@@ -34,7 +34,7 @@ Type CellPositionsUtil Extends JObject
                 Local columnIndex:Int = 0
                 #jl2
                 While columnIndex < columns
-                Local geographicMapCellPosition_l:GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(topRightGeographicMapCellPosition.getColumn() + columnIndex, topRightGeographicMapCellPosition.getRow() + rowIndex)
+                Local jhaN69475:Int = topRightGeographicMapCellPosition.getColumn() + columnIndex; Local geographicMapCellPosition_l:GeographicMapCellPosition = geographicMapCellPositionFactory.getAt(jhaN69475, topRightGeographicMapCellPosition.getRow() + rowIndex)
                 reusableList.add(geographicMapCellPosition_l)
                     columnIndex :+ 1
                 Wend

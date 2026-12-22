@@ -33,7 +33,7 @@ Type OpenGLLogUtil Extends JObject
                 stringBuffer.appendint(maxTextureSize[0])
             End If
             If error = 1280 Then
-                PreLogUtil_S.put(stringBuffer.toString(), Self, OpenGLStrings_S.getInstance().SET_t)
+                Local jhaN72918:String = stringBuffer.toString(); PreLogUtil_S.put(jhaN72918, Self, OpenGLStrings_S.getInstance().SET_t)
             Else
                 ForcedLogUtil_S.log(stringBuffer.toString(), Self)
             End If

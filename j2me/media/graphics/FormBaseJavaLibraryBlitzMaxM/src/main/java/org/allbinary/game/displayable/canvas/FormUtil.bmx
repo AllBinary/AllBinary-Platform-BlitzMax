@@ -12,7 +12,7 @@ Type FormUtil Extends JObject
     Method createFormRectangle:Rectangle()
         Local displayInfo:DisplayInfoSingleton = DisplayInfoSingleton_S.getInstance()
         Local pointFactory_l:PointFactory = PointFactory_S.getInstance()
-        Local rectangle_l:Rectangle = New Rectangle.jinit_Rectangle(pointFactory_l.createXY(30, 10), displayInfo.getLastWidth() - 30, displayInfo.getLastHeight() - 35)
+        Local jhaN68622:GPoint = pointFactory_l.createXY(30, 10); Local jhaN68653:Int = displayInfo.getLastWidth() - 30; Local rectangle_l:Rectangle = New Rectangle.jinit_Rectangle(jhaN68622, jhaN68653, displayInfo.getLastHeight() - 35)
         Return rectangle_l
     End Method
 End Type

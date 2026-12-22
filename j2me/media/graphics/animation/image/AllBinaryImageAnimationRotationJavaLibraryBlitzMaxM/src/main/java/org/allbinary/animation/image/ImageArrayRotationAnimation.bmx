@@ -45,7 +45,7 @@ Type ImageArrayRotationAnimation_S
 
     Function createAnimation:ImageArrayRotationAnimation(anyType:Object, animationBehavior_l:AnimationBehavior)
         Local imageRotationAnimationInfo:ImageArrayRotationAnimationInfo = ImageArrayRotationAnimationInfo(anyType)
-        Return New ImageArrayRotationAnimation.jinit_ImageArrayRotationAnimation(imageRotationAnimationInfo.getImageArray(), imageRotationAnimationInfo.getAngleInfoP(), imageRotationAnimationInfo.getTotalAngle(), animationBehavior_l)
+        Local jhaN72217:Image[] = imageRotationAnimationInfo.getImageArray(); Local jhaN72233:AngleInfo = imageRotationAnimationInfo.getAngleInfoP(); Return New ImageArrayRotationAnimation.jinit_ImageArrayRotationAnimation(jhaN72217, jhaN72233, imageRotationAnimationInfo.getTotalAngle(), animationBehavior_l)
     End Function
 End Type
 

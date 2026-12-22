@@ -23,7 +23,7 @@ Type CustomGravityConstantVelocityMovement Extends BasicConstantVelocityMovement
     Method process(layer:AllBinaryGameLayer)
         Super.process(layer)
         Self.gravityUtil_CustomGravityConstantVelocityMovement_t.process(Self.getVelocityProperties(), Self.customGravity_CustomGravityConstantVelocityMovement)
-        Local velocityProperties_l:VelocityProperties = VelocityProperties(Self.getVelocityProperties())
+        Local velocityProperties_l:VelocityProperties = jcast_CustomGravityConstantVelocityMovement_velocityproperties(Self.getVelocityProperties())
         velocityProperties_l.limitMaxYForwardVelocity()
     End Method
 End Type
@@ -42,4 +42,8 @@ Type CustomGravityConstantVelocityMovement_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_CustomGravityConstantVelocityMovement_velocityproperties:VelocityProperties(o:Object)
+    Return VelocityProperties(o)
+End Function
 

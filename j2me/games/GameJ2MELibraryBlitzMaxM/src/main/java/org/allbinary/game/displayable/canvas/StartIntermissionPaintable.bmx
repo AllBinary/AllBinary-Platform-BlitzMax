@@ -72,7 +72,7 @@ Type StartIntermissionPaintable Extends InitUpdatePaintable Implements UpdateMyF
                 Self.lastWidth[index] = (graphics_l.getFont().stringWidth(Self.stringArray[index]) Sar 1)
             End If
             beginWidth = Self.lastWidth[index]
-            graphics_l.drawString(Self.stringArray[index], displayInfo.getLastHalfWidth() - beginWidth, displayInfo.getLastHalfHeight() - Self.lineYOffsetArray[index], Self.anchor_StartIntermissionPaintable)
+            Local jhaN84038:Int = displayInfo.getLastHalfWidth() - beginWidth; graphics_l.drawString(Self.stringArray[index], jhaN84038, displayInfo.getLastHalfHeight() - Self.lineYOffsetArray[index], Self.anchor_StartIntermissionPaintable)
                 index :- 1
             Wend
         End If

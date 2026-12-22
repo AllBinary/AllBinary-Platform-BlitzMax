@@ -28,6 +28,7 @@ Type DestroyedLayerProcessor Extends BasicLayerProcessor
                 allBinaryLayerManager_l.remove(layerInterface)
                 destroyedEvent_l = destroyEventCircularStaticPool_l.getInstanceForLayer(layerInterface)
                 destroyedEventHandler_l.fireEvent(destroyedEvent_l)
+                layerInterface.release_()
             Else
                 Local commonStrings_l:CommonStrings = CommonStrings_S.getInstance()
             End If

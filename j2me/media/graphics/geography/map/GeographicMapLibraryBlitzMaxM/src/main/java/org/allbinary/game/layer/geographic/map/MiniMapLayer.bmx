@@ -15,7 +15,7 @@ Type MiniMapLayer Extends AllBinaryLayer Implements GeographicMapCellPositionEve
         Self.jinit_AllBinaryLayer(StringUtil_S.getInstance().EMPTY_STRING, New Rectangle.jinit_Rectangle(PointFactory_S.getInstance().createXY(0, viewPosition.getY()), geographicMapInterface.getAllBinaryTiledLayer().getWidth(), geographicMapInterface.getAllBinaryTiledLayer().getHeight()), viewPosition)
         Self.allBinaryTiledLayer_t = geographicMapInterface.getAllBinaryTiledLayer()
         Self.geographicMapCellPositionFactory_MiniMapLayer = geographicMapInterface.getGeographicMapCellPositionFactory()
-        Self.animationInterface_MiniMapLayer = New CircleFilledAnimation.jinit_CircleFilledAnimation(Self.allBinaryTiledLayer_t.getCellWidth(), Self.allBinaryTiledLayer_t.getCellHeight(), BasicColorFactory_S.getInstance().WHITE)
+        Local jhaN72888:Int = Self.allBinaryTiledLayer_t.getCellWidth(); Local jhaN72907:Int = Self.allBinaryTiledLayer_t.getCellHeight(); Self.animationInterface_MiniMapLayer = New CircleFilledAnimation.jinit_CircleFilledAnimation(jhaN72888, jhaN72907, BasicColorFactory_S.getInstance().WHITE)
         Self.list_MiniMapLayer_t = New BasicArrayListD.jinit_BasicArrayListD()
         Self.basicColorList_MiniMapLayer = New BasicArrayListD.jinit_BasicArrayListD()
         Self.positionList_MiniMapLayer = New BasicArrayListD.jinit_BasicArrayListD()
@@ -88,7 +88,7 @@ Type MiniMapLayer Extends AllBinaryLayer Implements GeographicMapCellPositionEve
             #jl2
             While JR.preAddI(index, -1) >= 0
             point = GPoint(localPositionList.get(index))
-            basicColor_l = BasicColor(localBasicColorList.get(index))
+            basicColor_l = jcast_MiniMapLayer_basiccolor(localBasicColorList.get(index))
             graphics_l.setColor(basicColor_l.intValue())
             Self.animationInterface_MiniMapLayer.setBasicColorP(basicColor_l)
             Self.animationInterface_MiniMapLayer.paintXY(graphics_l, point.getX() + Self.x, point.getY() + Self.y)
@@ -117,4 +117,8 @@ Type MiniMapLayer_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_MiniMapLayer_basiccolor:BasicColor(o:Object)
+    Return BasicColor(o)
+End Function
 

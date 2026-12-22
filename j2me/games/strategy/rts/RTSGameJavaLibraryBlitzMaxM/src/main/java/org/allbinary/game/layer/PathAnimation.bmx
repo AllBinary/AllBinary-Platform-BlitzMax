@@ -60,13 +60,13 @@ Type PathAnimation Extends Animation
                         While index < (size - 1)
                         If index = start Then
                             Self.setBasicColorP(Self.startColor_PathAnimation)
-                            Self.basicSetColorUtil.setBasicColorP3(graphics_l, Self.getBasicColorP(), Self.getColor())
+                            Local jhaN77332:BasicColor = Self.getBasicColorP(); Self.basicSetColorUtil.setBasicColorP3(graphics_l, jhaN77332, Self.getColor())
                         ElseIf geographicMapCellHistory_l.isVisited(geographicMapCellPosition_l) Then
                             Self.setBasicColorP(Self.endColor_PathAnimation)
-                            Self.basicSetColorUtil.setBasicColorP3(graphics_l, Self.getBasicColorP(), Self.getColor())
+                            Local jhaN77235:BasicColor = Self.getBasicColorP(); Self.basicSetColorUtil.setBasicColorP3(graphics_l, jhaN77235, Self.getColor())
                         Else
                             Self.setBasicColorP(Self.middleColor_PathAnimation)
-                            Self.basicSetColorUtil.setBasicColorP3(graphics_l, Self.getBasicColorP(), Self.getColor())
+                            Local jhaN77143:BasicColor = Self.getBasicColorP(); Self.basicSetColorUtil.setBasicColorP3(graphics_l, jhaN77143, Self.getColor())
                         End If
                         geographicMapCellPosition_l = GeographicMapCellPosition(list.get(index))
                         point = geographicMapCellPosition_l.getMidPoint()

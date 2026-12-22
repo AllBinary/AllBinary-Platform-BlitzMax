@@ -35,7 +35,7 @@ Type MakeCountedPartsSingletonArrayFactory Extends JObject
             Local index:Int = 0
             #jl2
             While index < size
-            layerInterfaceFactoryInterface = CountedPickedUpLayerInterfaceFactory(countedBasicArrayList.objectArray[index])
+            layerInterfaceFactoryInterface = jcast_MakeCountedPartsSingletonArrayFactory_countedpickeduplayerinterfacefactory(countedBasicArrayList.objectArray[index])
             Self.list_MakeCountedPartsSingletonArrayFactory_t.add(New CountedLayerInterfaceFactoryPart.jinit_CountedLayerInterfaceFactoryPart(0, layerInterfaceFactoryInterface))
                 index :+ 1
             Wend
@@ -82,4 +82,8 @@ Type MakeCountedPartsSingletonArrayFactory_S
         Return MakeCountedPartsSingletonArrayFactory_S.jc().instance
     End Function
 End Type
+
+Function jcast_MakeCountedPartsSingletonArrayFactory_countedpickeduplayerinterfacefactory:CountedPickedUpLayerInterfaceFactory(o:Object)
+    Return CountedPickedUpLayerInterfaceFactory(o)
+End Function
 

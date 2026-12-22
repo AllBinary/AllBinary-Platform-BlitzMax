@@ -29,9 +29,9 @@ Type VectorToImageArrayRotationAnimationFactory Extends BaseImageAnimationFactor
 
     Method getInstance:Animation(instanceId:Int)
         If (Self.animationFactoryInitializationVisitor_t.dx <> 0) Or (Self.animationFactoryInitializationVisitor_t.dy <> 0) Then
-            Return New AdjustedImageArrayRotationAnimation.jinit_AdjustedImageArrayRotationAnimation(Self.imageArray_VectorToImageArrayRotationAnimationFactory, AngleInfo_S.getInstance(JR.toShort(Int(Self.getAngleIncrement()))), AngleFactory_S.getInstance().TOTAL_ANGLE, Self.animationFactoryInitializationVisitor_t.dx, Self.animationFactoryInitializationVisitor_t.dy, Self.animationBehaviorFactory_t.getOrCreateInstance())
+            Local jhaN74277:AngleInfo = AngleInfo_S.getInstance(JR.toShort(Int(Self.getAngleIncrement()))); Local jhaN74315:Int = AngleFactory_S.getInstance().TOTAL_ANGLE; Return New AdjustedImageArrayRotationAnimation.jinit_AdjustedImageArrayRotationAnimation(Self.imageArray_VectorToImageArrayRotationAnimationFactory, jhaN74277, jhaN74315, Self.animationFactoryInitializationVisitor_t.dx, Self.animationFactoryInitializationVisitor_t.dy, Self.animationBehaviorFactory_t.getOrCreateInstance())
         Else
-            Return AdjustedImageArrayRotationAnimation_S.createAnimation_a4(Self.imageArray_VectorToImageArrayRotationAnimationFactory, AngleInfo_S.getInstance(JR.toShort(Int(Self.angleIncrement_VectorToImageArrayRotationAnimationFactory))), AngleFactory_S.getInstance().TOTAL_ANGLE, Self.animationBehaviorFactory_t.getOrCreateInstance())
+            Local jhaN74147:AngleInfo = AngleInfo_S.getInstance(JR.toShort(Int(Self.angleIncrement_VectorToImageArrayRotationAnimationFactory))); Local jhaN74185:Int = AngleFactory_S.getInstance().TOTAL_ANGLE; Return AdjustedImageArrayRotationAnimation_S.createAnimation_a4(Self.imageArray_VectorToImageArrayRotationAnimationFactory, jhaN74147, jhaN74185, Self.animationBehaviorFactory_t.getOrCreateInstance())
         End If
         Return Null
     End Method

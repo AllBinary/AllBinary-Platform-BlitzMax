@@ -73,7 +73,7 @@ Type BasicColorFactory Extends JObject
     
 
     Method createInstance:BasicColor(value:Int)
-        Return New BasicColor.jinit_BasicColor(BasicColorUtil_S.getInstance().ALPHA, value, StringUtil_S.getInstance().EMPTY_STRING)
+        Local jhaN66576:Int = BasicColorUtil_S.getInstance().ALPHA; Return New BasicColor.jinit_BasicColor(jhaN66576, value, StringUtil_S.getInstance().EMPTY_STRING)
     End Method
     
 

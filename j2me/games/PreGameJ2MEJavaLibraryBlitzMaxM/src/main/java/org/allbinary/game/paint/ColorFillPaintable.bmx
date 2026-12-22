@@ -20,7 +20,7 @@ Type ColorFillPaintable Extends ColorFillBasePaintable
 
     Method paint(graphics_l:Graphics)
         graphics_l.setColor(Self.colorP)
-        graphics_l.fillRect(0, 0, Self.displayInfoSingleton_t.getLastWidth(), Self.displayInfoSingleton_t.getLastHeight())
+        Local jhaN68398:Int = Self.displayInfoSingleton_t.getLastWidth(); graphics_l.fillRect(0, 0, jhaN68398, Self.displayInfoSingleton_t.getLastHeight())
     End Method
 End Type
 

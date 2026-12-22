@@ -34,7 +34,7 @@ Type Animation Extends JObject Implements AnimationInterface, OpenGLSurfaceChang
     
 
     Method paintXY(graphics_l:Graphics, x:Int, y:Int)
-        Self.basicSetColorUtil.setBasicColorP3(graphics_l, Self.getBasicColorP(), Self.getColor())
+        Local jhaN67933:BasicColor = Self.getBasicColorP(); Self.basicSetColorUtil.setBasicColorP3(graphics_l, jhaN67933, Self.getColor())
     End Method
     
 

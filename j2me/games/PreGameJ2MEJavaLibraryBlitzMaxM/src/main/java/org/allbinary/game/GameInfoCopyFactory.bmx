@@ -25,12 +25,12 @@ Type GameInfoCopyFactory_S
     
 
     Function getInstanceMaxLevel:GameInfo(gameInfo_l:GameInfo, maxLevel:Int)
-        Return New GameInfo.jinit_GameInfo(gameInfo_l.getGameType(), gameInfo_l.getGameMode(), gameInfo_l.getPlayerType(), maxLevel, gameInfo_l.getCurrentLevel())
+        Local jhaN66658:GameType = gameInfo_l.getGameType(); Local jhaN66674:GameMode = gameInfo_l.getGameMode(); Local jhaN66690:PlayerType = gameInfo_l.getPlayerType(); Return New GameInfo.jinit_GameInfo(jhaN66658, jhaN66674, jhaN66690, maxLevel, gameInfo_l.getCurrentLevel())
     End Function
     
 
     Function getInstance:GameInfo(gameInfo_l:GameInfo)
-        Return New GameInfo.jinit_GameInfo(gameInfo_l.getGameType(), gameInfo_l.getGameMode(), gameInfo_l.getPlayerType(), gameInfo_l.getHighestLevel(), gameInfo_l.getCurrentLevel())
+        Local jhaN66834:GameType = gameInfo_l.getGameType(); Local jhaN66850:GameMode = gameInfo_l.getGameMode(); Local jhaN66866:PlayerType = gameInfo_l.getPlayerType(); Local jhaN66882:Int = gameInfo_l.getHighestLevel(); Return New GameInfo.jinit_GameInfo(jhaN66834, jhaN66850, jhaN66866, jhaN66882, gameInfo_l.getCurrentLevel())
     End Function
 End Type
 

@@ -25,7 +25,7 @@ Type SelectAdvancedRTSLayerVisitor Extends Visitor
                 Local index:Int = list.size() - 1
                 #jl1
                 While index >= 0
-                currentRTSLayer = RTSLayer(list.get(index))
+                currentRTSLayer = jcast_SelectAdvancedRTSLayerVisitor_rtslayer(list.get(index))
                 If currentRTSLayer.getType() = UnitLayer_S.getStaticType() Then
                     unitLayer_l = UnitLayer(currentRTSLayer)
                     unitLayer_l.setParentLayer(rtsGameLayer)
@@ -53,4 +53,8 @@ Type SelectAdvancedRTSLayerVisitor_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_SelectAdvancedRTSLayerVisitor_rtslayer:RTSLayer(o:Object)
+    Return RTSLayer(o)
+End Function
 

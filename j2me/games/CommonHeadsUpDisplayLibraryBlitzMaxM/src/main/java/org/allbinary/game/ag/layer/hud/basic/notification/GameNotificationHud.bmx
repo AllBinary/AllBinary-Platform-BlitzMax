@@ -30,7 +30,7 @@ Type GameNotificationHud Extends BasicHud Implements GameNotificationListenerInt
             Self.lastGameNotificationEvent_GameNotificationHud = gameNotificationEvent_l
             Self.logUtil_t.putF(gameNotificationEvent_l.getString(), Self, Self.METHOD_NAME_GameNotificationHud)
         End If
-        Self.add(gameNotificationEvent_l.getString(), gameNotificationEvent_l.getSeconds(), gameNotificationEvent_l.getBasicColorP(), gameNotificationEvent_l.getPermanent())
+        Local jhaN70100:String = gameNotificationEvent_l.getString(); Local jhaN70116:JInteger = gameNotificationEvent_l.getSeconds(); Local jhaN70132:BasicColor = gameNotificationEvent_l.getBasicColorP(); Self.add(jhaN70100, jhaN70116, jhaN70132, gameNotificationEvent_l.getPermanent())
     End Method
     
 

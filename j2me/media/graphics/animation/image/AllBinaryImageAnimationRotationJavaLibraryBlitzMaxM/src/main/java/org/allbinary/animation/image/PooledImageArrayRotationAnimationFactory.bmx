@@ -49,14 +49,14 @@ Type PooledImageArrayRotationAnimationFactory_S
     Function createFactory:PooledImageArrayRotationAnimationFactory(image_l:Image, animationBehaviorFactory_l:AnimationBehaviorFactory)
         Local totalAngle:Int = AngleFactory_S.getInstance().TOTAL_ANGLE
         Local angleIncrement:Int = (totalAngle / JR.nzI(GameConfigurationCentral_S.getInstance().getGameControlFidelity()))
-        Return New PooledImageArrayRotationAnimationFactory.jinit_PooledImageArrayRotationAnimationFactory(image_l, image_l.getWidth(), image_l.getHeight(), -(image_l.getWidth() Sar 2), -(image_l.getHeight() Sar 2), angleIncrement, animationBehaviorFactory_l)
+        Local jhaN73129:Int = image_l.getWidth(); Local jhaN73145:Int = image_l.getHeight(); Local jhaN73161:Int = -(image_l.getWidth() Sar 2); Return New PooledImageArrayRotationAnimationFactory.jinit_PooledImageArrayRotationAnimationFactory(image_l, jhaN73129, jhaN73145, jhaN73161, -(image_l.getHeight() Sar 2), angleIncrement, animationBehaviorFactory_l)
     End Function
     
 
     Function createDXY:PooledImageArrayRotationAnimationFactory(image_l:Image, dx:Int, dy:Int, animationBehaviorFactory_l:AnimationBehaviorFactory)
         Local totalAngle:Int = AngleFactory_S.getInstance().TOTAL_ANGLE
         Local angleIncrement:Int = (totalAngle / JR.nzI(GameConfigurationCentral_S.getInstance().getGameControlFidelity()))
-        Return New PooledImageArrayRotationAnimationFactory.jinit_PooledImageArrayRotationAnimationFactory(image_l, image_l.getWidth(), image_l.getHeight(), dx, dy, angleIncrement, animationBehaviorFactory_l)
+        Local jhaN73501:Int = image_l.getWidth(); Return New PooledImageArrayRotationAnimationFactory.jinit_PooledImageArrayRotationAnimationFactory(image_l, jhaN73501, image_l.getHeight(), dx, dy, angleIncrement, animationBehaviorFactory_l)
     End Function
 End Type
 

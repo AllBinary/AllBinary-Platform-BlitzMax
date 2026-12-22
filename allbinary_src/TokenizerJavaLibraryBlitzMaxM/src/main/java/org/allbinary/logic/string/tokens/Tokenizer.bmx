@@ -42,7 +42,7 @@ Type Tokenizer Extends JObject
             If index <> -1 Then
                 Local end_:Int = JR.indexOf(string__l, Self.endSep_Tokenizer, index + (Self.sep_Tokenizer).Length)
                 If end_ <> -1 Then
-                    tokenList.add((string__l)[index + (Self.sep_Tokenizer).Length..end_ - ((Self.endSep_Tokenizer).Length - 1)])
+                    Local jhaN70019:Int = index + (Self.sep_Tokenizer).Length; tokenList.add((string__l)[jhaN70019..end_ - ((Self.endSep_Tokenizer).Length - 1)])
                     index = end_ + (Self.endSep_Tokenizer).Length
                 Else
                 End If
@@ -84,7 +84,7 @@ Type Tokenizer Extends JObject
             string__l = String(stringVector.objectArray[index])
             end_ = JR.indexOf(string__l, Self.sep_Tokenizer)
             If end_ >= 0 Then
-                tokenHashtable.put((string__l)[0..end_], (string__l)[end_ + 1..(string__l).Length])
+                Local jhaN71038:String = (string__l)[0..end_]; tokenHashtable.put(jhaN71038, (string__l)[end_ + 1..(string__l).Length])
             End If
                 index :+ 1
             Wend

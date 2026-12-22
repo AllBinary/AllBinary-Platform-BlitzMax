@@ -282,7 +282,7 @@ Type CollidableDestroyableDamageableLayer_S
 
     Function getNullInstance:CollidableDestroyableDamageableLayer()
         If CollidableDestroyableDamageableLayer_S.jc().NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = NullUtil_S.getInstance().NULL_OBJECT Then
-            CollidableDestroyableDamageableLayer_S.jc().NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = New CollidableDestroyableDamageableLayer.jinit_CollidableDestroyableDamageableLayer(BasicGroupFactory_S.getInstance().NONE_ARRAY, StringUtil_S.getInstance().EMPTY_STRING, RectangleFactory_S.jc().SINGLETON, ViewPositionBase_S.jc().NULL_VIEW_POSITION)
+            Local jhaN78010:Group[] = BasicGroupFactory_S.getInstance().NONE_ARRAY; CollidableDestroyableDamageableLayer_S.jc().NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER = New CollidableDestroyableDamageableLayer.jinit_CollidableDestroyableDamageableLayer(jhaN78010, StringUtil_S.getInstance().EMPTY_STRING, RectangleFactory_S.jc().SINGLETON, ViewPositionBase_S.jc().NULL_VIEW_POSITION)
         End If
         Return CollidableDestroyableDamageableLayer(CollidableDestroyableDamageableLayer_S.jc().NULL_COLLIDABLE_DESTROYABLE_DAMAGE_LAYER)
     End Function

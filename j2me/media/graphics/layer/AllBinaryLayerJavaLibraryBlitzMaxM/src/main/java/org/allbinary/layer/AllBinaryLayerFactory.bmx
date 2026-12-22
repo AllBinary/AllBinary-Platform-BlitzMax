@@ -13,7 +13,7 @@ Type AllBinaryLayerFactory Extends JObject Implements AllBinaryLayerFactoryInter
     
 
     Method getInstance:AllBinaryLayer()
-        Return New AllBinaryLayer.jinit_AllBinaryLayer(StringUtil_S.getInstance().EMPTY_STRING, Self.rectangle_AllBinaryLayerFactory_t, ViewPosition_S.getInstanceD())
+        Local jhaN68604:String = StringUtil_S.getInstance().EMPTY_STRING; Return New AllBinaryLayer.jinit_AllBinaryLayer(jhaN68604, Self.rectangle_AllBinaryLayerFactory_t, ViewPosition_S.getInstanceD())
     End Method
 End Type
 

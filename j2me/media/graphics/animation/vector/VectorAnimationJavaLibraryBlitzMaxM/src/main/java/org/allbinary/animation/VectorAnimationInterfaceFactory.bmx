@@ -23,7 +23,7 @@ Type VectorAnimationInterfaceFactory Extends JObject Implements AnimationInterfa
     
 
     Method getInstance:Animation(instanceId:Int)
-        Return New VectorAnimation.jinit_VectorAnimation(Self.currentPoints_VectorAnimationInterfaceFactory, Self.getBasicColorP(), Self.animationBehaviorFactory_t.getOrCreateInstance())
+        Local jhaN68052:BasicColor = Self.getBasicColorP(); Return New VectorAnimation.jinit_VectorAnimation(Self.currentPoints_VectorAnimationInterfaceFactory, jhaN68052, Self.animationBehaviorFactory_t.getOrCreateInstance())
     End Method
     
 

@@ -66,9 +66,9 @@ Type NoCacheWaypoint Extends WaypointBase Implements BuildingEventListenerInterf
         End If
         Local geographicMapCompositeInterface_l:GeographicMapCompositeInterface = GeographicMapCompositeInterface(Self.allBinaryGameLayerManagerP)
         Local geographicMapInterface:BasicGeographicMap = BasicGeographicMap(JR.agetO(geographicMapCompositeInterface_l.getGeographicMapInterface(), 0))
-        Local raceTrackGeographicMap_l:RaceTrackGeographicMap = RaceTrackGeographicMap(geographicMapInterface)
+        Local raceTrackGeographicMap_l:RaceTrackGeographicMap = jcast_NoCacheWaypoint_racetrackgeographicmap(geographicMapInterface)
         Local raceTrackGeographicMapCellTypeFactory:GeographicMapCellTypeFactory = raceTrackGeographicMap_l.getGeographicMapCellTypeFactory()
-        Local customMapGenerator_l:CustomMapGenerator = CustomMapGenerator(raceTrackGeographicMap_l.getCustomMapGenerator())
+        Local customMapGenerator_l:CustomMapGenerator = jcast_NoCacheWaypoint_custommapgenerator(raceTrackGeographicMap_l.getCustomMapGenerator())
         customMapGenerator_l.copyMapIntoCustomMap()
         Local customMapArray:Int[][] = customMapGenerator_l.getCustomMapArray()
         JR.ptrI(Int[](JR.agetO(customMapArray, startGeographicMapCellPosition.getRow())), startGeographicMapCellPosition.getColumn())[0] = raceTrackGeographicMapCellTypeFactory.getStartType()
@@ -132,4 +132,12 @@ Type NoCacheWaypoint_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_NoCacheWaypoint_racetrackgeographicmap:RaceTrackGeographicMap(o:Object)
+    Return RaceTrackGeographicMap(o)
+End Function
+
+Function jcast_NoCacheWaypoint_custommapgenerator:CustomMapGenerator(o:Object)
+    Return CustomMapGenerator(o)
+End Function
 

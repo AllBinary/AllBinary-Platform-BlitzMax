@@ -11,7 +11,7 @@ Type LinePathRelativeAnimation Extends LinePathAnimation
     
 
     Method paint(graphics_l:Graphics, point:GPoint, nextPoint:GPoint, tiledLayer:ABLayer)
-        graphics_l.drawLine(nextPoint.getX() - tiledLayer.getXP(), nextPoint.getY() - tiledLayer.getYP(), point.getX() - tiledLayer.getXP(), point.getY() - tiledLayer.getYP())
+        Local jhaN67934:Int = nextPoint.getX() - tiledLayer.getXP(); Local jhaN67971:Int = nextPoint.getY() - tiledLayer.getYP(); Local jhaN68008:Int = point.getX() - tiledLayer.getXP(); graphics_l.drawLine(jhaN67934, jhaN67971, jhaN68008, point.getY() - tiledLayer.getYP())
     End Method
 End Type
 

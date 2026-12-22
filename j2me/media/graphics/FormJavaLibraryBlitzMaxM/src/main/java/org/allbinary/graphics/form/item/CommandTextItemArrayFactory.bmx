@@ -35,7 +35,7 @@ Type CommandTextItemArrayFactory Extends JObject
             Local index:Int = 0
             #jl1
             While index < size
-            command_l = Command(vectorUtil_l.elementAt(vector, index))
+            command_l = jcast_CommandTextItemArrayFactory_command(vectorUtil_l.elementAt(vector, index))
             If command_l.getPriority() < priorityLimit Then
                 Local aBoolean:JBoolean = JBoolean(Self.visitorInterface_CommandTextItemArrayFactory.visit(command_l))
                 If aBoolean.booleanValue() Then
@@ -74,4 +74,8 @@ Type CommandTextItemArrayFactory_S
     Method jclinit()
     End Method
 End Type
+
+Function jcast_CommandTextItemArrayFactory_command:Command(o:Object)
+    Return Command(o)
+End Function
 

@@ -22,7 +22,7 @@ Type ColorCompositeSpriteIndexedAnimationFactory Extends BaseImageAnimationFacto
 
     Method getInstance:Animation(instanceId:Int)
         Local sprite_l:Sprite = Self.animationFactorySpriteScaleUtil_ColorCompositeSpriteIndexedAnimationFactory_t.createImage(Self.getImage(), Self.animationFactoryInitializationVisitor_t.width, Self.animationFactoryInitializationVisitor_t.height, Self.scaleProperties_t.scaleWidth, Self.scaleProperties_t.scaleHeight)
-        Return New SpriteIndexedAnimation.jinit_SpriteIndexedAnimation(sprite_l, Self.getImage(), Self.basicColorArray_ColorCompositeSpriteIndexedAnimationFactory, Self.animationBehaviorFactory_t.getOrCreateInstance())
+        Local jhaN74030:Image = Self.getImage(); Return New SpriteIndexedAnimation.jinit_SpriteIndexedAnimation(sprite_l, jhaN74030, Self.basicColorArray_ColorCompositeSpriteIndexedAnimationFactory, Self.animationBehaviorFactory_t.getOrCreateInstance())
     End Method
     
 

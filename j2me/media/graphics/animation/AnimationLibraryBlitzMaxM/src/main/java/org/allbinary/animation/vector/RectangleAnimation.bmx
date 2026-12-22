@@ -21,7 +21,7 @@ Type RectangleAnimation Extends Animation Implements ColorCompositeInterface
     
 
     Method paintXY(graphics_l:Graphics, x:Int, y:Int)
-        Self.basicSetColorUtil.setBasicColorP3(graphics_l, Self.getBasicColorP(), Self.getColor())
+        Local jhaN67550:BasicColor = Self.getBasicColorP(); Self.basicSetColorUtil.setBasicColorP3(graphics_l, jhaN67550, Self.getColor())
         graphics_l.drawRect(x, y, Self.width_RectangleAnimation, Self.height_RectangleAnimation)
     End Method
     

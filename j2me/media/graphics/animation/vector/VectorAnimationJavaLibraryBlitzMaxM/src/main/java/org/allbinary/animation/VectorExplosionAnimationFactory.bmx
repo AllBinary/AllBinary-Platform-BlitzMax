@@ -27,7 +27,7 @@ Type VectorExplosionAnimationFactory Extends JObject Implements ProceduralAnimat
         Local frame:Int = vectorRotationAnimationInterface.getFrame()
         Local framePoints:Int[][] = vectorRotationAnimationInterface.getPoints(frame)
         Local points:Int[][][] = Self.vectorExplosionGenerator_VectorExplosionAnimationFactory_t.getInstance(framePoints, 6, Self.vectorExplosionGenerator_VectorExplosionAnimationFactory_t.ROTATION)
-        Return New VectorRotationAnimation.jinit_VectorRotationAnimation(points, Self.getBasicColorP(), Self.animationBehaviorFactory_t.getOrCreateInstance())
+        Local jhaN68700:BasicColor = Self.getBasicColorP(); Return New VectorRotationAnimation.jinit_VectorRotationAnimation(points, jhaN68700, Self.animationBehaviorFactory_t.getOrCreateInstance())
     End Method
     
 

@@ -47,10 +47,10 @@ Type ImageCaptionIndexedAnimationFactory Extends JObject Implements AnimationInt
     
 
     Method getInstance:Animation(instanceId:Int)
-        Local scaledImage:Image = Self.animationFactoryImageScaleUtil_t.createImage(Self.captionImage_ImageCaptionIndexedAnimationFactory, Self.captionImage_ImageCaptionIndexedAnimationFactory.getWidth(), Self.captionImage_ImageCaptionIndexedAnimationFactory.getHeight(), Self.scaleProperties_t.scaleWidth, Self.scaleProperties_t.scaleHeight)
+        Local jhaN78309:Int = Self.captionImage_ImageCaptionIndexedAnimationFactory.getWidth(); Local scaledImage:Image = Self.animationFactoryImageScaleUtil_t.createImage(Self.captionImage_ImageCaptionIndexedAnimationFactory, jhaN78309, Self.captionImage_ImageCaptionIndexedAnimationFactory.getHeight(), Self.scaleProperties_t.scaleWidth, Self.scaleProperties_t.scaleHeight)
         Local animationInterface:Animation = New ImageAnimation.jinit_ImageAnimation(scaledImage, Self.animationBehaviorFactory_ImageCaptionIndexedAnimationFactory_t.getOrCreateInstance())
         Local sprite_l:Sprite = Self.animationFactorySpriteScaleUtil_ImageCaptionIndexedAnimationFactory_t.createImage(Self.spriteMovieImage_ImageCaptionIndexedAnimationFactory, Self.frameWidth_ImageCaptionIndexedAnimationFactory, Self.frameHeight_ImageCaptionIndexedAnimationFactory, Self.scaleProperties_t.scaleWidth, Self.scaleProperties_t.scaleHeight)
-        Local movieIndexedAnimationInterface:IndexedAnimation = New SpriteIndexedAnimation.jinit_SpriteIndexedAnimation(sprite_l, Self.spriteMovieImage_ImageCaptionIndexedAnimationFactory, BasicColorUtil_S.getInstance().ZERO_ARRAY, Self.animationBehaviorFactory_ImageCaptionIndexedAnimationFactory_t.getOrCreateInstance())
+        Local jhaN78656:BasicColor[] = BasicColorUtil_S.getInstance().ZERO_ARRAY; Local movieIndexedAnimationInterface:IndexedAnimation = New SpriteIndexedAnimation.jinit_SpriteIndexedAnimation(sprite_l, Self.spriteMovieImage_ImageCaptionIndexedAnimationFactory, jhaN78656, Self.animationBehaviorFactory_ImageCaptionIndexedAnimationFactory_t.getOrCreateInstance())
         Local player_l:Player = Self.soundInterface_ImageCaptionIndexedAnimationFactory.getPlayerP()
         If player_l = Null Then
             Throw New Exception.jinit_Exception("Sound Was not Initialized")

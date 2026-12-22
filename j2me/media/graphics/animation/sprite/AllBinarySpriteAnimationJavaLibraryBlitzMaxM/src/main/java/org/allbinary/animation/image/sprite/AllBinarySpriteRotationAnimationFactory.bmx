@@ -37,9 +37,9 @@ Type AllBinarySpriteRotationAnimationFactory Extends BaseImageAnimationFactory I
     Method getInstance:Animation(instanceId:Int)
         Local sprite_l:Sprite = Self.animationFactorySpriteScaleUtil_AllBinarySpriteRotationAnimationFactory_t.createImage(Self.getImage(), Self.animationFactoryInitializationVisitor_t.width, Self.animationFactoryInitializationVisitor_t.height, Self.scaleProperties_t.scaleWidth, Self.scaleProperties_t.scaleHeight)
         If (Self.animationFactoryInitializationVisitor_t.dx <> 0) Or (Self.animationFactoryInitializationVisitor_t.dy <> 0) Then
-            Return New AllBinaryAdjustedSpriteRotationAnimation.jinit_AllBinaryAdjustedSpriteRotationAnimation(sprite_l, Self.getImage(), Self.animationFactoryInitializationVisitor_t.dx, Self.animationFactoryInitializationVisitor_t.dy, Self.animationBehaviorFactory_t.getOrCreateInstance())
+            Local jhaN76585:Image = Self.getImage(); Return New AllBinaryAdjustedSpriteRotationAnimation.jinit_AllBinaryAdjustedSpriteRotationAnimation(sprite_l, jhaN76585, Self.animationFactoryInitializationVisitor_t.dx, Self.animationFactoryInitializationVisitor_t.dy, Self.animationBehaviorFactory_t.getOrCreateInstance())
         Else
-            Return New AllBinarySpriteRotationAnimation.jinit_AllBinarySpriteRotationAnimation(sprite_l, Self.getImage(), Self.animationBehaviorFactory_t.getOrCreateInstance())
+            Local jhaN76521:Image = Self.getImage(); Return New AllBinarySpriteRotationAnimation.jinit_AllBinarySpriteRotationAnimation(sprite_l, jhaN76521, Self.animationBehaviorFactory_t.getOrCreateInstance())
         End If
         Return Null
     End Method
@@ -66,7 +66,7 @@ Type AllBinarySpriteRotationAnimationFactory_S
     
 
     Function createWHDY:AllBinarySpriteRotationAnimationFactory(image_l:Image, dx:Int, dy:Int, animationBehaviorFactory_l:AnimationBehaviorFactory)
-        Local spriteRotationAnimationFactory:AllBinarySpriteRotationAnimationFactory = New AllBinarySpriteRotationAnimationFactory.jinit_AllBinarySpriteRotationAnimationFactory(image_l, PrimitiveIntUtil_S.getArrayInstance(), (image_l.getHeight() Sar 2), (image_l.getHeight() Sar 2), 0, 0, animationBehaviorFactory_l)
+        Local jhaN74056:Int[] = PrimitiveIntUtil_S.getArrayInstance(); Local jhaN74072:Int = (image_l.getHeight() Sar 2); Local spriteRotationAnimationFactory:AllBinarySpriteRotationAnimationFactory = New AllBinarySpriteRotationAnimationFactory.jinit_AllBinarySpriteRotationAnimationFactory(image_l, jhaN74056, jhaN74072, (image_l.getHeight() Sar 2), 0, 0, animationBehaviorFactory_l)
         spriteRotationAnimationFactory.initWH(dx, dy)
         Return spriteRotationAnimationFactory
     End Function
@@ -78,26 +78,26 @@ Type AllBinarySpriteRotationAnimationFactory_S
     
 
     Function createDXY:AllBinarySpriteRotationAnimationFactory(image_l:Image, dx:Int, dy:Int, animationBehaviorFactory_l:AnimationBehaviorFactory)
-        Local spriteRotationAnimationFactory:AllBinarySpriteRotationAnimationFactory = New AllBinarySpriteRotationAnimationFactory.jinit_AllBinarySpriteRotationAnimationFactory(image_l, PrimitiveIntUtil_S.getArrayInstance(), image_l.getHeight(), image_l.getHeight(), 0, 0, animationBehaviorFactory_l)
+        Local jhaN74537:Int[] = PrimitiveIntUtil_S.getArrayInstance(); Local jhaN74553:Int = image_l.getHeight(); Local spriteRotationAnimationFactory:AllBinarySpriteRotationAnimationFactory = New AllBinarySpriteRotationAnimationFactory.jinit_AllBinarySpriteRotationAnimationFactory(image_l, jhaN74537, jhaN74553, image_l.getHeight(), 0, 0, animationBehaviorFactory_l)
         spriteRotationAnimationFactory.init(dx, dy)
         Return spriteRotationAnimationFactory
     End Function
     
 
     Function createDXYQ:AllBinarySpriteRotationAnimationFactory(image_l:Image, dx:Int, dy:Int, animationBehaviorFactory_l:AnimationBehaviorFactory)
-        Local spriteRotationAnimationFactory:AllBinarySpriteRotationAnimationFactory = New AllBinarySpriteRotationAnimationFactory.jinit_AllBinarySpriteRotationAnimationFactory(image_l, PrimitiveIntUtil_S.getArrayInstance(), (image_l.getHeight() Sar 2), (image_l.getHeight() Sar 2), 0, 0, animationBehaviorFactory_l)
+        Local jhaN74845:Int[] = PrimitiveIntUtil_S.getArrayInstance(); Local jhaN74861:Int = (image_l.getHeight() Sar 2); Local spriteRotationAnimationFactory:AllBinarySpriteRotationAnimationFactory = New AllBinarySpriteRotationAnimationFactory.jinit_AllBinarySpriteRotationAnimationFactory(image_l, jhaN74845, jhaN74861, (image_l.getHeight() Sar 2), 0, 0, animationBehaviorFactory_l)
         spriteRotationAnimationFactory.init(dx, dy)
         Return spriteRotationAnimationFactory
     End Function
     
 
     Function createQ:AllBinarySpriteRotationAnimationFactory(image_l:Image, animationBehaviorFactory_l:AnimationBehaviorFactory)
-        Return New AllBinarySpriteRotationAnimationFactory.jinit_AllBinarySpriteRotationAnimationFactory(image_l, PrimitiveIntUtil_S.getArrayInstance(), (image_l.getHeight() Sar 2), (image_l.getHeight() Sar 2), 0, 0, animationBehaviorFactory_l)
+        Local jhaN75164:Int[] = PrimitiveIntUtil_S.getArrayInstance(); Local jhaN75180:Int = (image_l.getHeight() Sar 2); Return New AllBinarySpriteRotationAnimationFactory.jinit_AllBinarySpriteRotationAnimationFactory(image_l, jhaN75164, jhaN75180, (image_l.getHeight() Sar 2), 0, 0, animationBehaviorFactory_l)
     End Function
     
 
     Function createWHF:AllBinarySpriteRotationAnimationFactory(image_l:Image, animationBehaviorFactory_l:AnimationBehaviorFactory)
-        Return New AllBinarySpriteRotationAnimationFactory.jinit_AllBinarySpriteRotationAnimationFactory(image_l, PrimitiveIntUtil_S.getArrayInstance(), image_l.getHeight(), image_l.getHeight(), 0, 0, animationBehaviorFactory_l)
+        Local jhaN75381:Int[] = PrimitiveIntUtil_S.getArrayInstance(); Local jhaN75397:Int = image_l.getHeight(); Return New AllBinarySpriteRotationAnimationFactory.jinit_AllBinarySpriteRotationAnimationFactory(image_l, jhaN75381, jhaN75397, image_l.getHeight(), 0, 0, animationBehaviorFactory_l)
     End Function
 End Type
 

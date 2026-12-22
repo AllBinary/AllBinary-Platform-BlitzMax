@@ -35,7 +35,7 @@ Type GeographicMapCellPositionArea Extends GeographicMapCellPositionAreaBase
     
 
     Method update(geographicMapInterface:BasicGeographicMap)
-        Self.occupyingGeographicMapCellPositionList_GeographicMapCellPositionArea = Self.layerCoveringCellPositionsUtil_GeographicMapCellPositionArea_t.getAllXY(geographicMapInterface, Self.layerInterface_GeographicMapCellPositionArea, Self.layerInterface_GeographicMapCellPositionArea.getXP(), Self.layerInterface_GeographicMapCellPositionArea.getYP(), Self.reusableOccupyingGeographicMapCellPositionList_GeographicMapCellPositionArea)
+        Local jhaN71141:Int = Self.layerInterface_GeographicMapCellPositionArea.getXP(); Self.occupyingGeographicMapCellPositionList_GeographicMapCellPositionArea = Self.layerCoveringCellPositionsUtil_GeographicMapCellPositionArea_t.getAllXY(geographicMapInterface, Self.layerInterface_GeographicMapCellPositionArea, jhaN71141, Self.layerInterface_GeographicMapCellPositionArea.getYP(), Self.reusableOccupyingGeographicMapCellPositionList_GeographicMapCellPositionArea)
         Self.surroundingGeographicMapCellPositionList_GeographicMapCellPositionArea = Self.cellPositionsUtil_GeographicMapCellPositionArea_t.getAllSurrounding(geographicMapInterface, Self.occupyingGeographicMapCellPositionList_GeographicMapCellPositionArea, Self.reusableSurroundingGeographicMapCellPositionList_GeographicMapCellPositionArea)
         Self.surroundingCircularIndexUtil_GeographicMapCellPositionArea.setSize(Self.surroundingGeographicMapCellPositionList_GeographicMapCellPositionArea.size())
     End Method

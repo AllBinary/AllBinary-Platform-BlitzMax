@@ -25,9 +25,9 @@ Type NonPlayerTopViewCharacterBehavior Extends TopViewCharacterBehavior
             Local nextTerrainGeographicMapCellPosition:GeographicMapCellPosition = SimpleGeographicMapCellPositionFactory_S.jc().NULL_GEOGRAPHIC_MAP_CELL_POSITION
             Local geographicMapCellPositionFactory:BasicGeographicMapCellPositionFactory = geographicMapInterfaceArray[0].getGeographicMapCellPositionFactory()
             If direction_l = DirectionFactory_S.getInstance().LEFT Then
-                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(geographicMapCellPosition_l.getColumn() - 1, geographicMapCellPosition_l.getRow())
+                Local jhaN71876:Int = geographicMapCellPosition_l.getColumn() - 1; nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(jhaN71876, geographicMapCellPosition_l.getRow())
             ElseIf direction_l = DirectionFactory_S.getInstance().RIGHT Then
-                nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(geographicMapCellPosition_l.getColumn() + 1, geographicMapCellPosition_l.getRow())
+                Local jhaN71791:Int = geographicMapCellPosition_l.getColumn() + 1; nextTerrainGeographicMapCellPosition = geographicMapCellPositionFactory.getAt(jhaN71791, geographicMapCellPosition_l.getRow())
             End If
             Self.geographicMapBehavior_NonPlayerTopViewCharacterBehavior.getCellTypeAt(geographicMapInterfaceArray, geographicMapCellTypeArray, nextTerrainGeographicMapCellPosition)
             Local hasSolidBlock:Int = Self.hasSolidBlock(geographicMapInterfaceArray, geographicMapCellTypeArray)

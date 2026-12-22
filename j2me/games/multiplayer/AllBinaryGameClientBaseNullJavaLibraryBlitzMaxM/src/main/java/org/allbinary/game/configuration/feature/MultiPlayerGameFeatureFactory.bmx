@@ -12,7 +12,7 @@ Type MultiPlayerGameFeatureFactory Extends JObject
 
     Method addCommands(anyType:Object)
         Local gameCommandsFactory_l:GameCommandsFactory = GameCommandsFactory_S.getInstance()
-        Local canvas_l:Canvas = Canvas(anyType)
+        Local canvas_l:Canvas = jcast_MultiPlayerGameFeatureFactory_canvas(anyType)
         canvas_l.addCommand(gameCommandsFactory_l.QUIT_COMMAND)
     End Method
 End Type
@@ -38,4 +38,8 @@ Type MultiPlayerGameFeatureFactory_S
         Return MultiPlayerGameFeatureFactory_S.jc().instance
     End Function
 End Type
+
+Function jcast_MultiPlayerGameFeatureFactory_canvas:Canvas(o:Object)
+    Return Canvas(o)
+End Function
 

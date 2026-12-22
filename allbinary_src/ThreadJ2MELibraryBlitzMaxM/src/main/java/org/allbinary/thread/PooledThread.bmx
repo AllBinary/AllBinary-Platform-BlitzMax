@@ -41,7 +41,7 @@ Type PooledThread Extends Thread
                 logUtil_l.putF(Self.INTERRUPT_EXCEPTION_PooledThread, Self, Self.commonStrings_PooledThread_t.RUN)
                 Exit jl1
             End Try
-            If task2 = Self.threadObjectUtil_PooledThread_t.NULL_PRIORITY_RUNNABLE Then
+            If Object(task2) = Object(Self.threadObjectUtil_PooledThread_t.NULL_PRIORITY_RUNNABLE) Then
                 Exit jl1
             End If
             Try

@@ -91,7 +91,7 @@ Type RecordStoreHighScores Extends HighScores
                     Local name:String = inputStream.readUTF()
                     Local nextScore:Long = inputStream.readLong()
                     Local nextCurrentHighScore:HighScore = New HighScore.jinit_HighScore(id, name, GameInfo_S.jc().NONE, nextScore)
-                    If Self.recordComparatorInterface_RecordStoreHighScores.compare(nextCurrentHighScore.getAsBytes(), bestHighScore.getAsBytes()) = RecordComparator_S.jc().FOLLOWS Then
+                    Local jhaN76403:Int[] = nextCurrentHighScore.getAsBytes(); If Self.recordComparatorInterface_RecordStoreHighScores.compare(jhaN76403, bestHighScore.getAsBytes()) = RecordComparator_S.jc().FOLLOWS Then
                         bestHighScore = nextCurrentHighScore
                     End If
                 End If
@@ -145,7 +145,7 @@ Type RecordStoreHighScores Extends HighScores
                             #jl3
                             While index < size
                             Local highScore_l:HighScore = HighScore(list.objectArray[index])
-                            If Self.recordComparatorInterface_RecordStoreHighScores.compare(newHighScore.getAsBytes(), highScore_l.getAsBytes()) = RecordComparator_S.jc().PRECEDES Then
+                            Local jhaN78099:Int[] = newHighScore.getAsBytes(); If Self.recordComparatorInterface_RecordStoreHighScores.compare(jhaN78099, highScore_l.getAsBytes()) = RecordComparator_S.jc().PRECEDES Then
                                 lastIndex = index
                                 Exit jl3
                             End If
@@ -204,7 +204,7 @@ Type RecordStoreHighScores Extends HighScores
                     #jl4
                     While index < size
                     Local highScore_l:HighScore = HighScore(list.objectArray[index])
-                    If Self.recordComparatorInterface_RecordStoreHighScores.compare(newHighScore.getAsBytes(), highScore_l.getAsBytes()) = RecordComparator_S.jc().FOLLOWS Then
+                    Local jhaN79322:Int[] = newHighScore.getAsBytes(); If Self.recordComparatorInterface_RecordStoreHighScores.compare(jhaN79322, highScore_l.getAsBytes()) = RecordComparator_S.jc().FOLLOWS Then
                         Self.logUtil_t.putF("Obtained a High Score", Self, "isBestScore")
                         Return True
                     End If

@@ -36,7 +36,7 @@ Type RTSFormInput Extends JObject
             Wend
         End If
         Self.groupInterfaceArray = groupInterfaceArray
-        Self.hashtable_RTSFormInput_t.put(DirectionFactory_S.getInstance().NAME, DirectionFactory_S.getInstance().DOWN)
+        Local jhaN84601:String = DirectionFactory_S.getInstance().NAME; Self.hashtable_RTSFormInput_t.put(jhaN84601, DirectionFactory_S.getInstance().DOWN)
         If groupInterfaceArray <> Null Then
             Self.hashtable_RTSFormInput_t.put(Self.groupCommonFactory_RTSFormInput_t.ID, groupInterfaceArray)
         End If
@@ -110,7 +110,7 @@ Type RTSFormInput Extends JObject
         Local cellPoint:GPoint = geographicMapCellPosition_l.getPoint()
         If layerInterfaceFactoryInterface_l <> Null Then
             Self.hashtable_RTSFormInput_t.put(AllBinaryGameLayerManager_S.jc().ID, layerManager)
-            Return RTSLayer(layerInterfaceFactoryInterface_l.getNextInstance(Self.getHashtable(), cellPoint.getX(), cellPoint.getY(), cellPoint.getZ()))
+            Local jhaN86908:ABHashtable = Self.getHashtable(); Local jhaN86919:Int = cellPoint.getX(); Local jhaN86935:Int = cellPoint.getY(); Return RTSLayer(layerInterfaceFactoryInterface_l.getNextInstance(jhaN86908, jhaN86919, jhaN86935, cellPoint.getZ()))
         End If
         Return CollidableDestroyableDamageableLayer_S.getNullInstance()
     End Method

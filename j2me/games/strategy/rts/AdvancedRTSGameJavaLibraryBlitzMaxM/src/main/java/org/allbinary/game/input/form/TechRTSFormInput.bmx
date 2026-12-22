@@ -16,7 +16,7 @@ Type TechRTSFormInput Extends RTSFormInput
         Self.jinit_RTSFormInput(groupInterface)
         Self.jfields_TechRTSFormInput()
         Local basicColorFactory_l:BasicColorFactory = BasicColorFactory_S.getInstance()
-        Self.noMoneyGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, RTSGameStrings_S.getInstance().NO_MONEY, SmallIntegerSingletonFactory_S.getInstance().getAt(2), basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
+        Local jhaN82505:String = RTSGameStrings_S.getInstance().NO_MONEY; Local jhaN82529:JInteger = SmallIntegerSingletonFactory_S.getInstance().getAt(2); Self.noMoneyGameNotificationEvent = New GameNotificationEvent.jinit_GameNotificationEvent(Self, jhaN82505, jhaN82529, basicColorFactory_l.WHITE, BooleanFactory_S.getInstance().FALSE_)
         Return Self
     End Method
     
